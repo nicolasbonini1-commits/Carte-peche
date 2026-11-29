@@ -1,0 +1,136 @@
+[
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "7QcD9Jp7y4s",
+  "code": 200,
+  "jetons": 184858
+ },
+ {
+  "mesure": "countTokens",
+  "video": "k14IxttG5TQ",
+  "code": 200,
+  "jetons": 103401
+ },
+ {
+  "mesure": "countTokens",
+  "video": "3ImhamyHwQI",
+  "code": 200,
+  "jetons": 67853
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.8-flash",
+  "video": "3ImhamyHwQI",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.8-flash",
+  "video": "3ImhamyHwQI",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.7-flash",
+  "video": "3ImhamyHwQI",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "3ImhamyHwQI",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "3ImhamyHwQI",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.8-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.8-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.7-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.7-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "k14IxttG5TQ",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ }
+]

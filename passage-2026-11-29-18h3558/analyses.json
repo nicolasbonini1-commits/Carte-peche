@@ -1,0 +1,22 @@
+{
+ "le": "2026-11-29T17:20:30.829Z",
+ "modele": [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-2.5-flash",
+  "gemini-flash-latest"
+ ],
+ "analysees": [],
+ "ecartees": [
+  {
+   "id": "7QcD9Jp7y4s",
+   "raison": "fiche déjà dans Notion"
+  }
+ ],
+ "erreurs": [
+  "3ImhamyHwQI : Gemini : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (vidéo de 67853 jetons à 1 image/s)",
+  "k14IxttG5TQ : Gemini : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (vidéo de 103401 jetons à 1 image/s, envoyée à 1 image / 5 s)"
+ ]
+}
