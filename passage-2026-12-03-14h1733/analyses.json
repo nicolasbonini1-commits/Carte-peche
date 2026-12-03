@@ -1,0 +1,37 @@
+{
+ "le": "2026-12-03T13:08:34.402Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "3ImhamyHwQI",
+   "titre": "🐟 Pêche du Bar en étang : des attaques de Folie au leurre de surface !🔥",
+   "page": "https://www.notion.so/42ba0be6c30781ee8b5efcda435642a9",
+   "modele": "gemini-3.6-flash",
+   "jetons": 64159,
+   "lieu": "Zone : Étangs du complexe camarguais (ex. Étang de la Dame / Étang du Ponant)",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  },
+  {
+   "id": "k14IxttG5TQ",
+   "titre": "Grand slam pêche à la mouche en eaux salées bar/loup mulet daurade en Camargue",
+   "page": "https://www.notion.so/42ba0be6c307819c9146f80bbe4594ab",
+   "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+   "jetons": 40016,
+   "lieu": "zone : Étangs de Camargue / Grau de la Fourcade ou alentours",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}
