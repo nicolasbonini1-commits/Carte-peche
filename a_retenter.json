@@ -1,28 +1,28 @@
 [
  {
-  "id": "3ImhamyHwQI",
-  "lien": "https://www.youtube.com/watch?v=3ImhamyHwQI",
-  "titre": "🐟 Pêche du Bar en étang : des attaques de Folie au leurre de surface !🔥",
-  "chaine": "chassepechestories",
-  "date": "2026-09-25",
-  "desc": "",
-  "secteur": "cœur",
-  "score": 5,
-  "essais": 1,
-  "premier_echec": "2026-11-29",
-  "derniere_erreur": "Gemini : gemini-2.5-flash 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use t… (vidé"
- },
- {
   "id": "k14IxttG5TQ",
   "lien": "https://www.youtube.com/watch?v=k14IxttG5TQ",
   "titre": "Grand slam pêche à la mouche en eaux salées bar/loup mulet daurade en Camargue",
   "chaine": "Sergio Bandeira",
   "date": "2025-06-04",
-  "desc": "",
+  "desc": "Salut à tous, aujourd'hui je me suis lancé un défi, faire un Grand Slam dans nos étangs salés, 3 espèces marines différentes en une après-midi.\n#PêcheDuLoup #Méditerranée #Camargue #PêcheAMouche #AventurePêche #Bar #Plage #Nature #SeaFishing #OutdoorAdventure #MediterraneanFishing #PêcheDuMuletAlaMouche\n\nSi vous avez aimé la vidéo merci de mettre un « j’aime » 👍🏻\n🔔 N'oubliez pas de vous abonner à ma chaîne YouTube 📺 :",
   "secteur": "cœur",
   "score": 9,
   "essais": 1,
   "premier_echec": "2026-11-29",
-  "derniere_erreur": "Gemini : gemini-flash-latest 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (vidéo de 103401 jetons à 1 image/s, envoyée à 1 image / 5 s)"
+  "derniere_erreur": "gemini-3.6-flash 503 (passage du 29 nov., avant les nouveaux essais du soir)"
+ },
+ {
+  "id": "3ImhamyHwQI",
+  "lien": "https://www.youtube.com/watch?v=3ImhamyHwQI",
+  "titre": "🐟 Pêche du Bar en étang : des attaques de Folie au leurre de surface !🔥",
+  "chaine": "chassepechestories",
+  "date": "2026-09-25",
+  "desc": "🎣 Aujourd’hui, direction la Camargue pour une session de pêche au bar en étang !\nUne pêche aux leurres de surface, des attaques spectaculaires et de belles surprises dans les étangs méditerranéens. 🐟🔥\nLe but : rechercher le bar en surface et profiter de ces moments où les poissons viennent exploser sur le leurre ! 😱\nUne session pleine de suspense, de beaux paysages et surtout de bonne humeur comme toujours sur Chasse Pêche Stories ! 😎\n👉 Pensez à laisser un 👍, à commenter votre avis et à vous abonner si vous aimez la pêche en Méditerranée !\n#Pêche #Bar #Camargue #PêcheAuLeurre #LeurreDeSurface #PêcheEnÉtang #Méditerranée #ChassePêcheStories",
+  "secteur": "cœur",
+  "score": 5,
+  "essais": 1,
+  "premier_echec": "2026-11-29",
+  "derniere_erreur": "gemini-3.6-flash 503 (passage du 29 nov., avant les nouveaux essais du soir)"
  }
 ]
