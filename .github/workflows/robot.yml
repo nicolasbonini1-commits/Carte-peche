@@ -1,6 +1,6 @@
 # Robot vidéos pêche (v3, 23 nov. 2026 au soir) : trie les vidéos selon outils/robot/regles.json.
 # Trois déclenchements :
-#   - chaque dimanche : passage de la semaine sur les chaînes de chaines.json. Home Assistant le lance à 18 h 20
+#   - chaque samedi (dimanche jusqu'au 3 déc. 2026) : passage de la semaine sur les chaînes de chaines.json. Home Assistant le lance le samedi à 18 h 20, pour que les analyses (et leurs nouveaux essais du soir) soient prêtes le dimanche
 #     (package peche_robot.yaml du dépôt maison3d) ; le planning GitHub ci-dessous (18 h 17 UTC) n'est qu'un secours :
 #     la « garde » le transforme en simple mode « file » si un passage de la semaine a eu lieu depuis moins de 3 jours.
 #     Attention : GitHub ne lance le planning que depuis main, et le saute parfois (c'est pour ça que Home Assistant
@@ -17,7 +17,7 @@
 name: robot
 on:
   schedule:
-    - cron: "17 17 * * 0"
+    - cron: "17 17 * * 6"
   workflow_dispatch:
     inputs:
       video:
@@ -59,7 +59,7 @@ jobs:
           # Vidéos en échec à retenter (3 déc. 2026) : lues dans la branche de sortie, robot ou essais-robot
           if git fetch -q --depth=1 origin "$DEST"; then git show "origin/$DEST:a_retenter.json" > /tmp/a_retenter.json 2>/dev/null || rm -f /tmp/a_retenter.json; fi
           cat /tmp/a_retenter.json 2>/dev/null || echo "aucune vidéo à retenter"
-      - name: Garde - un seul passage de la semaine tous les 3 jours (HA le dimanche 18 h 20, GitHub en secours)
+      - name: Garde - un seul passage de la semaine tous les 3 jours (HA le samedi 18 h 20, GitHub en secours)
         run: |
           if [ "$DEST" = robot ] && [ -z "$VIDEO" ] && [ "$MODE" = semaine ]; then
             d=$(git show origin/robot:derniere_semaine.txt 2>/dev/null || echo 0)
