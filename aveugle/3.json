@@ -1,0 +1,101 @@
+{
+ "numero": 3,
+ "id": "SzI7h99BZCo",
+ "lien": "https://www.youtube.com/watch?v=SzI7h99BZCo",
+ "analyse_le": "2026-12-03T17:25:47.652Z",
+ "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+ "jetons": 86516,
+ "lire_dans_cet_ordre": "1) vue (ce que Gemini voit, sans nom de lieu) ; 2) Claude fait sa propre analyse (sur la vue) ; 3) seulement ensuite : cache.",
+ "vue": {
+  "filme_depuis": "bord",
+  "potentiel": "Moyen",
+  "potentiel_pourquoi": "La vidéo montre un chenal ou un canal maritime débouchant sur un port de plaisance avec une zone technique et un grand hangar caractéristique, mais les indices restent communs à plusieurs ports de la côte méditerranéenne.",
+  "sequences": [
+   {
+    "debut": "00:00",
+    "fin": "36:40",
+    "description": "Le pêcheur montre le poste de pêche, commente ses touches, discute de ses appâts (moules et crabes) et montre les environs depuis sa position sur l'enrochement."
+   }
+  ],
+  "reperes": [
+   {
+    "categorie": "ouvrage dans l'eau",
+    "description": "Digues en enrochement de part et d'autre d'un chenal ou canal maritime",
+    "pourrait_etre_mal_lu": "Jetée d'un port ou d'un chenal d'accès à un étang",
+    "rare": false,
+    "timecode": "00:00"
+   },
+   {
+    "categorie": "arrière-plan",
+    "description": "Port de plaisance avec mâts de voiliers en arrière-plan de l'autre côté de l'eau",
+    "pourrait_etre_mal_lu": "Marina ou chenal portuaire",
+    "rare": false,
+    "timecode": "00:00"
+   },
+   {
+    "categorie": "fond et rive",
+    "description": "Poste de pêche sur un talus de gros blocs de pierre (enrochement) avec végétation de type herbes hautes et salicornes",
+    "pourrait_etre_mal_lu": "Berge aménagée d'un canal",
+    "rare": false,
+    "timecode": "00:00"
+   },
+   {
+    "categorie": "arrière-plan",
+    "description": "Grand bâtiment rectangulaire sombre sur la rive en face à gauche",
+    "pourrait_etre_mal_lu": "Hangar à bateaux ou entrepôt portuaire",
+    "rare": true,
+    "timecode": "00:15"
+   },
+   {
+    "categorie": "arrière-plan",
+    "description": "Bâtiments bas, mât de levage de bateaux (grue de port), et alignement de bateaux à sec sur la rive en face",
+    "pourrait_etre_mal_lu": "Zone technique d'un port ou chantier naval",
+    "rare": false,
+    "timecode": "01:50"
+   },
+   {
+    "categorie": "arrière-plan",
+    "description": "Vue lointaine sur des collines ou relief montagneux à l'arrière-plan à l'horizon",
+    "pourrait_etre_mal_lu": "Massif de moyenne montagne ou collines littorales",
+    "rare": false,
+    "timecode": "35:40"
+   }
+  ],
+  "ordre_rive_en_face": "De gauche à droite : grand hangar sombre, zone technique avec mât de grue et bateaux à sec, port de plaisance avec mâts de voiliers.",
+  "especes": "Dorade (daurade)",
+  "technique_leurres": "Pêche à la calée de la dorade au posé avec des crabes et des moules eschés sur double hameçon avec fil élastique.",
+  "saison_conditions": "Temps ensoleillé, ciel dégagé, vent modéré ridant la surface de l'eau."
+ },
+ "cache": {
+  "titre": "Nouveau Spot de Pêche spéciale Dorade Royale 🎣🐟✅️",
+  "chaine": "O Bord 2 Lo",
+  "description": "Dans cette vidéo de pêche au posé / surfcasting, apprenez comment pêcher la Dorade Royale avec les meilleurs appâts naturels : la moule entière et le crabe vert. Conseils pratiques, choix du montage coulissant, présentation des appâts et analyse des touches en direct.\n\n⏱️ Au programme :\n\n00:00 - Découverte du nouveau spot à Port-Saint-Louis\n04:40 - Tuto : Bien escher la moule entière (technique du couteau)\n08:55 - Première touche en direct & quand ferrer la dorade\n17:05 - Le montage Wishbone à double hameçon\n23:10 - Eschage et ligature du crabe mou au fil élastique\n🎯 Techniques & matériel abordés :\n\nComment escher une moule sans casser la coquille\nMontage Wishbone à deux hameçons pour sparidés\nLigature du crabe au fil élastique pour lancers appuyés\nDétection de touche et timing de ferrage au bord de l'eau\n🔔 Abonnez-vous à la chaîne O Bord 2 Lo pour ne rien manquer des prochaines sessions de pêche en mer, tutoriels montages et astuces au bord de l'eau ! Laissez un Like 👍 et dites-moi en commentaire : quel est votre appât favori pour la dorade ?\n\n#PecheDorade #DoradeRoyale #PecheEnMer #Surfcasting #EschageMoule #CrabeVert #MontageDorade",
+  "date": "2026-10-14",
+  "resume_gemini": "Un pêcheur filme sa session de pêche à la dorade à la calée depuis une digue en enrochement bordant un canal ou chenal maritime avec un port en face, puis discute de la technique d'eschage des moules et des crabes.",
+  "lieux_nommes": [
+   {
+    "ou": "00:37",
+    "texte": "Port Saint-Louis-du-Rhône",
+    "timecode": "00:37"
+   }
+  ],
+  "textes_a_l_ecran": [],
+  "lieux_possibles_gemini": [
+   {
+    "nom": "Port Saint-Louis-du-Rhône (zone du canal et des bassins portuaires)",
+    "commune": "Port-Saint-Louis-du-Rhône",
+    "confiance": "Faible",
+    "base": "entendu ou écrit dans la vidéo",
+    "pour": "Le pêcheur nomme explicitement l'endroit à l'oral, et le décor correspond à un canal ou chenal menant au port.",
+    "contre": "Le lieu nommé oralement peut être une fausse piste volontaire pour cacher le vrai spot.",
+    "a_regarder_sur_geoportail": "Vérifier la configuration des berges en enrochement face à une zone technique portuaire avec un grand hangar."
+   }
+  ],
+  "dans_la_zone": "oui",
+  "acces_marche": "Accès direct en voiture sur un chemin empierré longeant l'enrochement, stationnement juste derrière les cannes."
+ },
+ "alertes_vue": [],
+ "alertes_lieux": [
+  "lieu tiré seulement de l'oral ou d'un texte à l'écran (peut être faux) : confiance ramenée à Faible"
+ ]
+}

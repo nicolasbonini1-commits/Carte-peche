@@ -1,0 +1,68 @@
+{
+ "mode": "à la demande",
+ "le": "2026-12-03T17:20:48.423Z",
+ "videos": [
+  {
+   "id": "P2nVUSCp9rg",
+   "lien": "https://www.youtube.com/watch?v=P2nVUSCp9rg",
+   "titre": "Pêche du loup au leurre du bord en Méditerranée",
+   "desc": "Séjour de 4 jours en Camargue. Pêche sur digues et plages au lancer avec leurres souples et durs, beaucoup de loups (et des gros) ! #sea #seabass #seabassfishing #camargue",
+   "date": "2026-10-29",
+   "chaine": "Aubibou Fishing",
+   "demandee": true,
+   "score": 9,
+   "secteur": "cœur",
+   "ecartee": null,
+   "doutes": [],
+   "mots": {
+    "coeur": [
+     "camargue"
+    ],
+    "elargi": [],
+    "espece": [
+     "loup*",
+     "leurre*"
+    ],
+    "poste": [
+     "digue*",
+     "plage*",
+     "du bord"
+    ],
+    "mer": [
+     "medit*"
+    ],
+    "hors_zone": [],
+    "bateau_kayak": [],
+    "autres_exclusions": []
+   }
+  },
+  {
+   "id": "SzI7h99BZCo",
+   "lien": "https://www.youtube.com/watch?v=SzI7h99BZCo",
+   "titre": "Nouveau Spot de Pêche spéciale Dorade Royale 🎣🐟✅️",
+   "desc": "Dans cette vidéo de pêche au posé / surfcasting, apprenez comment pêcher la Dorade Royale avec les meilleurs appâts naturels : la moule entière et le crabe vert. Conseils pratiques, choix du montage coulissant, présentation des appâts et analyse des touches en direct.\n\n⏱️ Au programme :\n\n00:00 - Découverte du nouveau spot à Port-Saint-Louis\n04:40 - Tuto : Bien escher la moule entière (technique du couteau)\n08:55 - Première touche en direct & quand ferrer la dorade\n17:05 - Le montage Wishbone à double hameçon\n23:10 - Eschage et ligature du crabe mou au fil élastique\n🎯 Techniques & matériel abordés :\n\nComment escher une moule sans casser la coquille\nMontage Wishbone à deux hameçons pour sparidés\nLigature du crabe au fil élastique pour lancers appuyés\nDétection de touche et timing de ferrage au bord de l'eau\n🔔 Abonnez-vous à la chaîne O Bord 2 Lo pour ne rien manquer des prochaines sessions de pêche en mer, tutoriels montages et astuces au bord de l'eau ! Laissez un Like 👍 et dites-moi en commentaire : quel est votre appât favori pour la dorade ?\n\n#PecheDorade #DoradeRoyale #PecheEnMer #Surfcasting #EschageMoule #CrabeVert #MontageDorade",
+   "date": "2026-10-14",
+   "chaine": "O Bord 2 Lo",
+   "demandee": true,
+   "score": 5,
+   "secteur": "cœur",
+   "ecartee": null,
+   "doutes": [],
+   "mots": {
+    "coeur": [
+     "port saint louis"
+    ],
+    "elargi": [],
+    "espece": [
+     "dorade*",
+     "surfcasting"
+    ],
+    "poste": [],
+    "mer": [],
+    "hors_zone": [],
+    "bateau_kayak": [],
+    "autres_exclusions": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DP2nVUSCp9rg",
+  "essai": 1,
+  "code": 200,
+  "octets": 862
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=P2nVUSCp9rg&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1946
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DSzI7h99BZCo",
+  "essai": 1,
+  "code": 200,
+  "octets": 910
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=SzI7h99BZCo&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 4660
+ }
+]

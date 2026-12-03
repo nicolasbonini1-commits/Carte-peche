@@ -1,0 +1,83 @@
+[
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "P2nVUSCp9rg",
+  "code": 200,
+  "jetons": 43572
+ },
+ {
+  "mesure": "countTokens",
+  "video": "SzI7h99BZCo",
+  "code": 200,
+  "jetons": 227726
+ },
+ {
+  "diagnostic": "texte seul",
+  "modele": "gemini-3.6-flash",
+  "code": 503
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "P2nVUSCp9rg",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 43633
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "SzI7h99BZCo",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "SzI7h99BZCo",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "SzI7h99BZCo",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 86516
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ }
+]

@@ -1,0 +1,35 @@
+{
+ "le": "2026-12-03T17:20:48.455Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "numero": 2,
+   "id": "P2nVUSCp9rg",
+   "page": "https://www.notion.so/42ba0be6c307812ebfe1f12dfbaec80f",
+   "modele": "gemini-3.6-flash",
+   "jetons": 43633,
+   "interet": "Fort",
+   "filme_depuis": "bord",
+   "demandee": true
+  },
+  {
+   "numero": 3,
+   "id": "SzI7h99BZCo",
+   "page": "https://www.notion.so/42ba0be6c30781bcb131c2a8cba82392",
+   "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+   "jetons": 86516,
+   "interet": "Moyen",
+   "filme_depuis": "bord",
+   "demandee": true
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}

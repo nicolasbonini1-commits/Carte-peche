@@ -1,0 +1,111 @@
+{
+ "numero": 2,
+ "id": "P2nVUSCp9rg",
+ "lien": "https://www.youtube.com/watch?v=P2nVUSCp9rg",
+ "analyse_le": "2026-12-03T17:22:33.494Z",
+ "modele": "gemini-3.6-flash",
+ "jetons": 43633,
+ "lire_dans_cet_ordre": "1) vue (ce que Gemini voit, sans nom de lieu) ; 2) Claude fait sa propre analyse (sur la vue) ; 3) seulement ensuite : cache.",
+ "vue": {
+  "filme_depuis": "bord",
+  "potentiel": "Fort",
+  "potentiel_pourquoi": "L'association des taureaux de manade, des chevaux traversant un grau et des cabanes caractéristiques le long de la digue pointe directement vers le secteur sauvage de la Camargue (Beauduc / Saintes-Maries-de-la-Mer).",
+  "sequences": [
+   {
+    "debut": "00:00",
+    "fin": "01:38",
+    "description": "Pêche du loup au lever du soleil depuis une longue digue d'enrochement bordant une piste et des cabanes en bois."
+   },
+   {
+    "debut": "01:39",
+    "fin": "01:46",
+    "description": "Trajet en voiture le long d'une zone saline/sableuse croisant un troupeau de taureaux noirs."
+   },
+   {
+    "debut": "01:47",
+    "fin": "03:05",
+    "description": "Pêche au coucher du soleil depuis le bord de plage et les enrochements, avec capture d'un loup."
+   },
+   {
+    "debut": "03:06",
+    "fin": "03:11",
+    "description": "Vue sur des cavaliers à cheval traversant une passe d'eau au crépuscule."
+   },
+   {
+    "debut": "03:12",
+    "fin": "07:04",
+    "description": "Pêche en journée au niveau de l'épi en enrochement gardant l'embouchure d'un grau, plusieurs prises et débriefing final face mer."
+   }
+  ],
+  "reperes": [
+   {
+    "categorie": "arrière-plan",
+    "description": "Piste terrestre bordée d'une série de cabanes/bungalows bas juste derrière la digue de pierres",
+    "pourrait_etre_mal_lu": "Peut ressembler à un camping ou lotissement moderne",
+    "rare": false,
+    "timecode": "00:26"
+   },
+   {
+    "categorie": "fond et rive",
+    "description": "Manade de taureaux noirs pâturant sur une plaine de sansouire/sable",
+    "pourrait_etre_mal_lu": "Troupeau de bétail banal",
+    "rare": true,
+    "timecode": "01:39"
+   },
+   {
+    "categorie": "fond et rive",
+    "description": "Groupe de cavaliers sur des chevaux blancs traversant la passe d'un grau",
+    "pourrait_etre_mal_lu": "Simple promenade équestre",
+    "rare": true,
+    "timecode": "03:06"
+   },
+   {
+    "categorie": "ouvrage dans l'eau",
+    "description": "Épi en gros blocs d'enrochement protégeant la sortie d'un canal/grau vers la mer",
+    "pourrait_etre_mal_lu": "Jetée de port de plaisance",
+    "rare": false,
+    "timecode": "05:07"
+   }
+  ],
+  "ordre_rive_en_face": "De gauche à droite : chenal/passe d'eau, banc de sable/dunes de la pointe opposée, mer ouverte",
+  "especes": "Bar / Loup (Dicentrarchus labrax)",
+  "technique_leurres": "Pêche du loup aux leurres souples et leurres de surface depuis la digue et le bord de plage.",
+  "saison_conditions": "Automne ou hiver (vêtements chauds, ciré), mer agitée le matin fraîchissant puis mer belle et ensoleillée."
+ },
+ "cache": {
+  "titre": "Pêche du loup au leurre du bord en Méditerranée",
+  "chaine": "Aubibou Fishing",
+  "description": "Séjour de 4 jours en Camargue. Pêche sur digues et plages au lancer avec leurres souples et durs, beaucoup de loups (et des gros) ! #sea #seabass #seabassfishing #camargue",
+  "date": "2026-10-29",
+  "resume_gemini": "Session de pêche du loup au leurre depuis les enrochements et les plages du littoral camarguais, alternant lever et coucher de soleil, avec des prises de poissons et des décors typiques de la Camargue (cabanes de plage, manade de taureaux, cavaliers).",
+  "lieux_nommes": [],
+  "textes_a_l_ecran": [],
+  "lieux_possibles_gemini": [
+   {
+    "nom": "Secteur de Beauduc - Digue et Grau de Beauduc",
+    "commune": "Arles",
+    "confiance": "Moyenne",
+    "base": "vu à l'image",
+    "pour": "Alignement caractéristique des cabanes de Beauduc, piste enrochée, présence de manades de taureaux et passe de grau.",
+    "contre": "Secteur étendu sur plusieurs kilomètres de côte.",
+    "a_regarder_sur_geoportail": "Inspecter la piste littérale de Beauduc, l'emplacement des cabanes et l'embouchure du grau."
+   },
+   {
+    "nom": "Digue à la Mer - Plage d'Estelle / Saintes-Maries-de-la-Mer",
+    "commune": "Saintes-Maries-de-la-Mer",
+    "confiance": "Faible",
+    "base": "vu à l'image",
+    "pour": "Longue digue d'enrochement séparant les étangs de la mer, présence fréquente de cavaliers et taureaux.",
+    "contre": "Moins de cabanes installées à même la digue sur ce tronçon.",
+    "a_regarder_sur_geoportail": "Comparer la disposition des épis rocheux et des chenaux de communication étang-mer."
+   }
+  ],
+  "dans_la_zone": "oui",
+  "acces_marche": "Accès à pied le long de la digue d'enrochement et de la plage après circulation sur piste carrossable."
+ },
+ "alertes_vue": [],
+ "alertes_lieux": [
+  "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+  "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+ ]
+}
