@@ -82,7 +82,8 @@ async function modeles() {
   // Audit du 3 déc. 2026 : 3.8 et 3.7 ont échoué à chaque essai (47 sur 47 au 24 nov., encore le 29 nov.) ; 3.6-flash est le seul
   // qui a déjà répondu. Les modèles de PREFERES passent donc en tête (accord de Nico le 3 déc., 13 h 56), les autres gardent l'ordre habituel.
   // 3.8 et 3.7 passent en dernier : comme chaque vidéo n'essaie que 3 modèles, ils ne sont plus appelés tant que d'autres existent.
-  const PREFERES = ["gemini-3.6-flash"], EN_DERNIER = ["gemini-3.8-flash", "gemini-3.7-flash"];
+  // Essai du 3 déc. (14 h) : 3.6 et 3.5 en 503 partout, 2.5 retiré (404) ; Google conseille 3.5-flash-lite, plus léger : il passe 2e.
+  const PREFERES = ["gemini-3.6-flash", "gemini-3.5-flash-lite"], EN_DERNIER = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-flash"];
   const rang = n => { const i = PREFERES.indexOf(n); return i >= 0 ? i : EN_DERNIER.includes(n) ? 99 : PREFERES.length; };
   return noms.sort((a, b) => rang(a) - rang(b) || (/lite/.test(a) - /lite/.test(b)) || (/preview/.test(a) - /preview/.test(b)) || version(b) - version(a)).slice(0, 6);
 }
@@ -158,7 +159,7 @@ function controler(r) {
 // Vidéo longue = requête lourde : le gratuit la refuse (503 « surchargé », puis 429 « quota » qui bloque aussi les vidéos suivantes).
 // BARLOUP 7QcD9Jp7y4s (23 nov.) : 185 684 jetons à 1 image/s (≈ 30 min), 24 essais ratés ; les vidéos de 3 min (≈ 8 000 à 25 000 jetons) passent.
 // Donc : on mesure d'abord (countTokens, gratuit), et au-delà de LOURD on envoie 1 image toutes les 5 s (le son, 25 jetons/s, reste entier).
-const LOURD = 80000, FPS_LEGER = 0.2;
+const LOURD = 80000, FPS_LEGER = 0.2, LEGER = 25000;
 const exclus = new Set(); // modèles qui ont répondu 404 (retirés par Google) : plus essayés de tout le passage
 async function compter(v) {
   try {
@@ -176,7 +177,10 @@ async function gemini(v, liste) {
   const taille = v.jetons ?? await compter(v);
   const fpsDepart = taille > LOURD ? FPS_LEGER : 0;
   const corps = fps => ({ contents: [{ parts: [{ file_data: { file_uri: v.lien }, ...(fps ? { video_metadata: { fps } } : {}) }, { text: consigne(v) }] }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: "application/json", responseSchema: SCHEMA } });
+    generationConfig: { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: "application/json", responseSchema: SCHEMA,
+      // Seule vidéo jamais analysée par le gratuit : ≈ 8 000 jetons (23 nov.). Au-delà de LEGER, images en basse définition
+      // (≈ 4 fois moins de jetons par image) pour passer sous la barre ; le son reste entier. Essai du 3 déc. 2026.
+      ...(taille > LEGER ? { mediaResolution: "MEDIA_RESOLUTION_LOW" } : {}) } });
   let derniere = "";
   const essayer = async (m, fps, essai) => {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${GK}`, {
@@ -253,6 +257,13 @@ function fiche(v, a) {
   try { liste = await modeles(); sortie.modele = liste; } catch (e) { sortie.erreurs.push("liste des modèles : " + e.message); }
   // Mesure (gratuite) puis vidéos courtes d'abord : une vidéo longue ne doit pas épuiser le quota des autres.
   if (liste.length) { liste0 = liste[0]; for (const v of aFaire) if (!v.page || v.demandee) v.jetons = await compter(v); }
+  // Diagnostic (3 déc. 2026) : une question de texte seul au 1er modèle. Si elle passe et que les vidéos échouent, c'est la taille
+  // de la vidéo qui bloque ; si elle échoue aussi, c'est le modèle gratuit qui est saturé pour tout le monde.
+  if (liste.length && aFaire.length) try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${liste[0]}:generateContent?key=${GK}`, { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: "Réponds seulement OK." }] }] }), signal: AbortSignal.timeout(60000) });
+    journal.push({ diagnostic: "texte seul", modele: liste[0], code: r.status });
+  } catch (e) { journal.push({ diagnostic: "texte seul", erreur: e.message }); }
   aFaire.sort((x, y) => (x.demandee ? -1 : 0) - (y.demandee ? -1 : 0) || (x.jetons || 0) - (y.jetons || 0));
   const rater = []; // vidéos en échec : retirées de vues.json pour être retentées au passage suivant
   for (const v of aFaire) {
