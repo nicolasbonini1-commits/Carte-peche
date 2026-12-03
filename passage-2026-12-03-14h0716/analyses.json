@@ -1,0 +1,17 @@
+{
+ "le": "2026-12-03T12:59:11.079Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-2.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [],
+ "ecartees": [],
+ "erreurs": [
+  "3ImhamyHwQI : Gemini : gemini-2.5-flash 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use t… (vidéo de 67853 jetons à 1 image/s)",
+  "k14IxttG5TQ : Gemini : gemini-flash-latest 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (vidéo de 103401 jetons à 1 image/s, envoyée à 1 image / 5 s)"
+ ]
+}
