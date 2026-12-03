@@ -1,9 +1,9 @@
-// Robot vidéos pêche — étape 2 : regarder les vidéos retenues (Gemini) et écrire les fiches (Notion). v2 « captures » du 24 nov. 2026 (essai).
-// Méthode captures (décision de Nico, 24 nov. 11 h 40 → 12 h) : Gemini regarde À L'AVEUGLE (ni titre, ni chaîne, ni description) et note le
+// Robot vidéos pêche — étape 2 : regarder les vidéos retenues (Gemini) et écrire les fiches (Notion). v3 « à l'aveugle sans captures » du 3 déc. 2026 (essai).
+// Méthode à l'aveugle (choisie par Nico le 3 déc. 2026, 17 h 14) : Gemini regarde À L'AVEUGLE (ni titre, ni chaîne, ni description) et note le
 // potentiel de localisation : Fort (≥ 1 repère rare vu) / Moyen (≥ 2 repères, aucun rare) / Faible (type de côte banal).
-// Fiche Notion neutre « Vidéo n° X » : Intérêt + liens de captures (watch?v=…&t=…s). Le texte (titre, chaîne, description, oral, lieux proposés
-// par Gemini) est rangé dans aveugle/<n>.json (branche de sortie) et n'arrive dans la fiche qu'après l'analyse à l'aveugle de Claude.
-// Moyen → captures demandées à Nico (au plus 3 demandes par 7 jours) ; Fort → pas de captures, sauf si la prévalidation dit « Doute » ; Faible → rien.
+// Fiche Notion neutre « Vidéo n° X ». Le texte (titre, chaîne, description, oral, lieux proposés par Gemini) est rangé dans aveugle/<n>.json
+// (branche de sortie) ; la prévalidation de Claude fait d'abord sa propre analyse sur la « vue » de Gemini, puis confirme ou infirme avec ce texte.
+// Plus aucune demande de captures à Nico (Nico, 3 déc. 17 h 30 : ne veut pas se rajouter de travail) : toutes les fiches vont à la prévalidation.
 // Entrée : /tmp/sortie/a_analyser.json (écrit par robot.js) + la file d'attente Notion (vidéos que Nico a partagées dans la base).
 // Sorties : fiches Notion « À vérifier » dans « Points à explorer (vidéos) », /tmp/sortie/analyses.json, /tmp/sortie/etat.json (lu par Home Assistant).
 // Sans clé GEMINI_API_KEY ou NOTION_TOKEN : ne fait rien (le dit dans analyses.json) — le tri de robot.js reste valable.
@@ -110,10 +110,9 @@ const SCHEMA = { type: "OBJECT", properties: {
     required: ["nom", "confiance", "base", "pour", "contre"], propertyOrdering: ["nom", "commune", "confiance", "base", "pour", "contre", "a_regarder_sur_geoportail"] } },
   potentiel: { type: "STRING", enum: ["Fort", "Moyen", "Faible"] },
   potentiel_pourquoi: { type: "STRING" },
-  captures: { type: "ARRAY", items: { type: "OBJECT", properties: { timecode: { type: "STRING" }, viser: { type: "STRING" } }, required: ["timecode", "viser"] } },
   dans_la_zone: { type: "STRING", enum: ["oui", "non", "incertain"] },
   especes: { type: "STRING" }, technique_leurres: { type: "STRING" }, saison_conditions: { type: "STRING" }, acces_marche: { type: "STRING" }
-}, required: ["filme_depuis", "mer", "resume", "sequences", "reperes", "potentiel", "potentiel_pourquoi", "captures", "lieux_possibles", "dans_la_zone"] };
+}, required: ["filme_depuis", "mer", "resume", "sequences", "reperes", "potentiel", "potentiel_pourquoi", "lieux_possibles", "dans_la_zone"] };
 
 const consigne = () => `Tu aides un pêcheur du bord (loup au leurre, dorade à la calée) à retrouver où cette vidéo YouTube a été tournée, pour aller prospecter.
 Zone qui l'intéresse : côte méditerranéenne française de Valras-Plage (ouest) à Fos-sur-Mer (est).
@@ -125,13 +124,12 @@ Règles strictes :
 - Dis d'abord d'où c'est filmé : du bord, d'un bateau, d'un kayak ou d'un paddle.
 - Une vidéo peut mélanger plusieurs moments ou lieux : sépare-les en séquences (ciel, lumière, vêtements) et ne mélange pas leurs indices.
 - Repères à relever pour chaque séquence : ouvrages dans l'eau (digue, épi, brise-lames, enrochement, digue effondrée, phare, balise, pieux), fond et rive (sable, galets, rochers posés ou naturels), arrière-plan (étang, ville, immeubles, phare, éoliennes, relief), lumière (indice faible : grand-angle), texte à l'écran.
-- IMPORTANT : dans « sequences », « reperes », « ordre_rive_en_face », « potentiel_pourquoi » et « captures », DÉCRIS sans nommer de lieu (ex. « phare blanc à bande noire sur une jetée en blocs », pas « phare de … »). Les noms de lieux vont SEULEMENT dans « lieux_nommes » (ce qui est dit à l'oral ou écrit à l'écran) et « lieux_possibles ».
+- IMPORTANT : dans « sequences », « reperes », « ordre_rive_en_face », et « potentiel_pourquoi », DÉCRIS sans nommer de lieu (ex. « phare blanc à bande noire sur une jetée en blocs », pas « phare de … »). Les noms de lieux vont SEULEMENT dans « lieux_nommes » (ce qui est dit à l'oral ou écrit à l'écran) et « lieux_possibles ».
 - « rare » = vrai seulement pour un repère qu'on ne trouve qu'à un ou deux endroits de la côte (phare particulier, ouvrage de forme inhabituelle, bâtiment reconnaissable) ; un épi, une plage, un étang, des salicornes ne sont PAS rares.
 - Pour chaque repère, dis ce qui pourrait être mal lu (exemple : une « plage de rochers » peut être une digue effondrée).
 - Si on voit une rive en face (canal, chenal, grau), décris l'ordre des repères de gauche à droite ; sinon écris « aucune ».
 - Un sponsor ou un magasin affiché donne la région du pêcheur, pas le lieu de pêche. Ce qui est dit à l'oral peut être FAUX exprès (beaucoup de pêcheurs cachent leurs coins).
 - Potentiel de localisation : « Fort » si au moins un repère rare est vu ; « Moyen » si au moins deux repères cohérents sont vus mais aucun n'est rare ; « Faible » si on ne voit qu'un type de côte banal. Explique en une ou deux phrases dans « potentiel_pourquoi ».
-- Captures : choisis 3 à 5 moments (timecode mm:ss) où une capture d'écran nette aiderait le plus à retrouver le lieu (ouvrage, arrière-plan, rive d'en face, panneau), et pour chacun dis quoi viser dans l'image.
 - Propose 1 à 3 lieux possibles d'après l'IMAGE (« base » dit sur quoi chacun repose : « vu à l'image », « entendu ou écrit dans la vidéo », « les deux »), aussi précis que possible (un poste de moins de 500 m) ; si l'image ne permet qu'une zone, dis-le dans « nom » (ex. « zone : … »). Confiance : Élevée SEULEMENT si un ouvrage unique est vu et reconnu ; Moyenne si plusieurs indices vus sont cohérents mais un autre lieu reste possible ; Faible sinon. Pour chacun : raisons pour, raisons contre, et quoi regarder sur une photo aérienne.`;
 
 // « mm:ss » ou « h:mm:ss » → secondes (null si illisible).
@@ -165,10 +163,6 @@ function controler(r) {
   r.potentiel = pot0 === "Fort" && nbRares ? "Fort" : pot0 !== "Faible" && nbSolides >= 2 ? "Moyen" : "Faible";
   r.alertes_vue = []; // seules alertes montrées dans la fiche (celles sur les lieux de Gemini restent cachées avec eux)
   if (r.potentiel !== pot0) r.alertes_vue.push(`potentiel ${pot0} ramené à ${r.potentiel} (${nbRares} repère(s) rare(s), ${nbSolides} repère(s) solide(s) avec timecode)`);
-  // Captures : timecodes lisibles seulement, sans doublon, 5 au plus.
-  const vus = new Set();
-  r.captures = (r.captures || []).filter(c => { const t = secondes(c.timecode); if (t === null || vus.has(t)) return false; vus.add(t); c.t = t; return true; }).slice(0, 5);
-  if (r.potentiel !== "Faible" && r.captures.length < 3) r.alertes_vue.push(`seulement ${r.captures.length} capture(s) proposée(s) avec un timecode lisible (3 attendues)`);
   r.alertes = [...new Set(r.alertes)];
   return r;
 }
@@ -233,61 +227,37 @@ async function prochainNumero() {
   const q = await notion(`databases/${BASE}/query`, { filter: { property: "Vidéo", title: { starts_with: "Vidéo n°" } }, page_size: 100 });
   return 1 + Math.max(0, ...q.results.map(p => +(((p.properties["Vidéo"]?.title || []).map(t => t.plain_text).join("")).match(/n°\s*(\d+)/) || [])[1] || 0));
 }
-// Demandes de captures des 7 derniers jours (Fort + Doute compris, posées par la tâche du soir) : au plus MAX_CAPTURES.
-const MAX_CAPTURES = 3;
-async function demandesRecentes() {
-  const depuis = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  return (await notion(`databases/${BASE}/query`, { filter: { property: "Captures demandées", date: { on_or_after: depuis } }, page_size: 100 })).results.length;
-}
-const lienT = (v, t) => `https://www.youtube.com/watch?v=${v.id}&t=${t}s`;
 // Ce qui est caché à Claude jusqu'à son analyse à l'aveugle : rangé dans GitHub (dossier aveugle/ de la branche de sortie).
 function fichierAveugle(n, v, a) {
   const r = a.r;
   return { numero: n, id: v.id, lien: v.lien, analyse_le: new Date().toISOString(), modele: a.modele, jetons: a.jetons,
-    lire_dans_cet_ordre: "1) vue (ce que Gemini voit, sans nom de lieu) ; 2) Claude fait sa propre analyse (captures ou vue) ; 3) seulement ensuite : cache.",
+    lire_dans_cet_ordre: "1) vue (ce que Gemini voit, sans nom de lieu) ; 2) Claude fait sa propre analyse (sur la vue) ; 3) seulement ensuite : cache.",
     vue: { filme_depuis: r.filme_depuis, potentiel: r.potentiel, potentiel_pourquoi: r.potentiel_pourquoi, sequences: r.sequences, reperes: (r.reperes || []).filter(x => !/texte/.test(x.categorie || "")),
-      ordre_rive_en_face: r.ordre_rive_en_face, captures: r.captures, especes: r.especes, technique_leurres: r.technique_leurres, saison_conditions: r.saison_conditions },
+      ordre_rive_en_face: r.ordre_rive_en_face, especes: r.especes, technique_leurres: r.technique_leurres, saison_conditions: r.saison_conditions },
     cache: { titre: v.titre, chaine: v.chaine, description: v.desc, date: v.date, resume_gemini: r.resume, lieux_nommes: r.lieux_nommes, textes_a_l_ecran: (r.reperes || []).filter(x => /texte/.test(x.categorie || "")),
       lieux_possibles_gemini: r.lieux_possibles, dans_la_zone: r.dans_la_zone, acces_marche: r.acces_marche },
     alertes_vue: r.alertes_vue, alertes_lieux: r.alertes };
 }
-function fiche(n, v, a, demander) {
+function fiche(n, v, a) {
   const r = a.r, pot = r.potentiel;
-  const quoi = pot === "Faible" ? "Sans intérêt pour la localisation (type de côte banal) : rien à faire."
-    : pot === "Moyen" ? (demander ? "Captures demandées à Nico (liens ci-dessous)." : `Captures à demander : déjà ${MAX_CAPTURES} demandes ces 7 derniers jours, ce sera au prochain passage.`)
-    : "Repère rare vu : pas de captures pour l'instant ; Claude cherche à l'aveugle sur la description de Gemini, captures seulement si la prévalidation dit « Doute ».";
+  const quoi = pot === "Faible" ? "Type de côte banal : sans doute une zone seulement, pas un poste."
+    : pot === "Moyen" ? "Plusieurs repères vus, aucun rare."
+    : "Repère rare vu.";
   const proprietes = {
     "Vidéo": { title: txt(`Vidéo n° ${n}`) },
     "Lien": { url: v.lien },
     "Intérêt": { select: { name: pot } },
-    "À vérifier": { rich_text: txt(`${quoi}${r.alertes_vue.length ? " ⚠️ " + r.alertes_vue.join(" ; ") + "." : ""} Analyse à l'aveugle : titre, chaîne, description et lieux de Gemini rangés dans GitHub (aveugle/${n}.json), ajoutés ici seulement après l'analyse de Claude.`) }
+    // Texte posé pour que la file d'attente (qui prend les fiches sans lieu) ne reprenne pas la fiche ; remplacé par la prévalidation (étape 4).
+    "Lieu le plus probable": { rich_text: txt("En attente (analyse à l'aveugle)") },
+    "À vérifier": { rich_text: txt(`${quoi}${r.alertes_vue.length ? " ⚠️ " + r.alertes_vue.join(" ; ") + "." : ""} À prévalider par Claude : analyse à l'aveugle sur la description de Gemini, puis confrontation avec le titre et la description (rangés dans GitHub, aveugle/${n}.json).`) }
   };
-  if (demander) proprietes["Captures demandées"] = { date: { start: new Date().toISOString().slice(0, 10) } };
   if (v.date) proprietes["Date vidéo"] = { date: { start: v.date } };
   const blocs = [
     para(`Fiche écrite par le robot le ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} — Gemini (${a.modele}) a regardé la vidéo à l'aveugle (sans titre ni description), depuis son lien public, sans téléchargement. Tout est [V].`),
     titre(`Potentiel de localisation : ${pot}`), para(r.potentiel_pourquoi || "—"),
     ...r.alertes_vue.map(x => puce("⚠️ Contrôle du robot : " + x))
   ];
-  if (pot !== "Faible" && (r.captures || []).length) {
-    blocs.push(titre(pot === "Fort" ? "Captures (seulement si la prévalidation dit « Doute »)" : "Captures à faire"),
-      para("Ouvre chaque lien (la vidéo démarre au bon moment), mets en pause quand l'image est nette, fais une capture d'écran, puis ajoute les images sous ce titre et coche « Captures faites »."),
-      ...r.captures.map(c => ({ object: "block", type: "bulleted_list_item", bulleted_list_item: { rich_text: [
-        { type: "text", text: { content: c.timecode, link: { url: lienT(v, c.t) } } }, { type: "text", text: { content: " — viser : " + coupe(c.viser, 400) } }] } })),
-      titre("Images de Nico"), para("(ajoute les captures ici)"));
-  }
   return { proprietes, blocs };
-}
-// Moyen en attente (limite de la semaine atteinte au passage précédent) : demandées dès qu'il y a de la place, les plus anciennes d'abord.
-async function rattraperDemandes() {
-  let place = MAX_CAPTURES - await demandesRecentes();
-  if (place <= 0) return 0;
-  const q = await notion(`databases/${BASE}/query`, { filter: { and: [{ property: "Intérêt", select: { equals: "Moyen" } },
-    { property: "Captures demandées", date: { is_empty: true } }, { property: "Captures faites", checkbox: { equals: false } },
-    { property: "Statut", status: { equals: "À vérifier" } }] }, sorts: [{ timestamp: "created_time", direction: "ascending" }], page_size: place });
-  for (const p of q.results) await notion(`pages/${p.id}`, { properties: { "Captures demandées": { date: { start: new Date().toISOString().slice(0, 10) } },
-    "À vérifier": { rich_text: txt("Captures demandées à Nico (liens dans la fiche). Analyse à l'aveugle : texte rangé dans GitHub, ajouté après l'analyse de Claude.") } } }, "PATCH");
-  return q.results.length;
 }
 
 (async () => {
@@ -332,33 +302,27 @@ async function rattraperDemandes() {
         continue;
       }
       const n = await prochainNumero();
-      const demander = a.r.potentiel === "Moyen" && await demandesRecentes() < MAX_CAPTURES;
       fs.mkdirSync(`${OUT}/aveugle`, { recursive: true });
       fs.writeFileSync(`${OUT}/aveugle/${n}.json`, JSON.stringify(fichierAveugle(n, v, a), null, 1));
-      const f = fiche(n, v, a, demander);
+      const f = fiche(n, v, a);
       let page = v.page;
       if (page) { // page partagée par Nico : titre remplacé par « Vidéo n° X » (le titre d'origine est dans aveugle/X.json)
         await notion(`pages/${page}`, { properties: f.proprietes }, "PATCH");
         await notion(`blocks/${page}/children`, { children: f.blocs }, "PATCH");
       } else page = (await notion("pages", { parent: { database_id: BASE }, properties: f.proprietes, children: f.blocs })).id;
       sortie.analysees.push({ numero: n, id: v.id, page: `https://www.notion.so/${page.replace(/-/g, "")}`, modele: a.modele, jetons: a.jetons,
-        interet: a.r.potentiel, captures_demandees: demander, filme_depuis: a.r.filme_depuis, demandee: !!v.demandee });
+        interet: a.r.potentiel, filme_depuis: a.r.filme_depuis, demandee: !!v.demandee });
     } catch (e) { sortie.erreurs.push(`${v.id} : ${e.message}`); rater.push(v.id); }
     ecrire();
   }
-  try { const k = await rattraperDemandes(); if (k) sortie.demandes_rattrapees = k; } catch (e) { sortie.erreurs.push("rattrapage des demandes : " + e.message); }
   // État pour Home Assistant : fiches que Nico doit regarder (prévalidées, pas encore validées) et fiches à prévalider.
   try {
     const cpt = async f => (await notion(`databases/${BASE}/query`, { filter: { and: f }, page_size: 100 })).results.length;
     const aVerifier = { property: "Statut", status: { equals: "À vérifier" } }, pasValide = { property: "Validé par Nico", checkbox: { equals: false } };
     const etat = { le: new Date().toISOString(),
       a_valider: await cpt([aVerifier, pasValide, { property: "Prévalidation Claude", select: { equals: "Prévalidé" } }]),
-      // À prévalider : anciennes fiches (sans Intérêt), Fort, ou Moyen dont les captures sont faites. Faible : jamais.
-      // Trois filtres simples additionnés : Notion refuse un « et » dans un « ou » dans un « et » (erreur 400 du 24 nov., 12 h 29).
-      a_prevalider: await (async () => { const base = [aVerifier, pasValide, { property: "Prévalidation Claude", select: { is_empty: true } }];
-        return await cpt([...base, { property: "Intérêt", select: { is_empty: true } }]) + await cpt([...base, { property: "Intérêt", select: { equals: "Fort" } }])
-          + await cpt([...base, { property: "Intérêt", select: { equals: "Moyen" } }, { property: "Captures faites", checkbox: { equals: true } }]); })(),
-      a_capturer: await cpt([aVerifier, { property: "Captures demandées", date: { is_not_empty: true } }, { property: "Captures faites", checkbox: { equals: false } }]),
+      // À prévalider : toutes les fiches sans verdict, quel que soit l'Intérêt (plus de captures depuis le 3 déc. 2026).
+      a_prevalider: await cpt([aVerifier, pasValide, { property: "Prévalidation Claude", select: { is_empty: true } }]),
       nouvelles_fiches: sortie.analysees.length, erreurs: sortie.erreurs.length };
     fs.writeFileSync(`${OUT}/etat.json`, JSON.stringify(etat, null, 1));
   } catch (e) { sortie.erreurs.push("état : " + e.message); }
