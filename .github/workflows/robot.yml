@@ -56,6 +56,9 @@ jobs:
         run: |
           if [ "$DEST" = robot ] && git fetch -q --depth=1 origin robot; then git show origin/robot:vues.json > /tmp/vues.json || true; fi
           ls -la /tmp/vues.json 2>/dev/null || echo "aucune liste précédente"
+          # Vidéos en échec à retenter (3 déc. 2026) : lues dans la branche de sortie, robot ou essais-robot
+          if git fetch -q --depth=1 origin "$DEST"; then git show "origin/$DEST:a_retenter.json" > /tmp/a_retenter.json 2>/dev/null || rm -f /tmp/a_retenter.json; fi
+          cat /tmp/a_retenter.json 2>/dev/null || echo "aucune vidéo à retenter"
       - name: Garde - un seul passage de la semaine tous les 3 jours (HA le dimanche 18 h 20, GitHub en secours)
         run: |
           if [ "$DEST" = robot ] && [ -z "$VIDEO" ] && [ "$MODE" = semaine ]; then
@@ -76,6 +79,7 @@ jobs:
           mkdir -p "$D" && (cp -r /tmp/sortie/. "$D"/ || echo "rien" > "$D"/vide.txt)
           [ "$DEST" = robot ] && cp /tmp/sortie/vues.json vues.json && cp /tmp/sortie/CANDIDATES.md DERNIER.md || true
           cp /tmp/sortie/etat.json etat.json 2>/dev/null || true   # lu par Home Assistant (nombre de fiches à valider)
+          cp /tmp/sortie/a_retenter.json a_retenter.json 2>/dev/null || true   # vidéos en échec, retentées au passage suivant
           if [ "$DEST" = robot ] && [ -z "$VIDEO" ] && [ "$MODE" = semaine ]; then date +%s > derniere_semaine.txt; fi
           git config user.name "robot-bot"; git config user.email "robot@users.noreply.github.com"
           git add -A && git commit -qm "robot $D (${VIDEO:+à la demande, }commit ${GITHUB_SHA::7})"

@@ -79,7 +79,12 @@ async function modeles() {
   const noms = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
     .map(m => m.name.replace("models/", "")).filter(n => /flash/.test(n) && !/image|tts|audio|live|embed|thinking|exp/.test(n));
   const version = n => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || 0);
-  return noms.sort((a, b) => (/lite/.test(a) - /lite/.test(b)) || (/preview/.test(a) - /preview/.test(b)) || version(b) - version(a)).slice(0, 6);
+  // Audit du 3 déc. 2026 : 3.8 et 3.7 ont échoué à chaque essai (47 sur 47 au 24 nov., encore le 29 nov.) ; 3.6-flash est le seul
+  // qui a déjà répondu. Les modèles de PREFERES passent donc en tête (accord de Nico le 3 déc., 13 h 56), les autres gardent l'ordre habituel.
+  // 3.8 et 3.7 passent en dernier : comme chaque vidéo n'essaie que 3 modèles, ils ne sont plus appelés tant que d'autres existent.
+  const PREFERES = ["gemini-3.6-flash"], EN_DERNIER = ["gemini-3.8-flash", "gemini-3.7-flash"];
+  const rang = n => { const i = PREFERES.indexOf(n); return i >= 0 ? i : EN_DERNIER.includes(n) ? 99 : PREFERES.length; };
+  return noms.sort((a, b) => rang(a) - rang(b) || (/lite/.test(a) - /lite/.test(b)) || (/preview/.test(a) - /preview/.test(b)) || version(b) - version(a)).slice(0, 6);
 }
 const SCHEMA = { type: "OBJECT", properties: {
   filme_depuis: { type: "STRING", enum: ["bord", "bateau", "kayak ou paddle", "mélange", "incertain"] },
@@ -238,6 +243,7 @@ function fiche(v, a) {
 (async () => {
   if (!GK || !NT) { sortie.erreurs.push(`clé absente : ${!GK ? "GEMINI_API_KEY " : ""}${!NT ? "NOTION_TOKEN" : ""} — analyse sautée`); ecrire(); return console.log(sortie.erreurs[0]); }
   const tri = fs.existsSync(`${OUT}/a_analyser.json`) ? JSON.parse(fs.readFileSync(`${OUT}/a_analyser.json`, "utf8")) : { videos: [] };
+  const retenter = fs.existsSync("/tmp/a_retenter.json") ? JSON.parse(fs.readFileSync("/tmp/a_retenter.json", "utf8")) : [];
   let attente = [];
   try { attente = await fileAttente(); } catch (e) { sortie.erreurs.push("file d'attente : " + e.message); }
   for (const x of attente) { const t = tri.videos.find(v => v.id === x.id); if (t && !x.desc && t.desc) Object.assign(x, { desc: t.desc, date: x.date || t.date, chaine: x.chaine || t.chaine }); }
@@ -288,11 +294,31 @@ function fiche(v, a) {
       nouvelles_fiches: sortie.analysees.length, erreurs: sortie.erreurs.length };
     fs.writeFileSync(`${OUT}/etat.json`, JSON.stringify(etat, null, 1));
   } catch (e) { sortie.erreurs.push("état : " + e.message); }
-  if (rater.length && fs.existsSync(`${OUT}/vues.json`)) {
+  // Vidéos en échec (Gemini surchargé…) : retentées CHAQUE SOIR (passage de 21 h 40) au lieu d'attendre le dimanche suivant
+  // (audit du 3 déc. 2026 : les 2 vidéos du 29 nov. ratées auraient sinon attendu une semaine). Elles restent dans vues.json
+  // pour ne pas prendre la place d'une nouvelle vidéo le dimanche ; au bout de MAX_ESSAIS soirs, abandon et retrait de vues.json.
+  // Les vidéos de la file d'attente Notion ne sont pas concernées : leur fiche sans lieu les fait déjà revenir chaque soir.
+  const MAX_ESSAIS = 7, jour = new Date().toISOString().slice(0, 10);
+  const avant = new Map(retenter.map(v => [v.id, v]));
+  const aRetenter = [], abandon = [];
+  for (const v of aFaire) {
+    if (v.page || !rater.includes(v.id)) continue;
+    const a = avant.get(v.id), essais = (a?.essais || 0) + 1;
+    const err = (sortie.erreurs.find(e => e.startsWith(v.id)) || "").slice(v.id.length + 3, 250);
+    if (essais >= MAX_ESSAIS) { abandon.push(v.id); sortie.erreurs.push(`${v.id} : abandonnée après ${essais} essais (dernier : ${err})`); continue; }
+    aRetenter.push({ id: v.id, lien: v.lien, titre: v.titre, chaine: v.chaine, date: v.date, desc: coupe(v.desc, 1500), secteur: v.secteur, score: v.score,
+      essais, premier_echec: a?.premier_echec || jour, derniere_erreur: err });
+  }
+  fs.writeFileSync(`${OUT}/a_retenter.json`, JSON.stringify(aRetenter, null, 1));
+  if (abandon.length && fs.existsSync(`${OUT}/vues.json`)) {
     const vues = JSON.parse(fs.readFileSync(`${OUT}/vues.json`, "utf8"));
-    for (const id of rater) delete vues[id];
+    for (const id of abandon) delete vues[id];
     fs.writeFileSync(`${OUT}/vues.json`, JSON.stringify(vues, null, 1));
   }
+  try { // etat.json : nombre de vidéos qui attendent un nouvel essai (pour le récapitulatif du dimanche, étape 2)
+    const e = JSON.parse(fs.readFileSync(`${OUT}/etat.json`, "utf8")); e.a_retenter = aRetenter.length; e.erreurs = sortie.erreurs.length;
+    fs.writeFileSync(`${OUT}/etat.json`, JSON.stringify(e, null, 1));
+  } catch (e) {}
   ecrire();
   fs.writeFileSync(`${OUT}/journal_analyse.json`, JSON.stringify(journal, null, 1));
   console.log("analysées", sortie.analysees.length, "| écartées", sortie.ecartees.length, "| erreurs", sortie.erreurs.length);

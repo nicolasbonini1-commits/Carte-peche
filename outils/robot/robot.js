@@ -69,11 +69,14 @@ async function main() {
   // Vidéos déjà proposées les semaines précédentes (fichier gardé dans la branche de sortie) : jamais reproposées.
   const vues = fs.existsSync("/tmp/vues.json") ? JSON.parse(fs.readFileSync("/tmp/vues.json", "utf8")) : {};
   const demandees = (process.env.VIDEO || "").split(/\s+/).map(idDe).filter(Boolean);
-  if (!demandees.length && process.env.MODE === "file") { // seulement la file d'attente Notion (traitée par analyse.js) : pas de tri RSS
-    fs.writeFileSync(`${OUT}/a_analyser.json`, JSON.stringify({ mode: "file", le: new Date().toISOString(), videos: [] }));
+  // Vidéos dont l'analyse Gemini a échoué un soir précédent (écrit par analyse.js) : retentées à chaque passage (3 déc. 2026).
+  const retenter = (fs.existsSync("/tmp/a_retenter.json") ? JSON.parse(fs.readFileSync("/tmp/a_retenter.json", "utf8")) : []).map(v => ({ ...v, retente: true }));
+  if (!demandees.length && process.env.MODE === "file") { // file d'attente Notion + vidéos à retenter (traitées par analyse.js) : pas de tri RSS
+    fs.writeFileSync(`${OUT}/a_analyser.json`, JSON.stringify({ mode: "file", le: new Date().toISOString(), videos: retenter }, null, 1));
     fs.writeFileSync(`${OUT}/vues.json`, JSON.stringify(vues, null, 1));
-    fs.writeFileSync(`${OUT}/CANDIDATES.md`, "# Robot pêche — file d'attente Notion seulement (pas de tri de la semaine)\n");
-    return console.log("mode file : tri sauté");
+    fs.writeFileSync(`${OUT}/CANDIDATES.md`, "# Robot pêche — file d'attente Notion + vidéos à retenter (pas de tri de la semaine)\n\n" +
+      (retenter.length ? retenter.map(v => `- ${v.chaine} — [${v.titre}](${v.lien}) : essai n° ${(v.essais || 0) + 1}, en échec depuis le ${v.premier_echec}`).join("\n") : "Aucune vidéo à retenter.") + "\n");
+    return console.log("mode file : tri sauté | à retenter", retenter.length);
   }
   const mode = demandees.length ? "à la demande" : "passage de la semaine";
   let videos = [];
@@ -113,6 +116,8 @@ async function main() {
     : (() => { const parChaine = {}; // au plus max_par_chaine vidéos d'une même chaîne par passage, pour varier les sources
         return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
           .slice(0, R.max_par_passage); })();
+  // Les vidéos à retenter passent en plus des nouvelles (elles sont déjà dans vues.json, donc jamais choisies deux fois).
+  if (!demandees.length) for (const v of retenter) if (!retenues.some(x => x.id === v.id)) retenues.push(v);
   for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
 
   const quand = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
@@ -120,7 +125,7 @@ async function main() {
   fs.writeFileSync(`${OUT}/candidates.json`, JSON.stringify({ mode, le: new Date().toISOString(), videos }, null, 1));
   fs.writeFileSync(`${OUT}/vues.json`, JSON.stringify(vues, null, 1));
   fs.writeFileSync(`${OUT}/journal.json`, JSON.stringify(journal, null, 1));
-  const ligne = v => `| ${v.score} | ${v.secteur} | ${v.date} | ${v.chaine} | [${(v.titre || "(sans titre)").replace(/\|/g, "/")}](${v.lien}) | ${[...v.mots.coeur, ...v.mots.elargi].join(", ")} | ${v.doutes.join(" ; ")} |`;
+  const ligne = v => `| ${v.score} | ${v.secteur} | ${v.date} | ${v.chaine} | [${(v.titre || "(sans titre)").replace(/\|/g, "/")}](${v.lien}) | ${v.mots ? [...v.mots.coeur, ...v.mots.elargi].join(", ") : "(à retenter)"} | ${(v.doutes || []).join(" ; ")} |`;
   const L = [`# Robot pêche — ${mode} — ${quand}`, "",
     `Vidéos lues : ${videos.length}. Retenues pour l'analyse : ${retenues.length}${demandees.length ? "" : ` (au plus ${R.max_par_passage}, score ≥ ${R.seuil}, jamais proposées avant)`}.`, "",
     "## Retenues", "", "| score | secteur | date | chaîne | titre | lieux lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- |", ...retenues.map(ligne), "",
