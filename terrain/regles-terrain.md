@@ -14,12 +14,15 @@ Entendu dire par Nico (conseil donné par message), pas encore vu par lui.
 4. **Ordre des leurres** : surface → leurre à bavette → leurre souple pour gratter le fond.
    - Pourquoi la surface d'abord (selon lui) : elle passe au-dessus des rochers sans s'accrocher, et un loup caché dessous monte la prendre.
    - Au souple : attention aux rochers, risque d'accroche (prévoir des leurres de rechange).
+4 bis. **Coloris** (réponse du 4 déc. à 9 h 30 environ) : il aime le **blanc**, « ça fonctionne plutôt bien » ; sans touche, il passe d'abord au **naturel**, puis au **flashy** en dernier.
 5. **Saison** : l'hiver est difficile pour le poisson (seiche, calamar et poulpe à part). La météo influence beaucoup le déplacement des espèces ; le plus dur est de trouver le bon créneau, qui dépend souvent de **plusieurs jours en amont**.
 
 ### Confrontation avec l'appli (4 déc. 2026)
 - **Animation lente** : d'accord avec l'appli (« en plus lent » sous 14 °C, [S] Claireaux & Lagardère 1999).
 - **Jours d'avant** : d'accord avec la démarche de l'appli (pluie sur 14 jours, débits, coup de mer qui retombe).
 - **Ordre des leurres : désaccord.** Sous 14 °C (cas probable en décembre), l'appli met le fond en premier et la surface en court essai (`M.lureSequence`, règle [P] « à vérifier », magazines seulement). Ce conseil dit l'inverse : surface d'abord, fond en dernier. Les deux sont des dires, aucun n'est prouvé : à trancher par le carnet (noter l'ordre réellement pêché et le leurre de chaque touche).
+- **Position de Nico (4 déc.)** [N] : d'accord avec l'appli (fond en premier en eau froide) ; la surface seulement quelques lancers d'essai.
+- **Coloris** : l'appli choisit la couleur selon la lumière et l'eau (`M.colorFor`) ; ce conseil donne un ordre de changement (blanc → naturel → flashy) qui n'est pas dans l'appli. À noter dans le carnet (coloris de chaque touche).
 - **Saison** : cohérent avec le creux du loup de décembre à mars déjà dans `M.SEASON` (autre témoignage de pêcheur confirmé, 20 nov.).
 - **Dans le courant** : l'appli dit déjà « dérive dans la veine de courant » pour les embouchures ; ce conseil précise le sens (lancer dans le courant, ramener en le remontant) et le parcours (de l'amont vers la mer).
 
