@@ -8,9 +8,10 @@ Lancé chaque jour par la tâche GitHub « photos » (.github/workflows/photos.y
 
 Source : Sentinel-2 L2A (Copernicus, ESA), catalogue STAC « Earth Search » d'Element 84 sur AWS : gratuit, sans compte ni clé.
 Image en couleurs naturelles (TCI, 10 m par pixel), passage vers 11 h 40 heure d'hiver.
-Une photo n'est gardée que si le POSTE est dégagé : dans un carré de ±600 m autour du poste, la carte de classification
-Sentinel-2 (SCL, 20 m) compte moins de 5 % de nuages, ombres de nuages ou cirrus (classes 3, 8, 9, 10) et moins de 5 % de
-pixels sans donnée (bord de passage). Le pourcentage de nuages de toute l'image (110 km) ne sert pas : il est souvent
+Une photo n'est gardée que si elle est dégagée (choix de Nico, 4 déc. 11 h 10 : « que des photos visibles ») : d'après la carte
+de classification Sentinel-2 (SCL, 20 m), moins de 3 % de nuages, ombres de nuages ou cirrus (classes 3, 8, 9, 10) dans un
+carré de ±600 m autour du poste ET moins de 5 % sur toute l'image montrée (3 km), et moins de 5 % de pixels sans donnée.
+Photos de 5 jours au plus (AGE_MAX_JOURS) : les plus anciennes sont retirées, même s'il n'en reste aucune. Le pourcentage de nuages de toute l'image (110 km) ne sert pas : il est souvent
 élevé alors que la côte est dégagée, ou l'inverse.
 Même réglage de couleurs pour toutes les photos (pas d'étirement propre à chaque image), pour pouvoir comparer
 la couleur de l'eau d'une date à l'autre. Couleur à l'œil = indication, pas une mesure de turbidité.
@@ -25,7 +26,9 @@ from PIL import Image, ImageDraw
 PAR_POSTE = 2            # photos gardées par poste
 DEMI_X, DEMI_Y = 1500, 1125   # image de 3 km × 2,25 km centrée sur le poste
 DEMI_NUAGE = 600         # carré de contrôle des nuages autour du poste
-SEUIL_NUAGE, SEUIL_VIDE = 0.05, 0.05
+SEUIL_NUAGE, SEUIL_VIDE = 0.03, 0.05   # au poste (±600 m)
+SEUIL_NUAGE_IMAGE = 0.05               # sur toute l'image montrée (3 km) : pas de nuage visible (Nico, 4 déc. 11 h 10)
+AGE_MAX_JOURS = 5        # Nico (4 déc. 2026, 11 h 10) : au-delà de 5 jours la photo ne dit plus l'état de la mer ou des chenaux
 NUAGE = (3, 8, 9, 10)    # SCL : ombre de nuage, nuage moyen, nuage dense, cirrus
 STAC = "https://earth-search.aws.element84.com/v1/search"
 
@@ -53,11 +56,13 @@ def lire(href, lat, lon, dx, dy):
         return a, s.window_transform(w), tr
 
 def controle_nuages(scl_href, lat, lon):
-    a, _, _ = lire(scl_href, lat, lon, DEMI_NUAGE, DEMI_NUAGE)
-    a = a[0]; n = a.size
-    vide = float((a == 0).sum()) / n
-    nuage = float(np.isin(a, NUAGE).sum()) / max(1, (a != 0).sum())
-    return nuage, vide
+    """Nuages au poste (±600 m), nuages sur l'image montrée (3 km), part sans donnée au poste."""
+    a, _, _ = lire(scl_href, lat, lon, DEMI_X, DEMI_Y)
+    a = a[0]; h, w = a.shape
+    fy, fx = DEMI_NUAGE / DEMI_Y, DEMI_NUAGE / DEMI_X
+    c = a[int(h * (1 - fy) / 2):int(h * (1 + fy) / 2) + 1, int(w * (1 - fx) / 2):int(w * (1 + fx) / 2) + 1]
+    part = lambda m: float(np.isin(m, NUAGE).sum()) / max(1, (m != 0).sum())
+    return part(c), part(a), float((c == 0).sum()) / c.size
 
 def image(tci_href, spot, date_txt, dest):
     a, wt, tr = lire(tci_href, spot["lat"], spot["lon"], DEMI_X, DEMI_Y)
@@ -78,7 +83,7 @@ def image(tci_href, spot, date_txt, dest):
 def main():
     postes = json.load(open(sys.argv[1]))
     avant, sortie = pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
-    jours = int(sys.argv[4]) if len(sys.argv) > 4 else 45
+    jours = int(sys.argv[4]) if len(sys.argv) > 4 else AGE_MAX_JOURS
     seuls = set(int(x) for x in sys.argv[5].split(",")) if len(sys.argv) > 5 and sys.argv[5] else None
     sortie.mkdir(parents=True, exist_ok=True)
     try: ancien = json.load(open(avant / "photos.json"))["postes"]
@@ -87,7 +92,8 @@ def main():
     res, journal = {}, []
     for sp in postes:
         sid = str(sp["id"])
-        gardees = [p for p in ancien.get(sid, []) if (avant / p["fichier"]).exists()]
+        limite = (fin - dt.timedelta(days=AGE_MAX_JOURS)).isoformat()
+        gardees = [p for p in ancien.get(sid, []) if (avant / p["fichier"]).exists() and p["date"] >= limite[:19] and "nuages_photo" in p]  # sans « nuages_photo » : photo d'avant le contrôle sur l'image, refaite
         if seuls is not None and sp["id"] not in seuls:
             res[sid] = gardees; continue
         deja = {p["scene"] for p in gardees}
@@ -104,11 +110,11 @@ def main():
             if len(nouvelles) + sum(1 for g in gardees if g["date"] > date) >= PAR_POSTE: break
             if f["id"] in deja or date[:10] in jours_vus or any(g["date"][:10] == date[:10] for g in gardees): continue
             try:
-                nuage, vide = controle_nuages(f["assets"]["scl"]["href"], sp["lat"], sp["lon"])
+                nuage, nuage_img, vide = controle_nuages(f["assets"]["scl"]["href"], sp["lat"], sp["lon"])
             except Exception as e:
                 journal.append(f"poste {sid} {date[:16]} : SCL illisible ({str(e)[:80]})"); continue
-            ligne = f"poste {sid} {date[:16]} : nuages au poste {nuage:.0%}, sans donnée {vide:.0%}"
-            if nuage >= SEUIL_NUAGE or vide >= SEUIL_VIDE:
+            ligne = f"poste {sid} {date[:16]} : nuages au poste {nuage:.0%}, sur l'image {nuage_img:.0%}, sans donnée {vide:.0%}"
+            if nuage >= SEUIL_NUAGE or nuage_img >= SEUIL_NUAGE_IMAGE or vide >= SEUIL_VIDE:
                 journal.append(ligne + " → écartée"); continue
             jours_vus.add(date[:10])
             nom = f"p{sid}_{date[:10]}_{date[11:13]}{date[14:16]}.jpg"
@@ -117,13 +123,13 @@ def main():
             except Exception as e:
                 journal.append(ligne + f" → image ratée ({str(e)[:80]})"); continue
             journal.append(ligne + " → gardée")
-            nouvelles.append({"date": date, "fichier": nom, "nuages_poste": round(nuage * 100), "nuages_image": round(f["properties"].get("eo:cloud_cover", -1)), "scene": f["id"]})
+            nouvelles.append({"date": date, "fichier": nom, "nuages_poste": round(nuage * 100), "nuages_photo": round(nuage_img * 100), "nuages_image": round(f["properties"].get("eo:cloud_cover", -1)), "scene": f["id"]})
         tout = sorted(nouvelles + gardees, key=lambda p: p["date"], reverse=True)[:PAR_POSTE]
         for p in tout:
             if not (sortie / p["fichier"]).exists(): (sortie / p["fichier"]).write_bytes((avant / p["fichier"]).read_bytes())
         res[sid] = tout
     json.dump({"genere": fin.isoformat(timespec="minutes"), "source": "Copernicus Sentinel-2 L2A (ESA), catalogue Earth Search (Element 84, AWS)",
-               "regle": f"poste dégagé : < {SEUIL_NUAGE:.0%} de nuages et < {SEUIL_VIDE:.0%} sans donnée à ±{DEMI_NUAGE} m ; {PAR_POSTE} photos max par poste",
+               "regle": f"photo dégagée : < {SEUIL_NUAGE:.0%} de nuages à ±{DEMI_NUAGE} m du poste, < {SEUIL_NUAGE_IMAGE:.0%} sur l'image, < {SEUIL_VIDE:.0%} sans donnée ; {AGE_MAX_JOURS} jours au plus ; {PAR_POSTE} photos max par poste",
                "postes": res}, open(sortie / "photos.json", "w"), ensure_ascii=False, indent=1)
     (sortie / "journal.txt").write_text("\n".join(journal) + "\n")
     print("\n".join(journal))

@@ -1,4 +1,4 @@
-# Chaque jour : photos satellite Sentinel-2 récentes de chaque poste (au plus 2, poste sans nuage), pour la fiche de l'appli.
+# Chaque jour : photos satellite Sentinel-2 récentes de chaque poste (au plus 2, photo sans nuage, 5 jours au plus), pour la fiche de l'appli.
 # Demande de Nico du 4 déc. 2026. Range photos.json + images dans la branche « photos » (réécrite à chaque passage,
 # un seul commit, pour que le dépôt ne grossisse pas). Lancée depuis une autre branche que main (essai) : écrit dans
 # « essais-photos », jamais dans « photos ». Aucun secret : catalogue Earth Search et images Sentinel-2 publics (AWS).
@@ -37,7 +37,7 @@ jobs:
           if git fetch -q --depth=1 origin "$DEST"; then git archive "FETCH_HEAD" | tar -x -C /tmp/avant; fi
           ls /tmp/avant | head
       - name: Photos
-        run: python3 outils/satellite/photos_postes.py /tmp/postes.json /tmp/avant /tmp/apres 45
+        run: python3 outils/satellite/photos_postes.py /tmp/postes.json /tmp/avant /tmp/apres 5
       - name: Enregistrer (branche photos, ou essais-photos pour un essai)
         run: |
           cd /tmp/apres && git init -q && git checkout -q -b "$DEST"

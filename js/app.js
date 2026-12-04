@@ -282,10 +282,12 @@
   }
   // ---------- Photos satellite des postes (demande de Nico, 4 déc. 2026) ----------
   // Rangées chaque jour par la tâche GitHub « photos » dans la branche « photos » : au plus 2 photos Sentinel-2 par poste,
-  // gardées seulement si le poste lui-même est sans nuage. Liste gardée sur le téléphone ; les images sont gardées par le
+  // gardées seulement sans nuage (au poste et sur l'image) et de 5 jours au plus (choix de Nico, 4 déc. 11 h 10 : au-delà,
+  // la photo ne dit plus l'état de la mer). L'appli refait le tri des 5 jours, au cas où la liste gardée serait ancienne. Liste gardée sur le téléphone ; les images sont gardées par le
   // service worker (sw.js) et téléchargées d'avance quand le réseau répond, pour être vues sans réseau sur la digue.
   // Pour un essai : localStorage « cp_photos_branche » = "essais-photos".
   const PHOTOS_BASE = `https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/${LS.get("cp_photos_branche", "photos")}/`;
+  const PHOTOS_JOURS = 5;
   async function fetchPhotos(force) {
     const cached = LS.get("cp_photos", null);
     if (cached) state.photos = cached.d;
@@ -302,16 +304,18 @@
     } catch (e) { /* sans réseau : la liste gardée reste affichée */ }
   }
   function renderPhotos(s) {
-    const l = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
-    if (l === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
-    if (!l.length) return `<p class="sub">📷 Pas de photo satellite sans nuage sur ce poste ces 45 derniers jours.</p>`;
-    const quand = p => { const t = new Date(p.date), j = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.date).setHours(0, 0, 0, 0)) / 86400000); // jours du calendrier
+    const age = p => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.date).setHours(0, 0, 0, 0)) / 86400000); // jours du calendrier
+    const l0 = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
+    if (l0 === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
+    const l = l0.filter(p => age(p) <= PHOTOS_JOURS);
+    if (!l.length) return `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
     return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map(p => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
-        <figcaption class="sub">${quand(p)} · nuages au poste ${p.nuages_poste} %</figcaption></figure>`).join("")}
-      <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
+        <figcaption class="sub">${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}</figcaption></figure>`).join("")}
+      <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, ${PHOTOS_JOURS} jours au plus. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
   }
   function remplirPhotos() {
     const box = document.querySelector("#photoBox");

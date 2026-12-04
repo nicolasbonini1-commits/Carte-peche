@@ -1,7 +1,7 @@
 // Essai des photos satellite dans la fiche (demande de Nico, 4 déc. 2026). Chrome sans écran, VRAIES API, taille téléphone.
 //   P1. classement identique à main (2 paires, ordre alterné) : les photos ne touchent pas à la note ;
 //   P2. les 20 fiches : bloc photos présent (photos ou « pas de photo »), 0 erreur JS ;
-//   P3. poste 1 : photos affichées (image chargée), dates et nuages au poste lisibles ; capture d'écran ;
+//   P3. premier poste qui a des photos (ID) : photos affichées (image chargée), dates et nuages au poste lisibles ; capture d'écran ;
 //   P4. hors réseau après téléchargement d'avance : l'appli s'ouvre, la photo du poste 1 s'affiche ; retour du réseau.
 // Lit la branche essais-photos (localStorage cp_photos_branche). Résultats dans essais-photos-resultats, jamais dans donnees.
 const puppeteer = require("puppeteer");
@@ -60,19 +60,20 @@ async function photosFiche(page) {
     ok(cas, `fiche ${id} : ${n} photo(s) attendue(s)`, bon, p);
   }
   ok(cas, "0 erreur JS", !cas.erreurs.length, cas.erreurs); res.cas.push(cas);
-  const c3 = { nom: "P3-poste1", controles: [], erreurs: cas.erreurs };
-  await ouvrirFiche(page, 1); const p1 = await photosFiche(page);
-  ok(c3, "dates et nuages lisibles", /il y a|hier|aujourd'hui/.test(p1.texte) && /nuages au poste \d+ %/.test(p1.texte), p1.texte);
+  const ID = +(Object.keys(attendu).find(k => attendu[k].length) || 1); res.poste_P3_P4 = ID;
+  const c3 = { nom: "P3-poste" + ID, controles: [], erreurs: cas.erreurs };
+  await ouvrirFiche(page, ID); const p1 = await photosFiche(page);
+  ok(c3, "dates et nuages lisibles", /il y a|hier|aujourd'hui/.test(p1.texte) && /nuages : \d+ % au poste/.test(p1.texte), p1.texte);
   await page.evaluate(() => document.querySelector("#photoBox").scrollIntoView());
-  await page.screenshot({ path: `${OUT}/P3_fiche_poste1.png` });
+  await page.screenshot({ path: `${OUT}/P3_fiche_poste${ID}.png` });
   await fermer(page); res.cas.push(c3);
   // P4
   const off = { nom: "P4-hors-reseau", controles: [], erreurs: cas.erreurs };
   await page.setOfflineMode(true); let t = Date.now();
   await page.reload({ waitUntil: "domcontentloaded" }).catch(e => off.erreurs.push("reload " + e.message));
   ok(off, "hors réseau : liste affichée", await page.waitForFunction(() => document.querySelectorAll("#list .spot").length >= 10, { timeout: 60000 }).then(() => true).catch(() => false), ((Date.now() - t) / 1000).toFixed(1) + " s");
-  await ouvrirFiche(page, 1); const p4 = await photosFiche(page);
-  ok(off, "hors réseau : photos du poste 1 affichées", p4.imgs.length === (attendu["1"] || []).length && p4.imgs.every(i => i.w > 0), p4);
+  await ouvrirFiche(page, ID); const p4 = await photosFiche(page);
+  ok(off, `hors réseau : photos du poste ${ID} affichées`, p4.imgs.length === (attendu[String(ID)] || []).length && p4.imgs.length > 0 && p4.imgs.every(i => i.w > 0), p4);
   await fermer(page);
   t = Date.now(); await page.setOfflineMode(false);
   ok(off, "retour du réseau : bandeau parti", await page.waitForFunction(() => { const b = document.querySelector("#banner"); return !b || b.hidden || !/réseau/i.test(b.innerText); }, { timeout: 120000 }).then(() => true).catch(() => false), ((Date.now() - t) / 1000).toFixed(1) + " s");
