@@ -17,6 +17,7 @@ Entendu dire par Nico (conseil donné par message), pas encore vu par lui.
 4 bis. **Coloris** (réponse du 4 déc. à 9 h 30 environ) : il aime le **blanc**, « ça fonctionne plutôt bien » ; sans touche, il passe d'abord au **naturel**, puis au **flashy** en dernier.
 4 ter. **Souple dans le courant** (4 déc., fin de matinée) : après la baisse du débit, un souple **pas trop plombé**, pour rester **entre deux eaux** dans le courant, « c'est pas mal aussi ». Pour Nico : tête légère d'abord (L3 6 g, puis L1 12 g si le courant l'empêche de descendre) [T + P] ; la 18 g (L2) risque de racler les rochers.
 5. **Saison** : l'hiver est difficile pour le poisson (seiche, calamar et poulpe à part). La météo influence beaucoup le déplacement des espèces ; le plus dur est de trouver le bon créneau, qui dépend souvent de **plusieurs jours en amont**.
+6. **Observer à chaque sortie et revenir aux mêmes postes** (fin du même message, 4 déc.) : regarder la mer, les vagues, les nuages, les températures, la couleur de l'eau et les **marques de courant** ; aller souvent sur les mêmes postes pour se faire un avis selon les conditions. Avec le temps, on sait qu'avec telles conditions et telle météo, tel endroit donne le plus de chances. Il dit aussi faire encore des bredouilles malgré l'expérience.
 
 ### Confrontation avec l'appli (4 déc. 2026)
 - **Animation lente** : d'accord avec l'appli (« en plus lent » sous 14 °C, [S] Claireaux & Lagardère 1999).
@@ -26,5 +27,6 @@ Entendu dire par Nico (conseil donné par message), pas encore vu par lui.
 - **Coloris** : l'appli choisit la couleur selon la lumière et l'eau (`M.colorFor`) ; ce conseil donne un ordre de changement (blanc → naturel → flashy) qui n'est pas dans l'appli. À noter dans le carnet (coloris de chaque touche).
 - **Saison** : cohérent avec le creux du loup de décembre à mars déjà dans `M.SEASON` (autre témoignage de pêcheur confirmé, 20 nov.).
 - **Dans le courant** : l'appli dit déjà « dérive dans la veine de courant » pour les embouchures ; ce conseil précise le sens (lancer dans le courant, ramener en le remontant) et le parcours (de l'amont vers la mer).
+- **Observer et revenir aux mêmes postes** : c'est la démarche du relevé « 📍 Je suis sur place » + carnet + facteur Carnet (un poste ne bouge qu'après 5 sorties comptées) : d'accord. Conséquence pratique : peu de postes, souvent, plutôt que beaucoup de postes une fois. Le relevé n'a pas de case « marques de courant » ni nuages / température : à écrire dans les notes du carnet en attendant (idée non décidée : une case « courant visible »).
 
 Statut : **proposée**. Rien n'entre dans l'appli ni dans la note sans l'accord de Nico.
