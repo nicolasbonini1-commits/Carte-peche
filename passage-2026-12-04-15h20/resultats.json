@@ -1,0 +1,112 @@
+{
+ "genere": "2026-12-04T14:20:49.610Z",
+ "base": "https://nicolasbonini1-commits.github.io/Carte-peche/",
+ "cas": [
+  {
+   "nom": "F2-fiches",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "8.6 s",
+     "t": "2026-12-04T14:20:58.767Z"
+    },
+    {
+     "nom": "les 20 fiches s'ouvrent (paragraphe « Le poste »)",
+     "ok": true,
+     "detail": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "t": "2026-12-04T14:21:53.990Z"
+    },
+    {
+     "nom": "fiche 1 : parcours affiché",
+     "ok": true,
+     "detail": "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures. Parcours conseillé par un pêcheur du secteur [T, à vérifier] : se garer au parking du Tiki (Espace Edmond Aupy), partir de la digue au Tiki et la descendre vers la mer jusqu'à sa pointe (environ 560 m). Lancer dans le courant et ramener en le remontant doucement.\nPêcher depuis la rive est (côté camping du Clos du Rhône, parking sur la carte OSM) : la rive ouest impose de traverser l'estuaire. Par crue du Rhône, eau très chargée.\n",
+     "t": "2026-12-04T14:21:53.990Z"
+    },
+    {
+     "nom": "fiche 2 : pas de parcours",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-04T14:21:53.990Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:21:56.332Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F3-cache",
+   "controles": [
+    {
+     "nom": "cache carte-peche-v27 présent, aucun ancien carte-peche-vNN",
+     "ok": true,
+     "detail": [
+      "carte-peche-v27",
+      "carte-peche-tuiles",
+      "carte-peche-photos"
+     ],
+     "t": "2026-12-04T14:22:01.338Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F4-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": "0.3 s",
+     "t": "2026-12-04T14:22:01.690Z"
+    },
+    {
+     "nom": "hors réseau : parcours dans la fiche 1",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-04T14:22:03.199Z"
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": "43.8 s",
+     "t": "2026-12-04T14:22:47.070Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:22:47.070Z"
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "texte_fiche1": "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures. Parcours conseillé par un pêcheur du secteur [T, à vérifier] : se garer au parking du Tiki (Espace Edmond Aupy), partir de la digue au Tiki et la descendre vers la mer jusqu'à sa pointe (environ 560 m). Lancer dans le courant et ramener en le remontant doucement.\nPêcher depuis la rive est (côté camping du Clos du Rhône, parking sur la carte OSM) : la rive ouest impose de traverser l'estuaire. Par crue du Rhône, eau très chargée.\n",
+ "texte_fiche2": "Série d'épis en enrochements et de brise-lames à l'ouest du village. [S] (SYMADREM, DREAL PACA)\nBlocs glissants, ne pas s'engager par mer forte.\n",
+ "bilan": "10/10"
+}
