@@ -19,19 +19,23 @@ jobs:
       TZ: Europe/Paris
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 30
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Dossier du passage
         run: echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
       - name: Attendre les photos d'essai (tâche photos, au plus 25 min)
+        # Les photos doivent avoir été faites APRÈS le dernier changement du générateur (sinon on testerait d'anciennes photos).
         run: |
+          MIN=$(git log -1 --format=%ct -- outils/satellite .github/workflows/photos.yml js/spots.js); echo "photos attendues après $(date -d @$MIN)"
           for k in $(seq 1 50); do
             if curl -sf -m 20 "https://raw.githubusercontent.com/${{ github.repository }}/essais-photos/photos.json" -o /tmp/photos.json \
-               && [ "$(date -d "$(python3 -c "import json;print(json.load(open('/tmp/photos.json'))['genere'])")" +%s)" -ge "$(( $(date +%s) - 3600 ))" ]; then
-              echo "photos prêtes"; cp /tmp/photos.json /tmp/out/; exit 0; fi
+               && [ "$(date -d "$(python3 -c "import json;print(json.load(open('/tmp/photos.json'))['genere'])")" +%s)" -ge "$(( MIN - 60 ))" ]; then
+              echo "photos prêtes"; cp /tmp/photos.json /tmp/out/; sleep 60; exit 0; fi
             sleep 30
-          done; echo "pas de photos récentes"; exit 1
+          done; echo "pas de photos assez récentes"; exit 1
       - name: Version main à côté (pour comparer)
         run: |
           git fetch -q --depth 1 origin main

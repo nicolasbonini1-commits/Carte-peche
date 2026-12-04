@@ -37,7 +37,15 @@ async function photosFiche(page) {
 }
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const attendu = JSON.parse(fs.readFileSync("/tmp/photos.json", "utf8")).postes;
+  // Même tri que l'appli : photos de 5 jours du calendrier au plus
+  const age = d => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  const brut = JSON.parse(fs.readFileSync("/tmp/photos.json", "utf8")).postes;
+  const attendu = Object.fromEntries(Object.entries(brut).map(([k, v]) => [k, v.filter(p => age(p.date) <= 5)]));
+  const sansNuagePhoto = Object.values(brut).flat().filter(p => p.nuages_photo == null || p.nuages_photo >= 5 || p.nuages_poste >= 3);
+  const c0 = { nom: "P0-liste", controles: [], erreurs: [] };
+  ok(c0, "toutes les photos ont nuages_photo < 5 % et nuages_poste < 3 %", !sansNuagePhoto.length, sansNuagePhoto);
+  ok(c0, "aucune photo de plus de 5 jours dans la liste", Object.values(brut).flat().every(p => age(p.date) <= 5), null);
+  res.cas.push(c0);
   res.photos_par_poste = Object.fromEntries(Object.entries(attendu).map(([k, v]) => [k, v.length]));
   const browser = await puppeteer.launch({ args: ["--no-sandbox"], headless: true });
   // P1
@@ -63,7 +71,7 @@ async function photosFiche(page) {
   const ID = +(Object.keys(attendu).find(k => attendu[k].length) || 1); res.poste_P3_P4 = ID;
   const c3 = { nom: "P3-poste" + ID, controles: [], erreurs: cas.erreurs };
   await ouvrirFiche(page, ID); const p1 = await photosFiche(page);
-  ok(c3, "dates et nuages lisibles", /il y a|hier|aujourd'hui/.test(p1.texte) && /nuages : \d+ % au poste/.test(p1.texte), p1.texte);
+  ok(c3, "dates et nuages lisibles", /il y a|hier|aujourd'hui/.test(p1.texte) && /nuages : \d+ % au poste, \d+ % sur la photo/.test(p1.texte), p1.texte);
   await page.evaluate(() => document.querySelector("#photoBox").scrollIntoView());
   await page.screenshot({ path: `${OUT}/P3_fiche_poste${ID}.png` });
   await fermer(page); res.cas.push(c3);
