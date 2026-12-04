@@ -29,4 +29,4 @@ Entendu dire par Nico (conseil donné par message), pas encore vu par lui.
 - **Dans le courant** : l'appli dit déjà « dérive dans la veine de courant » pour les embouchures ; ce conseil précise le sens (lancer dans le courant, ramener en le remontant) et le parcours (de l'amont vers la mer).
 - **Observer et revenir aux mêmes postes** : c'est la démarche du relevé « 📍 Je suis sur place » + carnet + facteur Carnet (un poste ne bouge qu'après 5 sorties comptées) : d'accord. Conséquence pratique : peu de postes, souvent, plutôt que beaucoup de postes une fois. Le relevé n'a pas de case « marques de courant » ni nuages / température : à écrire dans les notes du carnet en attendant (idée non décidée : une case « courant visible »).
 
-Statut : **proposée**. Rien n'entre dans l'appli ni dans la note sans l'accord de Nico.
+Statut : **proposée**, sauf le **parcours** (point 1-2) : **accepté** par Nico le 4 déc. 2026 (15 h 19) et affiché dans la fiche du poste 1 (v27), marqué [T, à vérifier], sans le ponton (deux jetées possibles). Ordre des leurres, coloris et le reste : pas dans l'appli. Rien n'entre dans la note sans l'accord de Nico.
