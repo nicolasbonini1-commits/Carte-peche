@@ -21,7 +21,9 @@ jobs:
           node-version: 22
       - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
       - run: echo "P=prepa-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"
+      - run: python3 outils/prepa/hubeau.py
       - run: node outils/prepa/prepa.js
+        if: ${{ !hashFiles('outils/prepa/SANS_FICHE') }}
       - name: Enregistrer
         if: always()
         run: |
