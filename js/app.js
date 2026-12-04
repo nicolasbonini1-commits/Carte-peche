@@ -305,7 +305,7 @@
     const l = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
     if (l === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
     if (!l.length) return `<p class="sub">📷 Pas de photo satellite sans nuage sur ce poste ces 45 derniers jours.</p>`;
-    const quand = p => { const t = new Date(p.date), j = Math.floor((Date.now() - t) / 86400000);
+    const quand = p => { const t = new Date(p.date), j = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.date).setHours(0, 0, 0, 0)) / 86400000); // jours du calendrier
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
     return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map(p => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
