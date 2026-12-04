@@ -15,6 +15,7 @@ Entendu dire par Nico (conseil donné par message), pas encore vu par lui.
    - Pourquoi la surface d'abord (selon lui) : elle passe au-dessus des rochers sans s'accrocher, et un loup caché dessous monte la prendre.
    - Au souple : attention aux rochers, risque d'accroche (prévoir des leurres de rechange).
 4 bis. **Coloris** (réponse du 4 déc. à 9 h 30 environ) : il aime le **blanc**, « ça fonctionne plutôt bien » ; sans touche, il passe d'abord au **naturel**, puis au **flashy** en dernier.
+4 ter. **Souple dans le courant** (4 déc., fin de matinée) : après la baisse du débit, un souple **pas trop plombé**, pour rester **entre deux eaux** dans le courant, « c'est pas mal aussi ». Pour Nico : tête légère d'abord (L3 6 g, puis L1 12 g si le courant l'empêche de descendre) [T + P] ; la 18 g (L2) risque de racler les rochers.
 5. **Saison** : l'hiver est difficile pour le poisson (seiche, calamar et poulpe à part). La météo influence beaucoup le déplacement des espèces ; le plus dur est de trouver le bon créneau, qui dépend souvent de **plusieurs jours en amont**.
 
 ### Confrontation avec l'appli (4 déc. 2026)
