@@ -143,7 +143,7 @@
   // Météo et mer : délais très longs (90 et 60 s). Essais du 21-22 nov. : Open-Meteo a parfois mis 44 s à répondre ; avec 25 puis
   // 40 s, l'appli abandonnait une réponse qui allait arriver. Ces délais ne servent qu'à ne pas rester bloqué pour toujours
   // (requête pendue après une coupure) : l'appli n'attend plus la météo pour s'afficher (dernières prévisions gardées, voir start()).
-  const DELAI = { meteo: 90000, mer: 60000, meteoSecours: 30000, vent: 60000, debits: 15000, debitsRef: 20000, houle: 10000, routes: 12000, profondeur: 10000 };
+  const DELAI = { meteo: 90000, mer: 60000, meteoSecours: 30000, vent: 60000, debits: 15000, debitsRef: 20000, houle: 10000, routes: 12000, profondeur: 10000, photos: 15000 };
   async function fetchT(url, ms, opts = {}) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
     try { const r = await fetch(url, { ...opts, signal: ctl.signal }); return { r, j: await r.json() }; } // le délai couvre aussi la lecture
@@ -279,6 +279,43 @@
       LS.set("cp_houle", { at: Date.now(), d });
       return d;
     } catch (e) { return cached ? cached.d : null; }
+  }
+  // ---------- Photos satellite des postes (demande de Nico, 4 déc. 2026) ----------
+  // Rangées chaque jour par la tâche GitHub « photos » dans la branche « photos » : au plus 2 photos Sentinel-2 par poste,
+  // gardées seulement si le poste lui-même est sans nuage. Liste gardée sur le téléphone ; les images sont gardées par le
+  // service worker (sw.js) et téléchargées d'avance quand le réseau répond, pour être vues sans réseau sur la digue.
+  // Pour un essai : localStorage « cp_photos_branche » = "essais-photos".
+  const PHOTOS_BASE = `https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/${LS.get("cp_photos_branche", "photos")}/`;
+  async function fetchPhotos(force) {
+    const cached = LS.get("cp_photos", null);
+    if (cached) state.photos = cached.d;
+    if (!force && cached && Date.now() - cached.at < 6 * 3600 * 1000) return;
+    try {
+      const { r, j: d } = await fetchT(PHOTOS_BASE + "photos.json", DELAI.photos, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!d || !d.postes) throw new Error("réponse inattendue");
+      LS.set("cp_photos", { at: Date.now(), d });
+      state.photos = d;
+      remplirPhotos();
+      // Téléchargement d'avance (une image à la fois ; celles déjà gardées ne coûtent rien)
+      for (const l of Object.values(d.postes)) for (const p of l) { try { await fetch(PHOTOS_BASE + p.fichier); } catch (e) { return; } }
+    } catch (e) { /* sans réseau : la liste gardée reste affichée */ }
+  }
+  function renderPhotos(s) {
+    const l = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
+    if (l === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
+    if (!l.length) return `<p class="sub">📷 Pas de photo satellite sans nuage sur ce poste ces 45 derniers jours.</p>`;
+    const quand = p => { const t = new Date(p.date), j = Math.floor((Date.now() - t) / 86400000);
+      return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
+    return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
+      ${l.map(p => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
+        onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
+        <figcaption class="sub">${quand(p)} · nuages au poste ${p.nuages_poste} %</figcaption></figure>`).join("")}
+      <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
+  }
+  function remplirPhotos() {
+    const box = document.querySelector("#photoBox");
+    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (s) box.innerHTML = renderPhotos(s); }
   }
   // Note houle sur 5 d'un poste à l'heure i, pour le loup et la dorade (facteur « Mer » de la note).
   function seaNow(spot, i) {
@@ -907,6 +944,7 @@
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
       ${pechableHtml(s, b ? b.t : new Date())}${waterHelp()}
+      <div id="photoBox"></div>
       ${b ? `<p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
       <p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : ""}
       ${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
@@ -928,6 +966,7 @@
       <div class="row">${goButtons(s)}</div>
       <div class="row"><button class="btn" id="logHere">Noter une sortie ici</button><button class="btn" id="moveBtn">Corriger la position</button></div>`;
     $("#sheet").hidden = false;
+    remplirPhotos();
     showAutour(s);
     renderDay(s, state.dayView ?? 0);
     document.querySelectorAll("[data-day]").forEach(btn => btn.onclick = () => {
@@ -1137,6 +1176,7 @@
     try {
       // Météo d'abord ; débits et houle attendus au plus 8 s, sinon ils mettront l'affichage à jour en arrivant (22 nov. 2026).
       lancerVent(true); // vent au poste : jamais attendu, redessine en arrivant
+      fetchPhotos(true); // photos satellite : jamais attendues (4 déc. 2026)
       const autres = Promise.all([fetchFlows(true).catch(() => state.flows || {}), fetchHoule(true).catch(() => state.houle)]);
       const [d, vite] = await Promise.all([fetchData(true), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
       if (d) state.data = d;
@@ -1179,6 +1219,7 @@
     // Météo d'abord ; débits, houle et routes attendus au plus 8 s (22 nov. 2026 : un service muet bloquait l'affichage).
     // En retard : on affiche avec les dernières valeurs gardées dans le téléphone, puis on redessine quand ils arrivent.
     lancerVent(false); // vent au poste : jamais attendu (22 nov. 2026)
+    fetchPhotos(false); // photos satellite : jamais attendues (4 déc. 2026)
     const autres = Promise.all([fetchFlows(false).catch(() => ({})), fetchHoule(false).catch(() => null), computeDrive().catch(() => { })]);
     const [data, vite] = await Promise.all([fetchData(false), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
     if (data) state.data = data; // si la mise à jour échoue, on garde les prévisions déjà affichées

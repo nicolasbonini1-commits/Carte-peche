@@ -118,3 +118,7 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .dot.explore span { border: 2px dashed #ffffff; color: #ffffff; font-size: 12px; box-shadow: 0 0 0 2px #8e44ad, 0 1px 3px rgba(0,0,0,.4); }
 .explore-banner { border-left: 4px solid #8e44ad; background: rgba(142, 68, 173, .12); padding: 8px 10px; border-radius: 8px; font-size: 13px; margin: 8px 0; }
 .explore-titre { color: #8e44ad; margin: 10px 0 0; }
+/* Photos satellite des postes (4 déc. 2026) */
+.photos summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+.photos figure { margin: 6px 0 10px; }
+.photos img { width: 100%; height: auto; border-radius: 6px; display: block; }

@@ -1,0 +1,55 @@
+# Essai des photos satellite dans la fiche (4 déc. 2026). Lancé par un envoi sur la branche essai-photos (ou à la main).
+# Attend que la tâche « photos » de la même branche ait rempli essais-photos, puis teste l'appli dans Chrome sans écran.
+# N'écrit QUE dans essais-photos-resultats (un dossier par passage) : jamais dans donnees, photos, releves ou robot.
+name: essai-photos
+on:
+  push:
+    branches: [essai-photos]
+    paths: ["outils/essai_photos/**", "outils/satellite/**", ".github/workflows/essai-photos.yml", ".github/workflows/photos.yml", "js/**", "sw.js", "css/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: essai-photos
+jobs:
+  essai:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dossier du passage
+        run: echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+      - name: Attendre les photos d'essai (tâche photos, au plus 25 min)
+        run: |
+          for k in $(seq 1 50); do
+            if curl -sf -m 20 "https://raw.githubusercontent.com/${{ github.repository }}/essais-photos/photos.json" -o /tmp/photos.json \
+               && [ "$(date -d "$(python3 -c "import json;print(json.load(open('/tmp/photos.json'))['genere'])")" +%s)" -ge "$(( $(date +%s) - 3600 ))" ]; then
+              echo "photos prêtes"; cp /tmp/photos.json /tmp/out/; exit 0; fi
+            sleep 30
+          done; echo "pas de photos récentes"; exit 1
+      - name: Version main à côté (pour comparer)
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+      - name: Installer Chrome (puppeteer)
+        run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - name: Appli dans Chrome sans écran (vraies API)
+        run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          sleep 2
+          node outils/essai_photos/essai.js
+      - name: Enregistrer dans la branche essais-photos-resultats
+        if: always()
+        run: |
+          cd /tmp
+          if git clone -q --depth 1 -b essais-photos-resultats "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-photos-resultats && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai photos $P" && git push -q origin essais-photos-resultats
