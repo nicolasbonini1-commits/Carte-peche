@@ -1,0 +1,31 @@
+# Préparation d'une sortie : lit l'appli en ligne (fiche d'un poste pour « Demain »). Lancé par un envoi sur essai-fiche1 qui touche outils/prepa/.
+# N'écrit QUE dans essais-fiche1 (dossier prepa-*), jamais dans donnees.
+name: prepa
+on:
+  push:
+    branches: [essai-fiche1]
+    paths: ["outils/prepa/**"]
+permissions:
+  contents: write
+jobs:
+  prepa:
+    if: github.ref_name == 'essai-fiche1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - run: echo "P=prepa-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"
+      - run: node outils/prepa/prepa.js
+      - name: Enregistrer
+        if: always()
+        run: |
+          cd /tmp && git clone -q --depth 1 -b essais-fiche1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" d && cd d
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "prépa $P" && git push -q origin essais-fiche1
