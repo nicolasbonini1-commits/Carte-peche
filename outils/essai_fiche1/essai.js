@@ -3,6 +3,7 @@
 //   F2. les 20 fiches s'ouvrent sans erreur ; la fiche 1 contient le parcours, la fiche 2 non ; capture d'écran ;
 //   F3. le service worker a créé le cache v27 et effacé l'ancien ;
 //   F4. hors réseau : l'appli s'ouvre, la fiche 1 montre le parcours ; retour du réseau : bandeau parti.
+// 2e passage : le 1er (15 h 02, 18/20) lisait les 1500 premiers caractères de la fiche, avant « Le poste » : défaut du script, pas de l'appli (capture OK).
 // Résultats dans essais-fiche1 (un dossier par passage), jamais dans donnees. EN_LIGNE : BR = site GitHub Pages.
 const puppeteer = require("puppeteer");
 const fs = require("fs");
@@ -25,7 +26,7 @@ async function ouvrirFiche(page, id) {
   await sleep(1500);
 }
 const fermer = page => page.evaluate(() => { const b = document.querySelector("#sheetClose"); if (b) b.click(); });
-const textePoste = page => page.evaluate(() => { const h = [...document.querySelectorAll("h3")].find(x => /Le poste/.test(x.innerText)); return h ? h.parentElement.innerText.slice(0, 1500) : null; });
+const textePoste = page => page.evaluate(() => { const h = [...document.querySelectorAll("h3")].find(x => /Le poste/.test(x.innerText)); if (!h) return null; let t = "", e = h.nextElementSibling; for (let k = 0; e && k < 2; k++, e = e.nextElementSibling) t += e.innerText + "\n"; return t; });
 const PARCOURS = /Parcours conseillé par un pêcheur du secteur \[T, à vérifier\].*Espace Edmond Aupy.*environ 560 m/s;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
