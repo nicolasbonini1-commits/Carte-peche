@@ -4,15 +4,20 @@
 //   (au plus 3000 tuiles, les plus anciennes sont effacées). On ne télécharge jamais de zone en avance :
 //   les règles d'OpenStreetMap l'interdisent.
 // - La météo, la mer, la houle mesurée et les débits ne passent pas par ici : l'appli garde la dernière réponse dans le téléphone.
-const CACHE = "carte-peche-v25";
+const CACHE = "carte-peche-v26";
 const TILES = "carte-peche-tuiles";
 const MAX_TILES = 3000;
+// Photos satellite des postes (4 déc. 2026) : chaque image a un nom daté qui ne change jamais, donc gardée et resservie
+// sans redemander (même sans réseau) ; au plus 120 images, les plus anciennes sont effacées. La liste (photos.json) n'est pas ici.
+const PHOTOS = "carte-peche-photos";
+const MAX_PHOTOS = 120;
+const PHOTO_RE = /^\/nicolasbonini1-commits\/Carte-peche\/(essais-)?photos\/p\d+_[\d-]+_\d{4}\.jpg$/;
 const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/model.js", "js/data.js", "js/app.js", "icon.svg", "manifest.webmanifest",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
-  .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TILES).map(k => caches.delete(k))))
+  .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TILES && k !== PHOTOS).map(k => caches.delete(k))))
   // Anciennes tuiles CARTO (fond de nuit abandonné le 18 nov. 2026, marquées « API KEY REQUIRED ») : effacées.
   .then(() => caches.open(TILES)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => k.url.includes("cartocdn.com")).map(k => c.delete(k)))))
   .then(() => self.clients.claim())));
@@ -24,6 +29,18 @@ async function trimTiles() {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
+  if (url.hostname === "raw.githubusercontent.com" && PHOTO_RE.test(url.pathname)) {
+    e.respondWith(caches.open(PHOTOS).then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      try {
+        const r = await fetch(e.request);
+        if (r.ok) { await c.put(e.request, r.clone()); const ks = await c.keys(); for (let k = 0; k < ks.length - MAX_PHOTOS; k++) await c.delete(ks[k]); }
+        return r;
+      } catch (err) { return new Response("", { status: 504 }); }
+    }));
+    return;
+  }
   if (TILE_HOSTS.some(h => url.hostname.endsWith(h))) {
     // Tuile déjà gardée : servie tout de suite, et rafraîchie en arrière-plan si le réseau répond.
     e.respondWith(caches.open(TILES).then(async c => {

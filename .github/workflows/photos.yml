@@ -1,0 +1,46 @@
+# Chaque jour : photos satellite Sentinel-2 récentes de chaque poste (au plus 2, photo sans nuage, 5 jours au plus), pour la fiche de l'appli.
+# Demande de Nico du 4 déc. 2026. Range photos.json + images dans la branche « photos » (réécrite à chaque passage,
+# un seul commit, pour que le dépôt ne grossisse pas). Lancée depuis une autre branche que main (essai) : écrit dans
+# « essais-photos », jamais dans « photos ». Aucun secret : catalogue Earth Search et images Sentinel-2 publics (AWS).
+# Sentinel-2 passe vers 10 h 40 UTC ; les images arrivent dans le catalogue quelques heures après → passage à 16 h 41 UTC.
+name: photos
+on:
+  schedule:
+    - cron: "41 16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [essai-photos]
+    paths: ["outils/satellite/**", ".github/workflows/photos.yml", "js/spots.js"]
+permissions:
+  contents: write
+concurrency: photos-${{ github.ref_name }}
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DEST: ${{ github.ref_name == 'main' && 'photos' || 'essais-photos' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Outils
+        run: pip install -q rasterio pyproj pillow numpy
+      - name: Postes (js/spots.js) et photos déjà faites
+        run: |
+          node -e "global.window={};require('./js/spots.js');console.log(JSON.stringify(window.SPOTS.map(s=>({id:s.id,name:s.name,lat:s.lat,lon:s.lon,autour:(s.autour||[]).map(a=>({lat:a.lat,lon:a.lon}))}))))" > /tmp/postes.json
+          mkdir -p /tmp/avant
+          if git fetch -q --depth=1 origin "$DEST"; then git archive "FETCH_HEAD" | tar -x -C /tmp/avant; fi
+          ls /tmp/avant | head
+      - name: Photos
+        run: python3 outils/satellite/photos_postes.py /tmp/postes.json /tmp/avant /tmp/apres 5
+      - name: Enregistrer (branche photos, ou essais-photos pour un essai)
+        run: |
+          cd /tmp/apres && git init -q && git checkout -q -b "$DEST"
+          git config user.name "photos-bot"; git config user.email "photos@users.noreply.github.com"
+          git add . && git commit -qm "photos $(date -u '+%d/%m %H:%M') UTC"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$DEST"
