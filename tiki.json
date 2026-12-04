@@ -1,0 +1,354 @@
+{
+ "date": "2026-12-04T13:19:59Z",
+ "repere_nico": [
+  43.450841,
+  4.398363
+ ],
+ "centre": [
+  43.4495,
+  4.3995
+ ],
+ "rayon_m": 700,
+ "sources": {
+  "osm": "© contributeurs OpenStreetMap (ODbL), via Overpass",
+  "profondeur": "EMODnet Bathymetry depth_sample (maille ~115 m)",
+  "photo": "Esri World Imagery"
+ },
+ "journal": [
+  "https://overpass-api.de/api/interpreter essai 1 : OK en 39.9 s, 69 éléments"
+ ],
+ "ouvrages": [
+  {
+   "osm": "way/35146200",
+   "tags": {
+    "landuse": "commercial",
+    "name": "Le Tiki III",
+    "tourism": "attraction",
+    "url": "http://www.tiki3.fr/"
+   },
+   "n_points": 17,
+   "plus_pres_du_repere_m": 9,
+   "debut": [
+    43.4510589,
+    4.3977731
+   ],
+   "fin": [
+    43.4510589,
+    4.3977731
+   ],
+   "longueur_m": 241,
+   "profondeur_debut": 0.28270054,
+   "profondeur_fin": 0.28270054
+  },
+  {
+   "osm": "way/35146241",
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "caravan": "no",
+    "fee": "no",
+    "motorhome": "no",
+    "name": "Espace Edmond Aupy",
+    "parking": "surface"
+   },
+   "n_points": 22,
+   "plus_pres_du_repere_m": 9,
+   "debut": [
+    43.4511854,
+    4.3982875
+   ],
+   "fin": [
+    43.4511854,
+    4.3982875
+   ],
+   "longueur_m": 279,
+   "profondeur_debut": 0.17644024,
+   "profondeur_fin": 0.17644024
+  },
+  {
+   "osm": "way/163451913",
+   "tags": {
+    "building": "yes",
+    "name": "Tiki III Caisse Entrée",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2012"
+   },
+   "n_points": 5,
+   "plus_pres_du_repere_m": 20,
+   "debut": [
+    43.450679,
+    4.398215
+   ],
+   "fin": [
+    43.450679,
+    4.398215
+   ],
+   "longueur_m": 15,
+   "profondeur_debut": 1.9000425,
+   "profondeur_fin": 1.9000425
+  },
+  {
+   "osm": "way/367663108",
+   "tags": {
+    "area": "yes",
+    "man_made": "pier",
+    "source": "survey 2015; bing 2015"
+   },
+   "n_points": 13,
+   "plus_pres_du_repere_m": 26,
+   "debut": [
+    43.4506817,
+    4.3980419
+   ],
+   "fin": [
+    43.4506817,
+    4.3980419
+   ],
+   "longueur_m": 77,
+   "profondeur_debut": 1.9000425,
+   "profondeur_fin": 1.9000425
+  },
+  {
+   "osm": "way/433543117",
+   "tags": {
+    "area": "yes",
+    "man_made": "groyne",
+    "source": "bing 2015"
+   },
+   "n_points": 48,
+   "plus_pres_du_repere_m": 26,
+   "debut": [
+    43.4466339,
+    4.4017043
+   ],
+   "fin": [
+    43.4466339,
+    4.4017043
+   ],
+   "longueur_m": 1276,
+   "profondeur_debut": -0.07374287,
+   "profondeur_fin": -0.07374287
+  },
+  {
+   "osm": "node/14107878362",
+   "tags": {
+    "leisure": "fishing"
+   },
+   "n_points": 1,
+   "plus_pres_du_repere_m": 63,
+   "debut": [
+    43.4502706,
+    4.3984001
+   ],
+   "fin": [
+    43.4502706,
+    4.3984001
+   ],
+   "profondeur_debut": 1.9000425,
+   "profondeur_fin": 1.9000425
+  },
+  {
+   "osm": "way/433554699",
+   "tags": {
+    "area": "yes",
+    "man_made": "groyne"
+   },
+   "n_points": 27,
+   "plus_pres_du_repere_m": 166,
+   "debut": [
+    43.4528783,
+    4.3949372
+   ],
+   "fin": [
+    43.4528783,
+    4.3949372
+   ],
+   "longueur_m": 851,
+   "profondeur_debut": 1.3615456,
+   "profondeur_fin": 1.3615456
+  },
+  {
+   "osm": "way/433554702",
+   "tags": {
+    "man_made": "groyne"
+   },
+   "n_points": 39,
+   "plus_pres_du_repere_m": 260,
+   "debut": [
+    43.4522999,
+    4.3895671
+   ],
+   "fin": [
+    43.4522999,
+    4.3895671
+   ],
+   "longueur_m": 1335,
+   "profondeur_debut": -0.11611462,
+   "profondeur_fin": -0.11611462
+  },
+  {
+   "osm": "way/1562947089",
+   "tags": {
+    "amenity": "parking",
+    "parking": "street_side"
+   },
+   "n_points": 8,
+   "plus_pres_du_repere_m": 276,
+   "debut": [
+    43.4501304,
+    4.4016457
+   ],
+   "fin": [
+    43.4501304,
+    4.4016457
+   ],
+   "longueur_m": 116,
+   "profondeur_debut": 0.25866985,
+   "profondeur_fin": 0.25866985
+  },
+  {
+   "osm": "node/4976301289",
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Le Camarguais"
+   },
+   "n_points": 1,
+   "plus_pres_du_repere_m": 297,
+   "debut": [
+    43.4497261,
+    4.4017121
+   ],
+   "fin": [
+    43.4497261,
+    4.4017121
+   ],
+   "profondeur_debut": 1.089015,
+   "profondeur_fin": 1.089015
+  },
+  {
+   "osm": "way/433543123",
+   "tags": {
+    "area": "yes",
+    "man_made": "groyne",
+    "source": "bing 2015"
+   },
+   "n_points": 10,
+   "plus_pres_du_repere_m": 444,
+   "debut": [
+    43.4474914,
+    4.4015016
+   ],
+   "fin": [
+    43.4474914,
+    4.4015016
+   ],
+   "longueur_m": 367,
+   "profondeur_debut": 0.91825867,
+   "profondeur_fin": 0.91825867
+  },
+  {
+   "osm": "way/287390131",
+   "tags": {
+    "amenity": "parking",
+    "parking": "surface"
+   },
+   "n_points": 10,
+   "plus_pres_du_repere_m": 448,
+   "debut": [
+    43.4483986,
+    4.4032114
+   ],
+   "fin": [
+    43.4483986,
+    4.4032114
+   ],
+   "longueur_m": 269,
+   "profondeur_debut": 0.2865429,
+   "profondeur_fin": 0.2865429
+  },
+  {
+   "osm": "way/367663086",
+   "tags": {
+    "man_made": "groyne",
+    "source": "bing 2015"
+   },
+   "n_points": 2,
+   "plus_pres_du_repere_m": 547,
+   "debut": [
+    43.4514479,
+    4.3916436
+   ],
+   "fin": [
+    43.4509627,
+    4.3914156
+   ],
+   "longueur_m": 57,
+   "profondeur_debut": -0.98719406,
+   "profondeur_fin": -2.87
+  },
+  {
+   "osm": "way/433543076",
+   "tags": {
+    "area": "yes",
+    "man_made": "groyne",
+    "source": "bing 2015"
+   },
+   "n_points": 14,
+   "plus_pres_du_repere_m": 576,
+   "debut": [
+    43.4471848,
+    4.4039286
+   ],
+   "fin": [
+    43.4471848,
+    4.4039286
+   ],
+   "longueur_m": 290,
+   "profondeur_debut": 0.6158886,
+   "profondeur_fin": 0.6158886
+  },
+  {
+   "osm": "way/35156745",
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Parking du Clos du Rhône",
+    "parking": "surface"
+   },
+   "n_points": 22,
+   "plus_pres_du_repere_m": 655,
+   "debut": [
+    43.4498634,
+    4.407746
+   ],
+   "fin": [
+    43.4498634,
+    4.407746
+   ],
+   "longueur_m": 570,
+   "profondeur_debut": -0.55945873,
+   "profondeur_fin": -0.55945873
+  },
+  {
+   "osm": "way/433543074",
+   "tags": {
+    "area": "yes",
+    "man_made": "groyne",
+    "source": "bing 2015"
+   },
+   "n_points": 13,
+   "plus_pres_du_repere_m": 673,
+   "debut": [
+    43.4476586,
+    4.4057833
+   ],
+   "fin": [
+    43.4476586,
+    4.4057833
+   ],
+   "longueur_m": 288,
+   "profondeur_debut": -0.037524223,
+   "profondeur_fin": -0.037524223
+  }
+ ]
+}
