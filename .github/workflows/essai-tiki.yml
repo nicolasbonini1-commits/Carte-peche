@@ -1,0 +1,23 @@
+# Essai du 4 déc. 2026 : relevé OSM / EMODnet / photo aérienne du Tiki (poste 1). Ne tourne que sur essai-tiki,
+# écrit dans « essais-tiki » (jamais « donnees »). Ne touche pas à l'appli.
+name: essai-tiki
+on:
+  push:
+    branches: [essai-tiki]
+    paths: ["outils/tiki/**", ".github/workflows/essai-tiki.yml"]
+permissions:
+  contents: write
+jobs:
+  releve:
+    if: github.ref_name == 'essai-tiki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install pillow
+      - run: python3 outils/tiki/releve_tiki.py
+      - name: Enregistrer dans essais-tiki
+        run: |
+          cd /tmp/sortie && git init -q -b essais-tiki && git add -A
+          git -c user.name=essai -c user.email=essai@local commit -qm "Relevé Tiki $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" essais-tiki
