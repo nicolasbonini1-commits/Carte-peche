@@ -1,0 +1,540 @@
+{
+ "genere": "2026-12-04T09:32:39.262Z",
+ "cas": [
+  {
+   "nom": "P1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "P1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "P1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "P1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "P1-comparaison",
+   "controles": [
+    {
+     "nom": "P1-branche-1 / P1-main-1 : même classement",
+     "ok": true,
+     "detail": [
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19",
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+     ]
+    },
+    {
+     "nom": "P1-main-2 / P1-branche-2 : même classement",
+     "ok": true,
+     "detail": [
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19",
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+     ]
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P2-fiches",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 1 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p1_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p1_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 2 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p2_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p2_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 3 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p3_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p3_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 4 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (dim. 22 nov., sam. 7 nov.)\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\nsam. 7 nov. à 11 h 48 · il y a 26 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p4_2026-11-22_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p4_2026-11-07_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 5 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p5_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p5_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 6 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p6_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p6_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 7 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p7_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p7_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 8 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p8_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p8_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 9 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p9_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p9_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 10 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 28 oct.)\nmer. 28 oct. à 11 h 48 · il y a 36 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.",
+      "imgs": [
+       {
+        "src": "p10_2026-10-28_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 11 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (lun. 2 nov., mer. 28 oct.)\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\nmer. 28 oct. à 11 h 48 · il y a 36 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p11_2026-11-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p11_2026-10-28_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 12 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (dim. 22 nov., lun. 2 nov.)\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p12_2026-11-22_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p12_2026-11-02_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 13 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (dim. 22 nov., lun. 2 nov.)\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p13_2026-11-22_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p13_2026-11-02_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 14 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (dim. 22 nov., lun. 2 nov.)\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 3 %\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 4 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p14_2026-11-22_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p14_2026-11-02_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 15 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (lun. 2 nov., mer. 28 oct.)\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\nmer. 28 oct. à 11 h 48 · il y a 36 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Co",
+      "imgs": [
+       {
+        "src": "p15_2026-11-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p15_2026-10-28_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 16 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (sam. 7 nov., lun. 2 nov.)\nsam. 7 nov. à 11 h 48 · il y a 26 j · nuages au poste 0 %\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Cope",
+      "imgs": [
+       {
+        "src": "p16_2026-11-07_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p16_2026-11-02_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 17 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., lun. 2 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 1 %\nlun. 2 nov. à 11 h 48 · il y a 31 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicus ",
+      "imgs": [
+       {
+        "src": "p17_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p17_2026-11-02_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 18 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p18_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p18_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 19 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p19_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p19_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 20 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p20_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p20_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P3-poste1",
+   "controles": [
+    {
+     "nom": "dates et nuages lisibles",
+     "ok": true,
+     "detail": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P4-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": "0.3 s"
+    },
+    {
+     "nom": "hors réseau : photos du poste 1 affichées",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "texte": "📷 Photos satellite (mer. 2 déc., dim. 22 nov.)\nmer. 2 déc. à 11 h 48 · hier · nuages au poste 0 %\ndim. 22 nov. à 11 h 48 · il y a 11 j · nuages au poste 0 %\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement si le poste est sans nuage. Contient des données Copernicu",
+      "imgs": [
+       {
+        "src": "p1_2026-12-02_1048.jpg",
+        "w": 900
+       },
+       {
+        "src": "p1_2026-11-22_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": "3.5 s"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "photos_par_poste": {
+  "1": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 2,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "9": 2,
+  "10": 1,
+  "11": 2,
+  "12": 2,
+  "13": 2,
+  "14": 2,
+  "15": 2,
+  "16": 2,
+  "17": 2,
+  "18": 2,
+  "19": 2,
+  "20": 2
+ },
+ "bilan": "37/37"
+}
