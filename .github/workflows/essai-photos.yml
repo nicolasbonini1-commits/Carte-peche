@@ -29,9 +29,11 @@ jobs:
       - name: Attendre les photos d'essai (tâche photos, au plus 25 min)
         # Les photos doivent avoir été faites APRÈS le dernier changement du générateur (sinon on testerait d'anciennes photos).
         run: |
-          MIN=$(git log -1 --format=%ct -- outils/satellite .github/workflows/photos.yml js/spots.js); echo "photos attendues après $(date -d @$MIN)"
+          # Contrôle du site en ligne : fichier outils/essai_photos/EN_LIGNE présent → branche photos, site GitHub Pages.
+          if [ -f outils/essai_photos/EN_LIGNE ]; then B=photos; else B=essais-photos; fi; echo "B=$B" >> "$GITHUB_ENV"
+          MIN=$(git log -1 --format=%ct -- outils/satellite .github/workflows/photos.yml js/spots.js); echo "photos ($B) attendues après $(date -d @$MIN)"
           for k in $(seq 1 50); do
-            if curl -sf -m 20 "https://raw.githubusercontent.com/${{ github.repository }}/essais-photos/photos.json" -o /tmp/photos.json \
+            if curl -sf -m 20 "https://raw.githubusercontent.com/${{ github.repository }}/$B/photos.json" -o /tmp/photos.json \
                && [ "$(date -d "$(python3 -c "import json;print(json.load(open('/tmp/photos.json'))['genere'])")" +%s)" -ge "$(( MIN - 60 ))" ]; then
               echo "photos prêtes"; cp /tmp/photos.json /tmp/out/; sleep 60; exit 0; fi
             sleep 30
@@ -48,7 +50,10 @@ jobs:
           python3 -m http.server 8080 > /dev/null 2>&1 &
           (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
           sleep 2
-          node outils/essai_photos/essai.js
+          if [ "$B" = photos ]; then
+            curl -sS -m 30 https://nicolasbonini1-commits.github.io/Carte-peche/sw.js | grep -m1 'const CACHE' | tee /tmp/out/cache_en_ligne.txt
+            BR=https://nicolasbonini1-commits.github.io/Carte-peche/ BRANCHE_PHOTOS=photos node outils/essai_photos/essai.js
+          else node outils/essai_photos/essai.js; fi
       - name: Enregistrer dans la branche essais-photos-resultats
         if: always()
         run: |
