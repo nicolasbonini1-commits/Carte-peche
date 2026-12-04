@@ -1,0 +1,212 @@
+{
+ "genere": "2026-12-04T14:09:20.280Z",
+ "base": "http://localhost:8080/",
+ "cas": [
+  {
+   "nom": "F1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "3.8 s",
+     "t": "2026-12-04T14:09:24.494Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:09:44.530Z"
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "F1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "3.5 s",
+     "t": "2026-12-04T14:09:48.105Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:10:08.137Z"
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "F1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "54.8 s",
+     "t": "2026-12-04T14:11:02.996Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:11:23.016Z"
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "F1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "5.5 s",
+     "t": "2026-12-04T14:11:28.566Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:11:48.595Z"
+    }
+   ],
+   "erreurs": [],
+   "classement": "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+  },
+  {
+   "nom": "F1-comparaison",
+   "controles": [
+    {
+     "nom": "F1-branche-1 / F1-main-1 : même classement",
+     "ok": true,
+     "detail": [
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19",
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+     ],
+     "t": "2026-12-04T14:11:48.605Z"
+    },
+    {
+     "nom": "F1-main-2 / F1-branche-2 : même classement",
+     "ok": true,
+     "detail": [
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19",
+      "1,15,6,8,11,12,13,16,2,5,7,9,3,4,14,10,17,20,18,19"
+     ],
+     "t": "2026-12-04T14:11:48.605Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F2-fiches",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "42.8 s",
+     "t": "2026-12-04T14:12:31.453Z"
+    },
+    {
+     "nom": "les 20 fiches s'ouvrent (paragraphe « Le poste »)",
+     "ok": true,
+     "detail": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "t": "2026-12-04T14:13:26.704Z"
+    },
+    {
+     "nom": "fiche 1 : parcours affiché",
+     "ok": true,
+     "detail": "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures. Parcours conseillé par un pêcheur du secteur [T, à vérifier] : se garer au parking du Tiki (Espace Edmond Aupy), partir de la digue au Tiki et la descendre vers la mer jusqu'à sa pointe (environ 560 m). Lancer dans le courant et ramener en le remontant doucement.\nPêcher depuis la rive est (côté camping du Clos du Rhône, parking sur la carte OSM) : la rive ouest impose de traverser l'estuaire. Par crue du Rhône, eau très chargée.\n",
+     "t": "2026-12-04T14:13:26.704Z"
+    },
+    {
+     "nom": "fiche 2 : pas de parcours",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-04T14:13:26.704Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:13:29.051Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F3-cache",
+   "controles": [
+    {
+     "nom": "cache carte-peche-v27 présent, aucun ancien carte-peche-vNN",
+     "ok": true,
+     "detail": [
+      "carte-peche-v27",
+      "carte-peche-tuiles",
+      "carte-peche-photos"
+     ],
+     "t": "2026-12-04T14:13:34.057Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F4-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": "0.3 s",
+     "t": "2026-12-04T14:13:34.310Z"
+    },
+    {
+     "nom": "hors réseau : parcours dans la fiche 1",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-04T14:13:35.818Z"
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": "3.2 s",
+     "t": "2026-12-04T14:13:39.037Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-04T14:13:39.037Z"
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "texte_fiche1": "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures. Parcours conseillé par un pêcheur du secteur [T, à vérifier] : se garer au parking du Tiki (Espace Edmond Aupy), partir de la digue au Tiki et la descendre vers la mer jusqu'à sa pointe (environ 560 m). Lancer dans le courant et ramener en le remontant doucement.\nPêcher depuis la rive est (côté camping du Clos du Rhône, parking sur la carte OSM) : la rive ouest impose de traverser l'estuaire. Par crue du Rhône, eau très chargée.\n",
+ "texte_fiche2": "Série d'épis en enrochements et de brise-lames à l'ouest du village. [S] (SYMADREM, DREAL PACA)\nBlocs glissants, ne pas s'engager par mer forte.\n",
+ "bilan": "20/20"
+}
