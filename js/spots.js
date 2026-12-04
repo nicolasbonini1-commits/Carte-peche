@@ -22,7 +22,10 @@ window.SPOTS = [
       { name: "Épi du Clos du Rhône", lat: 43.44736, lon: 4.40128, src: "OSM way 433543123 ; SYMADREM épi tenon 175 m [C]", note: "410 m au SE" },
       { name: "Brise-lames du Clos du Rhône", lat: 43.44684, lon: 4.40317, src: "OSM way 433543076 ; SYMADREM Clos du Rhône BL [C]", note: "560 m au SE" }
     ],
-    structure: "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures.",
+    // Parcours (accord de Nico le 4 déc. 2026 pour l'essai) : conseil T1 de terrain/regles-terrain.md [T] ; digue = OSM way 433543117 (groyne, ≈ 560 m le long
+    // de la rive est, du Tiki 43,45069 / 4,39811 à la pointe déjà dans « autour ») ; parking = OSM way 35146241 « Espace Edmond Aupy » ; relevé run 47342503372 (branche essais-tiki).
+    // Ponton de l'embarcadère non mis : deux jetées possibles, à confirmer sur place.
+    structure: "Grau d'Orgon, à 2 km à l'ouest du village [S] : mélange eau douce / eau salée, courant. [S] Le bar est euryhalin et fréquente estuaires et embouchures. Parcours conseillé par un pêcheur du secteur [T, à vérifier] : se garer au parking du Tiki (Espace Edmond Aupy), partir de la digue au Tiki et la descendre vers la mer jusqu'à sa pointe (environ 560 m). Lancer dans le courant et ramener en le remontant doucement.",
     attention: "Pêcher depuis la rive est (côté camping du Clos du Rhône, parking sur la carte OSM) : la rive ouest impose de traverser l'estuaire. Par crue du Rhône, eau très chargée.",
     zone: "E"
   },
