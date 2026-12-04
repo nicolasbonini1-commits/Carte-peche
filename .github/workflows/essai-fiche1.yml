@@ -1,0 +1,49 @@
+# Essai du parcours du Tiki dans la fiche du poste 1 (4 déc. 2026). Lancé par un envoi sur la branche essai-fiche1.
+# N'écrit QUE dans essais-fiche1 (un dossier par passage) : jamais dans donnees, photos, releves ou robot.
+# Fichier outils/essai_fiche1/EN_LIGNE présent → contrôle du site GitHub Pages (après la mise en ligne).
+name: essai-fiche1
+on:
+  push:
+    branches: [essai-fiche1]
+    paths: ["outils/essai_fiche1/**", ".github/workflows/essai-fiche1.yml", "js/**", "sw.js", "css/**", "index.html"]
+permissions:
+  contents: write
+concurrency: essai-fiche1
+jobs:
+  essai:
+    if: github.ref_name == 'essai-fiche1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dossier du passage
+        run: echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+      - name: Version main à côté (pour comparer)
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+      - name: Installer Chrome (puppeteer)
+        run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - name: Appli dans Chrome sans écran (vraies API)
+        run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          sleep 2
+          if [ -f outils/essai_fiche1/EN_LIGNE ]; then
+            curl -sS -m 30 https://nicolasbonini1-commits.github.io/Carte-peche/sw.js | grep -m1 'const CACHE' | tee /tmp/out/cache_en_ligne.txt
+            EN_LIGNE=1 BR=https://nicolasbonini1-commits.github.io/Carte-peche/ node outils/essai_fiche1/essai.js
+          else node outils/essai_fiche1/essai.js; fi
+      - name: Enregistrer dans la branche essais-fiche1
+        if: always()
+        run: |
+          cd /tmp
+          if git clone -q --depth 1 -b essais-fiche1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-fiche1 && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai fiche 1 $P" && git push -q origin essais-fiche1
