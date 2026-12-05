@@ -1,0 +1,35 @@
+{
+ "le": "2026-12-05T17:20:33.035Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "PatRcBsmGV0",
+   "titre": "💥Loup On Fly Camargue💥 #flyfishing #pêcheàlamouche #fly #fishing #fish #sage #bar #loup #camargue",
+   "page": "https://www.notion.so/42da0be6c307815f8f43c0f755dc62e5",
+   "modele": "gemini-3.6-flash",
+   "jetons": 6747,
+   "lieu": "Secteur des Saintes-Maries-de-la-Mer (épis de protection littoral)",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  }
+ ],
+ "ecartees": [
+  {
+   "id": "3ImhamyHwQI",
+   "raison": "fiche déjà dans Notion"
+  },
+  {
+   "id": "k14IxttG5TQ",
+   "raison": "fiche déjà dans Notion"
+  }
+ ],
+ "erreurs": []
+}

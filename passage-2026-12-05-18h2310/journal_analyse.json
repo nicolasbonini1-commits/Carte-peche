@@ -1,0 +1,65 @@
+[
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "k14IxttG5TQ",
+  "code": 200,
+  "jetons": 103401
+ },
+ {
+  "mesure": "countTokens",
+  "video": "3ImhamyHwQI",
+  "code": 200,
+  "jetons": 67853
+ },
+ {
+  "mesure": "countTokens",
+  "video": "PatRcBsmGV0",
+  "code": 200,
+  "jetons": 4119
+ },
+ {
+  "diagnostic": "texte seul",
+  "modele": "gemini-3.6-flash",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "PatRcBsmGV0",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 6747
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ }
+]
