@@ -4,7 +4,7 @@
 //   (au plus 3000 tuiles, les plus anciennes sont effacées). On ne télécharge jamais de zone en avance :
 //   les règles d'OpenStreetMap l'interdisent.
 // - La météo, la mer, la houle mesurée et les débits ne passent pas par ici : l'appli garde la dernière réponse dans le téléphone.
-const CACHE = "carte-peche-v27";
+const CACHE = "carte-peche-v28";
 const TILES = "carte-peche-tuiles";
 const MAX_TILES = 3000;
 // Photos satellite des postes (4 déc. 2026) : chaque image a un nom daté qui ne change jamais, donc gardée et resservie
