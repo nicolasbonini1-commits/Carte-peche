@@ -1,0 +1,33 @@
+[
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "PatRcBsmGV0",
+  "code": 200,
+  "jetons": 4119
+ },
+ {
+  "diagnostic": "texte seul",
+  "modele": "gemini-3.6-flash",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ }
+]

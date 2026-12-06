@@ -1,0 +1,14 @@
+[
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DPatRcBsmGV0",
+  "essai": 1,
+  "code": 200,
+  "octets": 1001
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=PatRcBsmGV0&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1711
+ }
+]
