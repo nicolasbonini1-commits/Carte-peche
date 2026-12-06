@@ -1,0 +1,21 @@
+{
+ "le": "2026-12-06T07:23:30.417Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [],
+ "ecartees": [
+  {
+   "id": "PatRcBsmGV0",
+   "titre": "💥Loup On Fly Camargue💥 #flyfishing #pêcheàlamouche #fly #fishing #fish #sage #bar #loup #camargue",
+   "raison": "fiche déjà dans Notion",
+   "page": "https://www.notion.so/42da0be6c307815f8f43c0f755dc62e5"
+  }
+ ],
+ "erreurs": []
+}
