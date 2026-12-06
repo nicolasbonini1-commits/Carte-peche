@@ -6,6 +6,7 @@
 // Gemini ne donne PAS de coordonnées (elles seraient inventées) : elles viennent ensuite de la prévalidation (OSM, IGN).
 // Ni le robot ni Claude ne cochent jamais « Validé par Nico ».
 const fs = require("fs");
+const { cumuler } = require("./semaine.js"); // étape 2 (essai du 6 déc. 2026) : fiches et erreurs de la semaine dans etat.json
 const OUT = "/tmp/sortie";
 const BASE = "420a0be6c3078152a5d7ce910e4ef866"; // base Notion « Points à explorer (vidéos) »
 const { GEMINI_API_KEY: GK, NOTION_TOKEN: NT, GEMINI_MODEL, YOUTUBE_API_KEY: YK } = process.env;
@@ -66,7 +67,9 @@ async function fileAttente() {
 async function dejaFiche(lien, id) {
   const q = await notion(`databases/${BASE}/query`, { filter: { or: [
     { property: "Lien", url: { equals: lien } }, { property: "Lien", url: { contains: id } }] }, page_size: 5 });
-  return q.results.filter(p => (p.properties["Lieu le plus probable"]?.rich_text || []).length).length > 0;
+  // Lien de la fiche déjà faite (ou null) : repris dans le récapitulatif de la semaine (étape 2, essai du 6 déc. 2026).
+  const p = q.results.find(p => (p.properties["Lieu le plus probable"]?.rich_text || []).length);
+  return p ? `https://www.notion.so/${p.id.replace(/-/g, "")}` : null;
 }
 
 // ---------- Gemini ----------
@@ -268,7 +271,8 @@ function fiche(v, a) {
   const rater = []; // vidéos en échec : retirées de vues.json pour être retentées au passage suivant
   for (const v of aFaire) {
     try {
-      if (!v.page && await dejaFiche(v.lien, v.id)) { sortie.ecartees.push({ id: v.id, raison: "fiche déjà dans Notion" }); continue; }
+      const deja = !v.page && await dejaFiche(v.lien, v.id);
+      if (deja) { sortie.ecartees.push({ id: v.id, titre: v.titre, raison: "fiche déjà dans Notion", page: deja }); continue; }
       if (!v.titre || !v.chaine) { // titre et chaîne par l'oEmbed officiel si absents (vidéo partagée par Nico)
         const o = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(v.lien)}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
         v.titre = v.titre || o.title || ""; v.chaine = v.chaine || o.author_name || "";
@@ -328,6 +332,13 @@ function fiche(v, a) {
   }
   try { // etat.json : nombre de vidéos qui attendent un nouvel essai (pour le récapitulatif du dimanche, étape 2)
     const e = JSON.parse(fs.readFileSync(`${OUT}/etat.json`, "utf8")); e.a_retenter = aRetenter.length; e.erreurs = sortie.erreurs.length;
+    // « erreurs » reste le nombre du DERNIER passage (lu par Home Assistant, inchangé). Les clés « semaine » et
+    // « semaine_precedente » s'accumulent d'un passage à l'autre (etat.json d'avant lu par robot.yml dans /tmp/etat_precedent.json)
+    // et repartent de zéro au passage de la semaine (samedi). Une erreur ici ne doit pas casser etat.json : elle est notée à part.
+    try {
+      const precedent = fs.existsSync("/tmp/etat_precedent.json") ? JSON.parse(fs.readFileSync("/tmp/etat_precedent.json", "utf8")) : null;
+      Object.assign(e, cumuler(precedent, sortie, { nouvelleSemaine: tri.mode === "passage de la semaine", le: e.le }));
+    } catch (x) { e.semaine_erreur = "récapitulatif de la semaine non calculé : " + x.message; }
     fs.writeFileSync(`${OUT}/etat.json`, JSON.stringify(e, null, 1));
   } catch (e) {}
   ecrire();

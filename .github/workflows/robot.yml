@@ -59,6 +59,8 @@ jobs:
           # Vidéos en échec à retenter (3 déc. 2026) : lues dans la branche de sortie, robot ou essais-robot
           if git fetch -q --depth=1 origin "$DEST"; then git show "origin/$DEST:a_retenter.json" > /tmp/a_retenter.json 2>/dev/null || rm -f /tmp/a_retenter.json; fi
           cat /tmp/a_retenter.json 2>/dev/null || echo "aucune vidéo à retenter"
+          # etat.json d'avant (étape 2, essai du 6 déc. 2026) : analyse.js y ajoute les fiches et erreurs de ce passage (clé « semaine »)
+          git show "origin/$DEST:etat.json" > /tmp/etat_precedent.json 2>/dev/null || rm -f /tmp/etat_precedent.json
       - name: Garde - un seul passage de la semaine tous les 3 jours (HA le samedi 18 h 20, GitHub en secours)
         run: |
           if [ "$DEST" = robot ] && [ -z "$VIDEO" ] && [ "$MODE" = semaine ]; then
