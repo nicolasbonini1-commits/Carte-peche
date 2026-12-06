@@ -1,0 +1,48 @@
+# Essai « couleur de l'eau en douceur » (6 déc. 2026, accord de Nico pour l'essai seulement). Lancé par un envoi sur la branche essai-couleur-douce.
+# N'écrit QUE dans essais-couleur-douce (un dossier par passage, branche jamais réécrite) : jamais dans donnees, photos, releves ou robot.
+# Aucun secret, pas de Notion, pas de notification. Fichier outils/essai_couleur/EN_LIGNE présent → contrôle du site GitHub Pages.
+name: essai-couleur-douce
+on:
+  push:
+    branches: [essai-couleur-douce]
+    paths: ["outils/essai_couleur/**", ".github/workflows/essai-couleur-douce.yml", "js/**", "sw.js", "css/**", "index.html"]
+permissions:
+  contents: write
+concurrency: essai-couleur-douce
+jobs:
+  essai:
+    if: github.ref_name == 'essai-couleur-douce'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dossier du passage
+        run: echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+      - name: Version testée
+        run: |
+          grep -m1 'const CACHE' sw.js | tee /tmp/out/versions.txt
+          grep -c 'M.WATER_SMOOTH' js/model.js | sed 's/^/lignes WATER_SMOOTH dans model.js : /' | tee -a /tmp/out/versions.txt
+          git log -1 --format='commit %H %cI' | tee -a /tmp/out/versions.txt
+      - name: Installer Chrome (puppeteer)
+        run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - name: Appli dans Chrome sans écran (vraies API)
+        run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          sleep 2
+          if [ -f outils/essai_couleur/EN_LIGNE ]; then
+            curl -sS -m 30 https://nicolasbonini1-commits.github.io/Carte-peche/sw.js | grep -m1 'const CACHE' | tee /tmp/out/cache_en_ligne.txt
+            EN_LIGNE=1 BR=https://nicolasbonini1-commits.github.io/Carte-peche/ node outils/essai_couleur/essai.js
+          else node outils/essai_couleur/essai.js; fi
+      - name: Enregistrer dans la branche essais-couleur-douce
+        if: always()
+        run: |
+          cd /tmp
+          if git clone -q --depth 1 -b essais-couleur-douce "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-couleur-douce && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai couleur douce $P" && git push -q origin essais-couleur-douce

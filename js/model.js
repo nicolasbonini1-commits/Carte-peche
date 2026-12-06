@@ -235,6 +235,26 @@
   // très chargée : repli (G). Dorade : n'aime pas l'eau chargée [P].
   M.WATER_LOUP = { "claire": { note: 4, v: 1.0 }, "piquée": { note: 5, v: 1.05 }, "teintée": { note: 4, v: 1.0 }, "très chargée": { note: 1, v: 0.6 } };
   M.WATER_DORADE = { "claire": 1.0, "piquée": 0.9, "teintée": 0.7, "très chargée": 0.45 };
+  // Facteur adouci (essai du 6 déc. 2026, branche essai-couleur-douce, accord de Nico pour l'essai seulement) [P] :
+  // au lieu de sauter d'une classe à l'autre (ex. loup 1,00 → 0,60 à 30 FNU), le facteur est interpolé sur log10(FNU)
+  // entre les centres des classes (2 ; 6,3 ; 17,3 ; 60 FNU = milieux géométriques de 0-4, 4-10, 10-30, 30-…). En dessous de 2
+  // et au-dessus de 60 FNU : valeur de la classe. Les classes affichées ne changent pas. Raison : l'estimation FNU a une
+  // erreur bien plus grande que l'écart entre 29 et 31 FNU (R² 0,65). Loup, eau chargée surtout par la houle (sea > land) :
+  // la valeur « très chargée » vaut 0,85 au lieu de 0,6, comme avant (la houle est déjà comptée dans « Mer »).
+  M.WATER_CENTRES = [2, 6.3, 17.3, 60];
+  M.WATER_SMOOTH = true; // false = ancienne règle en escalier (sert à la comparaison)
+  M.waterFactor = (w, species) => {
+    const names = M.TURB.names;
+    const vals = species === "loup" ? names.map(n => M.WATER_LOUP[n].v) : names.map(n => M.WATER_DORADE[n]);
+    if (species === "loup" && w.sea > w.land) vals[3] = 0.85;
+    if (!M.WATER_SMOOTH || !(w.fnu > 0)) return vals[w.idx];
+    const C = M.WATER_CENTRES, x = Math.log10(w.fnu);
+    if (w.fnu <= C[0]) return vals[0];
+    if (w.fnu >= C[3]) return vals[3];
+    let k = 0; while (w.fnu > C[k + 1]) k++;
+    const t = (x - Math.log10(C[k])) / (Math.log10(C[k + 1]) - Math.log10(C[k]));
+    return vals[k] + t * (vals[k + 1] - vals[k]);
+  };
 
   // ---------- 2 ter. « Pêchable ? » dans les chenaux (ajout du 20 nov. 2026) ----------
   // Question de Nico : l'eau du chenal sera-t-elle marron (pas pêchable, inutile de faire 1 h de route) ?
@@ -407,12 +427,13 @@
       const w = c.turb;
       if (species === "loup") {
         const L = M.WATER_LOUP[w.cls], dueToSea = w.idx === 3 && w.sea > w.land;
-        rain = dueToSea ? 0.85 : L.v;
+        rain = M.waterFactor(w, "loup");
         rWhy = `eau ${w.cls} ${w.why} · pour le loup ${dueToSea ? "3/5 (surtout la houle, déjà comptée dans « Mer »)" : L.note + "/5"} · pluie : ${rWhy}`;
       } else {
-        rain = M.WATER_DORADE[w.cls];
+        rain = M.waterFactor(w, "dorade");
         rWhy = `eau ${w.cls} ${w.why} · pluie : ${rWhy}`;
       }
+      if (M.WATER_SMOOTH) rWhy += " · facteur adouci entre les classes [P, essai]";
       f.push({ k: "Couleur de l'eau", v: rain, why: rWhy });
     } else {
     if (spot.river) {
