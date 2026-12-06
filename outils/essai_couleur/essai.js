@@ -6,13 +6,14 @@
 //       le FNU estimé (c.turb.fnu), la classe, houle/terre et le facteur « Couleur de l'eau ».
 //   C2. grille FNU 1 ; 2 ; 4 ; 6,3 ; 10 ; 17,3 ; 30 ; 60 ; 100 appliquée aux vraies conditions de chaque poste (meilleure heure,
 //       aujourd'hui) : note de l'heure avant / après.
-//   F3. cache carte-peche-v27 présent (nom NON changé dans sw.js), aucun ancien.
+//   F3. cache carte-peche-v27 présent (nom NON changé dans sw.js), aucun ancien ; en contrôle en ligne (EN_LIGNE) : v28.
+// 2e passage (contrôle en ligne après la mise en ligne v28) : un poste infaisable (« — », ex. 17 en 4 h) n'a pas de meilleure heure : plus compté raté.
 //   F4. hors réseau : la liste s'affiche ; retour du réseau : bandeau parti. 0 erreur JS partout. Captures de la liste et du hors-réseau.
 // N'écrit que dans OUT (copié dans la branche essais-couleur-douce par la tâche) : pas de Notion, pas de notification, aucun secret.
 const puppeteer = require("puppeteer");
 const fs = require("fs");
 const BR = process.env.BR || "http://localhost:8080/", OUT = process.env.OUT || "/tmp/out";
-const CACHE = process.env.CACHE || "carte-peche-v27";
+const CACHE = process.env.CACHE || (process.env.EN_LIGNE ? "carte-peche-v28" : "carte-peche-v27");
 const GRILLE = [1, 2, 4, 6.3, 10, 17.3, 30, 60, 100];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const res = { genere: new Date().toISOString(), base: BR, cas: [], c1: [], c2: [], requetes: [] };
@@ -122,7 +123,7 @@ const GRILLE_PAGE = ({ species, day, grille, ids }) => {
     const ap = await page.evaluate(CALCUL, { species, day, lisse: true });
     const av2 = await page.evaluate(CALCUL, { species, day, lisse: false });
     const jour = day ? "demain" : "aujourd'hui";
-    ok(c1, `${species} ${jour} : liste lue (≥ 10 postes, meilleure heure retrouvée)`, av1.length >= 10 && ap.every(x => x.best), { n: ap.length, sansHeure: ap.filter(x => !x.best).map(x => x.id) });
+    ok(c1, `${species} ${jour} : liste lue (≥ 10 postes, meilleure heure retrouvée)`, av1.length >= 10 && ap.every(x => x.best || x.note === "—"), { n: ap.length, sansHeure: ap.filter(x => !x.best && x.note !== "—").map(x => x.id), infaisables: ap.filter(x => x.note === "—").map(x => x.id) });
     ok(c1, `${species} ${jour} : 2e « avant » identique au 1er`, JSON.stringify(av1) === JSON.stringify(av2), null);
     const parId = Object.fromEntries(av1.map(x => [x.id, x]));
     const lignes = ap.map(x => { const a = parId[x.id]; return { id: x.id, hors: x.hors, noteAvant: a && a.note, noteApres: x.note, rangAvant: a && a.rang, rangApres: x.rang,
@@ -137,7 +138,7 @@ const GRILLE_PAGE = ({ species, day, grille, ids }) => {
     $("#goDay").value = "0"; $("#goSpot").value = "2"; $("#goBtn").click(); });
   await sleep(1500);
   const txt = await page.evaluate(() => document.body.innerText);
-  ok(c1, "fiche du poste 2 : « facteur adouci entre les classes [P, essai] » affiché", /facteur adouci entre les classes \[P, essai\]/.test(txt), null);
+  ok(c1, "fiche du poste 2 : « facteur adouci entre les classes [P…] » affiché", /facteur adouci entre les classes \[P(, essai)?\]/.test(txt), null);
   await page.evaluate(() => { const b = document.querySelector("#sheetClose"); if (b) b.click(); });
   ok(c1, "0 erreur JS", !erreurs.length, erreurs);
   res.cas.push(c1);
