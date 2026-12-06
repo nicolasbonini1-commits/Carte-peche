@@ -1,5 +1,5 @@
 {
- "_note": "Règles de tri du robot, v3 du 23 nov. 2026 au soir (décisions de Nico, 20 h 50). Méditerranée seulement ; secteur de Valras-Plage (limite ouest) à Fos-sur-Mer (limite est) ; vrai cœur de Frontignan aux Saintes-Maries, voire Port-Saint-Louis ; pêche du BORD seulement (ni bateau, ni kayak). Les mots se comparent sans accents ni majuscules, mot entier ; « * » à la fin = début de mot (dorade* trouve dorades). Poids choisis par Claude, pas mesurés : à ajuster après quelques semaines.",
+ "_note": "Règles de tri du robot, v4 (essai du 6 déc. 2026 : ouvrages favorisés, plage / étang / bateau / kayak sans ouvrage défavorisés), d'après la v3 du 23 nov. 2026 au soir (décisions de Nico, 20 h 50). Méditerranée seulement ; secteur de Valras-Plage (limite ouest) à Fos-sur-Mer (limite est) ; vrai cœur de Frontignan aux Saintes-Maries, voire Port-Saint-Louis ; pêche du BORD seulement (ni bateau, ni kayak). Les mots se comparent sans accents ni majuscules, mot entier ; « * » à la fin = début de mot (dorade* trouve dorades). Poids choisis par Claude, pas mesurés : à ajuster après quelques semaines.",
  "coeur": [
   "frontignan", "la peyrade", "aresquiers", "vic la gardiole", "maguelone", "villeneuve les maguelone",
   "palavas*", "prevost", "carnon", "perols", "mauguio", "grande motte",
@@ -28,9 +28,15 @@
   "chasse", "hunting", "sanglier*", "palombe*", "dauphin*", "moto", "rs300", "vente", "chasse sous marine", "chassesousmarine", "apnee", "harpon*"
  ],
  "espece": ["loup*", "bar", "bars", "dorade*", "daurade*", "marbre*", "sar", "sars", "leurre*", "calee", "surfcasting", "mouche", "popper*", "stickbait*"],
- "poste": ["digue*", "jetee*", "epi", "epis", "enrochement*", "brise lames", "phare", "grau", "chenal", "canal", "canaux", "embouchure", "plage*", "quai*", "pointe", "musoir", "etang*", "du bord", "bord de mer"],
+ "_ouvrage": "Étape 3 (essai du 6 déc. 2026, pas encore sur main) : un OUVRAGE nommé dans le titre ou la description permet souvent de retrouver le poste précis (leçon du 3 déc. : les vidéos de plage ou d'étang sans ouvrage finissent presque toujours en « Faible / zone »). Chaque mot d'ouvrage vaut 2 points (au plus 3 mots comptés, comme les autres familles). « grau du roi » et « grau d agde » sont des noms de ville : ils ne comptent pas comme ouvrage (ouvrage_sauf).",
+ "ouvrage": ["digue*", "jetee*", "epi", "epis", "enrochement*", "brise lame*", "chenal", "chenaux", "grau", "graus", "quai*", "mole", "moles", "phare*", "pont", "ponts", "ponton*", "musoir"],
+ "ouvrage_sauf": ["grau du roi", "grau d agde"],
+ "poste": ["canal", "canaux", "embouchure", "pointe", "du bord", "bord de mer"],
+ "_sans_ouvrage": "Malus : si le texte parle de plage, d'étang, de bateau ou de kayak (liste ci-dessous + liste bateau_kayak) SANS aucun mot d'ouvrage, la vidéo perd malus_sans_ouvrage points, une seule fois. Avant le 6 déc., plage et étang donnaient au contraire +1 (famille « poste »).",
+ "sans_ouvrage": ["plage*", "etang*", "lagune*"],
+ "malus_sans_ouvrage": 3,
  "mer": ["medit*"],
- "poids": { "coeur": 3, "elargi": 1, "espece": 1, "poste": 1, "mer": 1 },
+ "poids": { "coeur": 3, "elargi": 1, "espece": 1, "ouvrage": 2, "poste": 1, "mer": 1 },
  "plafond_par_famille": 3,
  "seuil": 4,
  "max_par_passage": 3,

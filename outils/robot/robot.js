@@ -1,4 +1,4 @@
-// Robot vidéos pêche — tri des vidéos (v3, 23 nov. 2026 au soir).
+// Robot vidéos pêche — tri des vidéos (v3, 23 nov. 2026 au soir ; v4 en essai le 6 déc. 2026 : ouvrages favorisés, voir regles.json).
 // Deux façons de le lancer :
 //   - passage de la semaine : lit les flux RSS publics des chaînes de chaines.json (15 dernières vidéos chacune, sans clé) ;
 //   - à la demande : variable VIDEO = un lien YouTube (ou plusieurs, séparés par des espaces) choisi par Nico.
@@ -20,10 +20,18 @@ const trouve = (t, liste) => liste.filter(m => {
 function trier(v) {
   const tt = norme(v.titre), td = norme(v.desc), t = norme(v.titre + " " + v.desc);
   const m = {};
-  for (const k of ["coeur", "elargi", "espece", "poste", "mer", "hors_zone", "bateau_kayak", "autres_exclusions"]) m[k] = trouve(t, R[k]);
+  for (const k of ["coeur", "elargi", "espece", "poste", "mer", "hors_zone", "bateau_kayak", "autres_exclusions"]) m[k] = trouve(t, R[k] || []);
+  // Étape 3 (essai du 6 déc. 2026) : ouvrages qui permettent de retrouver un poste (digue, jetée, épi, grau…). Les noms de ville
+  // qui contiennent un mot d'ouvrage (« grau du roi ») sont retirés du texte avant de chercher les ouvrages.
+  const tOuvrage = (R.ouvrage_sauf || []).reduce((x, n) => x.split(norme(n)).join(" "), t);
+  m.ouvrage = trouve(tOuvrage, R.ouvrage || []);
+  m.sans_ouvrage = trouve(t, R.sans_ouvrage || []);
   const cap = n => Math.min(n, R.plafond_par_famille);
   let score = 0;
   for (const k of Object.keys(R.poids)) score += cap(m[k].length) * R.poids[k];
+  // Malus, une seule fois : le texte ne parle que de plage, d'étang, de bateau ou de kayak, sans aucun ouvrage.
+  const sansOuvrage = !m.ouvrage.length && (m.sans_ouvrage.length + m.bateau_kayak.length) > 0;
+  if (sansOuvrage && R.malus_sans_ouvrage) score -= R.malus_sans_ouvrage;
   // Un mot interdit dans le TITRE écarte la vidéo. Dans la description seule (souvent un texte répété sous toutes les vidéos
   // d'une chaîne : sponsor, matériel, prochaines sorties), il ne crée qu'un doute, vérifié ensuite sur l'image.
   const auTitre = k => trouve(tt, R[k]);
@@ -42,7 +50,18 @@ function trier(v) {
     score -= 2 * doutes.length;
   }
   const secteur = m.coeur.length ? "cœur" : m.elargi.length ? "élargi" : "lieu non écrit";
-  return { ...v, score: ecartee ? 0 : score, secteur, ecartee, doutes, mots: m };
+  return { ...v, score: ecartee ? 0 : score, secteur, ecartee, doutes, mots: m,
+    ouvrage: m.ouvrage.length ? m.ouvrage.join(", ") : sansOuvrage && R.malus_sans_ouvrage ? `aucun (−${R.malus_sans_ouvrage} : ${[...m.sans_ouvrage, ...m.bateau_kayak].join(", ")})` : "" };
+}
+
+// Choix des vidéos d'un passage de la semaine (sortie de la fonction main pour pouvoir le rejouer hors ligne, essai du 6 déc. 2026) :
+// les meilleures nouvelles au-dessus du seuil, au plus max_par_chaine par chaîne, au plus max_par_passage.
+const rang = { "cœur": 0, "élargi": 1, "lieu non écrit": 2 };
+const classer = videos => videos.sort((a, b) => (!!a.ecartee - !!b.ecartee) || rang[a.secteur] - rang[b.secteur] || b.score - a.score || b.date.localeCompare(a.date));
+function choisir(videos, vues) {
+  const parChaine = {}; // au plus max_par_chaine vidéos d'une même chaîne par passage, pour varier les sources
+  return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
+    .slice(0, R.max_par_passage);
 }
 
 const idDe = s => (s.match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1];
@@ -109,13 +128,9 @@ async function main() {
     }
   }
 
-  const rang = { "cœur": 0, "élargi": 1, "lieu non écrit": 2 };
-  videos.sort((a, b) => (!!a.ecartee - !!b.ecartee) || rang[a.secteur] - rang[b.secteur] || b.score - a.score || b.date.localeCompare(a.date));
+  classer(videos);
   // Retenues : à la demande, toujours (c'est Nico qui choisit, on signale seulement un doute) ; sinon les meilleures nouvelles au-dessus du seuil.
-  const retenues = demandees.length ? videos
-    : (() => { const parChaine = {}; // au plus max_par_chaine vidéos d'une même chaîne par passage, pour varier les sources
-        return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
-          .slice(0, R.max_par_passage); })();
+  const retenues = demandees.length ? videos : choisir(videos, vues);
   // Les vidéos à retenter passent en plus des nouvelles (elles sont déjà dans vues.json, donc jamais choisies deux fois).
   if (!demandees.length) for (const v of retenter) if (!retenues.some(x => x.id === v.id)) retenues.push(v);
   for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
@@ -125,11 +140,12 @@ async function main() {
   fs.writeFileSync(`${OUT}/candidates.json`, JSON.stringify({ mode, le: new Date().toISOString(), videos }, null, 1));
   fs.writeFileSync(`${OUT}/vues.json`, JSON.stringify(vues, null, 1));
   fs.writeFileSync(`${OUT}/journal.json`, JSON.stringify(journal, null, 1));
-  const ligne = v => `| ${v.score} | ${v.secteur} | ${v.date} | ${v.chaine} | [${(v.titre || "(sans titre)").replace(/\|/g, "/")}](${v.lien}) | ${v.mots ? [...v.mots.coeur, ...v.mots.elargi].join(", ") : "(à retenter)"} | ${(v.doutes || []).join(" ; ")} |`;
+  const ligne = v => `| ${v.score} | ${v.secteur} | ${v.date} | ${v.chaine} | [${(v.titre || "(sans titre)").replace(/\|/g, "/")}](${v.lien}) | ${v.mots ? [...v.mots.coeur, ...v.mots.elargi].join(", ") : "(à retenter)"} | ${v.ouvrage || ""} | ${(v.doutes || []).join(" ; ")} |`;
+  const entete = ["| score | secteur | date | chaîne | titre | lieux lus | ouvrages lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- | --- |"];
   const L = [`# Robot pêche — ${mode} — ${quand}`, "",
     `Vidéos lues : ${videos.length}. Retenues pour l'analyse : ${retenues.length}${demandees.length ? "" : ` (au plus ${R.max_par_passage}, score ≥ ${R.seuil}, jamais proposées avant)`}.`, "",
-    "## Retenues", "", "| score | secteur | date | chaîne | titre | lieux lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- |", ...retenues.map(ligne), "",
-    "## Gardées mais pas retenues cette fois", "", "| score | secteur | date | chaîne | titre | lieux lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- |",
+    "## Retenues", "", ...entete, ...retenues.map(ligne), "",
+    "## Gardées mais pas retenues cette fois", "", ...entete,
     ...videos.filter(v => !v.ecartee && !retenues.includes(v)).slice(0, 25).map(ligne), "",
     "## Écartées (raison)", "", ...videos.filter(v => v.ecartee).map(v => `- ${v.chaine} — ${(v.titre || "(sans titre)").slice(0, 70)} → ${v.ecartee}`)];
   if (demandees.length) L.splice(4, 0, "À la demande : la vidéo est analysée même si le texte signale un doute (voir « secteur » et « Écartées »).", "");
@@ -138,4 +154,4 @@ async function main() {
 }
 
 if (require.main === module) main();
-module.exports = { trier, norme, trouve, idDe };
+module.exports = { trier, norme, trouve, idDe, classer, choisir };
