@@ -51,8 +51,7 @@ Compatibilité Home Assistant [R] : `ha/packages/peche_robot.yaml` (maison3d) li
 3. **analyse.js entier avec un faux réseau** (`faux_reseau.js` remplace `fetch` ; toute adresse non prévue lève une erreur ; 17 + 4 appels interceptés, 0 sorti) : passage de la semaine avec 3 vidéos fausses (déjà en fiche / fiche écrite / erreur 503), puis passage du soir. Vérifié : remise à zéro, lien de la fiche déjà faite, `erreurs` repasse à 0 le soir (comme aujourd'hui) pendant que `semaine.nb_erreurs` garde 1.
 
 ## Ce qui n'a PAS été testé
-- Aucune vraie tâche GitHub : la nouvelle ligne de `robot.yml` (lecture de l'etat.json d'avant) n'a jamais tourné [P : elle suit le même modèle que la ligne `a_retenter.json` juste au-dessus].
-- Aucune vraie réponse Notion : le lien rendu par `dejaFiche` suppose que l'`id` des pages a la même forme que pour les fiches créées (même calcul que l. 297).
+- ~~Aucune vraie tâche GitHub~~ et ~~aucune vraie réponse Notion~~ : **testés en vrai le 6 déc. à 8 h 07 et 8 h 23, accord de Nico** (voir « Essais réels » plus bas).
 - Le tri n'a été rejoué que sur **un** passage (5 déc.). Pas d'essai sur les passages précédents (le 29 nov. n'a pas son `vues.json` d'avant).
 - Le brouillon YAML ci-dessous n'est **pas installé**, pas passé par `ha core check`, gabarit Jinja non essayé dans HA.
 - Taille d'etat.json : ≈ 2,5 Ko aujourd'hui ; au pire (30 fiches + 30 erreurs, deux semaines) ≈ 25 Ko [P], au-dessus de la limite de 16 Ko des attributs gardés par l'historique de HA si on met `semaine` en attribut (HA l'affiche quand même, il ne l'enregistre pas dans l'historique [P]).
@@ -123,6 +122,20 @@ automation:
 ```
 
 Avec l'etat.json rejoué ci-dessous, ce brouillon afficherait [P, non essayé dans HA] : « 🎣 Robot pêche : 1 fiche cette semaine — Depuis le 05/12 à 18 h 23 : 1 fiche(s), 2 écartée(s), 0 erreur(s). • 💥Loup On Fly Camargue💥 … — Faible — Secteur des Saintes-Maries… • écartée : 🐟 Pêche du Bar en étang … (fiche déjà dans Notion) • écartée : Grand slam … (fiche déjà dans Notion) Semaine d'avant : 0 fiche(s), 2 erreur(s). »
+
+## Essais réels du 6 déc. (accord de Nico, conversation du matin)
+Passage « à la demande » de `robot.yml` lancé sur la branche `essai-etapes-2-3` (sortie dans `essais-robot`, jamais lue par Home Assistant) avec PatRcBsmGV0 « Loup On Fly », qui a déjà sa fiche : aucune analyse Gemini, aucune écriture Notion. File d'attente Notion vérifiée vide avant (lecture de la base : toutes les lignes ont un lieu).
+| run | heure (Paris) | résultat [R] |
+| --- | --- | --- |
+| 47621252047 | 8 h 07 min 13 s → 8 h 07 min 31 s | toutes les étapes OK ; écartée « fiche déjà dans Notion » avec le vrai lien `notion.so/42da0be6c307815f8f43c0f755dc62e5` (= lien de la fiche du 5 déc.) ; `semaine` créée (passages 1) |
+| 47622610357 | 8 h 23 min 18 s → 8 h 23 min 35 s | même résultat ; `semaine.depuis` gardé du 1er run (07:07:26Z), **passages 2**, toujours 1 ligne pour la vidéo → l'etat.json d'avant est bien lu par la nouvelle ligne de `robot.yml` |
+Journal de chaque run : `notion databases 200` ×4 (lectures seules, aucun `pages`), `gemini models 200`, `countTokens 200` (4119 jetons), question texte « OK » 200. Clés lues par HA dans `essais-robot/etat.json` : `le`, `a_valider` 1, `a_prevalider` 0, `nouvelles_fiches` 0, `erreurs` 0 (mêmes noms et types).
+Reste non testé : la notification du dimanche dans Home Assistant (essai B, à faire avec Claude Code dans une nouvelle conversation).
+
+## Audit du robot (6 déc., lecture seule des branches `robot`, `essais-robot` et de la base Notion)
+- Robot réel, 23 nov. → 6 déc. (24 passages dont 3 de la semaine) : 601 vidéos lues, 9 envoyées à Gemini, **1 fiche** (Faible). Gemini : **2 réponses sur 28 demandes** (503 « surchargé » ou 429 « quota » sinon). Le goulot est Gemini gratuit, pas le tri.
+- Base Notion : 11 fiches ; **3 validées par Nico (Élevée), toutes faites à la main** (skill + captures) ; les 6 fiches Gemini sont toutes Faible + « Doute ». 4 vidéos sur 9 écartées « fiche déjà dans Notion » (fiches d'essais).
+- Poids du tri rejoués sur les 9 vidéos au résultat connu : aucune des 3 validées n'est pénalisée (7, 9, 5 inchangés) ; 3 des 6 faibles perdent des points (30SF 11→7, k14 9→4, 3Imh 5→1), 3 inchangées (7QcD, _MEf, PatR). Une seule validée nomme un ouvrage (« digue »). Piste : malus 4 au lieu de 3 (k14 sous le seuil, validées intactes) ; au-delà, réglage sur trop peu de cas [P]. Remesurer après ≈ 10 nouvelles fiches.
 
 ## Sorties brutes
 
