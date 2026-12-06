@@ -1,0 +1,3697 @@
+{
+ "genere": "2026-12-06T06:00:26.653Z",
+ "base": "https://nicolasbonini1-commits.github.io/Carte-peche/",
+ "cas": [
+  {
+   "nom": "ouverture",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": "8.6 s",
+     "t": "2026-12-06T06:00:36.200Z"
+    },
+    {
+     "nom": "nouveau code chargé (MODEL.waterFactor, WATER_SMOOTH)",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:01.207Z"
+    },
+    {
+     "nom": "enveloppe de MODEL.score posée",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:01.208Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C1-avant-apres",
+   "controles": [
+    {
+     "nom": "loup aujourd'hui : liste lue (≥ 10 postes, meilleure heure retrouvée)",
+     "ok": true,
+     "detail": {
+      "n": 20,
+      "sansHeure": [],
+      "infaisables": [
+       17
+      ]
+     },
+     "t": "2026-12-06T06:01:01.644Z"
+    },
+    {
+     "nom": "loup aujourd'hui : 2e « avant » identique au 1er",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:01.644Z"
+    },
+    {
+     "nom": "loup demain : liste lue (≥ 10 postes, meilleure heure retrouvée)",
+     "ok": true,
+     "detail": {
+      "n": 20,
+      "sansHeure": [],
+      "infaisables": [
+       17
+      ]
+     },
+     "t": "2026-12-06T06:01:02.984Z"
+    },
+    {
+     "nom": "loup demain : 2e « avant » identique au 1er",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:02.984Z"
+    },
+    {
+     "nom": "dorade aujourd'hui : liste lue (≥ 10 postes, meilleure heure retrouvée)",
+     "ok": true,
+     "detail": {
+      "n": 20,
+      "sansHeure": [],
+      "infaisables": [
+       17
+      ]
+     },
+     "t": "2026-12-06T06:01:03.381Z"
+    },
+    {
+     "nom": "dorade aujourd'hui : 2e « avant » identique au 1er",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:03.382Z"
+    },
+    {
+     "nom": "dorade demain : liste lue (≥ 10 postes, meilleure heure retrouvée)",
+     "ok": true,
+     "detail": {
+      "n": 20,
+      "sansHeure": [],
+      "infaisables": [
+       17
+      ]
+     },
+     "t": "2026-12-06T06:01:04.695Z"
+    },
+    {
+     "nom": "dorade demain : 2e « avant » identique au 1er",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:04.696Z"
+    },
+    {
+     "nom": "fiche du poste 2 : « facteur adouci entre les classes [P…] » affiché",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:06.322Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-06T06:01:06.323Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C2-grille",
+   "controles": [
+    {
+     "nom": "loup : 16 postes, notes inchangées à 1, 2, 6,3, 17,3, 60 et 100 FNU",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:06.448Z"
+    },
+    {
+     "nom": "dorade : 16 postes, notes inchangées à 1, 2, 6,3, 17,3, 60 et 100 FNU",
+     "ok": true,
+     "detail": null,
+     "t": "2026-12-06T06:01:06.573Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-06T06:01:06.573Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F3-cache",
+   "controles": [
+    {
+     "nom": "cache carte-peche-v28 présent, aucun ancien carte-peche-vNN",
+     "ok": true,
+     "detail": [
+      "carte-peche-v28",
+      "carte-peche-tuiles",
+      "carte-peche-photos"
+     ],
+     "t": "2026-12-06T06:01:11.607Z"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F4-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": "0.4 s",
+     "t": "2026-12-06T06:01:12.039Z"
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": "3.2 s",
+     "t": "2026-12-06T06:01:16.808Z"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": [],
+     "t": "2026-12-06T06:01:16.808Z"
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "c1": [
+  {
+   "species": "loup",
+   "jour": "aujourd'hui",
+   "lignes": [
+    {
+     "id": 15,
+     "hors": false,
+     "noteAvant": "75",
+     "noteApres": "76",
+     "rangAvant": 1,
+     "rangApres": 1,
+     "heure": "08 h 00",
+     "fnu": 2.912091318110944,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0163728213930094
+    },
+    {
+     "id": 1,
+     "hors": false,
+     "noteAvant": "74",
+     "noteApres": "74",
+     "rangAvant": 2,
+     "rangApres": 2,
+     "heure": "08 h 00",
+     "fnu": 5.391636374567389,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.043215078997451
+    },
+    {
+     "id": 6,
+     "hors": false,
+     "noteAvant": "71",
+     "noteApres": "71",
+     "rangAvant": 3,
+     "rangApres": 3,
+     "heure": "08 h 00",
+     "fnu": 5.7109335232836855,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0457222013227285
+    },
+    {
+     "id": 8,
+     "hors": false,
+     "noteAvant": "70",
+     "noteApres": "70",
+     "rangAvant": 4,
+     "rangApres": 4,
+     "heure": "08 h 00",
+     "fnu": 5.739004674065766,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0459358706440844
+    },
+    {
+     "id": 11,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 5,
+     "rangApres": 5,
+     "heure": "08 h 00",
+     "fnu": 1.964556545530164,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1
+    },
+    {
+     "id": 12,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 6,
+     "rangApres": 6,
+     "heure": "08 h 00",
+     "fnu": 1.898490832876182,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1
+    },
+    {
+     "id": 13,
+     "hors": false,
+     "noteAvant": "67",
+     "noteApres": "68",
+     "rangAvant": 8,
+     "rangApres": 7,
+     "heure": "08 h 00",
+     "fnu": 2.683542665054078,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.012811138334854
+    },
+    {
+     "id": 16,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 7,
+     "rangApres": 8,
+     "heure": "08 h 00",
+     "fnu": 2.2063583352109637,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0042790637003378
+    },
+    {
+     "id": 2,
+     "hors": false,
+     "noteAvant": "59",
+     "noteApres": "59",
+     "rangAvant": 9,
+     "rangApres": 9,
+     "heure": "08 h 00",
+     "fnu": 5.073017554021058,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0405606871416753
+    },
+    {
+     "id": 9,
+     "hors": false,
+     "noteAvant": "57",
+     "noteApres": "58",
+     "rangAvant": 11,
+     "rangApres": 10,
+     "heure": "08 h 00",
+     "fnu": 3.4911099142758033,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0242753765572836
+    },
+    {
+     "id": 5,
+     "hors": false,
+     "noteAvant": "58",
+     "noteApres": "57",
+     "rangAvant": 10,
+     "rangApres": 11,
+     "heure": "08 h 00",
+     "fnu": 4.1697076452436095,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.032015738763753
+    },
+    {
+     "id": 7,
+     "hors": false,
+     "noteAvant": "56",
+     "noteApres": "57",
+     "rangAvant": 12,
+     "rangApres": 12,
+     "heure": "08 h 00",
+     "fnu": 3.7221968625078525,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0270683955014173
+    },
+    {
+     "id": 3,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 13,
+     "rangApres": 13,
+     "heure": "08 h 00",
+     "fnu": 3.4958203331767708,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0243341332598617
+    },
+    {
+     "id": 4,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 14,
+     "rangApres": 14,
+     "heure": "08 h 00",
+     "fnu": 2.9645979736003287,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0171515343649407
+    },
+    {
+     "id": 14,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 15,
+     "rangApres": 15,
+     "heure": "08 h 00",
+     "fnu": 2.7694778800948017,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0141847191509463
+    },
+    {
+     "id": 10,
+     "hors": false,
+     "noteAvant": "22",
+     "noteApres": "22",
+     "rangAvant": 16,
+     "rangApres": 16,
+     "heure": "08 h 00",
+     "fnu": 2.5048205123325777,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0098078010505263
+    },
+    {
+     "id": 17,
+     "hors": false,
+     "noteAvant": "—",
+     "noteApres": "—",
+     "rangAvant": 17,
+     "rangApres": 17,
+     "heure": null,
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 20,
+     "hors": true,
+     "noteAvant": "75",
+     "noteApres": "75",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 18,
+     "hors": true,
+     "noteAvant": "67",
+     "noteApres": "67",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 19,
+     "hors": true,
+     "noteAvant": "67",
+     "noteApres": "67",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    }
+   ]
+  },
+  {
+   "species": "loup",
+   "jour": "demain",
+   "lignes": [
+    {
+     "id": 1,
+     "hors": false,
+     "noteAvant": "74",
+     "noteApres": "74",
+     "rangAvant": 1,
+     "rangApres": 1,
+     "heure": "08 h 00",
+     "fnu": 5.473891528150183,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0438748675995475
+    },
+    {
+     "id": 6,
+     "hors": false,
+     "noteAvant": "71",
+     "noteApres": "71",
+     "rangAvant": 2,
+     "rangApres": 2,
+     "heure": "08 h 00",
+     "fnu": 5.913062520713909,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0472378591738163
+    },
+    {
+     "id": 8,
+     "hors": false,
+     "noteAvant": "70",
+     "noteApres": "70",
+     "rangAvant": 3,
+     "rangApres": 3,
+     "heure": "08 h 00",
+     "fnu": 5.941618435183827,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0474477972766243
+    },
+    {
+     "id": 11,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 4,
+     "rangApres": 4,
+     "heure": "08 h 00",
+     "fnu": 2.0563078885365504,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0012099027236017
+    },
+    {
+     "id": 12,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 5,
+     "rangApres": 5,
+     "heure": "08 h 00",
+     "fnu": 2.000171863485386,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0000037444599565
+    },
+    {
+     "id": 13,
+     "hors": false,
+     "noteAvant": "67",
+     "noteApres": "68",
+     "rangAvant": 7,
+     "rangApres": 6,
+     "heure": "08 h 00",
+     "fnu": 2.8272701875373345,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0150847013910294
+    },
+    {
+     "id": 16,
+     "hors": false,
+     "noteAvant": "68",
+     "noteApres": "68",
+     "rangAvant": 6,
+     "rangApres": 7,
+     "heure": "08 h 00",
+     "fnu": 2.3024763520617384,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0061372553996941
+    },
+    {
+     "id": 2,
+     "hors": false,
+     "noteAvant": "59",
+     "noteApres": "59",
+     "rangAvant": 8,
+     "rangApres": 8,
+     "heure": "08 h 00",
+     "fnu": 5.1363812304685235,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0411016033588134
+    },
+    {
+     "id": 5,
+     "hors": false,
+     "noteAvant": "58",
+     "noteApres": "58",
+     "rangAvant": 9,
+     "rangApres": 9,
+     "heure": "08 h 00",
+     "fnu": 4.313255547117713,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 1.05,
+     "facteurApres": 1.0334906807930793
+    },
+    {
+     "id": 9,
+     "hors": false,
+     "noteAvant": "57",
+     "noteApres": "58",
+     "rangAvant": 10,
+     "rangApres": 10,
+     "heure": "08 h 00",
+     "fnu": 3.618973212256692,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.025842857514982
+    },
+    {
+     "id": 7,
+     "hors": false,
+     "noteAvant": "56",
+     "noteApres": "57",
+     "rangAvant": 11,
+     "rangApres": 11,
+     "heure": "08 h 00",
+     "fnu": 3.857611517492499,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0286255721311455
+    },
+    {
+     "id": 15,
+     "hors": false,
+     "noteAvant": "55",
+     "noteApres": "56",
+     "rangAvant": 12,
+     "rangApres": 12,
+     "heure": "08 h 00",
+     "fnu": 2.950210989522253,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0169395449759078
+    },
+    {
+     "id": 3,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 13,
+     "rangApres": 13,
+     "heure": "08 h 00",
+     "fnu": 3.671205336813216,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.026467298188733
+    },
+    {
+     "id": 4,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 14,
+     "rangApres": 14,
+     "heure": "08 h 00",
+     "fnu": 3.1148736398405807,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0193062776143555
+    },
+    {
+     "id": 14,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 15,
+     "rangApres": 15,
+     "heure": "08 h 00",
+     "fnu": 2.9199593466266376,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0164904002209227
+    },
+    {
+     "id": 10,
+     "hors": false,
+     "noteAvant": "22",
+     "noteApres": "22",
+     "rangAvant": 16,
+     "rangApres": 16,
+     "heure": "08 h 00",
+     "fnu": 2.5968040748673498,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1.0113793684926857
+    },
+    {
+     "id": 17,
+     "hors": false,
+     "noteAvant": "—",
+     "noteApres": "—",
+     "rangAvant": 17,
+     "rangApres": 17,
+     "heure": null,
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 20,
+     "hors": true,
+     "noteAvant": "71",
+     "noteApres": "71",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 18,
+     "hors": true,
+     "noteAvant": "67",
+     "noteApres": "67",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 19,
+     "hors": true,
+     "noteAvant": "67",
+     "noteApres": "67",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    }
+   ]
+  },
+  {
+   "species": "dorade",
+   "jour": "aujourd'hui",
+   "lignes": [
+    {
+     "id": 11,
+     "hors": false,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": 1,
+     "rangApres": 1,
+     "heure": "08 h 00",
+     "fnu": 1.964556545530164,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1
+    },
+    {
+     "id": 12,
+     "hors": false,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": 2,
+     "rangApres": 2,
+     "heure": "08 h 00",
+     "fnu": 1.898490832876182,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 1
+    },
+    {
+     "id": 16,
+     "hors": false,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": 4,
+     "rangApres": 3,
+     "heure": "08 h 00",
+     "fnu": 2.2063583352109637,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9914418725993244
+    },
+    {
+     "id": 13,
+     "hors": false,
+     "noteAvant": "35",
+     "noteApres": "34",
+     "rangAvant": 3,
+     "rangApres": 4,
+     "heure": "08 h 00",
+     "fnu": 2.683542665054078,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9743777233302922
+    },
+    {
+     "id": 6,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 6,
+     "rangApres": 5,
+     "heure": "08 h 00",
+     "fnu": 5.7109335232836855,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.908555597354543
+    },
+    {
+     "id": 8,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "32",
+     "rangAvant": 7,
+     "rangApres": 6,
+     "heure": "08 h 00",
+     "fnu": 5.739004674065766,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9081282587118312
+    },
+    {
+     "id": 15,
+     "hors": false,
+     "noteAvant": "33",
+     "noteApres": "32",
+     "rangAvant": 5,
+     "rangApres": 7,
+     "heure": "08 h 00",
+     "fnu": 2.912091318110944,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9672543572139812
+    },
+    {
+     "id": 1,
+     "hors": false,
+     "noteAvant": "27",
+     "noteApres": "27",
+     "rangAvant": 8,
+     "rangApres": 8,
+     "heure": "08 h 00",
+     "fnu": 5.391636374567389,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.913569842005098
+    },
+    {
+     "id": 9,
+     "hors": false,
+     "noteAvant": "26",
+     "noteApres": "25",
+     "rangAvant": 10,
+     "rangApres": 9,
+     "heure": "08 h 00",
+     "fnu": 3.4911099142758033,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9514492468854328
+    },
+    {
+     "id": 2,
+     "hors": false,
+     "noteAvant": "23",
+     "noteApres": "24",
+     "rangAvant": 11,
+     "rangApres": 10,
+     "heure": "08 h 00",
+     "fnu": 5.073017554021058,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9188786257166497
+    },
+    {
+     "id": 5,
+     "hors": false,
+     "noteAvant": "23",
+     "noteApres": "24",
+     "rangAvant": 12,
+     "rangApres": 11,
+     "heure": "08 h 00",
+     "fnu": 4.1697076452436095,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9359685224724943
+    },
+    {
+     "id": 7,
+     "hors": false,
+     "noteAvant": "26",
+     "noteApres": "24",
+     "rangAvant": 9,
+     "rangApres": 12,
+     "heure": "08 h 00",
+     "fnu": 3.7221968625078525,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9458632089971657
+    },
+    {
+     "id": 14,
+     "hors": false,
+     "noteAvant": "15",
+     "noteApres": "15",
+     "rangAvant": 15,
+     "rangApres": 13,
+     "heure": "08 h 00",
+     "fnu": 2.7694778800948017,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9716305616981076
+    },
+    {
+     "id": 3,
+     "hors": false,
+     "noteAvant": "15",
+     "noteApres": "14",
+     "rangAvant": 13,
+     "rangApres": 14,
+     "heure": "08 h 00",
+     "fnu": 3.4958203331767708,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9513317334802768
+    },
+    {
+     "id": 4,
+     "hors": false,
+     "noteAvant": "15",
+     "noteApres": "14",
+     "rangAvant": 14,
+     "rangApres": 15,
+     "heure": "08 h 00",
+     "fnu": 2.9645979736003287,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9656969312701187
+    },
+    {
+     "id": 10,
+     "hors": false,
+     "noteAvant": "13",
+     "noteApres": "13",
+     "rangAvant": 16,
+     "rangApres": 16,
+     "heure": "08 h 00",
+     "fnu": 2.5048205123325777,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9803843978989474
+    },
+    {
+     "id": 17,
+     "hors": false,
+     "noteAvant": "—",
+     "noteApres": "—",
+     "rangAvant": 17,
+     "rangApres": 17,
+     "heure": null,
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 18,
+     "hors": true,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 19,
+     "hors": true,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 20,
+     "hors": true,
+     "noteAvant": "28",
+     "noteApres": "28",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    }
+   ]
+  },
+  {
+   "species": "dorade",
+   "jour": "demain",
+   "lignes": [
+    {
+     "id": 6,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "31",
+     "rangAvant": 1,
+     "rangApres": 1,
+     "heure": "08 h 00",
+     "fnu": 5.913062520713909,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9055242816523674
+    },
+    {
+     "id": 8,
+     "hors": false,
+     "noteAvant": "31",
+     "noteApres": "31",
+     "rangAvant": 2,
+     "rangApres": 2,
+     "heure": "08 h 00",
+     "fnu": 5.941618435183827,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9051044054467517
+    },
+    {
+     "id": 11,
+     "hors": false,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": 3,
+     "rangApres": 3,
+     "heure": "08 h 00",
+     "fnu": 2.0563078885365504,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9975801945527967
+    },
+    {
+     "id": 12,
+     "hors": false,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": 4,
+     "rangApres": 4,
+     "heure": "08 h 00",
+     "fnu": 2.000171863485386,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.999992511080087
+    },
+    {
+     "id": 13,
+     "hors": false,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": 5,
+     "rangApres": 5,
+     "heure": "08 h 00",
+     "fnu": 2.8272701875373345,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9698305972179415
+    },
+    {
+     "id": 15,
+     "hors": false,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": 6,
+     "rangApres": 6,
+     "heure": "08 h 00",
+     "fnu": 2.950210989522253,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9661209100481847
+    },
+    {
+     "id": 16,
+     "hors": false,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": 7,
+     "rangApres": 7,
+     "heure": "08 h 00",
+     "fnu": 2.3024763520617384,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9877254892006118
+    },
+    {
+     "id": 1,
+     "hors": false,
+     "noteAvant": "27",
+     "noteApres": "27",
+     "rangAvant": 8,
+     "rangApres": 8,
+     "heure": "08 h 00",
+     "fnu": 5.473891528150183,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.912250264800905
+    },
+    {
+     "id": 9,
+     "hors": false,
+     "noteAvant": "26",
+     "noteApres": "25",
+     "rangAvant": 10,
+     "rangApres": 9,
+     "heure": "08 h 00",
+     "fnu": 3.618973212256692,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9483142849700359
+    },
+    {
+     "id": 2,
+     "hors": false,
+     "noteAvant": "23",
+     "noteApres": "24",
+     "rangAvant": 11,
+     "rangApres": 10,
+     "heure": "08 h 00",
+     "fnu": 5.1363812304685235,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9177967932823733
+    },
+    {
+     "id": 5,
+     "hors": false,
+     "noteAvant": "23",
+     "noteApres": "24",
+     "rangAvant": 12,
+     "rangApres": 11,
+     "heure": "08 h 00",
+     "fnu": 4.313255547117713,
+     "cls": "piquée",
+     "houle": true,
+     "facteurAvant": 0.9,
+     "facteurApres": 0.9330186384138415
+    },
+    {
+     "id": 7,
+     "hors": false,
+     "noteAvant": "26",
+     "noteApres": "24",
+     "rangAvant": 9,
+     "rangApres": 12,
+     "heure": "08 h 00",
+     "fnu": 3.857611517492499,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9427488557377092
+    },
+    {
+     "id": 3,
+     "hors": false,
+     "noteAvant": "15",
+     "noteApres": "14",
+     "rangAvant": 13,
+     "rangApres": 13,
+     "heure": "08 h 00",
+     "fnu": 3.671205336813216,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9470654036225338
+    },
+    {
+     "id": 4,
+     "hors": false,
+     "noteAvant": "15",
+     "noteApres": "14",
+     "rangAvant": 14,
+     "rangApres": 14,
+     "heure": "08 h 00",
+     "fnu": 3.1148736398405807,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9613874447712888
+    },
+    {
+     "id": 10,
+     "hors": false,
+     "noteAvant": "13",
+     "noteApres": "13",
+     "rangAvant": 15,
+     "rangApres": 15,
+     "heure": "08 h 00",
+     "fnu": 2.5968040748673498,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9772412630146288
+    },
+    {
+     "id": 14,
+     "hors": false,
+     "noteAvant": "13",
+     "noteApres": "12",
+     "rangAvant": 16,
+     "rangApres": 16,
+     "heure": "08 h 00",
+     "fnu": 2.9199593466266376,
+     "cls": "claire",
+     "houle": true,
+     "facteurAvant": 1,
+     "facteurApres": 0.9670191995581545
+    },
+    {
+     "id": 17,
+     "hors": false,
+     "noteAvant": "—",
+     "noteApres": "—",
+     "rangAvant": 17,
+     "rangApres": 17,
+     "heure": null,
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 18,
+     "hors": true,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 19,
+     "hors": true,
+     "noteAvant": "35",
+     "noteApres": "35",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    },
+    {
+     "id": 20,
+     "hors": true,
+     "noteAvant": "29",
+     "noteApres": "29",
+     "rangAvant": null,
+     "rangApres": null,
+     "heure": "08 h 00",
+     "fnu": null,
+     "cls": null,
+     "houle": null,
+     "facteurAvant": null,
+     "facteurApres": null
+    }
+   ]
+  }
+ ],
+ "c2": [
+  {
+   "species": "loup",
+   "jour": "aujourd'hui",
+   "postes": [
+    {
+     "id": 15,
+     "heure": "08 h 00",
+     "fnuReel": 2.912091318110944,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 77,
+       "apres": 77
+      },
+      {
+       "fnu": 2,
+       "avant": 77,
+       "apres": 77
+      },
+      {
+       "fnu": 4,
+       "avant": 80,
+       "apres": 79
+      },
+      {
+       "fnu": 6.3,
+       "avant": 80,
+       "apres": 80
+      },
+      {
+       "fnu": 10,
+       "avant": 77,
+       "apres": 79
+      },
+      {
+       "fnu": 17.3,
+       "avant": 77,
+       "apres": 77
+      },
+      {
+       "fnu": 30,
+       "avant": 65,
+       "apres": 71
+      },
+      {
+       "fnu": 60,
+       "avant": 65,
+       "apres": 65
+      },
+      {
+       "fnu": 100,
+       "avant": 65,
+       "apres": 65
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "heure": "08 h 00",
+     "fnuReel": 5.391636374567389,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 73,
+       "apres": 73
+      },
+      {
+       "fnu": 2,
+       "avant": 73,
+       "apres": 73
+      },
+      {
+       "fnu": 4,
+       "avant": 76,
+       "apres": 75
+      },
+      {
+       "fnu": 6.3,
+       "avant": 76,
+       "apres": 76
+      },
+      {
+       "fnu": 10,
+       "avant": 73,
+       "apres": 75
+      },
+      {
+       "fnu": 17.3,
+       "avant": 73,
+       "apres": 73
+      },
+      {
+       "fnu": 30,
+       "avant": 62,
+       "apres": 68
+      },
+      {
+       "fnu": 60,
+       "avant": 62,
+       "apres": 62
+      },
+      {
+       "fnu": 100,
+       "avant": 62,
+       "apres": 62
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "heure": "08 h 00",
+     "fnuReel": 5.7109335232836855,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "heure": "08 h 00",
+     "fnuReel": 5.739004674065766,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "heure": "08 h 00",
+     "fnuReel": 1.964556545530164,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "heure": "08 h 00",
+     "fnuReel": 1.898490832876182,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "heure": "08 h 00",
+     "fnuReel": 2.683542665054078,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "heure": "08 h 00",
+     "fnuReel": 2.2063583352109637,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 2,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 4,
+       "avant": 72,
+       "apres": 71
+      },
+      {
+       "fnu": 6.3,
+       "avant": 72,
+       "apres": 72
+      },
+      {
+       "fnu": 10,
+       "avant": 69,
+       "apres": 71
+      },
+      {
+       "fnu": 17.3,
+       "avant": 69,
+       "apres": 69
+      },
+      {
+       "fnu": 30,
+       "avant": 59,
+       "apres": 64
+      },
+      {
+       "fnu": 60,
+       "avant": 59,
+       "apres": 59
+      },
+      {
+       "fnu": 100,
+       "avant": 59,
+       "apres": 59
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "heure": "08 h 00",
+     "fnuReel": 5.073017554021058,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 2,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 4,
+       "avant": 60,
+       "apres": 59
+      },
+      {
+       "fnu": 6.3,
+       "avant": 60,
+       "apres": 60
+      },
+      {
+       "fnu": 10,
+       "avant": 58,
+       "apres": 59
+      },
+      {
+       "fnu": 17.3,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 30,
+       "avant": 49,
+       "apres": 54
+      },
+      {
+       "fnu": 60,
+       "avant": 49,
+       "apres": 49
+      },
+      {
+       "fnu": 100,
+       "avant": 49,
+       "apres": 49
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "heure": "08 h 00",
+     "fnuReel": 3.4911099142758033,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 2,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 4,
+       "avant": 60,
+       "apres": 59
+      },
+      {
+       "fnu": 6.3,
+       "avant": 60,
+       "apres": 60
+      },
+      {
+       "fnu": 10,
+       "avant": 58,
+       "apres": 59
+      },
+      {
+       "fnu": 17.3,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 30,
+       "avant": 49,
+       "apres": 54
+      },
+      {
+       "fnu": 60,
+       "avant": 49,
+       "apres": 49
+      },
+      {
+       "fnu": 100,
+       "avant": 49,
+       "apres": 49
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "heure": "08 h 00",
+     "fnuReel": 4.1697076452436095,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 2,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 4,
+       "avant": 60,
+       "apres": 59
+      },
+      {
+       "fnu": 6.3,
+       "avant": 60,
+       "apres": 60
+      },
+      {
+       "fnu": 10,
+       "avant": 58,
+       "apres": 59
+      },
+      {
+       "fnu": 17.3,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 30,
+       "avant": 49,
+       "apres": 54
+      },
+      {
+       "fnu": 60,
+       "avant": 49,
+       "apres": 49
+      },
+      {
+       "fnu": 100,
+       "avant": 49,
+       "apres": 49
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "heure": "08 h 00",
+     "fnuReel": 3.7221968625078525,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 2,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 4,
+       "avant": 60,
+       "apres": 59
+      },
+      {
+       "fnu": 6.3,
+       "avant": 60,
+       "apres": 60
+      },
+      {
+       "fnu": 10,
+       "avant": 58,
+       "apres": 59
+      },
+      {
+       "fnu": 17.3,
+       "avant": 58,
+       "apres": 58
+      },
+      {
+       "fnu": 30,
+       "avant": 49,
+       "apres": 54
+      },
+      {
+       "fnu": 60,
+       "avant": 49,
+       "apres": 49
+      },
+      {
+       "fnu": 100,
+       "avant": 49,
+       "apres": 49
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "heure": "08 h 00",
+     "fnuReel": 3.4958203331767708,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 2,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 33
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 32,
+       "apres": 33
+      },
+      {
+       "fnu": 17.3,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 30,
+       "avant": 27,
+       "apres": 30
+      },
+      {
+       "fnu": 60,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 100,
+       "avant": 27,
+       "apres": 27
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "heure": "08 h 00",
+     "fnuReel": 2.9645979736003287,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 2,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 33
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 32,
+       "apres": 33
+      },
+      {
+       "fnu": 17.3,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 30,
+       "avant": 27,
+       "apres": 30
+      },
+      {
+       "fnu": 60,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 100,
+       "avant": 27,
+       "apres": 27
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "heure": "08 h 00",
+     "fnuReel": 2.7694778800948017,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 2,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 33
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 32,
+       "apres": 33
+      },
+      {
+       "fnu": 17.3,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 30,
+       "avant": 27,
+       "apres": 30
+      },
+      {
+       "fnu": 60,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 100,
+       "avant": 27,
+       "apres": 27
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "heure": "08 h 00",
+     "fnuReel": 2.5048205123325777,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 23,
+       "apres": 23
+      },
+      {
+       "fnu": 2,
+       "avant": 23,
+       "apres": 23
+      },
+      {
+       "fnu": 4,
+       "avant": 24,
+       "apres": 23
+      },
+      {
+       "fnu": 6.3,
+       "avant": 24,
+       "apres": 24
+      },
+      {
+       "fnu": 10,
+       "avant": 23,
+       "apres": 23
+      },
+      {
+       "fnu": 17.3,
+       "avant": 23,
+       "apres": 23
+      },
+      {
+       "fnu": 30,
+       "avant": 19,
+       "apres": 21
+      },
+      {
+       "fnu": 60,
+       "avant": 19,
+       "apres": 19
+      },
+      {
+       "fnu": 100,
+       "avant": 19,
+       "apres": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "species": "dorade",
+   "jour": "aujourd'hui",
+   "postes": [
+    {
+     "id": 11,
+     "heure": "08 h 00",
+     "fnuReel": 1.964556545530164,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "heure": "08 h 00",
+     "fnuReel": 1.898490832876182,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "heure": "08 h 00",
+     "fnuReel": 2.2063583352109637,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "heure": "08 h 00",
+     "fnuReel": 2.683542665054078,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "heure": "08 h 00",
+     "fnuReel": 5.7109335232836855,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "heure": "08 h 00",
+     "fnuReel": 5.739004674065766,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 2,
+       "avant": 38,
+       "apres": 38
+      },
+      {
+       "fnu": 4,
+       "avant": 34,
+       "apres": 36
+      },
+      {
+       "fnu": 6.3,
+       "avant": 34,
+       "apres": 34
+      },
+      {
+       "fnu": 10,
+       "avant": 27,
+       "apres": 31
+      },
+      {
+       "fnu": 17.3,
+       "avant": 27,
+       "apres": 27
+      },
+      {
+       "fnu": 30,
+       "avant": 17,
+       "apres": 22
+      },
+      {
+       "fnu": 60,
+       "avant": 17,
+       "apres": 17
+      },
+      {
+       "fnu": 100,
+       "avant": 17,
+       "apres": 17
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "heure": "08 h 00",
+     "fnuReel": 2.912091318110944,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 36,
+       "apres": 36
+      },
+      {
+       "fnu": 2,
+       "avant": 36,
+       "apres": 36
+      },
+      {
+       "fnu": 4,
+       "avant": 32,
+       "apres": 34
+      },
+      {
+       "fnu": 6.3,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 10,
+       "avant": 25,
+       "apres": 29
+      },
+      {
+       "fnu": 17.3,
+       "avant": 25,
+       "apres": 25
+      },
+      {
+       "fnu": 30,
+       "avant": 16,
+       "apres": 21
+      },
+      {
+       "fnu": 60,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 100,
+       "avant": 16,
+       "apres": 16
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "heure": "08 h 00",
+     "fnuReel": 5.391636374567389,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 2,
+       "avant": 32,
+       "apres": 32
+      },
+      {
+       "fnu": 4,
+       "avant": 29,
+       "apres": 30
+      },
+      {
+       "fnu": 6.3,
+       "avant": 29,
+       "apres": 29
+      },
+      {
+       "fnu": 10,
+       "avant": 22,
+       "apres": 26
+      },
+      {
+       "fnu": 17.3,
+       "avant": 22,
+       "apres": 22
+      },
+      {
+       "fnu": 30,
+       "avant": 14,
+       "apres": 19
+      },
+      {
+       "fnu": 60,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 100,
+       "avant": 14,
+       "apres": 14
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "heure": "08 h 00",
+     "fnuReel": 3.4911099142758033,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 2,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 4,
+       "avant": 25,
+       "apres": 26
+      },
+      {
+       "fnu": 6.3,
+       "avant": 25,
+       "apres": 25
+      },
+      {
+       "fnu": 10,
+       "avant": 20,
+       "apres": 23
+      },
+      {
+       "fnu": 17.3,
+       "avant": 20,
+       "apres": 20
+      },
+      {
+       "fnu": 30,
+       "avant": 13,
+       "apres": 17
+      },
+      {
+       "fnu": 60,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 100,
+       "avant": 13,
+       "apres": 13
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "heure": "08 h 00",
+     "fnuReel": 5.073017554021058,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 2,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 4,
+       "avant": 25,
+       "apres": 26
+      },
+      {
+       "fnu": 6.3,
+       "avant": 25,
+       "apres": 25
+      },
+      {
+       "fnu": 10,
+       "avant": 20,
+       "apres": 23
+      },
+      {
+       "fnu": 17.3,
+       "avant": 20,
+       "apres": 20
+      },
+      {
+       "fnu": 30,
+       "avant": 13,
+       "apres": 17
+      },
+      {
+       "fnu": 60,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 100,
+       "avant": 13,
+       "apres": 13
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "heure": "08 h 00",
+     "fnuReel": 4.1697076452436095,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 2,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 4,
+       "avant": 25,
+       "apres": 26
+      },
+      {
+       "fnu": 6.3,
+       "avant": 25,
+       "apres": 25
+      },
+      {
+       "fnu": 10,
+       "avant": 20,
+       "apres": 23
+      },
+      {
+       "fnu": 17.3,
+       "avant": 20,
+       "apres": 20
+      },
+      {
+       "fnu": 30,
+       "avant": 13,
+       "apres": 17
+      },
+      {
+       "fnu": 60,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 100,
+       "avant": 13,
+       "apres": 13
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "heure": "08 h 00",
+     "fnuReel": 3.7221968625078525,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 2,
+       "avant": 28,
+       "apres": 28
+      },
+      {
+       "fnu": 4,
+       "avant": 25,
+       "apres": 26
+      },
+      {
+       "fnu": 6.3,
+       "avant": 25,
+       "apres": 25
+      },
+      {
+       "fnu": 10,
+       "avant": 20,
+       "apres": 23
+      },
+      {
+       "fnu": 17.3,
+       "avant": 20,
+       "apres": 20
+      },
+      {
+       "fnu": 30,
+       "avant": 13,
+       "apres": 17
+      },
+      {
+       "fnu": 60,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 100,
+       "avant": 13,
+       "apres": 13
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "heure": "08 h 00",
+     "fnuReel": 2.7694778800948017,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 2,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 4,
+       "avant": 14,
+       "apres": 15
+      },
+      {
+       "fnu": 6.3,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 10,
+       "avant": 11,
+       "apres": 13
+      },
+      {
+       "fnu": 17.3,
+       "avant": 11,
+       "apres": 11
+      },
+      {
+       "fnu": 30,
+       "avant": 7,
+       "apres": 9
+      },
+      {
+       "fnu": 60,
+       "avant": 7,
+       "apres": 7
+      },
+      {
+       "fnu": 100,
+       "avant": 7,
+       "apres": 7
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "heure": "08 h 00",
+     "fnuReel": 3.4958203331767708,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 2,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 4,
+       "avant": 14,
+       "apres": 15
+      },
+      {
+       "fnu": 6.3,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 10,
+       "avant": 11,
+       "apres": 13
+      },
+      {
+       "fnu": 17.3,
+       "avant": 11,
+       "apres": 11
+      },
+      {
+       "fnu": 30,
+       "avant": 7,
+       "apres": 9
+      },
+      {
+       "fnu": 60,
+       "avant": 7,
+       "apres": 7
+      },
+      {
+       "fnu": 100,
+       "avant": 7,
+       "apres": 7
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "heure": "08 h 00",
+     "fnuReel": 2.9645979736003287,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 2,
+       "avant": 16,
+       "apres": 16
+      },
+      {
+       "fnu": 4,
+       "avant": 14,
+       "apres": 15
+      },
+      {
+       "fnu": 6.3,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 10,
+       "avant": 11,
+       "apres": 13
+      },
+      {
+       "fnu": 17.3,
+       "avant": 11,
+       "apres": 11
+      },
+      {
+       "fnu": 30,
+       "avant": 7,
+       "apres": 9
+      },
+      {
+       "fnu": 60,
+       "avant": 7,
+       "apres": 7
+      },
+      {
+       "fnu": 100,
+       "avant": 7,
+       "apres": 7
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "heure": "08 h 00",
+     "fnuReel": 2.5048205123325777,
+     "houle": true,
+     "notes": [
+      {
+       "fnu": 1,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 2,
+       "avant": 14,
+       "apres": 14
+      },
+      {
+       "fnu": 4,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 6.3,
+       "avant": 13,
+       "apres": 13
+      },
+      {
+       "fnu": 10,
+       "avant": 10,
+       "apres": 11
+      },
+      {
+       "fnu": 17.3,
+       "avant": 10,
+       "apres": 10
+      },
+      {
+       "fnu": 30,
+       "avant": 6,
+       "apres": 8
+      },
+      {
+       "fnu": 60,
+       "avant": 6,
+       "apres": 6
+      },
+      {
+       "fnu": 100,
+       "avant": 6,
+       "apres": 6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "requetes": [
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/",
+   "debut": "2026-12-06T06:00:27.591Z",
+   "ms": 168,
+   "code": 200
+  },
+  {
+   "h": "unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+   "debut": "2026-12-06T06:00:27.751Z",
+   "ms": 52,
+   "code": 200
+  },
+  {
+   "h": "fonts.googleapis.com/css2",
+   "debut": "2026-12-06T06:00:27.752Z",
+   "ms": 51,
+   "code": 200
+  },
+  {
+   "h": "unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+   "debut": "2026-12-06T06:00:27.752Z",
+   "ms": 65,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/css/style.css",
+   "debut": "2026-12-06T06:00:27.752Z",
+   "ms": 93,
+   "code": 200
+  },
+  {
+   "h": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR",
+   "debut": "2026-12-06T06:00:27.921Z",
+   "ms": 0,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/data.js",
+   "debut": "2026-12-06T06:00:27.753Z",
+   "ms": 169,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/spots.js",
+   "debut": "2026-12-06T06:00:27.753Z",
+   "ms": 171,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/app.js",
+   "debut": "2026-12-06T06:00:27.754Z",
+   "ms": 170,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/model.js",
+   "debut": "2026-12-06T06:00:27.753Z",
+   "ms": 172,
+   "code": 200
+  },
+  {
+   "h": "fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnC",
+   "debut": "2026-12-06T06:00:27.921Z",
+   "ms": 75,
+   "code": 200
+  },
+  {
+   "h": "fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r",
+   "debut": "2026-12-06T06:00:27.989Z",
+   "ms": 25,
+   "code": 200
+  },
+  {
+   "h": "api.open-meteo.com/v1/forecast",
+   "debut": "2026-12-06T06:00:27.989Z",
+   "ms": 102,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/donn",
+   "debut": "2026-12-06T06:00:27.990Z",
+   "ms": 138,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:27.989Z",
+   "ms": 152,
+   "code": 200
+  },
+  {
+   "h": "api.open-meteo.com/v1/forecast",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 194,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.142Z",
+   "ms": 165,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.257Z",
+   "ms": 174,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.381Z",
+   "ms": 192,
+   "code": 200
+  },
+  {
+   "h": "marine-api.open-meteo.com/v1/marine",
+   "debut": "2026-12-06T06:00:27.990Z",
+   "ms": 592,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.523Z",
+   "ms": 173,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/524/374.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 718,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/523/375.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 718,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.646Z",
+   "ms": 198,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/522/373.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 860,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/523/374.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 885,
+   "code": 200
+  },
+  {
+   "h": "router.project-osrm.org/table/v1/driving/4.418,43.909;4.39771,4",
+   "debut": "2026-12-06T06:00:27.990Z",
+   "ms": 993,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.794Z",
+   "ms": 191,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/524/373.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 1032,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/522/375.png",
+   "debut": "2026-12-06T06:00:27.992Z",
+   "ms": 1032,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/523/373.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 1056,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/522/374.png",
+   "debut": "2026-12-06T06:00:27.991Z",
+   "ms": 1057,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/524/375.png",
+   "debut": "2026-12-06T06:00:27.992Z",
+   "ms": 1056,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1073,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:28.935Z",
+   "ms": 170,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:29.054Z",
+   "ms": 192,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1335,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:29.196Z",
+   "ms": 171,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:29.318Z",
+   "ms": 172,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.992Z",
+   "ms": 1555,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1555,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.992Z",
+   "ms": 1556,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.992Z",
+   "ms": 1557,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1561,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1618,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:29.440Z",
+   "ms": 175,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:00:27.993Z",
+   "ms": 1691,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/icon.svg",
+   "debut": "2026-12-06T06:00:29.686Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:00:29.565Z",
+   "ms": 180,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab",
+   "debut": "2026-12-06T06:00:27.990Z",
+   "ms": 5411,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab",
+   "debut": "2026-12-06T06:00:27.990Z",
+   "ms": 11713,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab",
+   "debut": "2026-12-06T06:00:27.989Z",
+   "ms": 11810,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr",
+   "debut": "2026-12-06T06:00:39.801Z",
+   "ms": 6340,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr",
+   "debut": "2026-12-06T06:00:39.800Z",
+   "ms": 6429,
+   "code": 200
+  },
+  {
+   "h": "hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr",
+   "debut": "2026-12-06T06:00:39.801Z",
+   "ms": 7061,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/525/374.png",
+   "debut": "2026-12-06T06:01:05.084Z",
+   "ms": 456,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:05.085Z",
+   "ms": 465,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/525/373.png",
+   "debut": "2026-12-06T06:01:05.084Z",
+   "ms": 574,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/525/375.png",
+   "debut": "2026-12-06T06:01:05.085Z",
+   "ms": 574,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:05.085Z",
+   "ms": 675,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:05.085Z",
+   "ms": 823,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/",
+   "debut": "2026-12-06T06:01:11.611Z",
+   "ms": 128,
+   "code": 200
+  },
+  {
+   "h": "unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+   "debut": "2026-12-06T06:01:11.734Z",
+   "ms": 6,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/css/style.css",
+   "debut": "2026-12-06T06:01:11.735Z",
+   "ms": 6,
+   "code": 200
+  },
+  {
+   "h": "fonts.googleapis.com/css2",
+   "debut": "2026-12-06T06:01:11.735Z",
+   "ms": 17,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/data.js",
+   "debut": "2026-12-06T06:01:11.739Z",
+   "ms": 14,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/spots.js",
+   "debut": "2026-12-06T06:01:11.735Z",
+   "ms": 18,
+   "code": 200
+  },
+  {
+   "h": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR",
+   "debut": "2026-12-06T06:01:11.765Z",
+   "ms": 0,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/model.js",
+   "debut": "2026-12-06T06:01:11.738Z",
+   "ms": 27,
+   "code": 200
+  },
+  {
+   "h": "unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+   "debut": "2026-12-06T06:01:11.735Z",
+   "ms": 30,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/js/app.js",
+   "debut": "2026-12-06T06:01:11.739Z",
+   "ms": 29,
+   "code": 200
+  },
+  {
+   "h": "fonts.gstatic.com/l/font",
+   "debut": "2026-12-06T06:01:11.764Z",
+   "ms": 224,
+   "code": 200
+  },
+  {
+   "h": "fonts.gstatic.com/l/font",
+   "debut": "2026-12-06T06:01:11.985Z",
+   "ms": 3,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 3,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 2,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/523/374.png",
+   "debut": "2026-12-06T06:01:11.985Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/523/373.png",
+   "debut": "2026-12-06T06:01:11.985Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 3,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 3,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 3,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/522/374.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 5,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.987Z",
+   "ms": 5,
+   "code": 200
+  },
+  {
+   "h": "ows.emodnet-bathymetry.eu/wms",
+   "debut": "2026-12-06T06:01:11.988Z",
+   "ms": 4,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/524/374.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 7,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/523/375.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 7,
+   "code": 200
+  },
+  {
+   "h": "b.tile.openstreetmap.fr/osmfr/10/522/373.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 8,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/524/373.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 8,
+   "code": 200
+  },
+  {
+   "h": "a.tile.openstreetmap.fr/osmfr/10/522/375.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 8,
+   "code": 200
+  },
+  {
+   "h": "c.tile.openstreetmap.fr/osmfr/10/524/375.png",
+   "debut": "2026-12-06T06:01:11.986Z",
+   "ms": 8,
+   "code": 200
+  },
+  {
+   "h": "nicolasbonini1-commits.github.io/Carte-peche/icon.svg",
+   "debut": "2026-12-06T06:01:12.029Z",
+   "ms": 7,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/donn",
+   "debut": "2026-12-06T06:01:16.585Z",
+   "ms": 7,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.585Z",
+   "ms": 9,
+   "code": 200
+  },
+  {
+   "h": "api.open-meteo.com/v1/forecast",
+   "debut": "2026-12-06T06:01:16.585Z",
+   "ms": 58,
+   "code": 200
+  },
+  {
+   "h": "api.open-meteo.com/v1/forecast",
+   "debut": "2026-12-06T06:01:16.584Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "h": "marine-api.open-meteo.com/v1/marine",
+   "debut": "2026-12-06T06:01:16.585Z",
+   "ms": 196,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.598Z",
+   "ms": 202,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.599Z",
+   "ms": 201,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.601Z",
+   "ms": 200,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.602Z",
+   "ms": 199,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.604Z",
+   "ms": 197,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.607Z",
+   "ms": 194,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.607Z",
+   "ms": 195,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.608Z",
+   "ms": 194,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.609Z",
+   "ms": 198,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.611Z",
+   "ms": 196,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.612Z",
+   "ms": 195,
+   "code": 200
+  },
+  {
+   "h": "raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/phot",
+   "debut": "2026-12-06T06:01:16.594Z",
+   "ms": 214,
+   "code": 200
+  }
+ ],
+ "bilan": "20/20"
+}
