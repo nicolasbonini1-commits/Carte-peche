@@ -1,0 +1,14 @@
+{
+ "le": "2026-12-07T20:40:12.274Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [],
+ "ecartees": [],
+ "erreurs": []
+}
