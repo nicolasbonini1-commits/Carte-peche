@@ -1,0 +1,48 @@
+{
+ "le": "2026-12-12T17:20:33.929Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "Cj_KEE2pdys",
+   "titre": "🔥 Pêche en surface en étang, en pleine Camargue ! 🐟🌅 🐺😂… Bientôt la vidéo complète ! 🎥🔥",
+   "page": "https://www.notion.so/434a0be6c30781489d64c9219c13480b",
+   "modele": "gemini-3.6-flash",
+   "jetons": 6545,
+   "lieu": "Zone : Étangs de Camargue (Grau du Roi, Saintes-Maries-de-la-Mer)",
+   "confiance": "Faible",
+   "filme_depuis": "incertain",
+   "demandee": false
+  },
+  {
+   "id": "BaHMbHeMegk",
+   "titre": "🎣 Une journée d'hiver à traquer le loup/bar à la mouche sur une plage de Camargue !",
+   "page": "https://www.notion.so/434a0be6c30781bfb855e93e0a10c680",
+   "modele": "gemini-3.6-flash",
+   "jetons": 58451,
+   "lieu": "Plage Napoléon / They de Roustan",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  },
+  {
+   "id": "fvISbdph6rU",
+   "titre": "💥Une Session Bar Fly Fishing💥Partagé avec Bruno💯",
+   "page": "https://www.notion.so/434a0be6c307817eaf7be6340b066aa6",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 44757,
+   "lieu": "Zone : Plages sauvages de Camargue (Beauduc / Piémanson / Espiguette)",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}
