@@ -1,0 +1,10 @@
+poste 1 2026-12-11T10:38 : nuages au poste 100%, sur l'image 99%, sans donnée 0% → écartée
+poste 2 2026-12-11T10:38 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 3 2026-12-11T10:38 : nuages au poste 0%, sur l'image 0%, sans donnée 0% → gardée
+poste 4 2026-12-11T10:38 : nuages au poste 30%, sur l'image 34%, sans donnée 0% → écartée
+poste 5 2026-12-11T10:38 : nuages au poste 1%, sur l'image 6%, sans donnée 0% → écartée
+poste 6 2026-12-11T10:38 : nuages au poste 0%, sur l'image 1%, sans donnée 0% → gardée
+poste 7 2026-12-11T10:38 : nuages au poste 0%, sur l'image 0%, sans donnée 0% → gardée
+poste 17 2026-12-11T10:38 : nuages au poste 0%, sur l'image 0%, sans donnée 0% → gardée
+poste 17 2026-12-09T10:38 : nuages au poste 24%, sur l'image 29%, sans donnée 0% → écartée
+poste 20 2026-12-11T10:38 : nuages au poste 0%, sur l'image 0%, sans donnée 0% → gardée
