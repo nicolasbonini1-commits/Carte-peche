@@ -20,10 +20,12 @@ const trouve = (t, liste) => liste.filter(m => {
 function trier(v) {
   const tt = norme(v.titre), td = norme(v.desc), t = norme(v.titre + " " + v.desc);
   const m = {};
-  for (const k of ["coeur", "elargi", "espece", "poste", "mer", "hors_zone", "bateau_kayak", "autres_exclusions"]) m[k] = trouve(t, R[k]);
+  for (const k of ["coeur", "elargi", "espece", "ouvrage", "poste", "plage_etang", "mer", "hors_zone", "bateau_kayak", "autres_exclusions"]) m[k] = trouve(t, R[k] || []);
   const cap = n => Math.min(n, R.plafond_par_famille);
   let score = 0;
   for (const k of Object.keys(R.poids)) score += cap(m[k].length) * R.poids[k];
+  // 13 déc. 2026 : plage ou étang sans aucun ouvrage (digue, jetée, épi, chenal…) → malus (leçon du 3 déc. : presque toujours « Faible / zone »).
+  if (m.plage_etang.length && !m.ouvrage.length) score -= R.malus_plage_etang_sans_ouvrage || 0;
   // Un mot interdit dans le TITRE écarte la vidéo. Dans la description seule (souvent un texte répété sous toutes les vidéos
   // d'une chaîne : sponsor, matériel, prochaines sorties), il ne crée qu'un doute, vérifié ensuite sur l'image.
   const auTitre = k => trouve(tt, R[k]);
