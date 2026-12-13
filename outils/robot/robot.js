@@ -111,8 +111,10 @@ async function main() {
     }
   }
 
-  const rang = { "cœur": 0, "élargi": 1, "lieu non écrit": 2 };
-  videos.sort((a, b) => (!!a.ecartee - !!b.ecartee) || rang[a.secteur] - rang[b.secteur] || b.score - a.score || b.date.localeCompare(a.date));
+  // Ordre (13 déc. 2026, accord de Nico, option B) : cœur avec ouvrage > élargi avec ouvrage > cœur sans ouvrage > élargi sans ouvrage > lieu non écrit.
+  // Avant : le cœur passait toujours en premier, donc une plage de Camargue battait les canaux de Sète (4 fiches sur 4 en « Faible » les 5 et 12 déc.).
+  const rang = v => v.secteur === "lieu non écrit" ? 4 : (v.secteur === "cœur" ? 0 : 1) + (v.mots && v.mots.ouvrage.length ? 0 : 2);
+  videos.sort((a, b) => (!!a.ecartee - !!b.ecartee) || rang(a) - rang(b) || b.score - a.score || b.date.localeCompare(a.date));
   // Retenues : à la demande, toujours (c'est Nico qui choisit, on signale seulement un doute) ; sinon les meilleures nouvelles au-dessus du seuil.
   const retenues = demandees.length ? videos
     : (() => { const parChaine = {}; // au plus max_par_chaine vidéos d'une même chaîne par passage, pour varier les sources
