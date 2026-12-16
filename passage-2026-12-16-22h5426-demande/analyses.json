@@ -1,0 +1,1147 @@
+{
+ "le": "2026-12-16T21:40:23.436Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "7hUJuNaDG-g",
+   "titre": "BARLOUP.FR - Je pêche l'embouchure du Rhône en Camargue ... et ça finit mal !",
+   "chaine": "BARLOUP ",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 40762,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Le pêcheur se rend à pied et en voiture sur le secteur sauvage de l'embouchure du Rhône en Camargue. Il pêche du bord au leurre de surface et poisson nageur en journée, au coucher du soleil et en début de nuit. Il capture un mulet sur sa plume teaser puis un petit loup dans les vagues, avant de devoir écourter sa sortie suite à un hameçon triple planté dans la main qui l'oblige à aller aux urgences.",
+    "reperes": [
+     {
+      "categorie": "fond et rive",
+      "description": "Piste de sable à travers une zone de dunes basses et de végétation halophile (sansouïre).",
+      "pourrait_etre_mal_lu": "Chemin carrossable pouvant être confondu avec une piste menant à une plage de surfcasting.",
+      "rare": false,
+      "timecode": "00:15"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Petite cuvette / baine d'eau calme sur fond de sable fin derrière un banc de sable.",
+      "pourrait_etre_mal_lu": "Une lagune fermée ou un étang littoral.",
+      "rare": false,
+      "timecode": "01:45"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Plage de sable sauvage parsemée de nombreux troncs d'arbres et bois flottés échoués et immergés.",
+      "pourrait_etre_mal_lu": "Vestiges d'anciens appontements en bois.",
+      "rare": true,
+      "timecode": "03:35"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Enrochement / digue ou épi en pierres visibles à l'arrière-plan sur la droite du secteur de plage.",
+      "pourrait_etre_mal_lu": "Un épave ou un bloc d'ancrage.",
+      "rare": false,
+      "timecode": "07:30"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Panneau indicateur rouge 'URGENCES' au-dessus de l'entrée du centre hospitalier.",
+      "pourrait_etre_mal_lu": "Aucun.",
+      "rare": false,
+      "timecode": "15:10"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Embouchure du Grand Rhône (They de Roustan / Plage de Piémanson)",
+      "commune": "Port-Saint-Louis-du-Rhône",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Présence massive de bois flottés caractéristiques de l'embouchure du Rhône, piste sableuse d'accès, plage sauvage et jetée/enrochement visible à l'arrière-plan.",
+      "contre": "La morphologie des bancs de sable et positions des bois flottés évoluent très rapidement à chaque crue et coup de mer.",
+      "a_regarder_sur_geoportail": "Vérifier l'accès par la piste de Piémanson vers la pointe de l'embouchure du Grand Rhône et la disposition de la digue/jetée à l'embouchure."
+     },
+     {
+      "nom": "Embouchure du Petit Rhône (Plage de l'Espiguette / Saintes-Maries-de-la-Mer)",
+      "commune": "Saintes-Maries-de-la-Mer",
+      "confiance": "Faible",
+      "base": "vu à l'image",
+      "pour": "Paysage similaire de dunes, sable fin, bois flottés et embouchure fluviale en Camargue.",
+      "contre": "L'oral indique spécifiquement le Rhône avec la mer sur la gauche et le fleuve à droite lors de la progression.",
+      "a_regarder_sur_geoportail": "Comparer l'orientation de la plage et l'emplacement des digues d'embouchure du Petit Rhône."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Environ 30 minutes de marche annoncées à l'oral depuis le lieu de stationnement sur la piste sableuse.",
+    "especes": "Mulet (capture 05:40), Loup / Bar (capture 08:50).",
+    "lieux_nommes": [
+     {
+      "ou": "oral",
+      "texte": "Embouchure du Rhône en Camargue",
+      "timecode": "00:27"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Mer agitée avec petit coup de mer / vagues de bord, vent soutenu en journée s'atténuant au coucher du soleil.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "01:38",
+      "description": "Trajet en voiture sur piste de sable puis marche à pied dans les dunes et la sansouïre."
+     },
+     {
+      "debut": "01:39",
+      "fin": "03:28",
+      "description": "Pêche dans une cuvette d'eau calme / baïne derrière le banc de sable."
+     },
+     {
+      "debut": "03:29",
+      "fin": "06:34",
+      "description": "Pêche du bord sur la plage sauvage bordée de bois flottés immergés, capture d'un mulet."
+     },
+     {
+      "debut": "06:35",
+      "fin": "10:35",
+      "description": "Session au coucher du soleil dans les vagues du bord, capture d'un petit loup."
+     },
+     {
+      "debut": "10:36",
+      "fin": "14:45",
+      "description": "Pêche nocturne à l'embouchure et accident avec un hameçon triple dans la main."
+     },
+     {
+      "debut": "14:46",
+      "fin": "16:13",
+      "description": "Retour en voiture et prise en charge aux urgences de l'hôpital."
+     }
+    ],
+    "technique_leurres": "Pêche du loup au leurre dur (poisson nageur coulant type Jackson Artist 95 HW et leurre de surface type Asturie 110) précédé d'un teaser plume.",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "R8EWycv183U",
+   "titre": "BARLOUP.FR - Un Loup suicidaire 😵 et un mulet qui me vend du rêve 🤦‍♂️!",
+   "chaine": "BARLOUP ",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 64529,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche au leurre du bord (en wading) lors d'un coup du soir. Le pêcheur marche à travers la végétation camarguaise (sansouire/dunes) puis pêche dans l'eau au niveau d'une embouchure/point côtier avec des bois morts. Il capture plusieurs tassergals, un mulet piqué par le dos et de petits loups au leurre dur (Jackson Artist 85/95) surmonté d'un teaser.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Incrustation du logo BARLOUP.FR au début et à la fin de la vidéo",
+      "pourrait_etre_mal_lu": "Nom de site web, aucun lieu spécifique indiqué à l'écran",
+      "rare": false,
+      "timecode": "00:05"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Sentier sableux et sol de darses/sansouires avec végétation basse méditerranéenne (salicornes, halophytes)",
+      "pourrait_etre_mal_lu": "Piste de dune classique",
+      "rare": false,
+      "timecode": "00:20"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Arbre mort et souches déracinées échoués au bord de l'eau sur la pointe de terre",
+      "pourrait_etre_mal_lu": "Rive sauvage d'étang ou d'embouchure d'un fleuve",
+      "rare": true,
+      "timecode": "03:05"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Bande de terre basse/jetée et digue rocheuse au loin fermant la passe / ligne d'horizon plate",
+      "pourrait_etre_mal_lu": "Pointe de They ou digue d'embouchure",
+      "rare": false,
+      "timecode": "03:30"
+     },
+     {
+      "categorie": "lumière",
+      "description": "Coucher de soleil tombant à l'ouest sur l'eau plate au bord des roselières et arbres noyés",
+      "pourrait_etre_mal_lu": "Indique une orientation ouest/sud-ouest pour la vue dégagée",
+      "rare": false,
+      "timecode": "18:00"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Embouchure du Grand Rhône / They de Roustan - La Palissade",
+      "commune": "Arles",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "La description mentionne l'embouchure du Rhône en Camargue. Le paysage de darses, sansouires, bancs de sable avec souches d'arbres érodées et la vue sur des digues/flèches sablonneuses correspondent parfaitement à la zone du They de Roustan / Grand Rhône.",
+      "contre": "L'accès à pied est long et la configuration exacte des bancs de sable change régulièrement avec les crues et les coups de mer.",
+      "a_regarder_sur_geoportail": "Observer les bancs de sable et pointe du They de Roustan et la réserve de la Palissade au niveau de l'embouchure du Grand Rhône."
+     },
+     {
+      "nom": "Embouchure du Petit Rhône (Grau d'Orgon)",
+      "commune": "Saintes-Maries-de-la-Mer",
+      "confiance": "Moyenne",
+      "base": "vu à l'image",
+      "pour": "Présence de bois mort échoué à l'embouchure, marche à travers les salicornes et darses typique de la Camargue.",
+      "contre": "Le texte indique l'embouchure du Rhône (souvent désignant le Grand Rhône), mais le Petit Rhône est un spot similaire très fréquenté.",
+      "a_regarder_sur_geoportail": "Vérifier la forme de la pointe de la rive gauche du Petit Rhône à l'embouchure du Grau d'Orgon."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Longue marche à pied à travers les darses et sentiers sablonneux de Camargue jusqu'au bord d'eau.",
+    "especes": "Tassergal, Loup (Bar), Mulet",
+    "lieux_nommes": [
+     {
+      "ou": "description",
+      "texte": "embouchure du Rhône en Camargue",
+      "timecode": "00:00"
+     },
+     {
+      "ou": "oral",
+      "texte": "péripes en Camargue",
+      "timecode": "18:22"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : rive végétale avec enrochement à gauche, passe/eau ouverte au centre, pointe sablonneuse/digue basse à l'arrière-plan à droite.",
+    "saison_conditions": "Fin d'été / début d'automne, journée très chaude et ensoleillée se terminant par un calme plat au coucher du soleil.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "03:08",
+      "description": "Marche d'approche sous un soleil de plomb à travers la végétation camarguaise et les pistes sablonneuses."
+     },
+     {
+      "debut": "03:09",
+      "fin": "17:54",
+      "description": "Action de pêche en wading le long du bord encombré de bois mort, captures successives de tassergals et d'un loup."
+     },
+     {
+      "debut": "17:55",
+      "fin": "26:37",
+      "description": "Pêche au coucher du soleil le long de la berge de l'embouchure, prise d'un mulet par le dos puis d'un dernier loup."
+     }
+    ],
+    "technique_leurres": "Pêche au leurre dur du bord (poisson nageur Jackson Artist 85 et 95 coloris mulet) précédé d'un teaser/raglou sur le bas de ligne. Animation en lancers-ramenés rythmés (twitching/jerk).",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "5eJmsARRyio",
+   "titre": "Pêche du loup à vue à la mouche en Camargue 🐟 Avec Roméo, mon fidèle compagnon !",
+   "chaine": "Sergio Bandeira",
+   "modele": "gemini-3.6-flash",
+   "jetons": 62780,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche du loup (bar) à vue et à la mouche au bord d'un canal et d'un étang en Camargue, accompagné d'un chien. Après avoir cherché les poissons au milieu des muges et ajusté son bas de ligne et sa mouche crevette, le pêcheur capture un loup qu'il photographie et remet à l'eau.",
+    "reperes": [
+     {
+      "categorie": "fond et rive",
+      "description": "Rive du canal bordée de roseaux, de tamaris et d'enrochements avec une eau peu profonde et claire",
+      "pourrait_etre_mal_lu": "Un simple fossé alors qu'il s'agit d'un canal saumâtre connecté aux étangs",
+      "rare": false,
+      "timecode": "01:33"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Berge en face entièrement stabilisée par des enrochements en diguette de pierres posées",
+      "pourrait_etre_mal_lu": "Une digue maritime alors qu'il s'agit d'une berge aménagée de canal",
+      "rare": false,
+      "timecode": "02:30"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Pylône électrique treillis métallique visible à l'arrière-plan sur la rive opposée de la vaste étendue d'eau",
+      "pourrait_etre_mal_lu": "Une antenne relais",
+      "rare": true,
+      "timecode": "06:48"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Bosquet de pins parasols alignés en bordure d'étang et chemin de terre carrossable",
+      "pourrait_etre_mal_lu": "Une forêt domaniale classique",
+      "rare": false,
+      "timecode": "10:42"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Incrustation du texte 'Merci d'avoir regardé' sur fond de paysage lagunaire",
+      "pourrait_etre_mal_lu": "Nom de lieu",
+      "rare": false,
+      "timecode": "10:39"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canaux et étangs de Petite Camargue (secteur Aigues-Mortes / Le Grau-du-Roi)",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Présence de chevaux camarguais en liberté, vasières saumâtres, berges enrochées de canaux lagunaires, pins parasols et lignes électriques traversant le secteur.",
+      "contre": "Le tracé exact des canaux est très similaire sur une large portion du delta camarguais.",
+      "a_regarder_sur_geoportail": "Repérer les canaux reliant le Canal du Rhône à Sète aux étangs avec une ligne électrique haute tension en arrière-plan."
+     },
+     {
+      "nom": "Secteur des Saintes-Maries-de-la-Mer / Étang de Vaccarès",
+      "commune": "Les Saintes-Maries-de-la-Mer",
+      "confiance": "Faible",
+      "base": "déclaré seulement (titre, description, oral)",
+      "pour": "Paysage typique du cœur de Camargue avec chevaux et canaux d'alimentation saumâtres.",
+      "contre": "Peu de pylônes électriques haute tension directement visibles en bordure immédiate des digues de la réserve.",
+      "a_regarder_sur_geoportail": "Chercher les structures d'enrochement des pertuis et digues à la frontière des étangs."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accessible à pied via les chemins de terre et digues bordant les canaux lagunaires.",
+    "especes": "loup (bar), muge (mulet)",
+    "lieux_nommes": [
+     {
+      "ou": "oral et titre",
+      "texte": "Camargue",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : roseaux et salicornes sur la berge, canal d'eau saumâtre, berge opposée enrochée bordée de tamaris et buissons, puis vaste horizon d'étang.",
+    "saison_conditions": "Été, journée très ensoleillée, ciel bleu dégagé, vent faible, eau très claire et calme.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "01:14",
+      "description": "Introduction du pêcheur marchant le long du canal avec son chien Roméo et présentant la session."
+     },
+     {
+      "debut": "01:15",
+      "fin": "01:31",
+      "description": "Plans d'illustration avec des chevaux camarguais blancs pâturant près de l'eau."
+     },
+     {
+      "debut": "01:32",
+      "fin": "02:44",
+      "description": "Prospection le long de la berge du canal et observation des bancs de muges."
+     },
+     {
+      "debut": "02:45",
+      "fin": "06:21",
+      "description": "Lancers de mouche, modification du bas de ligne et changement de leurre au bord du canal."
+     },
+     {
+      "debut": "06:22",
+      "fin": "07:06",
+      "description": "Déplacement sur une pointe sablonneuse en bordure de lagune avec vue sur un pylône électrique."
+     },
+     {
+      "debut": "07:07",
+      "fin": "09:43",
+      "description": "Attaque du loup, combat, capture et remise à l'eau aux côtés du chien."
+     },
+     {
+      "debut": "09:44",
+      "fin": "10:49",
+      "description": "Conclusion de la vidéo en marchant sur un chemin bordé de pins parasols."
+     }
+    ],
+    "technique_leurres": "Pêche à la mouche (fouet), mouche artificielle imitation crevette.",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "WsffPicPoTU",
+   "titre": "Mini Reportage sur la pêche du loup aux leurres à l'embouchure du Rhône",
+   "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 77116,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche du loup/bar du bord au leurre souple (tête plombée texane et montage drop-shot) à l'embouchure du Grand Rhône. Les pêcheurs évoluent en wading le long de rives sableuses encombrées de bois flottés et bordées de roseaux, dans une eau très teintée. Prise d'un bar d'environ 45 cm enregistrée en direct.",
+    "reperes": [
+     {
+      "categorie": "fond et rive",
+      "description": "Bordure de plage de sable fin très plat avec accumulation importante de bois mort et de troncs charriés par le fleuve, bordée de roseaux (phragmites)",
+      "pourrait_etre_mal_lu": "Peut être confondu avec un cordon dunaire maritime classique, mais le type de bois flotté et la ripisylve/roselière indiquent une rive fluviale ou d'estuaire",
+      "rare": false,
+      "timecode": "00:05"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Langue de terre sableuse basse formant la rive opposée de l'embouchure à l'horizon",
+      "pourrait_etre_mal_lu": "Une île en pleine mer, alors qu'il s'agit de la rive opposée du chenal d'embouchure",
+      "rare": false,
+      "timecode": "04:30"
+     },
+     {
+      "categorie": "lumière",
+      "description": "Soleil rase rasant en face/trois quarts, typique d'une orientation vers le sud / sud-ouest à l'embouchure du fleuve",
+      "pourrait_etre_mal_lu": "Pas d'erreur particulière",
+      "rare": false,
+      "timecode": "13:30"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Texte de conclusion 'Merci à tous ce qui me suivent et à bientôt pour de nouvelles aventures'",
+      "pourrait_etre_mal_lu": "Pas d'erreur",
+      "rare": false,
+      "timecode": "19:55"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Embouchure du Grand Rhône (They de Roustan / Domaine de la Palissade)",
+      "commune": "Port-Saint-Louis-du-Rhône / Arles",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Parfaite correspondance entre l'image (estuaire très large, eau chargée/turbide, présence massive de bois flottés et roselière) et les propos tenus à l'oral (pêche dans le Rhône à l'embouchure, courant de marée entrant).",
+      "contre": "Milieu naturel sableux et instable sujet aux crues, dépourvu d'ouvrages maçonnés ou de reliefs caractéristiques permettant une géolocalisation métrique exacte.",
+      "a_regarder_sur_geoportail": "Examiner la rive droite du Grand Rhône vers la pointe de la Palissade et le They de Roustan (zones d'alluvions et de roseaux)."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Marche à pied le long de la rive sableuse et prospection en wading dans l'eau de bordure.",
+    "especes": "Loup (bar)",
+    "lieux_nommes": [
+     {
+      "ou": "oral",
+      "texte": "Rhône / Embouchure du Rhône",
+      "timecode": "08:28"
+     },
+     {
+      "ou": "oral",
+      "texte": "Arles",
+      "timecode": "07:58"
+     },
+     {
+      "ou": "oral",
+      "texte": "Avignon",
+      "timecode": "07:55"
+     }
+    ],
+    "ordre_rive_en_face": "Langue de terre basse et bancs de sable de la rive opposée du fleuve au loin.",
+    "saison_conditions": "Journée ensoleillée, mer/fleuve très calme, eau turbide et marron suite aux crues récentes du Rhône.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "04:25",
+      "description": "Pêche en bordure sur plage de sable avec vagues calmes et eau teintée."
+     },
+     {
+      "debut": "04:26",
+      "fin": "14:50",
+      "description": "Animation de leurres souples le long du tombant du Rhône et discussions techniques sur la marée et les espèces."
+     },
+     {
+      "debut": "14:51",
+      "fin": "17:10",
+      "description": "Présentation des leurres dans leur boîte posée sur le sable au bord des roseaux."
+     },
+     {
+      "debut": "17:11",
+      "fin": "20:40",
+      "description": "Combat et mise au sec d'un loup/bar capturé par Ronan dans le courant."
+     },
+     {
+      "debut": "20:41",
+      "fin": "32:18",
+      "description": "Prospection en montage drop-shot le long des berges bordées de branches et roseaux."
+     }
+    ],
+    "technique_leurres": "Leurres souples (shads et finesses) sur hameçon texan plombé à 10g pour gratter le fond sans accrocher les débris, puis montage drop-shot avec plomb de 20g.",
+    "alertes": [
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "LmcFiqX2zCY",
+   "titre": "Pêche Hivernale du loup aux leurres à l'embouchure du Rhône",
+   "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+   "modele": "gemini-3.6-flash",
+   "jetons": 56314,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session hivernale de pêche du loup aux leurres du bord sur une plage très sauvage et sablonneuse. Le pêcheur présente son matériel (ensemble Shimano 2m70, moulinet 3000), puis prospecte dans les rouleaux avec un minnow (Jackson Artist 105 bleu) avant de changer pour un leurre de surface à hélice. L'eau est très chargée et les bordures encombrées d'algues et laiton.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Ensemble Shimano Canne 2m70 Moulinet 3000",
+      "pourrait_etre_mal_lu": "Sans objet",
+      "rare": false,
+      "timecode": "00:09"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Plage de sable fin avec d'importantes banquettes de posidonies sèches et du bois flotté accumulé en haut de plage",
+      "pourrait_etre_mal_lu": "Un amas d'algues peut masquer l'assise de sable",
+      "rare": false,
+      "timecode": "00:47"
+     },
+     {
+      "categorie": "lumière",
+      "description": "Soleil d'hiver rasant face/trois-quarts avec eau très teinté/limoneuse (brune/jaunâtre)",
+      "pourrait_etre_mal_lu": "Peut donner l'impression d'une eau saumâtre d'étang",
+      "rare": false,
+      "timecode": "02:11"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Pointe rocheuse/relief plat au très lointain fermant une vaste baie côtière",
+      "pourrait_etre_mal_lu": "La courbure de la baie peut être accentuée par la lentille fisheye/grand-angle",
+      "rare": false,
+      "timecode": "04:44"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Flèche sableuse très large et plate avec dépôts massifs de posidonies en bordure de mer",
+      "pourrait_etre_mal_lu": "Sans objet",
+      "rare": true,
+      "timecode": "06:48"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Embouchure du Grand Rhône / They de Roustan / Plage Napoléon",
+      "commune": "Port-Saint-Louis-du-Rhône",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Eau extrêmement chargée de limons typique du débouché du Rhône, grande plage sauvage de sable et dépôts massifs de bois/posidonies caractéristiques du spit sableux de Roustan.",
+      "contre": "Pas d'ouvrage enroché dur ou de balise spécifique directement visible à l'image pour valider le mètre près.",
+      "a_regarder_sur_geoportail": "La forme de la pointe sableuse du They de Roustan à l'embouchure du Grand Rhône et le trait de côte de la Plage Napoléon."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Longue marche sur la plage de sable sauvage.",
+    "especes": "Loup (bar)",
+    "lieux_nommes": [
+     {
+      "ou": "oral",
+      "texte": "Le Rhône",
+      "timecode": "02:11"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Hiver (1er janvier mentionné), ciel dégagé avec voile nuageux, mer calme avec légers rouleaux, eau très trouble et chargée d'algues.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:40",
+      "description": "Présentation du matériel et du leurre Artist 105 sur la plage de sable."
+     },
+     {
+      "debut": "00:41",
+      "fin": "04:08",
+      "description": "Pêche en lancer-ramener au poisson nageur dans le bord, présence constante d'algues sur le leurre."
+     },
+     {
+      "debut": "04:09",
+      "fin": "07:15",
+      "description": "Plan panoramique et marche sur la pointe sableuse désertique recouverte de banquettes de posidonies."
+     },
+     {
+      "debut": "07:16",
+      "fin": "09:39",
+      "description": "Changement de leurre pour un modèle de surface et prospectives finales au bord de l'eau."
+     }
+    ],
+    "technique_leurres": "Pêche aux leurres (minnow coulant à bavette type Jackson Artist 105 et propbait/leurre de surface à hélice).",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "q3-vbnx5xXs",
+   "titre": "Pêche en famille  à port camargue",
+   "chaine": "L.A.S.T. Fishing",
+   "modele": "gemini-3.6-flash",
+   "jetons": 36405,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche en famille au bord de la mer, sur la digue de Port-Camargue (Le Grau-du-Roi). La vidéo montre d'abord la recherche et la pêche de la saupe à l'algue (verte et rouge), puis la pêche de petits sars à la moule au coucher du soleil.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Digue d'enrochement avec passe-pieds en béton et feu vert de signalisation maritime (tourelle blanche et verte) à l'extrémité.",
+      "pourrait_etre_mal_lu": "Une digue de port peut être confondue avec un brise-lames isolé ou un épi de plage.",
+      "rare": false,
+      "timecode": "00:04"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Vue sur la passe du port avec bateaux, mâts de voiliers et immeubles en arrière-plan de la baie.",
+      "pourrait_etre_mal_lu": "Les immeubles au loin pourraient être confondus avec d'autres stations balnéaires voisines (La Grande-Motte).",
+      "rare": false,
+      "timecode": "02:30"
+     },
+     {
+      "categorie": "lumière",
+      "description": "Soleil rasant se couchant sur la mer à l'ouest.",
+      "pourrait_etre_mal_lu": "Un coucher de soleil en mer peut être confondu avec un lever si l'orientation de la côte n'est pas vérifiée.",
+      "rare": false,
+      "timecode": "05:42"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Incrustation vidéo indiquant 'AVRIL 2026 - DIGUE DE PORT CAMARGUE - LE GRAU DU ROI (30)'.",
+      "pourrait_etre_mal_lu": "L'année affichée (2026) est une coquille temporelle ou une projection, mais le lieu indiqué correspond parfaitement aux images.",
+      "rare": false,
+      "timecode": "00:04"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Digue Sud de Port-Camargue",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "La tourelle du feu vert d'entrée de port, l'alignement des blocs de la digue et l'arrière-plan sur Port-Camargue/La Grande-Motte correspondent exactement.",
+      "contre": "Aucun contre-argument majeur, le lieu est parfaitement identifié à l'image.",
+      "a_regarder_sur_geoportail": "Vérifier la digue Sud fermant le port de Port-Camargue et le feu vert situé à son extrémité nord-ouest."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès à pied le long de la digue enrochée, praticable sur les gros blocs et les éléments en béton.",
+    "especes": "saupe, sar",
+    "lieux_nommes": [
+     {
+      "ou": "titre et texte écran",
+      "texte": "Digue de Port Camargue, Le Grau du Roi",
+      "timecode": "00:04"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : la mer ouverte (baie d'Aigues-Mortes), la passe d'entrée du port avec son feu maritime, puis l'intérieur du bassin de Port-Camargue et les mâts de voiliers.",
+    "saison_conditions": "Printemps (avril), mer calme à légèrement formée, ciel dégagé avec coucher de soleil en fin de journée.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "02:09",
+      "description": "Arrivée sur la digue de Port-Camargue et début de la pêche de la saupe à l'algue."
+     },
+     {
+      "debut": "02:10",
+      "fin": "02:29",
+      "description": "Présentation des algues vertes et rouges utilisées comme appâts."
+     },
+     {
+      "debut": "02:30",
+      "fin": "03:58",
+      "description": "Pêche au bord des rochers et prise de petits sars à la moule par les enfants."
+     },
+     {
+      "debut": "03:59",
+      "fin": "06:06",
+      "description": "Poursuite de la pêche au coucher du soleil et retour en fin de session."
+     }
+    ],
+    "technique_leurres": "Pêche au coup / à la calée aux appâts naturels (algues pour la saupe, moules pour le sar).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "mcGCXwPU6Cc",
+   "titre": " Pêche de la daurade dans les canaux de sete en mer méditerranée...Décroche d un big fish",
+   "chaine": "hérault peche034 tom",
+   "modele": "gemini-3.6-flash",
+   "jetons": 44729,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Deux pêcheurs tentent de sortir une grosse daurade depuis une pointe de quai en béton dans les canaux de Sète. Après un long combat conseillé par le coéquipier, le poisson finit par se décrocher.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Plateforme / pointe de quai en béton avec parapet et rochers en contrebas d'un chenal navigable",
+      "pourrait_etre_mal_lu": "Peut ressembler au bout d'une digue maritime",
+      "rare": false,
+      "timecode": "00:01"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Vue sur l'entrée d'un canal avec façades d'immeubles sétois à gauche et alignement de grands platanes sur le quai d'en face à droite",
+      "pourrait_etre_mal_lu": "Peut être confondu avec un canal de port fluvial ou un autre port languedocien",
+      "rare": true,
+      "timecode": "00:01"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Inscription 'Hérault Pêche' sur la casquette du pêcheur",
+      "pourrait_etre_mal_lu": "Marque/logo commercial ne garantissant pas la commune exacte",
+      "rare": false,
+      "timecode": "05:45"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canaux de Sète (Passage du Canal Maritime / Quai de la Peyrade)",
+      "commune": "Sète",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le lieu 'Sète' est cité explicitement par le pêcheur à l'oral (04:38) et dans le titre. L'arrière-plan urbain avec les canaux, les bâtiments typiques de la ville et les platanes en bord de quai confirme l'emplacement.",
+      "contre": "Le point précis du bord de quai peut être confondu entre plusieurs angles de canaux de la ville.",
+      "a_regarder_sur_geoportail": "Observer l'entrée des canaux de Sète et les quais bordés de platanes faisant face à des bassins portuaires."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Facilement accessible à pied via les quais urbains de la ville.",
+    "especes": "Daurade royale",
+    "lieux_nommes": [
+     {
+      "ou": "Audio et titre",
+      "texte": "Sète",
+      "timecode": "04:38"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : zone portuaire avec façades d'immeubles de Sète, passe/chenal d'entrée du canal avec digue enrochée, puis quai ombragé par de grands platanes avec bâtiments urbains à droite.",
+    "saison_conditions": "Grand soleil estival, ciel bleu dégagé, pêcheurs en maillot de bain.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "07:34",
+      "description": "Combat continu avec une daurade depuis le quai bétonné d'un canal sétois jusqu'à la décroche finale."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée (surfcasting lourd / appât naturel).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "d3rkd142wOY",
+   "titre": "pêche de la daurade royale dans les canaux a Sète en mer méditerranée #fishing #fish # shimano",
+   "chaine": "hérault peche034 tom",
+   "modele": "gemini-3.6-flash",
+   "jetons": 10303,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Des pêcheurs en bord de canal attrapent une très belle dorade royale à la calée et utilisent un sac de course plastifié pour la sortir de l'eau faute de salabre à portée.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Quai en pierre de taille formant un angle saillant au-dessus de l'eau.",
+      "pourrait_etre_mal_lu": "Un ponton amovible, alors qu'il s'agit d'une maçonnerie de quai en pierres d'ouvrage portuaire.",
+      "rare": false,
+      "timecode": "00:02"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Alignement de bâtiments urbains anciens à façades colorées le long du quai en arrière-plan à gauche, canal bordé de platanes et de pontons/bateaux à droite.",
+      "pourrait_etre_mal_lu": "Un simple port de plaisance, alors qu'il s'agit du chenal/canal traversant la ville.",
+      "rare": true,
+      "timecode": "00:05"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canaux de Sète (confluent des quais)",
+      "commune": "Sète",
+      "confiance": "Moyenne",
+      "base": "les deux",
+      "pour": "L'arrière-plan présente l'architecture caractéristique des canaux de Sète avec les immeubles en alignement à gauche et la rangée d'arbres sur le quai d'en face.",
+      "contre": "L'angle de vue grand-angle peut légèrement déformer la perspective exacte des ponts ou de l'embouchure.",
+      "a_regarder_sur_geoportail": "Vérifier la forme de la pointe maçonnée en pierre de taille aux intersections de quais (ex. Quai de la République / Quai Paul Riquet / Canal Royal)."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Facile (accès à pied sur quai urbain).",
+    "especes": "Dorade royale (Sparus aurata)",
+    "lieux_nommes": [
+     {
+      "ou": "titre",
+      "texte": "Sète",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : alignement d'immeubles hauts du centre-ville le long du quai, chenal principal, puis rive opposée avec alignement d'arbres (platane) et embarcations amarrées.",
+    "saison_conditions": "Temps couvert/nuageux, pêcheurs torse nu en short (période estivale ou début d'automne).",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:38",
+      "description": "Combat et récupération de la dorade royale depuis l'angle du quai."
+     },
+     {
+      "debut": "00:39",
+      "fin": "01:23",
+      "description": "Présentation du poisson capturé face à la caméra avec explication de la technique de sortie avec le sac."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée / au posé (appât naturel).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)"
+    ]
+   }
+  },
+  {
+   "id": "_H08Bu4hrMA",
+   "titre": "Pêche à la mouche en Camargue : à la recherche des loups/bars sur des spots sauvages !",
+   "chaine": "Sergio Bandeira",
+   "modele": "gemini-3.6-flash",
+   "jetons": 43614,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche à la mouche en wading le long de plages sauvages et dans des lagunes peu profondes de Camargue, à la recherche du loup (bar) et de l'orphie.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Indication visuelle 'À la recherche de nouveaux spots en Camargue...'",
+      "pourrait_etre_mal_lu": "Aucune confusion possible",
+      "rare": false,
+      "timecode": "00:08"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Vaste plage de sable déserte avec troncs d'arbres et bois flotté",
+      "pourrait_etre_mal_lu": "Peut s'apparenter à d'autres plages sauvages méditerranéennes",
+      "rare": false,
+      "timecode": "00:36"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Silhouette d'une structure / balise ou phare lointain à l'horizon droit",
+      "pourrait_etre_mal_lu": "Élément très lointain difficilement mesurable",
+      "rare": false,
+      "timecode": "00:54"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Carcasse de voiture abandonnée et immergée dans la lagune peu profonde",
+      "pourrait_etre_mal_lu": "Peut être prise de loin pour un bloc de rocher ou un déchet métallique imposant",
+      "rare": true,
+      "timecode": "01:36"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Lagune saline très peu profonde avec îlots bas couverts de végétation halophile (sansouïre)",
+      "pourrait_etre_mal_lu": "Typique des lagunes camarguaises et des lagunes du Golfe du Lion",
+      "rare": false,
+      "timecode": "01:38"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Zone : Secteur de Beauduc / They de Roustan",
+      "commune": "Arles",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Immenses étendues de sable sauvage, lagunes d'eau claire très peu profondes avec sansouïre et débris/épaves caractéristiques du secteur.",
+      "contre": "Pas de grand ouvrage enroché ou de bâtiment immédiatement identifiable au premier plan.",
+      "a_regarder_sur_geoportail": "Inspecter les bancs de sable, petites lagunes et chenaux entre le They de Roustan et la Pointe de Beauduc."
+     },
+     {
+      "nom": "Zone : Plage de l'Espiguette et étangs arrières",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "vu à l'image",
+      "pour": "Paysage similaire de dunes sauvages et de lagunes intérieures.",
+      "contre": "Le profil des lagunes arrières et la carcasse immergée correspondent mieux au delta de Beauduc.",
+      "a_regarder_sur_geoportail": "Vérifier la forme des bancs de sable et des étangs derrière le cordon dunaire de l'Espiguette."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Longue marche d'approche à travers la sansouïre, les bancs de sable et les vasières lagunaires.",
+    "especes": "Loup (bar), Orphie",
+    "lieux_nommes": [
+     {
+      "ou": "titre",
+      "texte": "Camargue",
+      "timecode": "00:00"
+     },
+     {
+      "ou": "texte à l'écran",
+      "texte": "À la recherche de nouveaux spots en Camargue...",
+      "timecode": "00:08"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Grand soleil, ciel dégagé avec voiles légers, mer et lagune très calmes.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:35",
+      "description": "Préparation du matériel au véhicule et marche d'approche dans la lagune et la sansouïre."
+     },
+     {
+      "debut": "00:36",
+      "fin": "01:29",
+      "description": "Arrivée sur le bord de mer, pêche en wading et prise d'un premier petit loup."
+     },
+     {
+      "debut": "01:30",
+      "fin": "01:37",
+      "description": "Marche à travers les étendues de sable et passage devant une voiture immergée."
+     },
+     {
+      "debut": "01:38",
+      "fin": "07:03",
+      "description": "Session de pêche à la mouche dans une lagune sauvage, captures de loups et d'une orphie."
+     }
+    ],
+    "technique_leurres": "Pêche à la mouche en mer et lagune (streamers et mouches de surface).",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "3WyXNi6NUd0",
+   "titre": "Pêche du Tassergal à la Grande Motte, au leurre de surface ",
+   "chaine": "Ghost-Lure Méditerranée",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 37260,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Pêche au leurre de surface (tassergal et loup) effectuée du bord depuis la digue en rochers du port de La Grande-Motte, en journée puis au coucher du soleil.",
+    "reperes": [
+     {
+      "categorie": "arrière-plan",
+      "description": "Immeubles à l'architecture pyramidale emblématique de La Grande-Motte bien visibles en arrière-plan derrière le bassin du port.",
+      "pourrait_etre_mal_lu": "Pourrait être confondu avec un autre port méditerranéen si l'on ne connaît pas le profil urbain spécifique de La Grande-Motte.",
+      "rare": true,
+      "timecode": "01:25"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Tourelle / phare d'entrée de port (feu de signalisation maritime) situé à l'extrémité de la digue en face.",
+      "pourrait_etre_mal_lu": "Une simple balise de chenal.",
+      "rare": false,
+      "timecode": "04:55"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Digue d'enrochement en gros blocs de pierre bordant la passe d'entrée du port.",
+      "pourrait_etre_mal_lu": "Brise-lame naturel.",
+      "rare": false,
+      "timecode": "05:25"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Digue Ouest de la passe d'entrée du port de La Grande-Motte",
+      "commune": "La Grande-Motte",
+      "confiance": "Moyenne",
+      "base": "les deux",
+      "pour": "L'arrière-plan montre précisément les pyramides urbaines uniques de La Grande-Motte ainsi que le phare de la digue Est et l'entrée du bassin de plaisance.",
+      "contre": "Aucun, les éléments visuels correspondent parfaitement au titre de la vidéo et à la géographie du port.",
+      "a_regarder_sur_geoportail": "Vérifier la ligne de visée depuis la digue Ouest vers la passe d'entrée et le port de plaisance avec les immeubles en fond."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès pédestre le long des digues du port.",
+    "especes": "Tassergal (Pomatomus saltatrix), Loup / Bar (Dicentrarchus labrax)",
+    "lieux_nommes": [
+     {
+      "ou": "Titre de la vidéo",
+      "texte": "La Grande Motte",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : digue d'enrochement extérieure, chenal d'accès et voiliers au mouillage, pyramides de La Grande-Motte, feu d'entrée de port.",
+    "saison_conditions": "Ciel dégagé et mer calme, du plein jour jusqu'au crépuscule.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:09",
+      "description": "Séquence d'ouverture rapide en noir et blanc depuis la digue."
+     },
+     {
+      "debut": "00:10",
+      "fin": "01:24",
+      "description": "Pêche en journée face à la mer ouverte depuis les enrochements."
+     },
+     {
+      "debut": "01:25",
+      "fin": "05:08",
+      "description": "Pêche au leurre de surface dans l'entrée du port en plein jour avec vue sur les pyramides."
+     },
+     {
+      "debut": "05:09",
+      "fin": "14:41",
+      "description": "Session au coucher du soleil et crépuscule dans la passe du port, plusieurs attaques et captures de poissons."
+     }
+    ],
+    "technique_leurres": "Pêche au leurre de surface type needlefish (belonie) animé rapidement en walking the dog / jerking.",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)"
+    ]
+   }
+  },
+  {
+   "id": "Xcg8KqzmvUo",
+   "titre": "Capturer le loup/bar à la mouche en Méditerranée : défi en Camargue",
+   "chaine": "Sergio Bandeira",
+   "modele": "gemini-3.6-flash",
+   "jetons": 39868,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Pêche du loup (bar) à la mouche depuis le bord en wading sur une plage sableuse avec bancs de sable, dans le secteur de la Camargue / Pointe de l'Espiguette.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Escalier et passerelle en bois aménagés avec ganivelles pour franchir la dune",
+      "pourrait_etre_mal_lu": "Peut être confondu avec un simple ponton, mais il s'agit d'un accès dunaire protégé",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Plage de sable fin et banc de sable peu profond (baisse/lagune littorale) formant une pointe",
+      "pourrait_etre_mal_lu": "Un banc de sable peu profond peut changer légèrement de forme selon les tempêtes",
+      "rare": false,
+      "timecode": "00:24"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Immeubles et silhouette urbaine de station balnéaire visibles au loin au bord du golfe (La Grande-Motte / Port-Camargue)",
+      "pourrait_etre_mal_lu": "Les immeubles au loin peuvent être confondus avec d'autres stations comme Palavas",
+      "rare": false,
+      "timecode": "01:02"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Mât de voiliers et digue de port visibles en arrière-plan en fin de journée",
+      "pourrait_etre_mal_lu": "Une digue portuaire au loin peut ressembler à un simple épi de plage",
+      "rare": false,
+      "timecode": "06:17"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Plage et Pointe de l'Espiguette",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "L'accès par les passerelles en bois avec ganivelles sur les dunes, le profil de la pointe de sable et le panorama au loin sur Port-Camargue et La Grande-Motte sont très caractéristiques de l'Espiguette.",
+      "contre": "Les bancs de sable bougent au fil des saisons, rendant le spot précis légèrement évolutif.",
+      "a_regarder_sur_geoportail": "Observer les aménagements d'accès dunaires au niveau des parkings de l'Espiguette et la pointe s'avançant dans la mer."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès à pied depuis le parking via les passerelles aménagées à travers les dunes.",
+    "especes": "Loup (bar)",
+    "lieux_nommes": [
+     {
+      "ou": "texte à l'écran",
+      "texte": "en Méditerranée",
+      "timecode": "00:09"
+     },
+     {
+      "ou": "description YouTube",
+      "texte": "Camargue",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Beau temps ensoleillé, mer calme avec légère houle de bordure, journée se terminant au coucher du soleil.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:23",
+      "description": "Arrivée par la passerelle en bois au-dessus de la dune de sable avec vue panoramique sur la plage."
+     },
+     {
+      "debut": "00:24",
+      "fin": "01:45",
+      "description": "Pêche à la mouche en wading sur le banc de sable et capture d'un premier petit loup."
+     },
+     {
+      "debut": "01:46",
+      "fin": "03:49",
+      "description": "Poursuite de la pêche en wading dans peu d'eau avec touches et captures."
+     },
+     {
+      "debut": "03:50",
+      "fin": "06:15",
+      "description": "Session de pêche en fin d'après-midi, capture et remise à l'eau d'un beau loup."
+     },
+     {
+      "debut": "06:16",
+      "fin": "06:43",
+      "description": "Retour à pied sur le sable au coucher du soleil avec vue sur le port au loin."
+     }
+    ],
+    "technique_leurres": "Pêche à la mouche (mouche artificielle / streamer) en wading.",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "k3urVlmKO-w",
+   "titre": "www.camargue-fishing.com #pourtoi #camargue #pecheenmer #méditerranée #sharkfishing",
+   "chaine": "BARLOUP ",
+   "modele": "gemini-3.5-flash-lite",
+   "jetons": 8894,
+   "r": {
+    "filme_depuis": "bateau",
+    "mer": "Méditerranée",
+    "resume": "La vidéo présente une suite de captures d'écran publicitaires et de vidéos de présentation du site de pêche 'Camargue Fishing' géré par Franck, montrant la pêche en mer depuis un bateau Boston Whaler au large des Saintes-Maries-de-la-Mer, ciblant principalement le thon, le requin peau bleue, la liche et l'espadon.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Mentions de Camargue Fishing, Saintes-Maries-de-la-Mer et Franck Davin Route du Bac, 13460 Saintes-Maries-de-la-Mer.",
+      "pourrait_etre_mal_lu": "Il s'agit de l'adresse du siège de l'entreprise ou d'un point de contact, pas nécessairement du lieu exact de pêche en mer.",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Bateau motorisé (Boston Whaler) en pleine mer avec des clients en train de pêcher.",
+      "pourrait_etre_mal_lu": "Indique une activité de pêche au large mais ne fournit aucun repère topographique fixe de la côte.",
+      "rare": false,
+      "timecode": "00:15"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "zone : au large des Saintes-Maries-de-la-Mer, poste non identifiable",
+      "commune": "Saintes-Maries-de-la-Mer",
+      "confiance": "Faible",
+      "base": "déclaré seulement (titre, description, oral)",
+      "pour": "Le prestataire est basé aux Saintes-Maries-de-la-Mer et propose des sorties dans ce secteur.",
+      "contre": "Aucun repère visuel en mer ou sur la côte ne permet d'identifier un poste précis de moins de 500 mètres.",
+      "a_regarder_sur_geoportail": "Rien de précis n'est visible à l'image pour guider une recherche aérienne."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "Le texte indique clairement les Saintes-Maries-de-la-Mer et une activité en Camargue, mais les images en mer ouverte ne montrent aucun repère côtier permettant de confirmer le poste exact.",
+    "alertes": [
+     "le texte ne colle pas à l'image : Le texte indique clairement les Saintes-Maries-de-la-Mer et une activité en Camargue, mais les images en mer ouverte ne montrent aucun repère côtier permettant de confirmer le poste exact."
+    ]
+   }
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}

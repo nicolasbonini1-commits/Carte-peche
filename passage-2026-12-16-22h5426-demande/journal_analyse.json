@@ -1,0 +1,222 @@
+[
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "7hUJuNaDG-g",
+  "code": 200,
+  "jetons": 100416
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "7hUJuNaDG-g",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 40762
+ },
+ {
+  "mesure": "countTokens",
+  "video": "R8EWycv183U",
+  "code": 200,
+  "jetons": 164572
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "R8EWycv183U",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 64529
+ },
+ {
+  "mesure": "countTokens",
+  "video": "5eJmsARRyio",
+  "code": 200,
+  "jetons": 66923
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "5eJmsARRyio",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 62780
+ },
+ {
+  "mesure": "countTokens",
+  "video": "WsffPicPoTU",
+  "code": 200,
+  "jetons": 193880
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "WsffPicPoTU",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "WsffPicPoTU",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 77116
+ },
+ {
+  "mesure": "countTokens",
+  "video": "LmcFiqX2zCY",
+  "code": 200,
+  "jetons": 59711
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "LmcFiqX2zCY",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 56314
+ },
+ {
+  "mesure": "countTokens",
+  "video": "q3-vbnx5xXs",
+  "code": 200,
+  "jetons": 37779
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "q3-vbnx5xXs",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "q3-vbnx5xXs",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 36405
+ },
+ {
+  "mesure": "countTokens",
+  "video": "mcGCXwPU6Cc",
+  "code": 200,
+  "jetons": 46850
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "mcGCXwPU6Cc",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "mcGCXwPU6Cc",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 44729
+ },
+ {
+  "mesure": "countTokens",
+  "video": "d3rkd142wOY",
+  "code": 200,
+  "jetons": 8624
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "d3rkd142wOY",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "d3rkd142wOY",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 10303
+ },
+ {
+  "mesure": "countTokens",
+  "video": "_H08Bu4hrMA",
+  "code": 200,
+  "jetons": 43755
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "_H08Bu4hrMA",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 43614
+ },
+ {
+  "mesure": "countTokens",
+  "video": "3WyXNi6NUd0",
+  "code": 200,
+  "jetons": 90818
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "3WyXNi6NUd0",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 37260
+ },
+ {
+  "mesure": "countTokens",
+  "video": "Xcg8KqzmvUo",
+  "code": 200,
+  "jetons": 41611
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "Xcg8KqzmvUo",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 39868
+ },
+ {
+  "mesure": "countTokens",
+  "video": "k3urVlmKO-w",
+  "code": 200,
+  "jetons": 8521
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "k3urVlmKO-w",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "k3urVlmKO-w",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "k3urVlmKO-w",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 8894
+ }
+]
