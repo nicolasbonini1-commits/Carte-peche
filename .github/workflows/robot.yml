@@ -25,7 +25,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "semaine = tri des chaînes + file Notion ; file = seulement les vidéos partagées dans Notion"
+        description: "semaine = tri des chaînes + file Notion ; file = seulement les vidéos partagées dans Notion ; inventaire = lecture et tri seulement, sans Gemini ni Notion"
         required: false
         default: "semaine"
   push:
@@ -54,7 +54,7 @@ jobs:
           node-version: 22
       - name: Vidéos déjà proposées (seulement depuis main)
         run: |
-          if [ "$DEST" = robot ] && git fetch -q --depth=1 origin robot; then git show origin/robot:vues.json > /tmp/vues.json || true; fi
+          if { [ "$DEST" = robot ] || [ "$MODE" = inventaire ]; } && git fetch -q --depth=1 origin robot; then git show origin/robot:vues.json > /tmp/vues.json || true; fi
           ls -la /tmp/vues.json 2>/dev/null || echo "aucune liste précédente"
           # Vidéos en échec à retenter (3 déc. 2026) : lues dans la branche de sortie, robot ou essais-robot
           if git fetch -q --depth=1 origin "$DEST"; then git show "origin/$DEST:a_retenter.json" > /tmp/a_retenter.json 2>/dev/null || rm -f /tmp/a_retenter.json; fi
@@ -68,16 +68,17 @@ jobs:
       - name: Tri des vidéos
         run: node outils/robot/robot.js
       - name: Analyse Gemini et fiches Notion (sautée tant que les clés manquent)
+        if: env.MODE != 'inventaire' || env.VIDEO != ''
         timeout-minutes: 30
         run: node outils/robot/analyse.js
       - name: Enregistrer le passage
         if: always()
         run: |
-          D=passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M%S')${VIDEO:+-demande}
+          D=passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M%S')${VIDEO:+-demande}; if [ "$MODE" = inventaire ] && [ -z "$VIDEO" ]; then D=$D-inventaire; fi
           mkdir /tmp/d && cd /tmp/d && git init -q
           if git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" "$DEST"; then git checkout -q -b "$DEST" FETCH_HEAD; else git checkout -q --orphan "$DEST"; fi
           mkdir -p "$D" && (cp -r /tmp/sortie/. "$D"/ || echo "rien" > "$D"/vide.txt)
-          [ "$DEST" = robot ] && cp /tmp/sortie/vues.json vues.json && cp /tmp/sortie/CANDIDATES.md DERNIER.md || true
+          [ "$DEST" = robot ] && [ "$MODE" != inventaire ] && cp /tmp/sortie/vues.json vues.json && cp /tmp/sortie/CANDIDATES.md DERNIER.md || true
           cp /tmp/sortie/etat.json etat.json 2>/dev/null || true   # lu par Home Assistant (nombre de fiches à valider)
           cp /tmp/sortie/a_retenter.json a_retenter.json 2>/dev/null || true   # vidéos en échec, retentées au passage suivant
           if [ "$DEST" = robot ] && [ -z "$VIDEO" ] && [ "$MODE" = semaine ]; then date +%s > derniere_semaine.txt; fi

@@ -1,12 +1,15 @@
 // Robot vidéos pêche — tri des vidéos (v3, 23 nov. 2026 au soir).
 // Deux façons de le lancer :
-//   - passage de la semaine : lit les flux RSS publics des chaînes de chaines.json (15 dernières vidéos chacune, sans clé) ;
+//   - passage de la semaine : lit toutes les vidéos des chaînes de chaines.json depuis R.depuis (API YouTube Data, voir inventaire.js) ;
+//     si l'API ou la clé manque pour une chaîne : son flux RSS public (15 dernières vidéos), comme avant le 16 déc. 2026 ;
+//   - inventaire : MODE=inventaire = même lecture et même tri, mais rien n'est retenu pour de bon (vues.json inchangé, pas de Gemini, pas de Notion) ;
 //   - à la demande : variable VIDEO = un lien YouTube (ou plusieurs, séparés par des espaces) choisi par Nico.
 // Règles (regles.json) : Méditerranée, de Valras à Fos, cœur Frontignan → Saintes-Maries / Port-Saint-Louis, pêche du bord seulement.
 // Écrit dans /tmp/sortie : CANDIDATES.md (lecture sur téléphone), a_analyser.json (vidéos retenues), candidates.json (tout), journal.json.
 // Interdits : aucune page YouTube lue, aucune vidéo téléchargée, aucun nom de commentateur.
 const fs = require("fs");
 const D = __dirname;
+const { uploads, lireChaine, durees, fichesVideo } = require("./inventaire.js");
 const R = JSON.parse(fs.readFileSync(`${D}/regles.json`, "utf8"));
 
 // Texte comparable : minuscules, sans accents, ponctuation et # → espaces (mot entier ; #camargue compte comme camargue).
@@ -63,7 +66,7 @@ async function main() {
         journal.push({ url: url.replace(/key=[^&]+/, "key=***"), essai, code: r.status, octets: t.length });
         if (r.ok) return t;
         if (r.status === 404) return null;
-      } catch (e) { journal.push({ url, essai, erreur: e.message }); }
+      } catch (e) { journal.push({ url: url.replace(/key=[^&]+/, "key=***"), essai, erreur: e.message }); }
       await new Promise(r => setTimeout(r, 3000 * essai));
     }
     return null;
@@ -80,7 +83,9 @@ async function main() {
       (retenter.length ? retenter.map(v => `- ${v.chaine} — [${v.titre}](${v.lien}) : essai n° ${(v.essais || 0) + 1}, en échec depuis le ${v.premier_echec}`).join("\n") : "Aucune vidéo à retenter.") + "\n");
     return console.log("mode file : tri sauté | à retenter", retenter.length);
   }
-  const mode = demandees.length ? "à la demande" : "passage de la semaine";
+  const inventaire = !demandees.length && process.env.MODE === "inventaire";
+  const mode = demandees.length ? "à la demande" : inventaire ? "inventaire (essai, rien n'est analysé)" : "passage de la semaine";
+  const cle = process.env.YOUTUBE_API_KEY, bilan = [], temoins = [];
   let videos = [];
 
   if (demandees.length) {
@@ -98,7 +103,17 @@ async function main() {
       videos.push(trier(v));
     }
   } else {
+    // Inventaire par l'API (étape 1 de l'audit du 16 déc. 2026) : le RSS ne montre que les 15 dernières vidéos d'une chaîne.
+    let listes = {};
+    if (cle) try { listes = await uploads(chaines.map(c => c.id), cle, journal); } catch (e) { journal.push({ api: "channels", erreur: e.message }); }
     for (const c of chaines) {
+      if (listes[c.id]) try {
+        const l = await lireChaine(listes[c.id], R.depuis, cle, journal);
+        for (const v of l.videos) videos.push(trier({ ...v, chaine: c.nom }));
+        bilan.push({ chaine: c.nom, source: "API", lues: l.videos.length, pages: l.pages, incomplet: l.incomplet || undefined });
+        continue;
+      } catch (e) { journal.push({ api: "playlistItems", chaine: c.nom, erreur: e.message }); }
+      bilan.push({ chaine: c.nom, source: "RSS (15 dernières)" });
       const x = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`);
       if (!x) { journal.push({ chaine: c.nom, erreur: "flux illisible" }); continue; }
       for (const e of x.split("<entry>").slice(1)) {
@@ -109,6 +124,20 @@ async function main() {
       }
       await new Promise(r => setTimeout(r, 1500));
     }
+    // Durées (1 unité par 50 vidéos), seulement pour les vidéos qui peuvent être retenues : utile pour le quota Gemini et l'étape 2.
+    if (cle) try {
+      const dur = await durees(videos.filter(v => !v.ecartee && v.score >= R.seuil).map(v => v.id), cle, journal);
+      for (const v of videos) if (dur[v.id] != null) v.duree_s = dur[v.id];
+    } catch (e) { journal.push({ api: "videos", erreur: e.message }); }
+    // Mesure sur les vidéos au lieu connu (temoins.json) : lues par l'inventaire ou non, et leur note au tri.
+    if (inventaire && cle) try {
+      const T = JSON.parse(fs.readFileSync(`${D}/temoins.json`, "utf8"));
+      const f = await fichesVideo(T.map(t => t.id), cle, journal);
+      for (const t of T) {
+        const v = f[t.id] && trier(f[t.id]);
+        temoins.push({ ...t, trouvee: videos.some(x => x.id === t.id), ...(v ? { chaine: v.chaine, chaine_id: v.chaine_id, titre: v.titre, date: v.date, duree_s: v.duree_s, score: v.score, secteur: v.secteur, ecartee: v.ecartee, ouvrage: v.mots.ouvrage } : { erreur: "vidéo introuvable" }) });
+      }
+    } catch (e) { journal.push({ temoins: true, erreur: e.message }); }
   }
 
   // Ordre (13 déc. 2026, accord de Nico, option B) : cœur avec ouvrage > élargi avec ouvrage > cœur sans ouvrage > élargi sans ouvrage > lieu non écrit.
@@ -121,12 +150,14 @@ async function main() {
         return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
           .slice(0, R.max_par_passage); })();
   // Les vidéos à retenter passent en plus des nouvelles (elles sont déjà dans vues.json, donc jamais choisies deux fois).
-  if (!demandees.length) for (const v of retenter) if (!retenues.some(x => x.id === v.id)) retenues.push(v);
-  for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
+  if (!demandees.length && !inventaire) for (const v of retenter) if (!retenues.some(x => x.id === v.id)) retenues.push(v);
+  if (!inventaire) for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
 
   const quand = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
   fs.writeFileSync(`${OUT}/a_analyser.json`, JSON.stringify({ mode, le: new Date().toISOString(), videos: retenues.map(({ mots, ...v }) => v) }, null, 1));
-  fs.writeFileSync(`${OUT}/candidates.json`, JSON.stringify({ mode, le: new Date().toISOString(), videos }, null, 1));
+  // Une ligne par vidéo, descriptions coupées : avec l'inventaire, la liste entière passe de 200 à plusieurs milliers de vidéos.
+  const court = v => JSON.stringify(v.ecartee ? { id: v.id, titre: v.titre, date: v.date, chaine: v.chaine, ecartee: v.ecartee } : { ...v, desc: demandees.length ? v.desc : (v.desc || "").slice(0, 200) });
+  fs.writeFileSync(`${OUT}/candidates.json`, `{"mode":${JSON.stringify(mode)},"le":"${new Date().toISOString()}","bilan":${JSON.stringify(bilan)},"temoins":${JSON.stringify(temoins)},"videos":[\n${videos.map(court).join(",\n")}\n]}\n`);
   fs.writeFileSync(`${OUT}/vues.json`, JSON.stringify(vues, null, 1));
   fs.writeFileSync(`${OUT}/journal.json`, JSON.stringify(journal, null, 1));
   const ligne = v => `| ${v.score} | ${v.secteur} | ${v.date} | ${v.chaine} | [${(v.titre || "(sans titre)").replace(/\|/g, "/")}](${v.lien}) | ${v.mots ? [...v.mots.coeur, ...v.mots.elargi].join(", ") : "(à retenter)"} | ${(v.doutes || []).join(" ; ")} |`;
@@ -134,8 +165,14 @@ async function main() {
     `Vidéos lues : ${videos.length}. Retenues pour l'analyse : ${retenues.length}${demandees.length ? "" : ` (au plus ${R.max_par_passage}, score ≥ ${R.seuil}, jamais proposées avant)`}.`, "",
     "## Retenues", "", "| score | secteur | date | chaîne | titre | lieux lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- |", ...retenues.map(ligne), "",
     "## Gardées mais pas retenues cette fois", "", "| score | secteur | date | chaîne | titre | lieux lus | doutes |", "| --- | --- | --- | --- | --- | --- | --- |",
-    ...videos.filter(v => !v.ecartee && !retenues.includes(v)).slice(0, 25).map(ligne), "",
-    "## Écartées (raison)", "", ...videos.filter(v => v.ecartee).map(v => `- ${v.chaine} — ${(v.titre || "(sans titre)").slice(0, 70)} → ${v.ecartee}`)];
+    ...videos.filter(v => !v.ecartee && !retenues.includes(v)).slice(0, 25).map(ligne), ""];
+  if (bilan.length) L.push("## Chaînes lues", "", "| chaîne | source | vidéos lues | gardées (score ≥ " + R.seuil + ") | dont ouvrage cité |", "| --- | --- | --- | --- | --- |",
+    ...bilan.map(b => { const l = videos.filter(v => v.chaine === b.chaine), g = l.filter(v => !v.ecartee && v.score >= R.seuil);
+      return `| ${b.chaine}${b.incomplet ? " (incomplet)" : ""} | ${b.source} | ${l.length} | ${g.length} | ${g.filter(v => v.mots.ouvrage.length).length} |`; }), "");
+  if (temoins.length) L.push("## Vidéos au lieu connu (mesure)", "", ...temoins.map(t => `- ${t.lieu} — ${t.chaine || "?"} : ${t.trouvee ? "lue" : "PAS lue"} par l'inventaire ; au tri : ${t.erreur || t.ecartee || `score ${t.score}, ${t.secteur}, ouvrage cité : ${t.ouvrage.join(", ") || "aucun"}`}`), "");
+  const ecartees = videos.filter(v => v.ecartee);
+  L.push("## Écartées (raison)", "", ...ecartees.slice(0, 60).map(v => `- ${v.chaine} — ${(v.titre || "(sans titre)").slice(0, 70)} → ${v.ecartee}`));
+  if (ecartees.length > 60) L.push(`- … et ${ecartees.length - 60} autres (liste complète : candidates.json)`);
   if (demandees.length) L.splice(4, 0, "À la demande : la vidéo est analysée même si le texte signale un doute (voir « secteur » et « Écartées »).", "");
   fs.writeFileSync(`${OUT}/CANDIDATES.md`, L.join("\n") + "\n");
   console.log(mode, "| lues", videos.length, "| retenues", retenues.length, "| écartées", videos.filter(v => v.ecartee).length);

@@ -36,6 +36,7 @@
  "poids": { "coeur": 3, "elargi": 1, "espece": 1, "ouvrage": 2, "poste": 1, "mer": 1 },
  "malus_plage_etang_sans_ouvrage": 3,
  "plafond_par_famille": 3,
+ "depuis": "2023-01-01",
  "seuil": 4,
  "max_par_passage": 3,
  "max_par_chaine": 1,
