@@ -26,7 +26,8 @@ function trier(v) {
   for (const k of ["coeur", "elargi", "espece", "ouvrage", "poste", "plage_etang", "mer", "hors_zone", "bateau_kayak", "autres_exclusions"]) m[k] = trouve(t, R[k] || []);
   // 16 déc. 2026 : « Grau du Roi » et « Grau d'Agde » sont des noms de commune, pas des ouvrages (21 des 63 vidéos « avec ouvrage » du 1er inventaire
   // ne l'étaient que par ce mot, dont une fête votive). On retire ces noms avant de chercher un ouvrage ; « digue du Grau du Roi » garde sa digue.
-  m.ouvrage = trouve((R.ouvrage_sauf || []).reduce((x, n) => x.split(" " + n + " ").join("  "), t), R.ouvrage);
+  const tOuvrage = (R.ouvrage_sauf || []).reduce((x, n) => x.replace(new RegExp(` ${n}(?= )`, "g"), " |"), t);
+  m.ouvrage = trouve(tOuvrage, R.ouvrage);
   const cap = n => Math.min(n, R.plafond_par_famille);
   let score = 0;
   for (const k of Object.keys(R.poids)) score += cap(m[k].length) * R.poids[k];
@@ -50,7 +51,9 @@ function trier(v) {
     score -= 2 * doutes.length;
   }
   const secteur = m.coeur.length ? "cœur" : m.elargi.length ? "élargi" : "lieu non écrit";
-  return { ...v, score: ecartee ? 0 : score, secteur, ecartee, doutes, mots: m };
+  // Passage du texte où chaque ouvrage est cité : permet de repérer un faux ouvrage sans ouvrir la vidéo.
+  const ou = m.ouvrage.map(o => { const n = norme(o).trim(), i = tOuvrage.indexOf(" " + n); return tOuvrage.slice(Math.max(0, i - 40), i + n.length + 40).trim(); });
+  return { ...v, score: ecartee ? 0 : score, secteur, ecartee, doutes, mots: m, ...(ou.length ? { ouvrage_vu: ou } : {}) };
 }
 
 const idDe = s => (s.match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1];
