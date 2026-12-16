@@ -1,0 +1,906 @@
+{
+ "le": "2026-12-16T21:56:46.696Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "2pN2p2RDK_8",
+   "titre": "PECHE A LA DAURADE A LA GRANDE MOTTE  2024",
+   "chaine": "Bernard 84",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 37388,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche à la calée depuis la digue du port de La Grande-Motte en août 2024. Le pêcheur et son collègue prennent plusieurs petites daurades royales, sars et bogues au lever du soleil et pendant la journée. La vidéo s'achève par la collecte des déchets laissés sur la digue et un bilan de la journée.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Titre 'PECHE A LA DAURADE A LA GRANDE MOTTE AOUT 2024'",
+      "pourrait_etre_mal_lu": "Aucune ambiguïté sur le texte présent au début.",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Immeubles pyramidaux emblématiques de La Grande-Motte et grande roue au bord de l'eau",
+      "pourrait_etre_mal_lu": "Pourrait être confondu avec un autre front de mer moderne, mais la silhouette des pyramides de Balladur est unique en Méditerranée.",
+      "rare": true,
+      "timecode": "00:35"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Digue de port en gros bloc d'enrochement surmontée d'un chemin en béton plat, avec fanaux/phares d'entrée de passe au bout de la jetée",
+      "pourrait_etre_mal_lu": "Une digue d'épi classique, mais ici elle longe directement le bassin portuaire avec les bateaux amarrés sur la gauche.",
+      "rare": false,
+      "timecode": "00:45"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Digue Ouest du port de La Grande-Motte",
+      "commune": "La Grande-Motte",
+      "confiance": "Moyenne",
+      "base": "les deux",
+      "pour": "Alignement visuel exact entre la digue du port, les bateaux amarrés dans le bassin, la grande roue et les immeubles pyramidaux caractéristiques de La Grande-Motte en arrière-plan.",
+      "contre": "Aucun point de contradiction visuel.",
+      "a_regarder_sur_geoportail": "Vérifier la forme de la digue Ouest protégeant l'entrée du port de La Grande-Motte et sa promenade en béton."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Très facile par le cheminement bétonné aménagé sur la digue du port.",
+    "especes": "Daurade royale, sar, bogue, chinchard/séveran.",
+    "lieux_nommes": [
+     {
+      "ou": "oral et titre",
+      "texte": "La Grande-Motte",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Août 2024 (été), lever du soleil puis journée très ensoleillée avec mer calme.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:04",
+      "description": "Titre de présentation de la vidéo."
+     },
+     {
+      "debut": "00:05",
+      "fin": "01:00",
+      "description": "Présentation au lever du soleil sur la digue du port de La Grande-Motte."
+     },
+     {
+      "debut": "01:01",
+      "fin": "06:14",
+      "description": "Pêche en début de matinée et prises de premières petites daurades."
+     },
+     {
+      "debut": "06:15",
+      "fin": "12:39",
+      "description": "Pêche sous le soleil en journée, touches et captures de sars et daurades."
+     },
+     {
+      "debut": "12:40",
+      "fin": "13:13",
+      "description": "Sensibilisation à l'environnement et ramassage des déchets sur la digue."
+     },
+     {
+      "debut": "13:14",
+      "fin": "14:42",
+      "description": "Bilan de la journée, présentation de la bourriche et conclusion."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée / surfcasting posé depuis la digue avec appâts naturels (vers, crabe, bibi).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)"
+    ]
+   }
+  },
+  {
+   "id": "lgaw3DJ8QdY",
+   "titre": "Pêche aux mulets à la bebette qui se transforme en pêche à la saupe. Digue du Grau du Roi 🎣",
+   "chaine": "L.A.S.T. Fishing",
+   "modele": "gemini-3.6-flash",
+   "jetons": 8530,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Des pêcheurs cherchent d'abord des appâts le long d'un chenal/étang puis s'installent sur la grande digue goudronnée et rocheuse d'entrée du chenal du Grau-du-Roi pour pêcher la saupe au bouchon et au toc.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Grande digue de protection aménagée avec une voie piétonne goudronnée et bordée de gros blocs de roches (enrochement).",
+      "timecode": "00:08"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Feu de signalisation maritime rouge au bout de la jetée et tourelle de feu vert sur la digue opposée marquant l'entrée du chenal.",
+      "timecode": "00:25"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Front de mer urbanisé avec immeubles balnéaires typiques le long de la rive opposée.",
+      "timecode": "00:27"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Digue d'entrée du port / Grau du Roi (Rive Droite / Rive Gauche)",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le titre cite explicitement la digue du Grau du Roi, et l'arrière-plan montre la passe du chenal avec ses feux de signalisation vert et rouge ainsi que les immeubles de la station balnéaire.",
+      "contre": "Aucun, l'ensemble des éléments visuels correspond parfaitement.",
+      "a_regarder_sur_geoportail": "Observer l'alignement des deux jetées du chenal du Grau-du-Roi et la promenade piétonne goudronnée."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès facile à pied depuis les parkings à proximité via la promenade aménagée sur la digue.",
+    "especes": "Saupe, mulet",
+    "lieux_nommes": [
+     {
+      "ou": "titre",
+      "texte": "Digue du Grau du Roi",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : bâtiments de la station balnéaire, rive opposée du chenal, tourelle à feu vert de la digue opposée, passe du chenal, mer.",
+    "saison_conditions": "Plein été / journée ensoleillée, ciel bleu sans nuage, mer belle.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:07",
+      "description": "Marche et récolte de petite bête (crabe) au bord d'un chenal/étang."
+     },
+     {
+      "debut": "00:08",
+      "fin": "01:00",
+      "description": "Session de pêche au coup/toc et au bouchon depuis la digue de mer du Grau-du-Roi."
+     }
+    ],
+    "technique_leurres": "Pêche au bouchon et au toc avec esches naturelles (bêtette / crabe).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "hZmTwW0a6vY",
+   "titre": "PECHE AU COUP DANS LES CANAUX DE CAMARGUE    HD 720p",
+   "chaine": "Bernard 84",
+   "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+   "jetons": 54901,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Deux pêcheurs pratiquent la pêche au coup dans un canal en Camargue, capturant plusieurs carpes et carassins, avec la présence de chevaux blancs dans le décor.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "pont en pierre sous lequel passe ou débouche le canal",
+      "pourrait_etre_mal_lu": "pont routier récent ou ancien pont rural",
+      "rare": false,
+      "timecode": "01:30"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "berges enherbées avec des roseaux et des buissons",
+      "pourrait_etre_mal_lu": "végétation de marais",
+      "rare": false,
+      "timecode": "01:29"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "paysage plat avec des terres agricoles labourées",
+      "pourrait_etre_mal_lu": "champs cultivés camarguais",
+      "rare": false,
+      "timecode": "02:05"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canaux de Camargue",
+      "commune": "incertain",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le titre et les propos mentionnent les canaux de Camargue et la présence de chevaux blancs.",
+      "contre": "Aucun repère topographique précis n'est visible pour identifier un pont ou un canal spécifique parmi des dizaines de kilomètres de réseaux hydrauliques camarguais.",
+      "a_regarder_sur_geoportail": "les petits ponts franchissant les canaux d'irrigation et de drainage en zone agricole camarguaise"
+     }
+    ],
+    "dans_la_zone": "incertain",
+    "texte_contre_image": "rien à comparer",
+    "sequences": [
+     {
+      "debut": "00:05",
+      "fin": "02:06",
+      "description": "pêche au coup en bord de canal depuis un pont ou une berge enherbée"
+     }
+    ],
+    "alertes": []
+   }
+  },
+  {
+   "id": "QVG75kNzYJ0",
+   "titre": "DAURADES en CANAL à CARNON",
+   "chaine": "Pêche Frontignan",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 39800,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche du bord à la calée au ver dans le canal du Rhône à Sète au niveau de Carnon (captures de petites daurades et d'un loup), suivie d'une présentation visuelle des abords du canal et du pont, puis d'une courte séquence de pêche en bateau en mer avec la prise d'un pageot.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Enrochements de bordure et pont routier franchissant le canal au second plan",
+      "pourrait_etre_mal_lu": "Peut être confondu avec d'autres ponts de canaux littoraux",
+      "rare": false,
+      "timecode": "00:25"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Immeubles résidentiels caractéristiques de Carnon à droite et petits pontons d'amarrage en face",
+      "pourrait_etre_mal_lu": "Peut ressembler à d'autres résidences de stations balnéaires de l'Hérault",
+      "rare": false,
+      "timecode": "00:25"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Pont bow-string en acier franchissant le canal du Rhône à Sète",
+      "pourrait_etre_mal_lu": "Peut être pris pour un pont basculant ou pivotant",
+      "rare": true,
+      "timecode": "11:35"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canal du Rhône à Sète près du pont de Carnon",
+      "commune": "Mauguio (Carnon)",
+      "confiance": "Élevée",
+      "base": "les deux",
+      "pour": "L'ensemble des repères visuels (pont routier, pont métallique bow-string, disposition du canal et immeubles) correspond parfaitement au canal à Carnon.",
+      "contre": "Aucun élément de l'image ne contredit cette localisation.",
+      "a_regarder_sur_geoportail": "Observer la rive sud du canal du Rhône à Sète juste à l'ouest du pont de la RD62E2 à Carnon."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès très simple à pied depuis le parking bordant le canal et la chaussée.",
+    "especes": "Daurade royale, loup (bar), pageot",
+    "lieux_nommes": [
+     {
+      "ou": "oral",
+      "texte": "Carnon",
+      "timecode": "00:12"
+     },
+     {
+      "ou": "oral",
+      "texte": "Canal du Rhône à Sète",
+      "timecode": "11:10"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : structures d'écluse/vanne, zone de petits pontons avec bateaux amarrés, berge aménagée, immeubles de Carnon et pont routier.",
+    "saison_conditions": "Temps ensoleillé de fin de printemps ou début d'été, présence de courant dans le canal.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "11:04",
+      "description": "Pêche à la calée du bord aux vers sur les enrochements du canal à Carnon."
+     },
+     {
+      "debut": "11:05",
+      "fin": "14:17",
+      "description": "Présentation à pied des abords du canal du Rhône à Sète et des ouvrages d'art."
+     },
+     {
+      "debut": "14:18",
+      "fin": "15:19",
+      "description": "Séquence bonus de pêche à la calée en bateau en mer (prise d'un pageot)."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée aux vers marins (durs/chalut) depuis le bord ; pêche en bateau à la calée.",
+    "alertes": []
+   }
+  },
+  {
+   "id": "-YAYz5XUN4U",
+   "titre": "Pêche sur la digue du port de Marseillan – Ramasse tes appâts et prends une dorade royale !",
+   "chaine": "O Bord 2 Lo",
+   "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+   "jetons": 81803,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Le pêcheur montre comment récolter des appâts (moules, crabes, oursins) le long des enrochements d'un port, puis pêche à la calée depuis la digue.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Port avec ponton métallique, portail d'accès, bateaux de plaisance et digue en enrochements",
+      "pourrait_etre_mal_lu": "Un quai de port classique ou une marina quelconque",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Bâtiment blanc moderne à étages près du port, capitainerie avec toit plat",
+      "pourrait_etre_mal_lu": "Un immeuble résidentiel ou administratif portuaire standard",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Immatriculations de bateaux visibles (ex : ST 47476, ST 819822)",
+      "pourrait_etre_mal_lu": "Quartier maritime de Sète (ST)",
+      "rare": false,
+      "timecode": "00:04"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Port de Marseillan (ou port proche de l'étang de Thau avec immatriculation ST)",
+      "commune": "Marseillan",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le titre et l'oral déclarent le port de Marseillan, et les immatriculations des bateaux commencent par ST (quartier maritime de Sète, qui inclut Marseillan).",
+      "contre": "Aucun élément visuel unique et caractéristique de la structure exacte du port ne permet de l'attester à 100% sans vérification locale.",
+      "a_regarder_sur_geoportail": "Observer les pontons, le portail d'accès et les bâtiments blancs caractéristiques dans les ports de Marseillan."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès facile en voiture et à pied près des quais et de la digue",
+    "especes": "Dorade royale, loup, crabes, oursins, moules",
+    "lieux_nommes": [
+     {
+      "ou": "oral et titre",
+      "texte": "Port de Marseillan",
+      "timecode": "00:04"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Temps ensoleillé, estival, mer calme",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "30:45",
+      "description": "Présentation du port, récolte des appâts sur les enrochements et session de pêche à la calée depuis la digue."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée du bord (dorade royale et loup) avec appâts naturels (moules, crabes, vers) sur montage double hameçon.",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "kP4LmksX0-Q",
+   "titre": "Peche de la grosse daurade a sete dans les canaux en mer méditerranée.",
+   "chaine": "hérault peche034 tom",
+   "modele": "gemini-3.5-flash-lite",
+   "jetons": 23231,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "La vidéo montre une session de pêche à la dorade depuis le quai d'un canal en Méditerranée, avec un pont basculant métallique en arrière-plan à droite.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Pont levant ou basculant métallique visible sur la droite à partir de 00:24",
+      "pourrait_etre_mal_lu": "Un pont fixe",
+      "rare": false,
+      "timecode": "00:24"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Quai pavé de grandes dalles de pierre rectangulaires et plates, bord de canal en maçonnerie de pierre",
+      "pourrait_etre_mal_lu": "Un simple sentier de randonnée en terre",
+      "rare": false,
+      "timecode": "00:00"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Bâtiments anciens de style néoclassique avec fenêtres alignées et façade beige/jaune, type front de mer urbain ou de canal portuaire",
+      "pourrait_etre_mal_lu": "Des immeubles récents de banlieue",
+      "rare": false,
+      "timecode": "00:00"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canal de la Robine ou Canal du Midi à Sète",
+      "commune": "Sète",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le titre et la description mentionnent Sète et les canaux, et l'architecture urbaine correspond aux quais de Sète avec un pont de type levant.",
+      "contre": "Il existe plusieurs ponts et canaux similaires dans la zone de Sète, l'emplacement exact n'est pas formellement épinglé par un bâtiment unique caractéristique à l'écran.",
+      "a_regarder_sur_geoportail": "Les ponts levanst ou tournants dans les canaux de Sète et l'alignement des façades d'immeubles hauts sur les quais."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès direct par le quai urbain pavé, sans difficulté de marche apparente.",
+    "especes": "Dorade royale",
+    "lieux_nommes": [
+     {
+      "ou": "titre",
+      "texte": "sete",
+      "timecode": "00:00"
+     }
+    ],
+    "ordre_rive_en_face": "Quai aménagé avec des immeubles urbains, puis des mâts de bateaux amarrés.",
+    "saison_conditions": "Temps couvert, gris, ciel nuageux, dalles de quai humides.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "03:56",
+      "description": "Combat et mise à l'épuisette d'une belle dorade sur un quai pavé en bord de canal."
+     }
+    ],
+    "technique_leurres": "Pêche à la calée au crabe pour la dorade.",
+    "alertes": [
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "cYf4MFBaWUA",
+   "titre": "Ce petit CRABE de digue m’a rapporté une GROSSE DORADE ! (Pêche en plage à Marseillan)",
+   "chaine": "O Bord 2 Lo",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 67745,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche en surfcasting léger depuis la plage de sable de Marseillan-Plage, en face du camping Le Castellas. Le pêcheur montre sa prise (dorade royale), explique son montage au crabe et à la moule, et recherche des vers dans le sable de bord de mer.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "description": "Bracelet bleu au poignet du pêcheur marqué 'MARVILLA PARKS LE CASTELLAS'.",
+      "pourrait_etre_mal_lu": "Un simple bracelet de vacances sans lien direct avec le spot précis.",
+      "rare": true,
+      "timecode": "03:55"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Silhouette du Mont Saint-Clair (Sète) visible au loin vers le nord-est le long de la ligne de côte.",
+      "pourrait_etre_mal_lu": "Une colline lointaine quelconque.",
+      "rare": false,
+      "timecode": "04:00"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Vue dégagée vers le sud-ouest avec la direction du Cap d'Agde et la jetée du grau au loin.",
+      "pourrait_etre_mal_lu": "Un ouvrage proche alors qu'il est à plusieurs kilomètres.",
+      "rare": false,
+      "timecode": "11:35"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Plage de sable fin bordée de ganivelles et d'arbres de lido.",
+      "pourrait_etre_mal_lu": "Plage de l'Espiguette ou des Frégates.",
+      "rare": false,
+      "timecode": "14:50"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Plage du Castellas",
+      "commune": "Marseillan",
+      "confiance": "Moyenne",
+      "base": "les deux",
+      "pour": "Le bracelet du camping Le Castellas est clairement visible au poignet du pêcheur. Le panorama côtier montre le relief de Sète au nord-est et la direction du Cap d'Agde au sud-ouest, conformément à la plage de Marseillan.",
+      "contre": "La plage est une longue bande de sable linéaire très uniforme.",
+      "a_regarder_sur_geoportail": "Examiner le secteur de plage situé devant le camping Le Castellas à Marseillan-Plage."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès direct à pied depuis le camping Le Castellas ou les accès publics de la plage de Marseillan-Plage.",
+    "especes": "Dorade royale, loup / bar",
+    "lieux_nommes": [
+     {
+      "ou": "oral",
+      "texte": "Marseillan plage",
+      "timecode": "04:39"
+     },
+     {
+      "ou": "oral",
+      "texte": "Cap d'Agde",
+      "timecode": "11:34"
+     },
+     {
+      "ou": "oral",
+      "texte": "Les Trois Digues",
+      "timecode": "11:40"
+     },
+     {
+      "ou": "oral",
+      "texte": "Sète",
+      "timecode": "13:51"
+     }
+    ],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Journée estivale très ensoleillée, mer calme avec légère houle au bord.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "03:24",
+      "description": "Présentation et sortie de mer d'une dorade royale attrapée depuis la plage."
+     },
+     {
+      "debut": "03:25",
+      "fin": "13:33",
+      "description": "Explications techniques sur le montage d'un crabe et d'une moule en surfcasting léger."
+     },
+     {
+      "debut": "13:34",
+      "fin": "26:00",
+      "description": "Récolte de petits vers marins dans le sable mouillé en bord de vagues et conclusion."
+     }
+    ],
+    "technique_leurres": "Surfcasting léger / pêche à la calée avec appâts naturels (crabe, moule, vers de sable).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)"
+    ]
+   }
+  },
+  {
+   "id": "IlMH7f1yWg4",
+   "titre": "PECHE A LA DAURADE EN DIGUE A FOS SUR MER",
+   "chaine": "Bernard 84",
+   "modele": "gemini-3.5-flash-lite (1 image / 5 s)",
+   "jetons": 51819,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Partie de pêche du bord sur une digue en enrochement le long d'un chenal ou canal maritime avec vue sur la mer ouverte, pêche de dorades et de loups au leurre.",
+    "reperes": [
+     {
+      "categorie": "texte à l'écran",
+      "timecode": "00:00-00:03N"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "timecode": "00:05-00:15"
+     },
+     {
+      "categorie": "arrière-plan",
+      "timecode": "00:06-00:10"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Fos-sur-Mer, digue du canal",
+      "commune": "Fos-sur-Mer",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Titre et oral confirment Fos sur mer, vue sur canal avec usines et enrochements concordants.",
+      "contre": "Aucun élément architectural unique ne permet une certitude absolue à l'échelle du mètre."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "GPG-Z3yyGs4",
+   "titre": "JE PECHE EN DIGUE DE FOS SUR MER ET JE PETE UN PLOMB",
+   "chaine": "Bernard 84",
+   "modele": "gemini-3.5-flash-lite",
+   "jetons": 25746,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Un pêcheur filme sa session depuis la terre ferme sur une longue digue longeant un canal ou un chenal, avec au loin une usine dotée d'une haute cheminée. Il profite de sa session pour ramasser des déchets laissés sur place.",
+    "reperes": [
+     {
+      "categorie": "arrière-plan",
+      "description": "Une usine avec une haute cheminée crachant de la fumée, visible à l'horizon au lever du jour.",
+      "pourrait_etre_mal_lu": "Un complexe industriel général, difficilement identifiable précisément sans repère topographique local.",
+      "rare": true,
+      "timecode": "00:04"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Un canal ou chenal bordé de chaque côté par une digue en enrochements de pierre claire.",
+      "pourrait_etre_mal_lu": "Une simple rivière ou un fleuve côtier canalisé.",
+      "rare": false,
+      "timecode": "00:16"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Immatriculation de voiture visible sur un Duster blanc : DV-073-VC.",
+      "pourrait_etre_mal_lu": "Un département impossible à relier directement au lieu de pêche sans fichier SIV.",
+      "rare": true,
+      "timecode": "00:21"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canal de Fos-sur-Mer / Zone industrielle de Fos",
+      "commune": "Fos-sur-Mer",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "Le titre et les propos du pêcheur mentionnent explicitement Fos-sur-Mer, et la vue d'une grande usine avec une haute cheminée longeant un canal correspond parfaitement à la configuration portuaire et industrielle de Fos.",
+      "contre": "Il existe plusieurs canaux industriels dans cette grande zone portuaire, le poste exact sur la digue est difficile à épingler au mètre près.",
+      "a_regarder_sur_geoportail": "Chercher les routes carrossables en terre longeant les canaux entre l'étang de Berre et le golfe de Fos, avec des enrochements caractéristiques."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "rien à comparer",
+    "sequences": [
+     {
+      "debut": "00:04",
+      "fin": "04:21",
+      "description": "Présentation du lieu de pêche au lever du jour, monologue du pêcheur sur la digue, puis ramassage de déchets."
+     }
+    ],
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "scdsfHZD_RI",
+   "titre": "peche du loup dans les canaux de sete yo zuri 3DR pencil seabass",
+   "chaine": "hérault peche034 tom",
+   "modele": "gemini-3.6-flash",
+   "jetons": 29540,
+   "r": {
+    "filme_depuis": "bateau",
+    "mer": "Méditerranée",
+    "resume": "Session de pêche au leurre de surface à bord d'un petit bateau à moteur dans les canaux du centre-ville de Sète. Le pêcheur capture plusieurs loups (bars) sous un pont routier et le long des quais bordés de bateaux amarrés.",
+    "reperes": [
+     {
+      "categorie": "arrière-plan",
+      "description": "Vue aérienne d'ouverture montrant le Mont Saint-Clair et le port de Sète.",
+      "timecode": "00:15"
+     },
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Pont routier en béton/pierre avec garde-corps métallique franchissant le canal.",
+      "timecode": "00:22"
+     },
+     {
+      "categorie": "texte à l'écran",
+      "description": "Immatriculation de bateau 'ST A 9196' et 'ST 375023' (quartier maritime de Sète).",
+      "timecode": "00:25"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Bâtiment historique à dôme (Théâtre Molière de Sète) visible au fond du canal lors de la séquence pluvieuse.",
+      "timecode": "01:35"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Immeubles haussmanniens et façades caractéristiques des quais du centre-ville de Sète avec le Mont Saint-Clair en fond.",
+      "timecode": "02:19"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Canaux du centre-ville de Sète (secteur Pont Virla / Pont Sadi-Carnot)",
+      "commune": "Sète",
+      "confiance": "Faible",
+      "base": "les deux",
+      "pour": "L'arrière-plan montre clairement le Mont Saint-Clair, les immeubles haussmanniens des quais de Sète, le Théâtre Molière et l'immatriculation ST des embarcations.",
+      "contre": "La circulation dans plusieurs canaux peut rendre l'identification exacte du pont spécifique légèrement variable entre deux ponts voisins.",
+      "a_regarder_sur_geoportail": "Vérifier la position relative du pont routier, du quai et du Théâtre Molière dans l'axe du canal."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "non",
+    "acces_marche": "Accès en bateau à moteur depuis la lagune de Thau ou le port de Sète.",
+    "especes": "Loup (Bar)",
+    "lieux_nommes": [
+     {
+      "ou": "titre",
+      "texte": "canaux de sete",
+      "timecode": "00:00"
+     },
+     {
+      "ou": "logo intro",
+      "texte": "Bassin de Thau - Hérault Pêche 34",
+      "timecode": "00:01"
+     }
+    ],
+    "ordre_rive_en_face": "De gauche à droite : pile de pont avec garde-corps, ouverture du canal, immeubles haussmanniens du quai opposé, pente du Mont Saint-Clair.",
+    "saison_conditions": "Grand soleil sur les séquences principales, avec une courte séquence intercalée sous la pluie et ciel couvert.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:21",
+      "description": "Générique d'introduction avec plan aérien du port et du Mont Saint-Clair à Sète."
+     },
+     {
+      "debut": "00:22",
+      "fin": "01:33",
+      "description": "Pêche en bateau par temps ensoleillé sous le pont routier et ferrage d'un loup au leurre de surface."
+     },
+     {
+      "debut": "01:34",
+      "fin": "02:09",
+      "description": "Séquence sous temps nuageux/pluvieux le long des bateaux amarrés dans le canal face au Théâtre Molière."
+     },
+     {
+      "debut": "02:10",
+      "fin": "04:47",
+      "description": "Retour du soleil, prises de deux loups sous le pont et présentation des poissons à bord."
+     }
+    ],
+    "technique_leurres": "Pêche au leurre de surface en animation walking-the-dog (Yo-Zuri 3DR Pencil).",
+    "alertes": [
+     "Élevée sans ouvrage rare vu : ramenée à Moyenne (règle du skill)",
+     "aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "Vl__TLwQHm8",
+   "titre": "Gros loup au leurre de surface ",
+   "chaine": "Ghost-Lure Méditerranée",
+   "modele": "gemini-3.6-flash",
+   "jetons": 50244,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Pêche du loup (bar) du bord au leurre de surface (stickbait Sea-Zig 90) au niveau d'un ouvrage hydraulique/pont-écluse sécurisé par un grillage surmonté de fil de fer barbelé. Le pêcheur capture plusieurs loups, dont un beau spécimen de 67 cm remis à l'eau.",
+    "reperes": [
+     {
+      "categorie": "ouvrage dans l'eau",
+      "description": "Pont-écluse / ouvrage hydraulique en béton armé surmonté d'une grille de protection jaune avec fil de fer barbelé (concertina) et panneaux de danger.",
+      "pourrait_etre_mal_lu": "Peut être confondu avec un pont routier classique, mais le grillage de haute sécurité et la structure béton indiquent un ouvrage hydraulique/prise d'eau régulée.",
+      "rare": true,
+      "timecode": "00:03"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Pin parasol bien visible sur la rive opposée juste derrière l'ouvrage hydraulique.",
+      "pourrait_etre_mal_lu": "Arbre isolé sur la berge.",
+      "rare": false,
+      "timecode": "00:05"
+     },
+     {
+      "categorie": "fond et rive",
+      "description": "Rive bordée de gros blocs d'enrochement calcaire/rosé et fond de galets/graviers en bordure d'eau claire.",
+      "pourrait_etre_mal_lu": "Digue naturelle.",
+      "rare": false,
+      "timecode": "00:13"
+     },
+     {
+      "categorie": "arrière-plan",
+      "description": "Étang / plan d'eau s'étendant à droite avec roselière, végétation basse et lignes électriques/pylônes au loin.",
+      "pourrait_etre_mal_lu": "Canal de navigation.",
+      "rare": false,
+      "timecode": "07:23"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Ouvrage hydraulique du Ponant / Écluse des Capettes",
+      "commune": "Le Grau-du-Roi",
+      "confiance": "Faible",
+      "base": "vu à l'image",
+      "pour": "Pont-écluse en béton avec grillage barbelé de protection, enrochements de berge et pin parasol sur la rive opposée très caractéristiques des écluses de décharge reliant étang et canal dans cette zone.",
+      "contre": "D'autres ouvrages hydrauliques de décharge des étangs de l'Hérault ou du Gard possèdent des aménagements similaires.",
+      "a_regarder_sur_geoportail": "Observer l'emplacement exact des barrières de sécurité sur le pont et la présence du pin parasol sur la berge."
+     },
+     {
+      "nom": "Ouvrage des Aresquiers / Grau de la Peyrade",
+      "commune": "Frontignan",
+      "confiance": "Faible",
+      "base": "vu à l'image",
+      "pour": "Zone d'étangs et de canaux avec ouvrages de régulation très prisée par la chaîne Ghost Lure.",
+      "contre": "La disposition exacte des berges et la végétation peuvent ne pas correspondre parfaitement.",
+      "a_regarder_sur_geoportail": "Vérifier la forme de la prise d'eau et des enrochements voisins."
+     }
+    ],
+    "dans_la_zone": "oui",
+    "texte_contre_image": "rien à comparer",
+    "acces_marche": "Accès du bord à pied le long de la berge en enrochement à côté du pont-écluse.",
+    "especes": "Loup / Bar (Dicentrarchus labrax)",
+    "lieux_nommes": [],
+    "ordre_rive_en_face": "De gauche à droite : tablier du pont-écluse en béton avec grillage barbelé, pin parasol sur la berge, roselière et étendue d'eau de l'étang.",
+    "saison_conditions": "Ciel parfaitement dégagé, fort ensoleillement (été), eau très claire et calme.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:03",
+      "description": "Logo d'ouverture Ghost Lure."
+     },
+     {
+      "debut": "00:03",
+      "fin": "01:10",
+      "description": "Lancers au leurre de surface près de la structure béton et du grillage barbelé."
+     },
+     {
+      "debut": "01:11",
+      "fin": "03:12",
+      "description": "Prospection le long de l'ouvrage hydraulique et des blocs d'enrochement."
+     },
+     {
+      "debut": "03:13",
+      "fin": "05:03",
+      "description": "Attaque, combat et mise au sec d'un premier loup sous l'écluse, puis remise à l'eau."
+     },
+     {
+      "debut": "05:04",
+      "fin": "08:15",
+      "description": "Attaque violente près du mur, combat serré avec un gros loup de 67 cm, prise de vue et release."
+     }
+    ],
+    "technique_leurres": "Pêche du loup au leurre de surface (stickbait Sea-Zig 90) animé en walking-the-dog le long du mur en béton et des enrochements.",
+    "alertes": [
+     "deux lieux dans le nom = une zone : confiance ramenée à Faible"
+    ]
+   }
+  },
+  {
+   "id": "RoF-KcFTm0E",
+   "titre": "Surfcasting Méditerranée pêche de la dorade en plage , digue .. 🐟🍀 #fishing #surfcasting #pêche",
+   "chaine": "chassepechestories",
+   "modele": "gemini-3.6-flash",
+   "jetons": 3680,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée",
+    "resume": "Le pêcheur marche le long du bord d'eau sur une plage de sable mouillé et s'approche d'une dorade royale posée sur la limite des vagues.",
+    "reperes": [
+     {
+      "categorie": "fond et rive",
+      "description": "Plage de sable avec débris de coquillages et bordure de vagues calmes",
+      "pourrait_etre_mal_lu": "Bord de plage générique pouvant correspondre à n'importe quel littoral sableux",
+      "rare": false,
+      "timecode": "00:00"
+     }
+    ],
+    "lieux_possibles": [
+     {
+      "nom": "Côte sableuse méditerranéenne (poste non identifiable)",
+      "commune": "incertain",
+      "confiance": "Faible",
+      "base": "déclaré seulement (titre, description, oral)",
+      "pour": "Le titre indique Surfcasting Méditerranée et la dorade royale est typique de ces plages.",
+      "contre": "Aucun repère visuel (digue, relief, bâtiment) n'est visible à l'arrière-plan.",
+      "a_regarder_sur_geoportail": "Non vérifiable sur photo aérienne en l'absence de repères fixes."
+     }
+    ],
+    "dans_la_zone": "incertain",
+    "texte_contre_image": "rien à comparer",
+    "acces_marche": "Accès à pied depuis la plage.",
+    "especes": "Dorade royale (Sparus aurata)",
+    "lieux_nommes": [],
+    "ordre_rive_en_face": "aucune",
+    "saison_conditions": "Journée lumineuse, ciel légèrement couvert, mer très calme.",
+    "sequences": [
+     {
+      "debut": "00:00",
+      "fin": "00:13",
+      "description": "Plan en marchant au bord de l'eau sur le sable pour atteindre une dorade posée au bord."
+     }
+    ],
+    "technique_leurres": "Pêche en surfcasting / à la calée depuis la plage.",
+    "alertes": []
+   }
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}

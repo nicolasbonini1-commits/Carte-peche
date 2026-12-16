@@ -1,0 +1,146 @@
+[
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D2pN2p2RDK_8",
+  "essai": 1,
+  "code": 200,
+  "octets": 814
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=2pN2p2RDK_8&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 2193
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dlgaw3DJ8QdY",
+  "essai": 1,
+  "code": 200,
+  "octets": 980
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=lgaw3DJ8QdY&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1695
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DQVG75kNzYJ0",
+  "essai": 1,
+  "code": 200,
+  "octets": 807
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=QVG75kNzYJ0&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 5031
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DhZmTwW0a6vY",
+  "essai": 1,
+  "code": 200,
+  "octets": 834
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=hZmTwW0a6vY&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1649
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DIlMH7f1yWg4",
+  "essai": 1,
+  "code": 200,
+  "octets": 812
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=IlMH7f1yWg4&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1627
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DGPG-Z3yyGs4",
+  "essai": 1,
+  "code": 200,
+  "octets": 834
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=GPG-Z3yyGs4&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1649
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-YAYz5XUN4U",
+  "essai": 1,
+  "code": 200,
+  "octets": 940
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=-YAYz5XUN4U&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 4452
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DcYf4MFBaWUA",
+  "essai": 1,
+  "code": 200,
+  "octets": 940
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=cYf4MFBaWUA&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 4466
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DkP4LmksX0-Q",
+  "essai": 1,
+  "code": 200,
+  "octets": 917
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=kP4LmksX0-Q&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 2107
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVl__TLwQHm8",
+  "essai": 1,
+  "code": 200,
+  "octets": 830
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=Vl__TLwQHm8&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 2152
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DRoF-KcFTm0E",
+  "essai": 1,
+  "code": 200,
+  "octets": 1019
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=RoF-KcFTm0E&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1745
+ },
+ {
+  "url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DscdsfHZD_RI",
+  "essai": 1,
+  "code": 200,
+  "octets": 885
+ },
+ {
+  "url": "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=scdsfHZD_RI&key=***",
+  "essai": 1,
+  "code": 200,
+  "octets": 1944
+ }
+]

@@ -1,0 +1,278 @@
+[
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "2pN2p2RDK_8",
+  "code": 200,
+  "jetons": 90948
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "2pN2p2RDK_8",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "2pN2p2RDK_8",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 37388
+ },
+ {
+  "mesure": "countTokens",
+  "video": "lgaw3DJ8QdY",
+  "code": 200,
+  "jetons": 6255
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "lgaw3DJ8QdY",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 8530
+ },
+ {
+  "mesure": "countTokens",
+  "video": "hZmTwW0a6vY",
+  "code": 200,
+  "jetons": 144197
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "hZmTwW0a6vY",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "hZmTwW0a6vY",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "hZmTwW0a6vY",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 54901
+ },
+ {
+  "mesure": "countTokens",
+  "video": "QVG75kNzYJ0",
+  "code": 200,
+  "jetons": 95788
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "QVG75kNzYJ0",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "QVG75kNzYJ0",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 39800
+ },
+ {
+  "mesure": "countTokens",
+  "video": "-YAYz5XUN4U",
+  "code": 200,
+  "jetons": 215358
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "-YAYz5XUN4U",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "-YAYz5XUN4U",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "-YAYz5XUN4U",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 81803
+ },
+ {
+  "mesure": "countTokens",
+  "video": "kP4LmksX0-Q",
+  "code": 200,
+  "jetons": 24384
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "kP4LmksX0-Q",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "kP4LmksX0-Q",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 23231
+ },
+ {
+  "mesure": "countTokens",
+  "video": "cYf4MFBaWUA",
+  "code": 200,
+  "jetons": 168712
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "cYf4MFBaWUA",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "cYf4MFBaWUA",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 67745
+ },
+ {
+  "mesure": "countTokens",
+  "video": "IlMH7f1yWg4",
+  "code": 200,
+  "jetons": 136657
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "IlMH7f1yWg4",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "IlMH7f1yWg4",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "IlMH7f1yWg4",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 51819
+ },
+ {
+  "mesure": "countTokens",
+  "video": "GPG-Z3yyGs4",
+  "code": 200,
+  "jetons": 27377
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "GPG-Z3yyGs4",
+  "essai": 1,
+  "fps": 1,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "GPG-Z3yyGs4",
+  "essai": 2,
+  "fps": 1,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate…"
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "GPG-Z3yyGs4",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "GPG-Z3yyGs4",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 25746
+ },
+ {
+  "mesure": "countTokens",
+  "video": "scdsfHZD_RI",
+  "code": 200,
+  "jetons": 29559
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "scdsfHZD_RI",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 29540
+ },
+ {
+  "mesure": "countTokens",
+  "video": "Vl__TLwQHm8",
+  "code": 200,
+  "jetons": 51288
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "Vl__TLwQHm8",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 50244
+ },
+ {
+  "mesure": "countTokens",
+  "video": "RoF-KcFTm0E",
+  "code": 200,
+  "jetons": 1417
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "RoF-KcFTm0E",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 3680
+ }
+]
