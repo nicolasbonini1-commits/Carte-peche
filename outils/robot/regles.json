@@ -29,6 +29,7 @@
  ],
  "espece": ["loup*", "bar", "bars", "dorade*", "daurade*", "marbre*", "sar", "sars", "leurre*", "calee", "surfcasting", "mouche", "popper*", "stickbait*"],
  "ouvrage": ["digue*", "jetee*", "epi", "epis", "enrochement*", "brise lames", "phare", "grau", "chenal", "canal", "canaux", "embouchure", "quai*", "pointe", "musoir"],
+ "ouvrage_sauf": ["grau du roi", "grau d agde"],
  "poste": ["du bord", "bord de mer"],
  "plage_etang": ["plage*", "etang*", "lagune*", "marais"],
  "_note_ouvrage": "13 déc. 2026, accord de Nico : les vidéos de plage ou d'étang sans ouvrage finissent presque toujours en « Faible / zone » (leçon du 3 déc. ; 5 et 12 déc. : 4 fiches sur 4 en Faible, toutes Camargue plage/étang). Un ouvrage cité compte double ; plage ou étang cité SANS aucun ouvrage = malus. Ces vidéos restent possibles si rien de mieux n'existe.",
