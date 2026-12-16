@@ -244,7 +244,21 @@ function fiche(v, a) {
   return { proprietes, blocs: blocs.slice(0, 95) };
 }
 
+// Essai à blanc (MODE=blanc avec des liens dans VIDEO) : Gemini regarde les vidéos, le résultat reste dans analyses.json ;
+// rien n'est lu ni écrit dans Notion. Sert à comparer deux réglages sans créer de fiche (une fiche d'essai bloque ensuite le vrai passage).
+async function aBlanc() {
+  const { videos } = JSON.parse(fs.readFileSync(`${OUT}/a_analyser.json`, "utf8"));
+  const liste = await modeles(); sortie.modele = liste; liste0 = liste[0];
+  for (const v of videos) {
+    try { const a = await gemini(v, liste); sortie.analysees.push({ id: v.id, titre: v.titre, chaine: v.chaine, modele: a.modele, jetons: a.jetons, r: a.r }); }
+    catch (e) { sortie.erreurs.push(`${v.id} : ${e.message}`); }
+    ecrire(); fs.writeFileSync(`${OUT}/journal_analyse.json`, JSON.stringify(journal, null, 1));
+  }
+  console.log("à blanc : analysées", sortie.analysees.length, "| erreurs", sortie.erreurs.length);
+}
+
 (async () => {
+  if (process.env.MODE === "blanc") { if (GK && process.env.VIDEO) await aBlanc(); else console.log("à blanc : il faut GEMINI_API_KEY et des liens dans VIDEO"); return; }
   if (!GK || !NT) { sortie.erreurs.push(`clé absente : ${!GK ? "GEMINI_API_KEY " : ""}${!NT ? "NOTION_TOKEN" : ""} — analyse sautée`); ecrire(); return console.log(sortie.erreurs[0]); }
   const tri = fs.existsSync(`${OUT}/a_analyser.json`) ? JSON.parse(fs.readFileSync(`${OUT}/a_analyser.json`, "utf8")) : { videos: [] };
   const retenter = fs.existsSync("/tmp/a_retenter.json") ? JSON.parse(fs.readFileSync("/tmp/a_retenter.json", "utf8")) : [];

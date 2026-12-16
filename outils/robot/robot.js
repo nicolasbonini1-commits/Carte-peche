@@ -133,7 +133,10 @@ async function main() {
     // Durées (1 unité par 50 vidéos), seulement pour les vidéos qui peuvent être retenues : utile pour le quota Gemini et l'étape 2.
     if (cle) try {
       const dur = await durees(videos.filter(v => !v.ecartee && v.score >= R.seuil).map(v => v.id), cle, journal);
-      for (const v of videos) if (dur[v.id] != null) v.duree_s = dur[v.id];
+      for (const v of videos) if (dur[v.id] != null) {
+        v.duree_s = dur[v.id];
+        if (v.duree_s < (R.duree_min_s || 0)) { v.ecartee = `trop courte (${v.duree_s} s)`; v.score = 0; }
+      }
     } catch (e) { journal.push({ api: "videos", erreur: e.message }); }
     // Mesure sur les vidéos au lieu connu (temoins.json) : lues par l'inventaire ou non, et leur note au tri.
     if (inventaire && cle) try {
@@ -151,13 +154,15 @@ async function main() {
   const rang = v => v.secteur === "lieu non écrit" ? 4 : (v.secteur === "cœur" ? 0 : 1) + (v.mots && v.mots.ouvrage.length ? 0 : 2);
   videos.sort((a, b) => (!!a.ecartee - !!b.ecartee) || rang(a) - rang(b) || b.score - a.score || b.date.localeCompare(a.date));
   // Retenues : à la demande, toujours (c'est Nico qui choisit, on signale seulement un doute) ; sinon les meilleures nouvelles au-dessus du seuil.
+  // Les vidéos au lieu déjà connu (temoins.json) ont leur fiche dans Notion : retenues, elles prendraient une place pour rien.
+  const connues = new Set(JSON.parse(fs.readFileSync(`${D}/temoins.json`, "utf8")).map(t => t.id));
   const retenues = demandees.length ? videos
     : (() => { const parChaine = {}; // au plus max_par_chaine vidéos d'une même chaîne par passage, pour varier les sources
-        return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
+        return videos.filter(v => !v.ecartee && v.score >= R.seuil && !vues[v.id] && !connues.has(v.id) && (parChaine[v.chaine] = (parChaine[v.chaine] || 0) + 1) <= R.max_par_chaine)
           .slice(0, R.max_par_passage); })();
   // Les vidéos à retenter passent en plus des nouvelles (elles sont déjà dans vues.json, donc jamais choisies deux fois).
   if (!demandees.length && !inventaire) for (const v of retenter) if (!retenues.some(x => x.id === v.id)) retenues.push(v);
-  if (!inventaire) for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
+  if (!inventaire && process.env.MODE !== "blanc") for (const v of retenues) vues[v.id] = new Date().toISOString().slice(0, 10);
 
   const quand = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
   fs.writeFileSync(`${OUT}/a_analyser.json`, JSON.stringify({ mode, le: new Date().toISOString(), videos: retenues.map(({ mots, ...v }) => v) }, null, 1));

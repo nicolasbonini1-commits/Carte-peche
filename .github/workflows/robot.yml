@@ -25,7 +25,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "semaine = tri des chaînes + file Notion ; file = seulement les vidéos partagées dans Notion ; inventaire = lecture et tri seulement, sans Gemini ni Notion"
+        description: "semaine = tri des chaînes + file Notion ; file = seulement les vidéos partagées dans Notion ; inventaire = lecture et tri seulement, sans Gemini ni Notion ; blanc = analyse Gemini des liens donnés, sans Notion"
         required: false
         default: "semaine"
   push:
@@ -39,7 +39,7 @@ concurrency:
 jobs:
   tri:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       DEST: ${{ github.ref_name == 'main' && 'robot' || 'essais-robot' }}
       VIDEO: ${{ github.event.inputs.video }}
@@ -69,7 +69,7 @@ jobs:
         run: node outils/robot/robot.js
       - name: Analyse Gemini et fiches Notion (sautée tant que les clés manquent)
         if: env.MODE != 'inventaire' || env.VIDEO != ''
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: node outils/robot/analyse.js
       - name: Enregistrer le passage
         if: always()

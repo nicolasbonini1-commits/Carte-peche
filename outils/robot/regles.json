@@ -39,6 +39,8 @@
  "malus_plage_etang_sans_ouvrage": 3,
  "plafond_par_famille": 3,
  "depuis": "2023-01-01",
+ "duree_min_s": 61,
+ "_note_duree": "16 déc. 2026, accord de Nico : vidéos de 60 s ou moins écartées du passage de la semaine (trop court pour reconnaître un lieu). Sans durée connue (API en panne) : gardée. Une vidéo demandée par Nico n'est jamais écartée pour ça.",
  "seuil": 4,
  "max_par_passage": 3,
  "max_par_chaine": 1,
