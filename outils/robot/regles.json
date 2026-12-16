@@ -28,8 +28,9 @@
   "chasse", "hunting", "sanglier*", "palombe*", "dauphin*", "moto", "rs300", "vente", "chasse sous marine", "chassesousmarine", "apnee", "harpon*"
  ],
  "espece": ["loup*", "bar", "bars", "dorade*", "daurade*", "marbre*", "sar", "sars", "leurre*", "calee", "surfcasting", "mouche", "popper*", "stickbait*"],
- "ouvrage": ["digue*", "jetee*", "epi", "epis", "enrochement*", "brise lames", "phare", "grau", "chenal", "canal", "canaux", "embouchure", "quai*", "pointe", "musoir"],
+ "ouvrage": ["digue*", "jetee*", "epi", "epis", "enrochement*", "brise lames", "phare", "grau", "chenal", "canal", "canaux", "quai*", "pointe", "musoir"],
  "_note_ouvrage_sauf": "16 déc. 2026 : expressions retirées du texte avant de chercher un ouvrage. Grau-du-Roi et Grau-d'Agde = communes ; « pointe 25/100 », « action de pointe », « pointe de la canne » = matériel. Vérifié sur l'inventaire : 21 + 3 faux ouvrages sur 63. Écrites sans accents, [0-9] = un chiffre.",
+ "_note_embouchure": "16 déc. 2026 : « embouchure » retiré des ouvrages. Essai à blanc (run 49911604312) : 4 vidéos sur 4 retenues pour ce seul mot ne montrent aucun ouvrage et finissent en zone / Faible. Les embouchures du Rhône restent des lieux du cœur.",
  "ouvrage_sauf": ["grau du roi", "grau d agde", "pointe [0-9]+", "action de pointe", "pointe de (la )?canne"],
  "poste": ["du bord", "bord de mer"],
  "plage_etang": ["plage*", "etang*", "lagune*", "marais"],
