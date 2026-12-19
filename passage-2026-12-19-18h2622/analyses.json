@@ -1,0 +1,48 @@
+{
+ "le": "2026-12-19T17:20:27.635Z",
+ "modele": [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-flash-latest",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash"
+ ],
+ "analysees": [
+  {
+   "id": "q3-vbnx5xXs",
+   "titre": "Pêche en famille  à port camargue",
+   "page": "https://www.notion.so/43ba0be6c30781a4b7a8d04f639b866d",
+   "modele": "gemini-3.5-flash-lite",
+   "jetons": 34813,
+   "lieu": "Digue de l'avant-port de Port-Camargue",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  },
+  {
+   "id": "5eJmsARRyio",
+   "titre": "Pêche du loup/bar à vue à la mouche en Camargue 🐟 Avec Roméo, mon fidèle compagnon !",
+   "page": "https://www.notion.so/43ba0be6c307812a9b95fcd1e18040ad",
+   "modele": "gemini-3.5-flash-lite",
+   "jetons": 61052,
+   "lieu": "zone : canaux de Camargue et de la Vaunage, poste non identifiable précisément",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  },
+  {
+   "id": "2pN2p2RDK_8",
+   "titre": "PECHE A LA DAURADE A LA GRANDE MOTTE  2024",
+   "page": "https://www.notion.so/43ba0be6c3078106aadbf1749966a22b",
+   "modele": "gemini-3.6-flash (1 image / 5 s)",
+   "jetons": 36750,
+   "lieu": "Digue Est / Môle d'entrée du port de La Grande-Motte",
+   "confiance": "Faible",
+   "filme_depuis": "bord",
+   "demandee": false
+  }
+ ],
+ "ecartees": [],
+ "erreurs": []
+}

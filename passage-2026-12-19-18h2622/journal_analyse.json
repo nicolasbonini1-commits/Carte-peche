@@ -1,0 +1,129 @@
+[
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "models",
+  "code": 200
+ },
+ {
+  "mesure": "countTokens",
+  "video": "5eJmsARRyio",
+  "code": 200,
+  "jetons": 66923
+ },
+ {
+  "mesure": "countTokens",
+  "video": "q3-vbnx5xXs",
+  "code": 200,
+  "jetons": 37779
+ },
+ {
+  "mesure": "countTokens",
+  "video": "2pN2p2RDK_8",
+  "code": 200,
+  "jetons": 90948
+ },
+ {
+  "diagnostic": "texte seul",
+  "modele": "gemini-3.6-flash",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "q3-vbnx5xXs",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "q3-vbnx5xXs",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 42530
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "q3-vbnx5xXs",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 34813
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "5eJmsARRyio",
+  "essai": 1,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "5eJmsARRyio",
+  "essai": 2,
+  "fps": 1,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "5eJmsARRyio",
+  "essai": 1,
+  "fps": 1,
+  "code": 200,
+  "jetons": 68199
+ },
+ {
+  "gemini": "gemini-3.5-flash-lite",
+  "video": "5eJmsARRyio",
+  "essai": 2,
+  "fps": 1,
+  "code": 200,
+  "jetons": 61052
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "gemini": "gemini-3.6-flash",
+  "video": "2pN2p2RDK_8",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "jetons": 36750
+ },
+ {
+  "notion": "pages",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ },
+ {
+  "notion": "databases",
+  "code": 200
+ }
+]
