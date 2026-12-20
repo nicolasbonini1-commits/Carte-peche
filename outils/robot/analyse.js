@@ -127,6 +127,21 @@ Règles strictes :
 - Propose 1 à 3 lieux possibles, classés, aussi précis que possible (un poste de moins de 500 m : tel épi, telle digue, tel grau) ; si l'image ne permet qu'une zone, dis-le dans « nom » (ex. « zone : plage de l'Espiguette, poste non identifiable »).
 - Confiance : Élevée SEULEMENT si un ouvrage unique est VU à l'image et reconnu ; Moyenne si plusieurs indices VUS sont cohérents mais un autre lieu reste possible ; Faible si seulement un type de côte, ou si le lieu ne vient que du titre. Pour chacun : raisons pour, raisons contre (une ou deux phrases chacune), et quoi regarder précisément sur une photo aérienne.`;
 
+// « A / B » dans le nom du lieu = deux lieux, donc une zone… SAUF quand une seule commune est donnée et que tous les lieux
+// cités dans le nom sont dans cette commune (même ouvrage nommé deux fois). « A ou B » reste toujours une zone.
+// 20 déc. 2026, accord de Nico : « Digue Est / Môle d'entrée du port de La Grande-Motte » (commune La Grande-Motte) ramenée
+// à tort à Faible le 19 déc., donc sans contrôle sur photo aérienne. Lieux connus : cœur + élargi de regles.json.
+const sansAccent = s => " " + (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const LIEUX_CONNUS = (() => { try { const R = JSON.parse(fs.readFileSync(`${__dirname}/regles.json`, "utf8")); return [...R.coeur, ...R.elargi].map(m => sansAccent(m.replace(/\*$/, ""))); } catch (e) { return []; } })();
+function deuxLieux(l) {
+  const nom = l.nom || "", commune = l.commune || "";
+  if (/\sou\s/i.test(nom)) return true;
+  if (!/\s\/\s/.test(nom)) return false;
+  if (!commune.trim() || /\s\/\s|\sou\s|,/i.test(commune)) return true; // pas de commune, ou plusieurs
+  const c = sansAccent(commune), cites = LIEUX_CONNUS.filter(m => sansAccent(nom).includes(m));
+  return !cites.length || cites.some(m => !c.includes(m)); // aucun lieu nommé, ou un lieu d'une autre commune
+}
+
 // Contrôle de la réponse : Gemini peut se tromper de case, se répéter ou surestimer sa confiance.
 function controler(r) {
   r.alertes = [];
@@ -142,7 +157,7 @@ function controler(r) {
     // Cas du 24 nov. : Palavas noté Moyenne sur « étang + salicornes + route éclairée » (commun à Ingril, Vic, Prévost…), le lieu précis venant du titre.
     const unRare = (r.reperes || []).some(x => x.rare);
     if (!unRare && l.confiance !== "Faible") { l.confiance = "Faible"; r.alertes.push("aucun repère rare vu à l'image (seulement un type de côte) : confiance ramenée à Faible"); }
-    if (/\s\/\s|\sou\s/i.test(l.nom || "") && l.confiance !== "Faible") { l.confiance = "Faible"; r.alertes.push("deux lieux dans le nom = une zone : confiance ramenée à Faible"); }
+    if (deuxLieux(l) && l.confiance !== "Faible") { l.confiance = "Faible"; r.alertes.push("deux lieux dans le nom = une zone : confiance ramenée à Faible"); }
     // Lieu = une zone (pas un poste de moins de 500 m) : confiance Faible d'office (décision de Nico, 24 nov. 2026 ; fiche BARLOUP du 23 nov. notée Moyenne pour « Zone : embouchure du Grand Rhône »).
     if (/^\s*(\[[^\]]*\]\s*)*zone\b/i.test(l.nom || "") && l.confiance !== "Faible") { l.confiance = "Faible"; r.alertes.push("lieu = une zone, pas un poste : confiance ramenée à Faible"); }
   }
