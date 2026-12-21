@@ -391,16 +391,16 @@ window.SPOTS = [
     zone: "A"
   },
   {
-    id: 27, explore: true, origine: "publie", name: "Embouchure de l'Orb – rive gauche (Orpellières)", commune: "COMMUNE27",
+    id: 27, explore: true, origine: "publie", name: "Embouchure de l'Orb – rive gauche (Orpellières)", commune: "Valras-Plage",
     pos: "feu vert en tête de la digue de la rive gauche (OSM node 1420666440, photo aérienne du 27 août 2024) ; profondeur EMODnet ≈ 5 m à 300 m",
     lat: 43.24563, lon: 3.29945, type: "embouchure", seaward: 147, river: "orb", lit: false,
     parking: { lat: 43.25632, lon: 3.30381, src: "OSM way 644880385 « Parking des Tellines » (access=yes, fee=no) [C]" },
     marche_min: 20,
     autour: [{ name: "Pied de la digue, plage des Orpellières", lat: 43.24648, lon: 3.29891, src: "OSM way 660336894 [C]", note: "≈ 110 m" }],
     structure: "Embouchure de l'Orb entre deux digues [C]. Loup de 9,2 kg pris sur l'Orb à Valras (Midi Libre, un mois de juillet) [V] ; jetée citée comme bonne grâce à l'arrivée de l'Orb (atout-pecheur.fr) [V].",
-    attention: "≈ 1,2 km à pied dans le sable, sans abri. Rive droite (Valras) : autre règle, voir ci-dessous.",
+    attention: "Règlement à vérifier avant d'y aller (voir Règles). ≈ 1,2 km à pied dans le sable, sans abri.",
     acces: "Parking des Tellines, puis la plage des Orpellières jusqu'à la digue [C].",
-    reglement: "Sérignan : aucune restriction de pêche sur les plages (réponse de la mairie, 18 juil. 2023). Valras : pêche interdite depuis les jetées, enrochements et épis (arrêté AR 18/0204 de 2018 ; heures à vérifier) [S], relevés par surfcasting-mediterranee.com.",
+    reglement: "Les deux digues sont sur la commune de Valras-Plage (geo.api.gouv.fr) [S]. Police des plages de Valras (arrêté AR 18/0204 de 2018, relevé par surfcasting-mediterranee.com) : pêche interdite depuis les jetées, enrochements et épis ; on ne sait pas si c'est seulement aux heures de surveillance des baignades → demander à la mairie. Plus à l'est, plages de Sérignan : aucune restriction (réponse de la mairie, 18 juil. 2023) [S].",
     zone: "A"
   },
   {
