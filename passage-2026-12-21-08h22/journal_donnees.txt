@@ -1,0 +1,9 @@
+herault_agde Q 384 H 384 QmM 433
+orb_beziers Q 384 H 384 QmM 169
+orb_thezan Q 384 H 384 QmM 168
+lez Q 384 H 384 QmM 223
+meteo 6 points
+autres 6 points
+marine 6 points
+herault 14 stations
+orb 15 stations
