@@ -1,0 +1,1177 @@
+[
+ {
+  "id": 21,
+  "nom": "Corniche de Sète, digue du Lazaret",
+  "lat": 43.39147,
+  "lon": 3.67303,
+  "seaward": 185,
+  "zone": "S",
+  "m": [
+   300
+  ],
+  "prof": {
+   "0": 1.7329388,
+   "50": 1.7329388,
+   "100": -0.1092968,
+   "200": -5.91,
+   "300": -6.215,
+   "500": -7.53
+  },
+  "route_min": 78,
+  "route_km": 99,
+  "parkings": [
+   {
+    "id": "node/2485091901",
+    "lat": 43.3939608,
+    "lon": 3.6765308,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 396,
+    "pied": 470,
+    "accroche": [
+     5,
+     38
+    ]
+   },
+   {
+    "id": "way/1495957359",
+    "lat": 43.3930593,
+    "lon": 3.6777849,
+    "nom": null,
+    "fee": null,
+    "acces": "yes",
+    "vol": 423,
+    "pied": 562,
+    "accroche": [
+     5,
+     38
+    ]
+   },
+   {
+    "id": "way/356344760",
+    "lat": 43.3953295,
+    "lon": 3.6735616,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 431,
+    "pied": 739,
+    "accroche": [
+     3,
+     38
+    ]
+   },
+   {
+    "id": "way/1007311374",
+    "lat": 43.3953698,
+    "lon": 3.6725486,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 435,
+    "pied": 653,
+    "accroche": [
+     13,
+     38
+    ]
+   }
+  ],
+  "photo_date": "20231224"
+ },
+ {
+  "id": 22,
+  "nom": "Les Trois Digues",
+  "lat": 43.36611,
+  "lon": 3.61836,
+  "seaward": 136,
+  "zone": "S",
+  "m": [
+   300,
+   1000
+  ],
+  "prof": {
+   "0": -0.02562046,
+   "50": 0.0042057037,
+   "100": -4.495,
+   "200": -3.29,
+   "300": -4.48,
+   "500": -5.585
+  },
+  "route_min": 85,
+  "route_km": 106,
+  "parkings": [
+   {
+    "id": "way/135734859",
+    "lat": 43.3677753,
+    "lon": 3.6171577,
+    "nom": "Les 3 Digues",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 209,
+    "pied": 87,
+    "accroche": [
+     3,
+     141
+    ]
+   },
+   {
+    "id": "way/135734856",
+    "lat": 43.3658454,
+    "lon": 3.6143868,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 323,
+    "pied": 343,
+    "accroche": [
+     1,
+     141
+    ]
+   },
+   {
+    "id": "way/1377774057",
+    "lat": 43.3721108,
+    "lon": 3.6227525,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 756,
+    "pied": 821,
+    "accroche": [
+     19,
+     141
+    ]
+   },
+   {
+    "id": "way/1377774058",
+    "lat": 43.3721187,
+    "lon": 3.6227528,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 757,
+    "pied": 822,
+    "accroche": [
+     19,
+     141
+    ]
+   }
+  ],
+  "photo_date": "20240511"
+ },
+ {
+  "id": 23,
+  "nom": "Grau de Marseillan (Pisse-Saumes)",
+  "lat": 43.31797,
+  "lon": 3.56004,
+  "seaward": 130,
+  "zone": "S",
+  "m": [
+   300
+  ],
+  "prof": {
+   "0": 0,
+   "50": 0,
+   "100": 0,
+   "200": -3.69,
+   "300": -5.58,
+   "500": -5.85
+  },
+  "route_min": 93,
+  "route_km": 115,
+  "parkings": [
+   {
+    "id": "node/1334432555",
+    "lat": 43.3190753,
+    "lon": 3.5580123,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 205,
+    "pied": 1292,
+    "accroche": [
+     80,
+     226
+    ]
+   },
+   {
+    "id": "way/178990142",
+    "lat": 43.3191441,
+    "lon": 3.557904,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 217,
+    "pied": 1292,
+    "accroche": [
+     69,
+     226
+    ]
+   },
+   {
+    "id": "way/476284588",
+    "lat": 43.3173867,
+    "lon": 3.5570125,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 253,
+    "pied": 36,
+    "accroche": [
+     3,
+     226
+    ]
+   },
+   {
+    "id": "way/376250016",
+    "lat": 43.3182288,
+    "lon": 3.5546227,
+    "nom": "Allée Filliol - C",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 439,
+    "pied": 426,
+    "accroche": [
+     17,
+     226
+    ]
+   }
+  ],
+  "photo_date": "20230717"
+ },
+ {
+  "id": 24,
+  "nom": "Cap d'Agde, digue est côté large",
+  "lat": 43.27138,
+  "lon": 3.50901,
+  "seaward": 124,
+  "zone": "A",
+  "m": [
+   300
+  ],
+  "prof": {
+   "0": 0.36840534,
+   "50": -0.036569595,
+   "100": -0.036569595,
+   "200": -4.153,
+   "300": -5.071,
+   "500": -7.28
+  },
+  "route_min": 93,
+  "route_km": 129,
+  "parkings": [
+   {
+    "id": "way/231602202",
+    "lat": 43.2731196,
+    "lon": 3.5100038,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 210,
+    "pied": 213,
+    "accroche": [
+     1,
+     22
+    ]
+   },
+   {
+    "id": "way/291675490",
+    "lat": 43.2732765,
+    "lon": 3.5085247,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 215,
+    "pied": 30,
+    "accroche": [
+     5,
+     185
+    ]
+   },
+   {
+    "id": "way/231602191",
+    "lat": 43.2740463,
+    "lon": 3.5089838,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 296,
+    "pied": 165,
+    "accroche": [
+     4,
+     185
+    ]
+   },
+   {
+    "id": "way/231936435",
+    "lat": 43.2728018,
+    "lon": 3.5058454,
+    "nom": null,
+    "fee": "yes",
+    "acces": "yes",
+    "vol": 301,
+    "pied": 4159,
+    "accroche": [
+     3,
+     185
+    ]
+   }
+  ],
+  "photo_date": "20220704"
+ },
+ {
+  "id": 25,
+  "nom": "Cap d'Agde, roches de la Grande Conque",
+  "lat": 43.27509,
+  "lon": 3.51604,
+  "seaward": 138,
+  "zone": "A",
+  "m": [
+   300
+  ],
+  "prof": {
+   "0": -0.4206848,
+   "50": 1.137476,
+   "100": -0.081067085,
+   "200": -5.4,
+   "300": -6.16,
+   "500": -8.43
+  },
+  "route_min": 92,
+  "route_km": 129,
+  "parkings": [
+   {
+    "id": "way/47411200",
+    "lat": 43.2756531,
+    "lon": 3.5134843,
+    "nom": "Parking de la Falaise",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 216,
+    "pied": 231,
+    "accroche": [
+     4,
+     86
+    ]
+   },
+   {
+    "id": "way/36787563",
+    "lat": 43.2769594,
+    "lon": 3.5143883,
+    "nom": "Parking de la Conque",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 247,
+    "pied": 334,
+    "accroche": [
+     10,
+     86
+    ]
+   },
+   {
+    "id": "way/67412082",
+    "lat": 43.2781011,
+    "lon": 3.516604,
+    "nom": "Parking du Fortin",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 338,
+    "pied": 486,
+    "accroche": [
+     4,
+     86
+    ]
+   },
+   {
+    "id": "way/232075510",
+    "lat": 43.2774397,
+    "lon": 3.5124536,
+    "nom": null,
+    "fee": "yes",
+    "acces": "yes",
+    "vol": 391,
+    "pied": 562,
+    "accroche": [
+     3,
+     86
+    ]
+   }
+  ],
+  "photo_date": "20230717"
+ },
+ {
+  "id": 26,
+  "nom": "La Tamarissière",
+  "lat": 43.28043,
+  "lon": 3.44276,
+  "seaward": 206,
+  "zone": "A",
+  "m": [
+   300,
+   1000
+  ],
+  "prof": {
+   "0": 0.2647791,
+   "50": -5.847,
+   "100": -5.847,
+   "200": -6.568,
+   "300": -6.337,
+   "500": -6.675
+  },
+  "route_min": 92,
+  "route_km": 128,
+  "parkings": [
+   {
+    "id": "way/36557093",
+    "lat": 43.2828543,
+    "lon": 3.4452905,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 339,
+    "pied": 53,
+    "accroche": [
+     6,
+     310
+    ]
+   },
+   {
+    "id": "way/1468779534",
+    "lat": 43.283528,
+    "lon": 3.4431775,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 346,
+    "pied": 797,
+    "accroche": [
+     5,
+     310
+    ]
+   },
+   {
+    "id": "node/300611857",
+    "lat": 43.2836435,
+    "lon": 3.4430782,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 358,
+    "pied": 784,
+    "accroche": [
+     8,
+     310
+    ]
+   },
+   {
+    "id": "way/1468779535",
+    "lat": 43.2836908,
+    "lon": 3.4430218,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 363,
+    "pied": 791,
+    "accroche": [
+     7,
+     310
+    ]
+   }
+  ],
+  "photo_date": "20250820"
+ },
+ {
+  "id": 27,
+  "nom": "Embouchure de l'Orb, rive gauche",
+  "lat": 43.24563,
+  "lon": 3.29945,
+  "seaward": 147,
+  "zone": "A",
+  "m": [
+   300,
+   1000
+  ],
+  "prof": {
+   "0": 0,
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": -4.962,
+   "500": -5.728
+  },
+  "route_min": 95,
+  "route_km": 136,
+  "parkings": [
+   {
+    "id": "way/1581977611",
+    "lat": 43.2469455,
+    "lon": 3.296996,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 247,
+    "pied": 343,
+    "accroche": [
+     17,
+     80
+    ]
+   },
+   {
+    "id": "way/1582376885",
+    "lat": 43.2475004,
+    "lon": 3.2971504,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 279,
+    "pied": 347,
+    "accroche": [
+     7,
+     80
+    ]
+   },
+   {
+    "id": "way/1128337290",
+    "lat": 43.2473133,
+    "lon": 3.2961799,
+    "nom": null,
+    "fee": "yes",
+    "acces": "yes",
+    "vol": 324,
+    "pied": 435,
+    "accroche": [
+     5,
+     80
+    ]
+   },
+   {
+    "id": "way/1076432850",
+    "lat": 43.2480931,
+    "lon": 3.2953083,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 433,
+    "pied": 613,
+    "accroche": [
+     4,
+     80
+    ]
+   }
+  ],
+  "photo_date": "20240827"
+ },
+ {
+  "id": 16,
+  "nom": "Frontignan (témoin, déjà calé)",
+  "lat": 43.43031,
+  "lon": 3.77745,
+  "seaward": 140,
+  "zone": "W",
+  "m": [
+   300
+  ],
+  "prof": {
+   "0": 0,
+   "50": 0,
+   "100": 0,
+   "200": 0,
+   "300": -4.648,
+   "500": -5.17
+  },
+  "route_min": 73,
+  "route_km": 91,
+  "parkings": [
+   {
+    "id": "way/1482335682",
+    "lat": 43.4252586,
+    "lon": 3.7308198,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 3807,
+    "pied": 6121,
+    "accroche": [
+     2,
+     200
+    ]
+   },
+   {
+    "id": "way/463228135",
+    "lat": 43.4200813,
+    "lon": 3.7290972,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 4067,
+    "pied": 6876,
+    "accroche": [
+     50,
+     200
+    ]
+   },
+   {
+    "id": "way/1314323688",
+    "lat": 43.4149751,
+    "lon": 3.7247414,
+    "nom": null,
+    "fee": null,
+    "acces": "delivery",
+    "vol": 4585,
+    "pied": 5401,
+    "accroche": [
+     25,
+     200
+    ]
+   },
+   {
+    "id": "way/135921878",
+    "lat": 43.4141082,
+    "lon": 3.721512,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 4863,
+    "pied": 5614,
+    "accroche": [
+     161,
+     200
+    ]
+   }
+  ],
+  "photo_date": "20231224"
+ },
+ {
+  "id": 28,
+  "nom": "Pointe Courte (étang de Thau)",
+  "lat": 43.41423,
+  "lon": 3.69039,
+  "seaward": 0,
+  "prof": {
+   "0": 0.9029846,
+   "50": -2.1373396,
+   "100": -2.1373396,
+   "200": -2,
+   "300": -2,
+   "500": -2
+  },
+  "route_min": 73,
+  "route_km": 97,
+  "parkings": [
+   {
+    "id": "way/1116314032",
+    "lat": 43.4139149,
+    "lon": 3.6890401,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 115,
+    "pied": 931,
+    "accroche": [
+     7,
+     5
+    ]
+   },
+   {
+    "id": "node/2455609520",
+    "lat": 43.4128909,
+    "lon": 3.6923118,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 215,
+    "pied": 214,
+    "accroche": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "way/1116314033",
+    "lat": 43.4118402,
+    "lon": 3.6916895,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 286,
+    "pied": 524,
+    "accroche": [
+     6,
+     5
+    ]
+   },
+   {
+    "id": "way/572396693",
+    "lat": 43.4121239,
+    "lon": 3.6928717,
+    "nom": null,
+    "fee": "yes",
+    "acces": "yes",
+    "vol": 308,
+    "pied": 334,
+    "accroche": [
+     8,
+     5
+    ]
+   }
+  ],
+  "photo_date": "20231224"
+ },
+ {
+  "id": 90,
+  "nom": "Tamarissière, épi 361337882",
+  "lat": 43.28242,
+  "lon": 3.44189,
+  "seaward": 206,
+  "prof": {
+   "0": -0.20828247,
+   "50": -2.265,
+   "100": -2.265,
+   "200": -3.017,
+   "300": -5.616,
+   "500": -6.517
+  },
+  "route_min": 87,
+  "route_km": 124,
+  "parkings": [
+   {
+    "id": "way/1468779534",
+    "lat": 43.283528,
+    "lon": 3.4431775,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 161,
+    "pied": 12,
+    "accroche": [
+     5,
+     156
+    ]
+   },
+   {
+    "id": "node/300611857",
+    "lat": 43.2836435,
+    "lon": 3.4430782,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 167,
+    "pied": 33,
+    "accroche": [
+     8,
+     156
+    ]
+   },
+   {
+    "id": "way/1468779535",
+    "lat": 43.2836908,
+    "lon": 3.4430218,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 168,
+    "pied": 40,
+    "accroche": [
+     7,
+     156
+    ]
+   },
+   {
+    "id": "way/36557093",
+    "lat": 43.2828543,
+    "lon": 3.4452905,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 279,
+    "pied": 757,
+    "accroche": [
+     6,
+     156
+    ]
+   }
+  ],
+  "photo_date": "20250820"
+ },
+ {
+  "id": 91,
+  "nom": "Grau d'Agde, feu vert rive gauche",
+  "lat": 43.27976,
+  "lon": 3.44388,
+  "seaward": 206,
+  "prof": {
+   "0": 0.0009679794,
+   "50": 1.3856936,
+   "100": -6.1555004,
+   "200": -6.1555004,
+   "300": -6.222,
+   "500": -6.893
+  },
+  "route_min": 92,
+  "route_km": 128,
+  "parkings": [
+   {
+    "id": "way/36557093",
+    "lat": 43.2828543,
+    "lon": 3.4452905,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 363,
+    "pied": 53,
+    "accroche": [
+     6,
+     344
+    ]
+   },
+   {
+    "id": "way/1468779534",
+    "lat": 43.283528,
+    "lon": 3.4431775,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 423,
+    "pied": 797,
+    "accroche": [
+     5,
+     344
+    ]
+   },
+   {
+    "id": "node/300611857",
+    "lat": 43.2836435,
+    "lon": 3.4430782,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 437,
+    "pied": 784,
+    "accroche": [
+     8,
+     344
+    ]
+   },
+   {
+    "id": "way/1468779535",
+    "lat": 43.2836908,
+    "lon": 3.4430218,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 443,
+    "pied": 791,
+    "accroche": [
+     7,
+     344
+    ]
+   }
+  ],
+  "photo_date": "20250820"
+ },
+ {
+  "id": 92,
+  "nom": "Cap de la Corniche",
+  "lat": 43.39146,
+  "lon": 3.67765,
+  "seaward": 185,
+  "prof": {
+   "0": 1.5543594,
+   "50": 1.5543594,
+   "100": -0.052698135,
+   "200": -0.052698135,
+   "300": -6.645,
+   "500": -7.985
+  },
+  "route_min": 78,
+  "route_km": 99,
+  "parkings": [
+   {
+    "id": "way/1495957359",
+    "lat": 43.3930593,
+    "lon": 3.6777849,
+    "nom": null,
+    "fee": null,
+    "acces": "yes",
+    "vol": 178,
+    "pied": 202,
+    "accroche": [
+     5,
+     13
+    ]
+   },
+   {
+    "id": "node/2485091901",
+    "lat": 43.3939608,
+    "lon": 3.6765308,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 292,
+    "pied": 431,
+    "accroche": [
+     5,
+     13
+    ]
+   },
+   {
+    "id": "node/2485129255",
+    "lat": 43.3940971,
+    "lon": 3.6794303,
+    "nom": null,
+    "fee": null,
+    "acces": "yes",
+    "vol": 327,
+    "pied": 471,
+    "accroche": [
+     2,
+     13
+    ]
+   },
+   {
+    "id": "way/1349191253",
+    "lat": 43.3940297,
+    "lon": 3.6797952,
+    "nom": null,
+    "fee": "yes",
+    "acces": "yes",
+    "vol": 334,
+    "pied": 431,
+    "accroche": [
+     4,
+     13
+    ]
+   }
+  ],
+  "photo_date": "20231224"
+ },
+ {
+  "id": 93,
+  "nom": "La Roquille, épi 281473730",
+  "lat": 43.28547,
+  "lon": 3.52556,
+  "seaward": 122,
+  "prof": {
+   "0": 0.21139812,
+   "50": 0.0003271103,
+   "100": 0.0003271103,
+   "200": -3.795,
+   "300": -5.64,
+   "500": -6.14
+  },
+  "route_min": 92,
+  "route_km": 128,
+  "parkings": [
+   {
+    "id": "way/1558106197",
+    "lat": 43.285635,
+    "lon": 3.5231836,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 193,
+    "pied": 89,
+    "accroche": [
+     30,
+     117
+    ]
+   },
+   {
+    "id": "way/1558106191",
+    "lat": 43.2853797,
+    "lon": 3.5222266,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 270,
+    "pied": 773,
+    "accroche": [
+     17,
+     117
+    ]
+   },
+   {
+    "id": "way/1558106203",
+    "lat": 43.2863705,
+    "lon": 3.5224491,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 271,
+    "pied": 154,
+    "accroche": [
+     14,
+     117
+    ]
+   },
+   {
+    "id": "way/1558106207",
+    "lat": 43.2856042,
+    "lon": 3.5213701,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 339,
+    "pied": 786,
+    "accroche": [
+     69,
+     117
+    ]
+   }
+  ],
+  "photo_date": "20230717"
+ },
+ {
+  "id": 94,
+  "nom": "Plage de la Grande Maïre",
+  "lat": 43.26803,
+  "lon": 3.34102,
+  "seaward": 149,
+  "prof": {
+   "0": -0.3057146,
+   "50": 0.016093254,
+   "100": 0.016093254,
+   "200": -2.716,
+   "300": -3.45,
+   "500": -5.026
+  },
+  "route_min": 96,
+  "route_km": 137,
+  "parkings": [
+   {
+    "id": "way/172074901",
+    "lat": 43.2674825,
+    "lon": 3.334669,
+    "nom": null,
+    "fee": null,
+    "acces": "permissive",
+    "vol": 518,
+    "pied": 787,
+    "accroche": [
+     7,
+     124
+    ]
+   },
+   {
+    "id": "way/172074907",
+    "lat": 43.2662934,
+    "lon": 3.3350862,
+    "nom": null,
+    "fee": null,
+    "acces": "permissive",
+    "vol": 518,
+    "pied": 1044,
+    "accroche": [
+     7,
+     124
+    ]
+   },
+   {
+    "id": "way/181094449",
+    "lat": 43.267257,
+    "lon": 3.3346975,
+    "nom": "Parking de nuit",
+    "fee": null,
+    "acces": "permissive",
+    "vol": 519,
+    "pied": 972,
+    "accroche": [
+     13,
+     124
+    ]
+   },
+   {
+    "id": "way/974364610",
+    "lat": 43.2685709,
+    "lon": 3.3316576,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 760,
+    "pied": 705,
+    "accroche": [
+     27,
+     124
+    ]
+   }
+  ],
+  "photo_date": "20240827"
+ },
+ {
+  "id": 95,
+  "nom": "Plage du Castellas",
+  "lat": 43.33696,
+  "lon": 3.5783,
+  "seaward": 136,
+  "prof": {
+   "0": 1.7469606,
+   "50": 1.7469606,
+   "100": 0.171134,
+   "200": -0.014336586,
+   "300": -3.695,
+   "500": -4.945
+  },
+  "route_min": 91,
+  "route_km": 110,
+  "parkings": [
+   {
+    "id": "way/293855047",
+    "lat": 43.3364937,
+    "lon": 3.5756582,
+    "nom": null,
+    "fee": "no",
+    "acces": "yes",
+    "vol": 220,
+    "pied": 290,
+    "accroche": [
+     7,
+     4
+    ]
+   },
+   {
+    "id": "way/743687437",
+    "lat": 43.3261192,
+    "lon": 3.5605794,
+    "nom": "Dunes",
+    "fee": "no",
+    "acces": "yes",
+    "vol": 1873,
+    "pied": 2256,
+    "accroche": [
+     58,
+     4
+    ]
+   },
+   {
+    "id": "way/1354509959",
+    "lat": 43.3343371,
+    "lon": 3.5495183,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 2346,
+    "pied": 6582,
+    "accroche": [
+     70,
+     4
+    ]
+   },
+   {
+    "id": "node/1334432555",
+    "lat": 43.3190753,
+    "lon": 3.5580123,
+    "nom": null,
+    "fee": null,
+    "acces": null,
+    "vol": 2578,
+    "pied": 3348,
+    "accroche": [
+     80,
+     4
+    ]
+   }
+  ],
+  "photo_date": "20220704"
+ }
+]
