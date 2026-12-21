@@ -1,0 +1,304 @@
+[
+ {
+  "id": "DXx_Ko7e8R4",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "sous l'eau",
+   "resume": "Une vidéo de chasse sous-marine hivernale sur les digues d'un fleuve côtier de l'Hérault, montrant la capture de deux loups (bars).",
+   "reperes_vus": [
+    {
+     "description": "Vue d'un phare sur un môle en roches",
+     "timecode": "00:24"
+    },
+    {
+     "description": "Arrivée en voiture le long d'un chenal bordé de maisons",
+     "timecode": "00:15"
+    }
+   ],
+   "poste": "jetées de l'Hérault (Tamarissière, Grau d'Agde)",
+   "confiance": "Élevée",
+   "base": "les deux",
+   "pourquoi": "Le vidéaste indique oralement qu'il se rend sur les digues de la Tamarissière le long du fleuve Hérault, ce qui correspond aux images des jetées parallèles.",
+   "contre": "néant",
+   "prises": "Deux loups (bars), l'un d'environ 700 à 800 grammes et le second d'environ 2,8 kilos.",
+   "saison": "hiver",
+   "technique": "chasse sous-marine à l'indienne"
+  }
+ },
+ {
+  "id": "YveO0bYMuJE",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Des pêcheurs de loisir et un pêcheur professionnel témoignent de la raréfaction des poissons sur les côtes de l'Hérault, en particulier de la dorade.",
+   "reperes_vus": [
+    {
+     "description": "Jetées longues et parallèles avec un phare au bout",
+     "timecode": "00:27"
+    }
+   ],
+   "poste": "jetées de l'Hérault (Tamarissière, Grau d'Agde)",
+   "confiance": "Élevée",
+   "base": "vu à l'image",
+   "pourquoi": "Les jetées parallèles caractéristiques avec un petit phare vert au bout sont visibles à l'image.",
+   "contre": "néant",
+   "prises": "néant"
+  }
+ },
+ {
+  "id": "5eJK7StQHJE",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un pêcheur est au bord de l'eau, il ferre un poisson et le ramène au moulinet.",
+   "reperes_vus": [],
+   "poste": "incertain",
+   "confiance": "Faible",
+   "base": "rien",
+   "pourquoi": "On voit uniquement de l'eau, des arbres sur l'autre rive et de l'herbe au premier plan, sans aucun repère géographique identifiable.",
+   "contre": "L'environnement ne correspond à aucun des repères caractéristiques proposés.",
+   "prises": "un poisson",
+   "lieux_dits_ou_ecrits": [],
+   "saison": "printemps ou été",
+   "technique": "pêche au lancer"
+  }
+ },
+ {
+  "id": "lI5vGYkq-lE",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Deux hommes pêchent au surfcasting sur une plage de sable en fin de journée.",
+   "reperes_vus": [
+    {
+     "description": "Vue lointaine d'une colline à l'horizon (Mont Saint-Clair)",
+     "timecode": "01:13"
+    },
+    {
+     "description": "Vue lointaine de la même colline sur un selfie",
+     "timecode": "01:23"
+    }
+   ],
+   "poste": "les Trois Digues (lido de Sète)",
+   "confiance": "Élevée",
+   "base": "les deux",
+   "pourquoi": "Le vidéaste mentionne les 'Trois Digues' à 01:07 et on aperçoit la colline de Sète à l'horizon à plusieurs reprises.",
+   "contre": "Aucun élément contradictoire.",
+   "prises": "Aucune prise montrée à l'image.",
+   "lieux_dits_ou_ecrits": [
+    {
+     "texte": "Trois Digues",
+     "timecode": "01:07"
+    }
+   ],
+   "saison": "printemps ou été",
+   "technique": "surfcasting"
+  }
+ },
+ {
+  "id": "G2KmAzJzffU",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un homme filme la mer agitée et les roches volcaniques depuis la côte, indiquant qu'il a l'habitude de pêcher ici.",
+   "reperes_vus": [
+    {
+     "description": "Roches volcaniques noires typiques du Cap d'Agde",
+     "timecode": "00:00"
+    },
+    {
+     "description": "Vue panoramique sur la mer et la côte rocheuse",
+     "timecode": "00:30"
+    }
+   ],
+   "poste": "Grande Conque (Cap d'Agde)",
+   "confiance": "Élevée",
+   "base": "vu à l'image",
+   "pourquoi": "Les roches volcaniques noires caractéristiques correspondent exactement à la Grande Conque au Cap d'Agde.",
+   "contre": "Aucun élément ne contredit cette localisation.",
+   "prises": "Aucune prise visible à l'image.",
+   "lieux_dits_ou_ecrits": [],
+   "saison": "incertaine",
+   "technique": "pêche en roche"
+  }
+ },
+ {
+  "id": "c-Bk9ilEquo",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un pêcheur filme la mer depuis un poste rocheux au coucher du soleil, évoquant sa session de pêche et le matériel posé sur les rochers.",
+   "reperes_vus": [
+    {
+     "description": "Roches claires",
+     "timecode": "00:00"
+    },
+    {
+     "description": "Sac et canne à pêche posés sur les rochers",
+     "timecode": "01:18"
+    }
+   ],
+   "poste": "corniche de Sète",
+   "confiance": "Élevée",
+   "base": "vu à l'image",
+   "pourquoi": "Les roches claires caractéristiques au bord de l'eau correspondent à la corniche de Sète.",
+   "contre": "Aucun élément contraire.",
+   "prises": "Aucune prise visible à l'image."
+  }
+ },
+ {
+  "id": "OeBiwHF-BhA",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un homme pêche en surfcasting depuis une plage de sable fin et attrape un loup (bar).",
+   "reperes_vus": [],
+   "poste": "incertain",
+   "confiance": "Faible",
+   "base": "rien",
+   "pourquoi": "La vidéo montre uniquement une plage de sable et la mer sans aucun repère géographique caractéristique.",
+   "contre": "Aucun repère visuel (bâtiment, montagne, ouvrage) n'est visible pour identifier le lieu exact.",
+   "prises": "1 loup (bar)"
+  }
+ },
+ {
+  "id": "lRbgQ9K2cDM",
+  "modele": "gemini-flash-latest",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Session de pêche aux leurres au lever du jour depuis une digue en enrochements basaltiques. Le pêcheur capture un tassergal au leurre de surface, puis plusieurs loups (bars) au jerkbait.",
+   "reperes_vus": [
+    {
+     "description": "Vue sur le fort de Brescou au large et les digues",
+     "timecode": "00:50"
+    },
+    {
+     "description": "Feu vert d'entrée de port sur la digue opposée",
+     "timecode": "07:35"
+    },
+    {
+     "description": "Fort de Brescou bien reconnaissable en arrière-plan",
+     "timecode": "11:25"
+    },
+    {
+     "description": "Vue sur l'îlot du fort de Brescou et la passe du port",
+     "timecode": "12:05"
+    }
+   ],
+   "poste": "digue du port du Cap d'Agde",
+   "confiance": "Élevée",
+   "base": "les deux",
+   "pourquoi": "Le pêcheur indique se trouver au Cap d'Agde et se rendre sur la digue Richelieu. De plus, les roches basaltiques noires, l'entrée du port avec ses balises et la silhouette très nette du fort de Brescou au large confirment sans ambiguïté la digue du port du Cap d'Agde.",
+   "contre": "",
+   "prises": "Deux tassergals touchés (un décroché, un capturé) et plusieurs loups (bars).",
+   "lieux_dits_ou_ecrits": [
+    {
+     "texte": "Cap d'Agde",
+     "timecode": "00:18"
+    },
+    {
+     "texte": "digue Richelieu",
+     "timecode": "01:08"
+    }
+   ],
+   "saison": "été",
+   "technique": "pêche aux leurres"
+  }
+ },
+ {
+  "id": "cYf4MFBaWUA",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un pêcheur présente une session de pêche en surfcasting sur une plage de sable, montre ses appâts et ses prises, et discute de techniques de pêche au bord de l'eau.",
+   "reperes_vus": [
+    {
+     "description": "Vue sur une longue plage droite avec des épis de sable et la colline de Sète au loin",
+     "timecode": "04:00"
+    },
+    {
+     "description": "Vue sur la plage et les épis caractéristiques",
+     "timecode": "11:35"
+    }
+   ],
+   "poste": "les Trois Digues (lido de Sète)",
+   "confiance": "Élevée",
+   "base": "les deux",
+   "pourquoi": "Le vidéaste mentionne explicitement le site des Trois Digues et on aperçoit la colline de Sète et les épis caractéristiques de cette plage.",
+   "contre": "Aucun élément contradictoire.",
+   "prises": "Plusieurs poissons plats (daurades) et des crabes ou vers utilisés comme appâts.",
+   "lieux_dits_ou_ecrits": [
+    {
+     "texte": "LE CASTELLAS",
+     "timecode": "03:55"
+    }
+   ],
+   "saison": "été",
+   "technique": "surfcasting"
+  }
+ },
+ {
+  "id": "8HY_jjNKZ7E",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Un pêcheur raconte sa session de pêche sur quatre jours en vacances en famille sur une digue, au bord d'un chenal ou d'un fleuve, avec deux phares visibles au loin.",
+   "reperes_vus": [
+    {
+     "description": "Deux longues jetées droites et parallèles avec un petit phare au bout, l'une rouge et l'autre verte",
+     "timecode": "00:00"
+    }
+   ],
+   "poste": "jetées de l'Hérault (Tamarissière, Grau d'Agde)",
+   "confiance": "Élevée",
+   "base": "vu à l'image",
+   "pourquoi": "On voit deux longues jetées droites et parallèles avec un petit phare (rouge et vert) au bout, ce qui correspond à la description des jetées de l'Hérault.",
+   "contre": "",
+   "prises": "Quelques daurades capturées au cours des différentes sessions de pêche.",
+   "lieux_dits_ou_ecrits": [
+    {
+     "texte": "PECHE A AGDE",
+     "timecode": "01:15"
+    }
+   ],
+   "saison": "été",
+   "technique": "pêche au posé avec des cannes depuis la jetée"
+  }
+ },
+ {
+  "id": "gK2pxQiceoA",
+  "modele": "gemini-3.5-flash-lite",
+  "r": {
+   "filme_depuis": "bord",
+   "resume": "Deux jours de pêche à Sète en compagnie de son père avec quelques prises de poissons.",
+   "reperes_vus": [
+    {
+     "description": "immeubles sur un canal à Sète",
+     "timecode": "03:00"
+    },
+    {
+     "description": "quai de Sète",
+     "timecode": "11:15"
+    },
+    {
+     "description": "bâtiments et ponton de Sète",
+     "timecode": "15:10"
+    }
+   ],
+   "poste": "corniche de Sète",
+   "confiance": "Moyenne",
+   "base": "vu à l'image",
+   "pourquoi": "Le paysage et les explications permettent d'identifier Sète et ses canaux.",
+   "contre": "Pas de lieu précis identifié de manière sûre.",
+   "prises": "Deux poissons pêchés.",
+   "lieux_dits_ou_ecrits": [
+    {
+     "texte": "Sète",
+     "timecode": "02:18"
+    }
+   ],
+   "saison": "été",
+   "technique": "pêche en canal"
+  }
+ }
+]
