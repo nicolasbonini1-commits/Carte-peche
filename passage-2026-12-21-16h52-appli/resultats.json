@@ -1,0 +1,6062 @@
+{
+ "genere": "2026-12-21T15:48:53.705Z",
+ "controles": [
+  {
+   "nom": "main : liste affichée",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "main : notes lues",
+   "ok": true,
+   "d": 3670
+  },
+  {
+   "nom": "nouvelle version avec les prévisions gardées par l'ancienne : 28 postes",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "0 erreur avec les anciennes prévisions",
+   "ok": true,
+   "d": []
+  },
+  {
+   "nom": "nouvelle version, tout retéléchargé : 28 postes",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "postes 1 à 20 : notes identiques à main",
+   "ok": true,
+   "d": {
+    "comparees": 2626,
+    "differentes": 0,
+    "ex": []
+   }
+  },
+  {
+   "nom": "notes de demain lues pour les 10 postes, 7 h à 19 h",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "5 fleuves reçus",
+   "ok": true,
+   "d": "Météo du lun. 21 déc. à 16 h 49 · Météo-France jusqu'au ven. 25 déc. 19 h, puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis Poulx"
+  },
+  {
+   "nom": "8 fiches ouvertes avec leur bandeau",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "« Autour » affiché (fiche 26)",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "cache v29 présent",
+   "ok": false,
+   "d": [
+    "carte-peche-v30",
+    "carte-peche-tuiles",
+    "carte-peche-photos"
+   ]
+  },
+  {
+   "nom": "sans réseau : 28 postes affichés",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "retour du réseau : bandeau parti",
+   "ok": true,
+   "d": null
+  },
+  {
+   "nom": "0 erreur JS",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "erreurs": [],
+ "demain": {
+  "15": {
+   "6": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.036
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.20236111111111113,
+     "off": 0.5781746031746032,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 220,
+     "wind": 21.1,
+     "wdir": 247,
+     "gust": 35.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 8.286497279886913,
+     "cls": "piquée",
+     "land": 1.3444089116014053,
+     "sea": 4.292789662926903,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.73051948485405
+    },
+    "dorade": 16
+   },
+   "7": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.20408333333333334,
+     "off": 0.5830952380952381,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.5,
+     "dir": 216,
+     "wind": 15,
+     "wdir": 253,
+     "gust": 29.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 8.130666428344217,
+     "cls": "piquée",
+     "land": 1.3435516464487918,
+     "sea": 4.2147496030975145,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.604111960892084
+    },
+    "dorade": 16
+   },
+   "8": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21244444444444444,
+     "off": 0.606984126984127,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.5,
+     "dir": 228,
+     "wind": 16.6,
+     "wdir": 269,
+     "gust": 25.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 7.995827329207115,
+     "cls": "piquée",
+     "land": 1.3426952237149652,
+     "sea": 4.1474958761461265,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.478557529239016
+    },
+    "dorade": 28
+   },
+   "9": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21422222222222223,
+     "off": 0.6120634920634921,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 239,
+     "wind": 20,
+     "wdir": 293,
+     "gust": 35.3,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 7.897354855943735,
+     "cls": "piquée",
+     "land": 1.341839644287992,
+     "sea": 4.09902940674431,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.353850432591287
+    },
+    "dorade": 28
+   },
+   "10": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.22275,
+     "off": 0.6364285714285715,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 251,
+     "wind": 23.1,
+     "wdir": 321,
+     "gust": 34.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 7.830952245864152,
+     "cls": "piquée",
+     "land": 1.3409849090621304,
+     "sea": 4.067154637951061,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.229984952499922
+    },
+    "dorade": 25
+   },
+   "15": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.046
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.35,
+     "dir": 299,
+     "wind": 31.9,
+     "wdir": 319,
+     "gust": 42.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 6.8176433209739145,
+     "cls": "piquée",
+     "land": 1.3367239276836844,
+     "sea": 3.552160285450321,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.623084341603544
+    },
+    "dorade": 26
+   },
+   "16": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.35,
+     "dir": 303,
+     "wind": 30.5,
+     "wdir": 315,
+     "gust": 42.5,
+     "wsrc": "poste",
+     "cloud": 88,
+     "light": "crépuscule",
+     "fnu": 6.544377606478465,
+     "cls": "piquée",
+     "land": 1.3358742767923628,
+     "sea": 3.4119508201595248,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.504150616460663
+    },
+    "dorade": 27
+   },
+   "17": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.049
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.22399999999999998,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.4,
+     "dir": 303,
+     "wind": 30.3,
+     "wdir": 314,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 6.401727407670803,
+     "cls": "piquée",
+     "land": 1.335025476536455,
+     "sea": 3.339701287364739,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.386019544854598
+    },
+    "dorade": 28
+   },
+   "18": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.217,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 304,
+     "wind": 31.1,
+     "wdir": 314,
+     "gust": 41,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 5.961692977836682,
+     "cls": "piquée",
+     "land": 1.3341775278602286,
+     "sea": 3.112117495792454,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.268685709880263
+    },
+    "dorade": 28
+   },
+   "19": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.21,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 304,
+     "wind": 34.7,
+     "wdir": 318,
+     "gust": 46.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 6.028029605446764,
+     "cls": "piquée",
+     "land": 1.3333304317142574,
+     "sea": 3.1487456832073364,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.1521437311899
+    },
+    "dorade": 18
+   }
+  },
+  "16": {
+   "6": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.21409635132046556,
+     "off": 0.5781746031746032,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 220,
+     "wind": 21.2,
+     "wdir": 255,
+     "gust": 34.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 6.577787749850484,
+     "cls": "piquée",
+     "land": 1.3444089116014053,
+     "sea": 3.9314112228709,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.73051948485405
+    },
+    "dorade": 17
+   },
+   "7": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.23661968943053935,
+     "off": 0.5830952380952381,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.5,
+     "dir": 216,
+     "wind": 20.4,
+     "wdir": 262,
+     "gust": 28.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 6.5078533932082365,
+     "cls": "piquée",
+     "land": 1.3435516464487918,
+     "sea": 3.89209466909498,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.604111960892084
+    },
+    "dorade": 17
+   },
+   "8": {
+    "loup": {
+     "s": 72,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.05
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.18097094463539512,
+     "off": 0.606984126984127,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.5,
+     "dir": 228,
+     "wind": 16.5,
+     "wdir": 286,
+     "gust": 28.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 6.238619763322023,
+     "cls": "piquée",
+     "land": 1.3426952237149652,
+     "sea": 3.7334563031683676,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.478557529239016
+    },
+    "dorade": 29
+   },
+   "9": {
+    "loup": {
+     "s": 72,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.049
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.1713777777777778,
+     "off": 0.6120634920634921,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 239,
+     "wind": 22.3,
+     "wdir": 291,
+     "gust": 32,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 6.133908806638601,
+     "cls": "piquée",
+     "land": 1.341839644287992,
+     "sea": 3.6731333570441818,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.353850432591287
+    },
+    "dorade": 29
+   },
+   "10": {
+    "loup": {
+     "s": 40,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.17820000000000003,
+     "off": 0.6364285714285715,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 251,
+     "wind": 24.1,
+     "wdir": 302,
+     "gust": 38.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 6.078197891255698,
+     "cls": "piquée",
+     "land": 1.3409849090621304,
+     "sea": 3.6420922774241316,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 18.229984952499922
+    },
+    "dorade": 26
+   },
+   "15": {
+    "loup": {
+     "s": 40,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.044
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.1848,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.35,
+     "dir": 299,
+     "wind": 28.4,
+     "wdir": 309,
+     "gust": 47.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 5.478707218366614,
+     "cls": "piquée",
+     "land": 1.3367239276836844,
+     "sea": 3.2933384931568384,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.623084341603544
+    },
+    "dorade": 27
+   },
+   "16": {
+    "loup": {
+     "s": 72,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.043
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.1848,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.35,
+     "dir": 303,
+     "wind": 29.6,
+     "wdir": 312,
+     "gust": 43.2,
+     "wsrc": "poste",
+     "cloud": 88,
+     "light": "crépuscule",
+     "fnu": 5.344320307608406,
+     "cls": "piquée",
+     "land": 1.3358742767923628,
+     "sea": 3.2145996424167227,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.504150616460663
+    },
+    "dorade": 28
+   },
+   "17": {
+    "loup": {
+     "s": 72,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.041
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.1792,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.4,
+     "dir": 303,
+     "wind": 28.3,
+     "wdir": 310,
+     "gust": 42.5,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 5.174196992876483,
+     "cls": "piquée",
+     "land": 1.335025476536455,
+     "sea": 3.114249516718486,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.386019544854598
+    },
+    "dorade": 28
+   },
+   "18": {
+    "loup": {
+     "s": 72,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.1736,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 304,
+     "wind": 30.6,
+     "wdir": 312,
+     "gust": 43.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 4.871993583107018,
+     "cls": "piquée",
+     "land": 1.3341775278602286,
+     "sea": 2.9342227922439674,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.268685709880263
+    },
+    "dorade": 28
+   },
+   "19": {
+    "loup": {
+     "s": 68,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.168,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 304,
+     "wind": 33.5,
+     "wdir": 320,
+     "gust": 48.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.928956186656723,
+     "cls": "piquée",
+     "land": 1.3333304317142574,
+     "sea": 2.9704152525754832,
+     "sst": 13.5,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 17.1521437311899
+    },
+    "dorade": 18
+   }
+  },
+  "21": {
+   "6": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.035
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.5511280572563981,
+     "off": 0.6341269841269842,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.25,
+     "dir": 222,
+     "wind": 21.2,
+     "wdir": 249,
+     "gust": 38.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.43535160624592,
+     "cls": "piquée",
+     "land": 1.3258236347649524,
+     "sea": 4.645605176214065,
+     "sst": 14,
+     "falling": true,
+     "rising": true,
+     "flow": null,
+     "api": 16.148263365358613
+    },
+    "dorade": 16
+   },
+   "7": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.036
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.6018949658631547,
+     "off": 0.6771428571428572,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.3,
+     "dir": 219,
+     "wind": 25.8,
+     "wdir": 255,
+     "gust": 38.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.545985218567488,
+     "cls": "piquée",
+     "land": 1.3249850368209592,
+     "sea": 4.764496864701962,
+     "sst": 14,
+     "falling": true,
+     "rising": true,
+     "flow": null,
+     "api": 16.039282832813782
+    },
+    "dorade": 16
+   },
+   "8": {
+    "loup": {
+     "s": 75,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.035
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.5473290795737292,
+     "off": 0.6828571428571428,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.35,
+     "dir": 231,
+     "wind": 19.4,
+     "wdir": 280,
+     "gust": 39.2,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.459510738307914,
+     "cls": "piquée",
+     "land": 1.3241473021872716,
+     "sea": 4.676822786429675,
+     "sst": 14,
+     "falling": true,
+     "rising": false,
+     "flow": null,
+     "api": 15.931037782234105
+    },
+    "dorade": 26
+   },
+   "9": {
+    "loup": {
+     "s": 74,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.034
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.4781767221203759,
+     "off": 0.6885714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 243,
+     "wind": 21.1,
+     "wdir": 297,
+     "gust": 31.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.353091358518412,
+     "cls": "piquée",
+     "land": 1.323310431890425,
+     "sea": 4.56810466201045,
+     "sst": 14,
+     "falling": true,
+     "rising": false,
+     "flow": null,
+     "api": 15.823523250038393
+    },
+    "dorade": 26
+   },
+   "10": {
+    "loup": {
+     "s": 52,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.7
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.033
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.3973488046808268,
+     "off": 0.6942857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 255,
+     "wind": 27.5,
+     "wdir": 304,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 4.23888205903215,
+     "cls": "piquée",
+     "land": 1.322474426963401,
+     "sea": 4.451066167762582,
+     "sst": 14.1,
+     "falling": true,
+     "rising": false,
+     "flow": null,
+     "api": 15.716734306143412
+    },
+    "dorade": 24
+   },
+   "15": {
+    "loup": {
+     "s": 27,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.294,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 298,
+     "wind": 33.3,
+     "wdir": 309,
+     "gust": 50.4,
+     "wsrc": "poste",
+     "cloud": 18,
+     "light": "jour",
+     "fnu": 4.13122656957568,
+     "cls": "piquée",
+     "land": 1.3183074194824078,
+     "sea": 4.351733761336575,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.19350317476574
+    },
+    "dorade": 18
+   },
+   "16": {
+    "loup": {
+     "s": 74,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.301,
+     "off": 0.86,
+     "src": "prévision",
+     "per": 3.5,
+     "dir": 303,
+     "wind": 32.9,
+     "wdir": 312,
+     "gust": 50.4,
+     "wsrc": "poste",
+     "cloud": 13,
+     "light": "crépuscule",
+     "fnu": 4.141765223928942,
+     "cls": "piquée",
+     "land": 1.317476628829095,
+     "sea": 4.365586094179124,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.09096607651903
+    },
+    "dorade": 18
+   },
+   "17": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.294,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 304,
+     "wind": 30.7,
+     "wdir": 310,
+     "gust": 49.7,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 4.135600850754892,
+     "cls": "piquée",
+     "land": 1.316646710957737,
+     "sea": 4.361836249368859,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.98912097513413
+    },
+    "dorade": 25
+   },
+   "18": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.287,
+     "off": 0.82,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 305,
+     "wind": 29.3,
+     "wdir": 314,
+     "gust": 46.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 4.150646532558798,
+     "cls": "piquée",
+     "land": 1.3158176669532045,
+     "sea": 4.38046321213069,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.887963200499785
+    },
+    "dorade": 25
+   },
+   "19": {
+    "loup": {
+     "s": 56,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.27999999999999997,
+     "off": 0.8,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 306,
+     "wind": 34.8,
+     "wdir": 320,
+     "gust": 55.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.175015400115878,
+     "cls": "piquée",
+     "land": 1.3149894979068903,
+     "sea": 4.408956331789104,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.787488114022134
+    },
+    "dorade": 12
+   }
+  },
+  "22": {
+   "6": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.2506968449515965,
+     "off": 0.6341269841269842,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.25,
+     "dir": 222,
+     "wind": 22.8,
+     "wdir": 249,
+     "gust": 40,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.7173383881037205,
+     "cls": "piquée",
+     "land": 1.3258236347649524,
+     "sea": 3.7740814954774184,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.148263365358613
+    },
+    "dorade": 16
+   },
+   "7": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.2906399210044656,
+     "off": 0.6771428571428572,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.3,
+     "dir": 219,
+     "wind": 28.9,
+     "wdir": 251,
+     "gust": 41.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.814179823525092,
+     "cls": "piquée",
+     "land": 1.3249850368209592,
+     "sea": 3.8539966660100666,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.039282832813782
+    },
+    "dorade": 16
+   },
+   "8": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23899999999999996,
+     "off": 0.6828571428571428,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.35,
+     "dir": 231,
+     "wind": 22.1,
+     "wdir": 277,
+     "gust": 41,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.728117712705193,
+     "cls": "piquée",
+     "land": 1.3241473021872716,
+     "sea": 3.7874942336055293,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.931037782234105
+    },
+    "dorade": 26
+   },
+   "9": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.241,
+     "off": 0.6885714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 243,
+     "wind": 23.5,
+     "wdir": 293,
+     "gust": 32.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.748128199953532,
+     "cls": "piquée",
+     "land": 1.323310431890425,
+     "sea": 3.8059291585052692,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.823523250038393
+    },
+    "dorade": 26
+   },
+   "10": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.243,
+     "off": 0.6942857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 255,
+     "wind": 28.8,
+     "wdir": 304,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 4.77883221869307,
+     "cls": "piquée",
+     "land": 1.322474426963401,
+     "sea": 3.832961881969172,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.716734306143412
+    },
+    "dorade": 23
+   },
+   "15": {
+    "loup": {
+     "s": 27,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.294,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 298,
+     "wind": 35.5,
+     "wdir": 310,
+     "gust": 51.8,
+     "wsrc": "poste",
+     "cloud": 18,
+     "light": "jour",
+     "fnu": 4.647810378768325,
+     "cls": "piquée",
+     "land": 1.3183074194824078,
+     "sea": 3.7396564351876034,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.19350317476574
+    },
+    "dorade": 18
+   },
+   "16": {
+    "loup": {
+     "s": 75,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.035
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.301,
+     "off": 0.86,
+     "src": "prévision",
+     "per": 3.5,
+     "dir": 303,
+     "wind": 33.9,
+     "wdir": 311,
+     "gust": 50.8,
+     "wsrc": "poste",
+     "cloud": 13,
+     "light": "crépuscule",
+     "fnu": 4.500455819493483,
+     "cls": "piquée",
+     "land": 1.317476628829095,
+     "sea": 3.623377496731189,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.09096607651903
+    },
+    "dorade": 18
+   },
+   "17": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.034
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.294,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 304,
+     "wind": 30.4,
+     "wdir": 310,
+     "gust": 46.8,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 4.32981720088654,
+     "cls": "piquée",
+     "land": 1.316646710957737,
+     "sea": 3.4881913662646515,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.98912097513413
+    },
+    "dorade": 25
+   },
+   "18": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.03
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.287,
+     "off": 0.82,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 305,
+     "wind": 28.9,
+     "wdir": 309,
+     "gust": 41.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 3.9995726309650355,
+     "cls": "claire",
+     "land": 1.3158176669532045,
+     "sea": 3.2241695692326937,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.887963200499785
+    },
+    "dorade": 25
+   },
+   "19": {
+    "loup": {
+     "s": 50,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.03
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.27999999999999997,
+     "off": 0.8,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 306,
+     "wind": 28.3,
+     "wdir": 310,
+     "gust": 43.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.0230545282946135,
+     "cls": "piquée",
+     "land": 1.3149894979068903,
+     "sea": 3.245141472176831,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.787488114022134
+    },
+    "dorade": 16
+   }
+  },
+  "23": {
+   "6": {
+    "loup": {
+     "s": 67,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.17755555555555558,
+     "off": 0.6341269841269842,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.25,
+     "dir": 222,
+     "wind": 23.7,
+     "wdir": 248,
+     "gust": 40,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.133452451524615,
+     "cls": "piquée",
+     "land": 1.3258236347649524,
+     "sea": 3.0104206853510203,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.148263365358613
+    },
+    "dorade": 21
+   },
+   "7": {
+    "loup": {
+     "s": 68,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.19574524162665943,
+     "off": 0.6771428571428572,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.3,
+     "dir": 219,
+     "wind": 23.7,
+     "wdir": 261,
+     "gust": 41,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.1818700857254125,
+     "cls": "piquée",
+     "land": 1.3249850368209592,
+     "sea": 3.0476112151224086,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.039282832813782
+    },
+    "dorade": 21
+   },
+   "8": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.19119999999999998,
+     "off": 0.6828571428571428,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.35,
+     "dir": 231,
+     "wind": 22.6,
+     "wdir": 284,
+     "gust": 36.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.184979233312286,
+     "cls": "piquée",
+     "land": 1.3241473021872716,
+     "sea": 3.051806595294159,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.931037782234105
+    },
+    "dorade": 36
+   },
+   "9": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.032
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.1928,
+     "off": 0.6885714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 243,
+     "wind": 17.7,
+     "wdir": 290,
+     "gust": 34.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.202020660137738,
+     "cls": "piquée",
+     "land": 1.323310431890425,
+     "sea": 3.0661715330319135,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.823523250038393
+    },
+    "dorade": 36
+   },
+   "10": {
+    "loup": {
+     "s": 39,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.033
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.19440000000000002,
+     "off": 0.6942857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 255,
+     "wind": 23.4,
+     "wdir": 301,
+     "gust": 34.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 4.228518645789393,
+     "cls": "piquée",
+     "land": 1.322474426963401,
+     "sea": 3.0874573518568997,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.716734306143412
+    },
+    "dorade": 32
+   },
+   "15": {
+    "loup": {
+     "s": 32,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.031
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.2352,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 298,
+     "wind": 30.2,
+     "wdir": 322,
+     "gust": 47.5,
+     "wsrc": "poste",
+     "cloud": 18,
+     "light": "jour",
+     "fnu": 4.116279627341709,
+     "cls": "piquée",
+     "land": 1.3183074194824078,
+     "sea": 3.015005948327315,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.19350317476574
+    },
+    "dorade": 32
+   },
+   "16": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.03
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.24080000000000001,
+     "off": 0.86,
+     "src": "prévision",
+     "per": 3.5,
+     "dir": 303,
+     "wind": 32.3,
+     "wdir": 316,
+     "gust": 50,
+     "wsrc": "poste",
+     "cloud": 13,
+     "light": "crépuscule",
+     "fnu": 3.9987960952684367,
+     "cls": "claire",
+     "land": 1.317476628829095,
+     "sea": 2.9308010570533067,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.09096607651903
+    },
+    "dorade": 25
+   },
+   "17": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.029
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.2352,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 304,
+     "wind": 26.7,
+     "wdir": 313,
+     "gust": 48.2,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 3.9021517476338072,
+     "cls": "claire",
+     "land": 1.316646710957737,
+     "sea": 2.861771114142644,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.98912097513413
+    },
+    "dorade": 34
+   },
+   "18": {
+    "loup": {
+     "s": 71,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.027
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.2296,
+     "off": 0.82,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 305,
+     "wind": 27.2,
+     "wdir": 307,
+     "gust": 42.1,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 3.6742686362085415,
+     "cls": "claire",
+     "land": 1.3158176669532045,
+     "sea": 2.6963433398930707,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.887963200499785
+    },
+    "dorade": 34
+   },
+   "19": {
+    "loup": {
+     "s": 67,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.027
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.22399999999999998,
+     "off": 0.8,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 306,
+     "wind": 29.5,
+     "wdir": 309,
+     "gust": 43.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 3.6979047186798395,
+     "cls": "claire",
+     "land": 1.3149894979068903,
+     "sea": 2.7153976163813116,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.787488114022134
+    },
+    "dorade": 22
+   }
+  },
+  "24": {
+   "6": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.17625,
+     "off": 0.5035714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3,
+     "dir": 216,
+     "wind": 28.1,
+     "wdir": 261,
+     "gust": 43.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.848526162550912,
+     "cls": "piquée",
+     "land": 1.3310681703030252,
+     "sea": 4.582573560428818,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.84418090293667
+    },
+    "dorade": 13
+   },
+   "7": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.20329061559869746,
+     "off": 0.5454761904761904,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.05,
+     "dir": 212,
+     "wind": 28.4,
+     "wdir": 271,
+     "gust": 50.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.844336350778294,
+     "cls": "piquée",
+     "land": 1.3302242159581947,
+     "sea": 4.581518448606851,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.73050379948904
+    },
+    "dorade": 10
+   },
+   "8": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.19252777777777777,
+     "off": 0.5500793650793651,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.1,
+     "dir": 222,
+     "wind": 26.5,
+     "wdir": 285,
+     "gust": 44.3,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.777871907541343,
+     "cls": "piquée",
+     "land": 1.329381118672126,
+     "sea": 4.52152562198774,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.617593873972034
+    },
+    "dorade": 22
+   },
+   "9": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.19413888888888886,
+     "off": 0.5546825396825397,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.15,
+     "dir": 232,
+     "wind": 14.2,
+     "wdir": 286,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.674717264861739,
+     "cls": "piquée",
+     "land": 1.3285388794314115,
+     "sea": 4.4267100913622865,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.50544594889644
+    },
+    "dorade": 22
+   },
+   "10": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.036
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.19574999999999998,
+     "off": 0.5592857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.2,
+     "dir": 242,
+     "wind": 15.6,
+     "wdir": 293,
+     "gust": 27.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 4.578212031121994,
+     "cls": "piquée",
+     "land": 1.327697499229027,
+     "sea": 4.338072092401209,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.394054881714606
+    },
+    "dorade": 20
+   },
+   "15": {
+    "loup": {
+     "s": 27,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.031
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.22399999999999998,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 292,
+     "wind": 32.1,
+     "wdir": 317,
+     "gust": 54.4,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "jour",
+     "fnu": 4.047121462272483,
+     "cls": "piquée",
+     "land": 1.3235035189943791,
+     "sea": 3.8469907165259336,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.848274841374149
+    },
+    "dorade": 15
+   },
+   "16": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.029
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 298,
+     "wind": 26.7,
+     "wdir": 314,
+     "gust": 52.2,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "crépuscule",
+     "fnu": 3.851727162534683,
+     "cls": "claire",
+     "land": 1.3226673142332592,
+     "sea": 3.663573381209952,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.741318855268863
+    },
+    "dorade": 16
+   },
+   "17": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.027
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.217,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 299,
+     "wind": 25.8,
+     "wdir": 310,
+     "gust": 43.6,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 3.7327934008746086,
+     "cls": "claire",
+     "land": 1.3218319756409065,
+     "sea": 3.5526931633662073,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.63508468797845
+    },
+    "dorade": 21
+   },
+   "18": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.024
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 300,
+     "wind": 21.2,
+     "wdir": 310,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 3.4436968112764275,
+     "cls": "claire",
+     "land": 1.3209975042617308,
+     "sea": 3.279615356996353,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.529567468130855
+    },
+    "dorade": 22
+   },
+   "19": {
+    "loup": {
+     "s": 50,
+     "f": [
+      [
+       "Poste",
+       0.8
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.8
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.024
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.196,
+     "off": 0.56,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 301,
+     "wind": 24.7,
+     "wdir": 312,
+     "gust": 39.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 3.455921940936671,
+     "cls": "claire",
+     "land": 1.3201639011466137,
+     "sea": 3.293336226220335,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.424762357229682
+    },
+    "dorade": 14
+   }
+  },
+  "25": {
+   "6": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.039
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.2443039516551702,
+     "off": 0.5035714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3,
+     "dir": 216,
+     "wind": 25.9,
+     "wdir": 260,
+     "gust": 42.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.9473141699868926,
+     "cls": "piquée",
+     "land": 1.3310681703030252,
+     "sea": 5.099988443364845,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.84418090293667
+    },
+    "dorade": 18
+   },
+   "7": {
+    "loup": {
+     "s": 51,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.04
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.28864651628925814,
+     "off": 0.5454761904761904,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.05,
+     "dir": 212,
+     "wind": 25.6,
+     "wdir": 270,
+     "gust": 50,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.977264652967378,
+     "cls": "piquée",
+     "land": 1.3302242159581947,
+     "sea": 5.134118450643556,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.73050379948904
+    },
+    "dorade": 13
+   },
+   "8": {
+    "loup": {
+     "s": 60,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.038
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.2299020957373229,
+     "off": 0.5500793650793651,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.1,
+     "dir": 222,
+     "wind": 23.9,
+     "wdir": 282,
+     "gust": 42.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.815934113045607,
+     "cls": "piquée",
+     "land": 1.329381118672126,
+     "sea": 4.970854262864076,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.617593873972034
+    },
+    "dorade": 30
+   },
+   "9": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.037
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.19413888888888886,
+     "off": 0.5546825396825397,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.15,
+     "dir": 232,
+     "wind": 13,
+     "wdir": 284,
+     "gust": 40.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 4.642246009640971,
+     "cls": "piquée",
+     "land": 1.3285388794314115,
+     "sea": 4.79461658274641,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.50544594889644
+    },
+    "dorade": 30
+   },
+   "10": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.036
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.19574999999999998,
+     "off": 0.5592857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.2,
+     "dir": 242,
+     "wind": 18,
+     "wdir": 296,
+     "gust": 32.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 4.546411115067715,
+     "cls": "piquée",
+     "land": 1.327697499229027,
+     "sea": 4.698611827316523,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.394054881714606
+    },
+    "dorade": 27
+   },
+   "15": {
+    "loup": {
+     "s": 27,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.031
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.22399999999999998,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 292,
+     "wind": 29.5,
+     "wdir": 314,
+     "gust": 55.1,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "jour",
+     "fnu": 4.108370195296948,
+     "cls": "piquée",
+     "land": 1.3235035189943791,
+     "sea": 4.259361191319294,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.848274841374149
+    },
+    "dorade": 20
+   },
+   "16": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.03
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 298,
+     "wind": 25,
+     "wdir": 316,
+     "gust": 51.8,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "crépuscule",
+     "fnu": 3.9445896129409026,
+     "cls": "claire",
+     "land": 1.3226673142332592,
+     "sea": 4.0921468035042015,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.741318855268863
+    },
+    "dorade": 22
+   },
+   "17": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.027
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.217,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 299,
+     "wind": 22.2,
+     "wdir": 310,
+     "gust": 44.3,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 3.7543692322963413,
+     "cls": "claire",
+     "land": 1.3218319756409065,
+     "sea": 3.897272102074912,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.63508468797845
+    },
+    "dorade": 29
+   },
+   "18": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.024
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 300,
+     "wind": 20.7,
+     "wdir": 310,
+     "gust": 38.5,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 3.4418601309198307,
+     "cls": "claire",
+     "land": 1.3209975042617308,
+     "sea": 3.5751249139173313,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.529567468130855
+    },
+    "dorade": 29
+   },
+   "19": {
+    "loup": {
+     "s": 50,
+     "f": [
+      [
+       "Poste",
+       0.85
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.75
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.024
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.196,
+     "off": 0.56,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 301,
+     "wind": 24.5,
+     "wdir": 313,
+     "gust": 43.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 3.4540787403616187,
+     "cls": "claire",
+     "land": 1.3201639011466137,
+     "sea": 3.5900821012895068,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.424762357229682
+    },
+    "dorade": 18
+   }
+  },
+  "26": {
+   "6": {
+    "loup": {
+     "s": 80,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       0.984
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.4985986805841745,
+     "off": 0.5035714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3,
+     "dir": 216,
+     "wind": 24.8,
+     "wdir": 257,
+     "gust": 38.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 19.74551144445382,
+     "cls": "teintée",
+     "land": 3.2730240624229117,
+     "sea": 6.880487165697263,
+     "sst": 13.8,
+     "falling": true,
+     "rising": true,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 16.84418090293667
+    },
+    "dorade": 11
+   },
+   "7": {
+    "loup": {
+     "s": 80,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       0.983
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.5435338763065867,
+     "off": 0.5454761904761904,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.05,
+     "dir": 212,
+     "wind": 25.9,
+     "wdir": 271,
+     "gust": 40.3,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 19.869744124573202,
+     "cls": "teintée",
+     "land": 3.2709488247004237,
+     "sea": 6.928169830058404,
+     "sst": 13.8,
+     "falling": true,
+     "rising": true,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 16.73050379948904
+    },
+    "dorade": 11
+   },
+   "8": {
+    "loup": {
+     "s": 84,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       0.985
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.5362284229727394,
+     "off": 0.5500793650793651,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.1,
+     "dir": 222,
+     "wind": 26.3,
+     "wdir": 287,
+     "gust": 40,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 19.62417040812513,
+     "cls": "teintée",
+     "land": 3.268875694438704,
+     "sea": 6.8468829021777555,
+     "sst": 13.8,
+     "falling": true,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 16.617593873972034
+    },
+    "dorade": 18
+   },
+   "9": {
+    "loup": {
+     "s": 85,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       0.988
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.5181933756531881,
+     "off": 0.5546825396825397,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.15,
+     "dir": 232,
+     "wind": 14,
+     "wdir": 288,
+     "gust": 38.9,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 19.050634224381255,
+     "cls": "teintée",
+     "land": 3.266804674063731,
+     "sea": 6.650989623558462,
+     "sst": 13.8,
+     "falling": true,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 16.50544594889644
+    },
+    "dorade": 19
+   },
+   "10": {
+    "loup": {
+     "s": 59,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       1
+      ],
+      [
+       "Lumière",
+       0.7
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       0.992
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "H",
+     "safety": false,
+     "hs": 0.48985657091937823,
+     "off": 0.5592857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.2,
+     "dir": 242,
+     "wind": 15.7,
+     "wdir": 286,
+     "gust": 27.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 18.43584349893324,
+     "cls": "teintée",
+     "land": 3.264735766017178,
+     "sea": 6.440431651748057,
+     "sst": 13.8,
+     "falling": true,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 16.394054881714606
+    },
+    "dorade": 17
+   },
+   "15": {
+    "loup": {
+     "s": 33,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.004
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.25301869307755614,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 292,
+     "wind": 30.4,
+     "wdir": 324,
+     "gust": 49,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "jour",
+     "fnu": 15.918825256092164,
+     "cls": "teintée",
+     "land": 3.2544229972713046,
+     "sea": 5.578751482453123,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 15.848274841374149
+    },
+    "dorade": 18
+   },
+   "16": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.005
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 298,
+     "wind": 29.8,
+     "wdir": 314,
+     "gust": 49,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "crépuscule",
+     "fnu": 15.621071449312645,
+     "cls": "teintée",
+     "land": 3.2523668153526617,
+     "sea": 5.47786465432135,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 15.741318855268863
+    },
+    "dorade": 19
+   },
+   "17": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.006
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.217,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 299,
+     "wind": 29,
+     "wdir": 313,
+     "gust": 45.7,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 15.470383897562996,
+     "cls": "teintée",
+     "land": 3.2503127632957947,
+     "sea": 5.4284511949675895,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 15.63508468797845
+    },
+    "dorade": 19
+   },
+   "18": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.006
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 300,
+     "wind": 21.6,
+     "wdir": 316,
+     "gust": 42.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 15.420496409334053,
+     "cls": "teintée",
+     "land": 3.2482608436688505,
+     "sea": 5.414364102186221,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 15.529567468130855
+    },
+    "dorade": 19
+   },
+   "19": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.006
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.196,
+     "off": 0.56,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 301,
+     "wind": 25.5,
+     "wdir": 316,
+     "gust": 38.5,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 15.475239198365916,
+     "cls": "teintée",
+     "land": 3.2462110590558897,
+     "sea": 5.437016082278532,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 60.4,
+      "ratio": 2.5952263303757492,
+      "trend": -0.042789223454833644
+     },
+     "api": 15.424762357229682
+    },
+    "dorade": 12
+   }
+  },
+  "27": {
+   "6": {
+    "loup": {
+     "s": 64,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.043
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.2935515091993814,
+     "off": 0.5035714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3,
+     "dir": 216,
+     "wind": 26.8,
+     "wdir": 258,
+     "gust": 42.1,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 7.226372770461205,
+     "cls": "piquée",
+     "land": 1.3310681703030252,
+     "sea": 5.384186099270186,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 16.84418090293667
+    },
+    "dorade": 14
+   },
+   "7": {
+    "loup": {
+     "s": 68,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.043
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.34075999630265774,
+     "off": 0.5454761904761904,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.05,
+     "dir": 212,
+     "wind": 31,
+     "wdir": 272,
+     "gust": 53.3,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 7.278434567137799,
+     "cls": "piquée",
+     "land": 1.3302242159581947,
+     "sea": 5.426416597551775,
+     "sst": 13.8,
+     "falling": false,
+     "rising": true,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 16.73050379948904
+    },
+    "dorade": 10
+   },
+   "8": {
+    "loup": {
+     "s": 76,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.044
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.28506893817806517,
+     "off": 0.5500793650793651,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.1,
+     "dir": 222,
+     "wind": 29.4,
+     "wdir": 289,
+     "gust": 51.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 7.051095995298277,
+     "cls": "piquée",
+     "land": 1.329381118672126,
+     "sea": 5.260258915949135,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 16.617593873972034
+    },
+    "dorade": 18
+   },
+   "9": {
+    "loup": {
+     "s": 76,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.047
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.22556233856676178,
+     "off": 0.5546825396825397,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.15,
+     "dir": 232,
+     "wind": 24.1,
+     "wdir": 280,
+     "gust": 47.5,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": 6.7327406673302335,
+     "cls": "piquée",
+     "land": 1.3285388794314115,
+     "sea": 5.025943685264092,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 16.50544594889644
+    },
+    "dorade": 24
+   },
+   "10": {
+    "loup": {
+     "s": 42,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.19574999999999998,
+     "off": 0.5592857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.2,
+     "dir": 242,
+     "wind": 27.1,
+     "wdir": 287,
+     "gust": 43.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": 6.511632743013178,
+     "cls": "piquée",
+     "land": 1.327697499229027,
+     "sea": 4.863968582416549,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 16.394054881714606
+    },
+    "dorade": 22
+   },
+   "15": {
+    "loup": {
+     "s": 34,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.45
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.048
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.22399999999999998,
+     "off": 0.64,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 292,
+     "wind": 25.6,
+     "wdir": 309,
+     "gust": 45,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "jour",
+     "fnu": 5.979859782816568,
+     "cls": "piquée",
+     "land": 1.3235035189943791,
+     "sea": 4.480906690074868,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 15.848274841374149
+    },
+    "dorade": 22
+   },
+   "16": {
+    "loup": {
+     "s": 76,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.046
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.23099999999999998,
+     "off": 0.66,
+     "src": "prévision",
+     "per": 3.15,
+     "dir": 298,
+     "wind": 25.5,
+     "wdir": 303,
+     "gust": 46.1,
+     "wsrc": "poste",
+     "cloud": 0,
+     "light": "crépuscule",
+     "fnu": 5.780323539785172,
+     "cls": "piquée",
+     "land": 1.3226673142332592,
+     "sea": 4.334125935145286,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 15.741318855268863
+    },
+    "dorade": 23
+   },
+   "17": {
+    "loup": {
+     "s": 76,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.044
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.217,
+     "off": 0.62,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 299,
+     "wind": 25.8,
+     "wdir": 303,
+     "gust": 45.4,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": 5.43946848130896,
+     "cls": "piquée",
+     "land": 1.3218319756409065,
+     "sea": 4.0811279533942395,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 15.63508468797845
+    },
+    "dorade": 24
+   },
+   "18": {
+    "loup": {
+     "s": 76,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.04
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.21,
+     "off": 0.6,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 300,
+     "wind": 23.7,
+     "wdir": 298,
+     "gust": 39.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": 4.974927990172839,
+     "cls": "piquée",
+     "land": 1.3209975042617308,
+     "sea": 3.7349500820221944,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 15.529567468130855
+    },
+    "dorade": 24
+   },
+   "19": {
+    "loup": {
+     "s": 64,
+     "f": [
+      [
+       "Poste",
+       0.95
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.85
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Couleur de l'eau",
+       1.04
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.196,
+     "off": 0.56,
+     "src": "prévision",
+     "per": 3.2,
+     "dir": 301,
+     "wind": 22.7,
+     "wdir": 297,
+     "gust": 36.7,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": 4.992588993177253,
+     "cls": "piquée",
+     "land": 1.3201639011466137,
+     "sea": 3.750575927145832,
+     "sst": 13.8,
+     "falling": false,
+     "rising": false,
+     "flow": {
+      "q": 42.3,
+      "ratio": 1.976820263576035,
+      "trend": 1.3631284916201118
+     },
+     "api": 15.424762357229682
+    },
+    "dorade": 15
+   }
+  },
+  "28": {
+   "6": {
+    "loup": {
+     "s": 65,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.17755555555555558,
+     "off": 0.6341269841269842,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.25,
+     "dir": 222,
+     "wind": 15.9,
+     "wdir": 245,
+     "gust": 34.6,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.148263365358613
+    },
+    "dorade": 23
+   },
+   "7": {
+    "loup": {
+     "s": 65,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.1896,
+     "off": 0.6771428571428572,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.3,
+     "dir": 219,
+     "wind": 16.8,
+     "wdir": 261,
+     "gust": 33.1,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 16.039282832813782
+    },
+    "dorade": 23
+   },
+   "8": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.19119999999999998,
+     "off": 0.6828571428571428,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.35,
+     "dir": 231,
+     "wind": 15.6,
+     "wdir": 278,
+     "gust": 33.8,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.931037782234105
+    },
+    "dorade": 38
+   },
+   "9": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.211539262961045,
+     "off": 0.6885714285714286,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.4,
+     "dir": 243,
+     "wind": 17.9,
+     "wdir": 298,
+     "gust": 33.5,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "aube",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.823523250038393
+    },
+    "dorade": 38
+   },
+   "10": {
+    "loup": {
+     "s": 38,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.85
+      ],
+      [
+       "Lumière",
+       0.55
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "A",
+     "safety": false,
+     "hs": 0.28784107011187005,
+     "off": 0.6942857142857143,
+     "src": "prévision corrigée",
+     "ratio": 0.8333333333333334,
+     "per": 3.45,
+     "dir": 255,
+     "wind": 20.8,
+     "wdir": 296,
+     "gust": 37.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "jour",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14.1,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 15.716734306143412
+    },
+    "dorade": 34
+   },
+   "15": {
+    "loup": {
+     "s": 44,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       0.6
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "E",
+     "safety": false,
+     "hs": 0.6056274084011268,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.45,
+     "dir": 298,
+     "wind": 29.6,
+     "wdir": 310,
+     "gust": 53.6,
+     "wsrc": "poste",
+     "cloud": 18,
+     "light": "jour",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14.1,
+     "falling": false,
+     "rising": true,
+     "flow": null,
+     "api": 15.19350317476574
+    },
+    "dorade": 24
+   },
+   "16": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "E",
+     "safety": false,
+     "hs": 0.6392581176170382,
+     "off": 0.86,
+     "src": "prévision",
+     "per": 3.5,
+     "dir": 303,
+     "wind": 27.8,
+     "wdir": 312,
+     "gust": 52.2,
+     "wsrc": "poste",
+     "cloud": 13,
+     "light": "crépuscule",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14.1,
+     "falling": false,
+     "rising": true,
+     "flow": null,
+     "api": 15.09096607651903
+    },
+    "dorade": 26
+   },
+   "17": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "E",
+     "safety": false,
+     "hs": 0.6277932394234762,
+     "off": 0.84,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 304,
+     "wind": 26,
+     "wdir": 311,
+     "gust": 49,
+     "wsrc": "poste",
+     "cloud": 97,
+     "light": "crépuscule",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": true,
+     "flow": null,
+     "api": 14.98912097513413
+    },
+    "dorade": 34
+   },
+   "18": {
+    "loup": {
+     "s": 73,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       1
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "B",
+     "safety": false,
+     "hs": 0.6160496403924275,
+     "off": 0.82,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 305,
+     "wind": 28.3,
+     "wdir": 318,
+     "gust": 50,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "crépuscule",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.887963200499785
+    },
+    "dorade": 26
+   },
+   "19": {
+    "loup": {
+     "s": 69,
+     "f": [
+      [
+       "Poste",
+       0.9
+      ],
+      [
+       "Saison",
+       0.9
+      ],
+      [
+       "Mer",
+       0.9
+      ],
+      [
+       "Lumière",
+       0.95
+      ],
+      [
+       "Vent",
+       1
+      ],
+      [
+       "Pluie",
+       1
+      ],
+      [
+       "Eau",
+       1
+      ]
+     ],
+     "sc": "C",
+     "safety": false,
+     "hs": 0.6040349103793221,
+     "off": 0.8,
+     "src": "prévision",
+     "per": 3.55,
+     "dir": 306,
+     "wind": 31.2,
+     "wdir": 320,
+     "gust": 54.4,
+     "wsrc": "poste",
+     "cloud": 100,
+     "light": "nuit",
+     "fnu": null,
+     "cls": null,
+     "land": null,
+     "sea": null,
+     "sst": 14,
+     "falling": false,
+     "rising": false,
+     "flow": null,
+     "api": 14.787488114022134
+    },
+    "dorade": 16
+   }
+  }
+ },
+ "fresh": "Météo du lun. 21 déc. à 16 h 49 · Météo-France jusqu'au ven. 25 déc. 19 h, puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis Poulx",
+ "cond": "Au moment conseillé : mar. 22 déc. 17 h · tramontane (NO)\n\nZone\tVent\tHoule (large)\tEau\nFrontignan – Palavas\tNO 32 km/h\nrafales 43\t0.6 m\nde NO · 3 s\t13.5 °C\nGolfe d'Aigues-Mortes\tNO 29 km/h\nrafales 38\t0.7 m\nde NO · 4 s\t14.2 °C\nPetite Camargue\tNO 26 km/h\nrafales 36\t0.9 m\nde NO · 4 s\t14.6 °C\nSète – Marseillan\tNO 23 km/h\nrafales 51\t0.8 m\nde NO · 4 s\t14.0 °C\nAgde – Valras\tNO 28 km/h\nrafales 45\t0.6 m\nde NO · 3 s\t13.8 °C\n\nSoleil 08 h 13 – 17 h 10 · Lune : gibbeuse montante, 97 % éclairée\n\nHoule mesurée maintenant\nEspiguette (bouée au large, 32 m de fond) : 1,3 m mesurés lun. 21 déc. à 14 h 30 (il y a 2 h) · vagues max 2,4 m · de SO · 5 s · eau 14,7 °C\nPrévu à cette heure au même endroit : 1,4 m · sur 6 h : stable (+0,0 m)\nSète (bouée au large, 30 m de fond) : 0,8 m mesurés lun. 21 déc. à 14 h 30 (il y a 2 h) · vagues max 1,3 m · de SO · 4 s · eau 14,2 °C\nPrévu à cette heure au même endroit : 1,0 m · sur 6 h : stable (+0,0 m)\nEffet sur la pêche, postes de la bouée Espiguette : de 3 à 5/5 (houle mesurée)\nEffet sur la pêche, postes de la bouée Sète : de 3 à 5/5 (houle mesurée)\n\nNote sur 5 = effet de la seule houle sur la pêche à ce poste (5 idéale, 3 moyenne, 1 très défavorable, 0 à éviter), selon le type de poste et la direction de la houle ; c'est le facteur « Mer » de la note du poste, pas une note en plus. Grille de départ [P], à caler avec ton carnet.\n\nMesure : bouées CANDHIS – Cerema (Licence Ouverte), une mesure toutes les 30 min, relevées par la tâche « alertes » (dernier relevé lun. 21 déc. à 15 h 05). Hauteur H1/3, comparable à la houle prévue. Heure des mesures lue en heure UTC, à vérifier.",
+ "liste": "76\nLa Tamarissière – jetée de l'Hérault\nAgde · 102 min · 6.6 h de pêche · meilleure heure 09 h 00\n73\nEmbouchure du Petit Rhône\nSaintes-Maries-de-la-Mer · 85 min · 7.2 h de pêche · meilleure heure 08 h 00\n68\nJetées du chenal du Grau-du-Roi\nLe Grau-du-Roi · 62 min · 7.9 h de pêche · meilleure heure 08 h 00\n68\nPasse du Ponant (grau des Abîmes)\nLa Grande-Motte · 63 min · 7.9 h de pêche · meilleure heure 09 h 00\n66\nCorniche de Sète – digue du Lazaret\nSète · 88 min · 7.1 h de pêche · meilleure heure 08 h 00\n66\nEmbouchure de l'Orb – rive gauche (Orpellières)\nValras-Plage · 122 min · 5.9 h de pêche · meilleure heure 08 h 00\n65\nEmbouchure du Lez et plage des Épis\nPalavas-les-Flots · 70 min · 7.7 h de pêche · meilleure heure 07 h 00\n64\nÉpis et brise-lames du village\nSaintes-Maries-de-la-Mer · 82 min · 7.3 h de pêche · meilleure heure 08 h 00\n64\nBrise-lames à l'est du port et « digue cassée »\nLa Grande-Motte · 62 min · 7.9 h de pêche · meilleure heure 08 h 00\n64\nDigues du port de Carnon\nMauguio-Carnon · 65 min · 7.8 h de pêche · meilleure heure 07 h 00\n64\nDigues et grau de Frontignan\nFrontignan · 83 min · 7.2 h de pêche · meilleure heure 08 h 00\n63\nDigue de l'Espiguette (extérieur Port Camargue)\nLe Grau-du-Roi · 72 min · 7.6 h de pêche · meilleure heure 08 h 00\n63\nGrau du Prévost\nPalavas-les-Flots · 70 min · 7.7 h de pêche · meilleure heure 08 h 00\n62\nDigue et épis du Boucanet\nLe Grau-du-Roi · 62 min · 7.9 h de pêche · meilleure heure 08 h 00\n61\nGrau de Marseillan (Pisse-Saumes)\nMarseillan-Plage · 103 min · 6.6 h de pêche · meilleure heure 08 h 00\n53\nLes Aresquiers (fonds rocheux)\nVic-la-Gardiole / Frontignan · 81 min · 7.3 h de pêche · meilleure heure 08 h 00\n52\nPointe et plage de l'Espiguette\nLe Grau-du-Roi · 72 min · 7.6 h de pêche · meilleure heure 08 h 00\n52\nLes Trois Digues\nSète (lido) · 95 min · 6.8 h de pêche · meilleure heure 08 h 00\n52\nCap d'Agde – digue Richelieu, côté large\nAgde · 103 min · 6.6 h de pêche · meilleure heure 08 h 00\n52\nCap d'Agde – roches de la Grande Conque\nAgde · 102 min · 6.6 h de pêche · meilleure heure 08 h 00\n51\nÉpis de l'Espiguette est\nLe Grau-du-Roi · 86 min · 7.1 h de pêche · meilleure heure 08 h 00\n36\nPlages du Grand et du Petit Travers\nLa Grande-Motte / Carnon · 65 min · 7.8 h de pêche · meilleure heure 08 h 00\n36\nPlage de Maguelone (Pilou)\nVilleneuve-lès-Maguelone · 74 min · 7.5 h de pêche · meilleure heure 07 h 00\n36\nPointe de Beauduc – grau de l'étang (vidéo)\nArles (Salin-de-Giraud) · 233 min · 2.2 h de pêche · meilleure heure 10 h 00\nPoints à explorer (hors classement, note indicative)\n74\nPonant C – arrivée du Vidourle\nLe Grau-du-Roi · 61 min · 8 h de pêche · meilleure heure 08 h 00\n70\nPonant A – chenal, rive de la pinède\nLe Grau-du-Roi · 63 min · 7.9 h de pêche · meilleure heure 08 h 00\n63\nPonant B – pointe de la pinède\nLe Grau-du-Roi · 65 min · 7.8 h de pêche · meilleure heure 08 h 00\n63\nPointe Courte (canal de Sète, étang de Thau)\nSète · 83 min · 7.2 h de pêche · meilleure heure 08 h 00",
+ "fiches": {
+  "21": "Corniche de Sète – digue du Lazaret\n66\n\nSète · 88 min de route · digue en enrochements\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 75/100 pour le loup\n\nSituation : Mer qui retombe après un coup de mer.\n\nLeurre : M2 Tide Minnow (Neo Pearl, Real Anchovy) ; L1 Kaki pailleté. Linéaire lent coupé d'à-coups et de pauses.\n\nMer pour la pêche à 08 h 00 : 5/5 (idéale pour le loup)\n\nMer maintenant : houle ~0,7 m au poste (mesurée à la bouée Sète) → loup 5/5, dorade 5/5\n\nPourquoi cette note\nPoste\t80 %\tdigue en enrochements\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t100 %\n5/5\tmer peu agitée (~0,5 m au poste), prévision corrigée par la bouée Sète (×0,83), mer qui retombe : souvent le meilleur créneau → 5/5, idéale pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 19 km/h (au poste)\nCouleur de l'eau\t103 %\teau piquée ≈ 4,5 FNU estimés (sans houle ni vent 0,7, houle des 48 h et vent ×4,7, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 26 mm en 7 j, dont 9 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 14.0 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n75\n1. 04 h 00 – 10 h 00\n\naube · Mer qui retombe après un coup de mer · tramontane (NO) 19 km/h · mer peu agitée qui retombe · départ de Poulx vers 02 h 32\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent coupé d'à-coups et de pauses\nPrès du fond : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · linéaire lent près du fond, tirées-relâchées si rien\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n74\n2. 16 h 00 – 17 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 33 km/h · mer peu agitée · départ de Poulx vers 14 h 32\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · linéaire lent près du fond, tirées-relâchées si rien\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nDigue de 113 m et roches au pied de la corniche, fond qui plonge vite (≈ 6 m à 200 m) [M]. Sète est cité pour la daurade, avec loup et sar (Figaro Nautisme, juin 2026) [S].\n\nRoches glissantes, mer de sud en plein dessus.\n\nRègles : Pêche interdite dans les zones de baignade balisées du 1er juin au 30 sept. (arrêté AR2024-077, relevé par surfcasting-mediterranee.com) [S].\n\nPosition : racine de la digue du Lazaret, au contact des roches de la corniche (OSM way 662313316) ; profondeur EMODnet ≈ 6 m à 200 m au large ; photo aérienne du 24 déc. 2023\n\nAutour (pêche de zone, points gris) : Roches du cap de la Corniche (≈ 400 m à l'est, par la corniche)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "22": "Les Trois Digues\n52\n\nSète (lido) · 95 min de route · digue en enrochements\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 60/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent.\n\nMer pour la pêche à 08 h 00 : 4/5 (bonne pour le loup)\n\nMer maintenant : houle ~0,3 m au poste (mesurée à la bouée Sète) → loup 4/5, dorade 5/5\n\nPourquoi cette note\nPoste\t80 %\tdigue en enrochements\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t80 %\n4/5\tmer calme (~0,2 m au poste), prévision corrigée par la bouée Sète (×0,83) → 4/5, bonne pour le loup\nLumière\t100 %\taube\nVent\t100 %\touest 22 km/h (au poste)\nCouleur de l'eau\t104 %\teau piquée ≈ 4,7 FNU estimés (sans houle ni vent 0,9, houle des 48 h et vent ×3,8, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 26 mm en 7 j, dont 9 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 14.0 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n75\n1. 16 h 00 – 17 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 34 km/h · mer peu agitée · départ de Poulx vers 14 h 25\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · linéaire lent près du fond, tirées-relâchées si rien\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nTrois épis de 65 à 90 m sur le lido [C]. Cité pour le loup, le marbré et la daurade au surfcasting et aux leurres (chtipecheur.com, pechecustom34) [V].\n\nPlage exposée au vent. Épis bas, en partie recouverts.\n\nAccès : Parking gratuit « Les 3 Digues » à ≈ 200 m (OSM way 135734859) [C].\n\nRègles : Pêche interdite dans les zones de baignade balisées du 1er juin au 30 sept. (arrêté AR2024-077) [S].\n\nPosition : bout du 1er des trois épis côté Sète (OSM way 1516179163, contrôlé sur photo aérienne du 11 mai 2024) ; profondeur EMODnet ≈ 4,5 m à 100 m\n\nAutour (pêche de zone, points gris) : 2e épi (≈ 160 m par la plage) · 3e épi (≈ 310 m par la plage)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "23": "Grau de Marseillan (Pisse-Saumes)\n61\n\nMarseillan-Plage · 103 min de route · grau / sortie d'étang\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 71/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent.\n\nMer pour la pêche à 08 h 00 : 4/5 (bonne pour le loup)\n\nMer maintenant : houle ~0,2 m au poste (mesurée à la bouée Sète) → loup 4/5, dorade 5/5\n\nPourquoi cette note\nPoste\t90 %\tgrau / sortie d'étang\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t85 %\n4/5\tmer calme (~0,2 m au poste), prévision corrigée par la bouée Sète (×0,83) → 4/5, bonne pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 23 km/h (au poste)\nCouleur de l'eau\t103 %\teau piquée ≈ 4,2 FNU estimés (sans houle ni vent 1,0, houle des 48 h et vent ×3,1, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 26 mm en 7 j, dont 9 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 14.0 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n71\n1. 04 h 00 – 10 h 00\n\naube · Calme, aube ou crépuscule · tramontane (NO) 23 km/h · mer calme · départ de Poulx vers 02 h 17\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Kaki pailleté · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n71\n2. 16 h 00 – 20 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 32 km/h · mer calme · départ de Poulx vers 14 h 17\n\nEau claire · coloris naturel à ventre blanc (eau claire, lumière faible ou ciel couvert)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Mat White, Neo Pearl, Ghost Lançon · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Kaki ou Ghost Minnow · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n67\n3. 21 h 00 – 23 h 00\n\nnuit · Nuit sombre, mer calme · tramontane (NO) 29 km/h · mer calme · départ de Poulx vers 19 h 17\n\nEau claire · coloris clair (nuit sombre : un coloris clair se voit mieux)\n\nSurface : S2 Asturie 110 (stickbait)\nColoris : Bone, Mat White, Ghost Minnow · linéaire lent en surface, sillage régulier\nSous la surface (0-20 cm) : M1 Hagre Minnow 96 F\nColoris : Bone, Mat White, Ghost Minnow · linéaire très lent, jusque dans les pieds\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Ghost Minnow · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nDébouché à la mer du canal de Pisse-Saumes, un des deux passages entre l'étang de Thau et la mer (peche.com, déc. 2026) [S]. Loup dans le chenal l'hiver (lechasseursousmarin.com, 2025) [V].\n\nEntrée de port : laisser passer les bateaux, relever les lignes.\n\nRègles : Règlement du port de Marseillan-Plage non trouvé : regarder les panneaux. Plage : pêche interdite aux heures de surveillance des baignades (arrêté 2021-229) [S].\n\nPosition : tête de la jetée nord-est, feu vert (OSM node 1424156772 et way 1516179158, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 3,7 m à 200 m\n\nAutour (pêche de zone, points gris) : Pied de la jetée, plage Robinson (≈ 210 m par la jetée)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "24": "Cap d'Agde – digue Richelieu, côté large\n52\n\nAgde · 103 min de route · digue en enrochements\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 60/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,8 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nMer pour la pêche à 08 h 00 : 4/5 (bonne pour le loup)\n\nMer maintenant : houle ~0,3 m au poste (mesurée à la bouée Sète) → loup 4/5, dorade 5/5\n\nPourquoi cette note\nPoste\t80 %\tdigue en enrochements\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t80 %\n4/5\tmer calme (~0,2 m au poste), prévision corrigée par la bouée Sète (×0,83) → 4/5, bonne pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 27 km/h (au poste), de terre : mer plate et eau claire\nCouleur de l'eau\t104 %\teau piquée ≈ 4,8 FNU estimés (sans houle ni vent 0,8, houle des 48 h et vent ×4,5, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 29 mm en 7 j, dont 9 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 13.8 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n60\n1. 08 h 00 – 10 h 00\n\naube · Calme, aube ou crépuscule · tramontane (NO) 27 km/h · mer calme · départ de Poulx vers 06 h 17\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · très lent, au contact du fond, pauses longues [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n59\n2. 16 h 00 – 19 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 27 km/h · mer calme · départ de Poulx vers 14 h 17\n\nEau claire · coloris naturel à ventre blanc (eau claire, lumière faible ou ciel couvert)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki ou Ghost Minnow · très lent, au contact du fond, pauses longues [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Mat White, Neo Pearl, Ghost Lançon · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nDigue est du port, dite digue Richelieu, 850 m [C]. Loups et tassergals pris au leurre au lever du jour en juillet (vidéo lRbgQ9K2cDM, 2022), mais au bout et côté chenal, là où le règlement interdit de pêcher [V]. Les digues du Cap d'Agde sont citées pour le loup, la dorade et le mulet, surtout au lever du jour et le soir (agde-immobilier.fr, nov. 2025 ; Figaro Nautisme, 2025) [V].\n\nGros enrochements.\n\nRègles : Règlement du port : pêche interdite dans le port, la rade et les passes, tolérée depuis les digues côté large seulement, musoirs exclus (règlement particulier de police, texte des années 2000 : à vérifier à la capitainerie) [S].\n\nPosition : face extérieure de la digue est, au tiers de sa longueur (OSM way 289130654, photo aérienne du 4 juil. 2022) ; profondeur EMODnet ≈ 4 m à 200 m\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "25": "Cap d'Agde – roches de la Grande Conque\n52\n\nAgde · 102 min de route · fonds rocheux\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 60/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,8 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nMer pour la pêche à 08 h 00 : 3/5 (moyenne pour le loup)\n\nMer maintenant : houle ~0,3 m au poste (mesurée à la bouée Sète) → loup 5/5, dorade 5/5\n\nPourquoi cette note\nPoste\t85 %\tfonds rocheux\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t75 %\n3/5\tmer calme (~0,2 m au poste), prévision corrigée par la bouée Sète (×0,83) → 3/5, moyenne pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 24 km/h (au poste)\nCouleur de l'eau\t104 %\teau piquée ≈ 4,8 FNU estimés (sans houle ni vent 0,7, houle des 48 h et vent ×5,0, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 29 mm en 7 j, dont 9 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 13.8 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n60\n1. 08 h 00 – 10 h 00\n\naube · Calme, aube ou crépuscule · tramontane (NO) 24 km/h · mer calme · départ de Poulx vers 06 h 18\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · très lent, au contact du fond, pauses longues [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n59\n2. 16 h 00 – 19 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 25 km/h · mer calme · départ de Poulx vers 14 h 18\n\nEau claire · coloris naturel à ventre blanc (eau claire, lumière faible ou ciel couvert)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki ou Ghost Minnow · très lent, au contact du fond, pauses longues [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Mat White, Neo Pearl, Ghost Lançon · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nRoches volcaniques [C]. Le site est référencé pour le bar, le sar et la dorade royale (carnet-de-peche.com) [V].\n\nRoches glissantes, falaise au-dessus.\n\nAccès : Parking gratuit de la Falaise à ≈ 230 m à pied (OSM way 47411200) [C].\n\nRègles : Sentier sous-marin (de la Plagette aux îlots) : pêche interdite du 1er juin au 30 sept. ; bande des 300 m balisée l'été : pas de 9 h 30 à 19 h 30 (arrêtés d'Agde 2021 et 2023) [S].\n\nPosition : pointe rocheuse au sud de la Grande Conque, face aux Deux Frères (OSM node 2854310396, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 5,4 m à 200 m\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "26": "La Tamarissière – jetée de l'Hérault\n76\n\nAgde · 102 min de route · embouchure\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 09 h 00 · 85/100 pour le loup\n\nSituation : Mer qui retombe après un coup de mer.\n\nLeurre : M2 Tide Minnow (Neo Pearl, Real Anchovy) ; L1 Kaki pailleté. Linéaire lent coupé d'à-coups et de pauses. Eau à 13,8 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nMer pour la pêche à 09 h 00 : 5/5 (idéale pour le loup)\n\nMer maintenant : houle ~0,8 m au poste (mesurée à la bouée Sète) → loup 5/5, dorade 5/5\n\nPourquoi cette note\nPoste\t95 %\tembouchure\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t100 %\n5/5\tmer peu agitée (~0,5 m au poste), prévision corrigée par la bouée Sète (×0,83), mer qui retombe : souvent le meilleur créneau → 5/5, idéale pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 14 km/h (au poste)\nCouleur de l'eau\t99 %\teau teintée ≈ 19 FNU estimés (sans houle ni vent 0,9, houle des 48 h et vent ×6,7, Hérault ×2,5, pluie des jours d'avant ×1,3) · pour le loup 4/5 · pluie : 60 mm en 7 j, dont 16 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 13.8 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n85\n1. 04 h 00 – 10 h 00\n\naube · Mer qui retombe après un coup de mer · tramontane (NO) 14 km/h · mer peu agitée qui retombe · départ de Poulx vers 02 h 18\n\nEau teintée · coloris blanc ou chartreuse (eau teintée : il faut être vu)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Lime Juice · dérive lente dans la veine de courant, près du fond [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent coupé d'à-coups et de pauses, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Lime Juice, Mat White, Bone · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nEmbouchure de l'Hérault. Jetées du Grau d'Agde et phare de la Tamarissière cités pour le loup et la dorade (pecheaucapdagde.com, cannes-peche, agde-croisiere-peche.com) [V].\n\nEau chargée après une crue de l'Hérault : regarder la couleur de l'eau. Pierres disjointes sur la jetée (mairie d'Agde, nov. 2025). Dragage de sable au pied du phare en déc. 2026.\n\nAccès : On va en voiture jusqu'au parking près de la jetée, puis à pied jusqu'au phare (office de tourisme) [S]. La jetée d'en face (Grau d'Agde) demande un détour par Agde.\n\nRègles : Bande des 300 m balisée l'été : pas de pêche de 9 h 30 à 19 h 30 (arrêtés d'Agde 2021 et 2023) [S]. Aucun texte trouvé qui interdise la jetée : regarder les panneaux.\n\nPosition : feu rouge en tête de la jetée de la rive droite (OSM node 431419325, photo aérienne du 20 août 2025) ; profondeur EMODnet ≈ 5,8 m dès 50 m\n\nAutour (pêche de zone, points gris) : Épi de la plage (≈ 560 m) · Épi suivant (≈ 650 m)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position",
+  "27": "Embouchure de l'Orb – rive gauche (Orpellières)\n66\n\nValras-Plage · 122 min de route · embouchure\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète. Temps de route compté jusqu'au parking + 20 min de marche.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 76/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,8 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nMer pour la pêche à 08 h 00 : 4/5 (bonne pour le loup)\n\nMer maintenant : houle ~0,4 m au poste (mesurée à la bouée Sète) → loup 5/5, dorade 5/5\n\nPourquoi cette note\nPoste\t95 %\tembouchure\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t85 %\n4/5\tmer calme (~0,3 m au poste), prévision corrigée par la bouée Sète (×0,83) → 4/5, bonne pour le loup\nLumière\t100 %\taube\nVent\t100 %\ttramontane (NO) 29 km/h (au poste)\nCouleur de l'eau\t104 %\teau piquée ≈ 7,1 FNU estimés (sans houle ni vent 1,0, houle des 48 h et vent ×5,3, pluie des jours d'avant ×1,3) · pour le loup 5/5 · pluie : 62 mm en 7 j, dont 23 mm en 72 h · facteur adouci entre les classes [P]\nEau\t100 %\teau à 13.8 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n76\n1. 07 h 00 – 10 h 00\n\naube · Calme, aube ou crépuscule · tramontane (NO) 29 km/h · mer calme · départ de Poulx vers 04 h 58\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · dérive lente dans la veine de courant, près du fond [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n76\n2. 16 h 00 – 19 h 00\n\ncrépuscule · Calme, aube ou crépuscule · tramontane (NO) 26 km/h · mer calme · départ de Poulx vers 13 h 58\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nPrès du fond en premier (eau à 13,8 °C, sous 14 °C) [P] à vérifier : L1 Black Minnow 120, tête Shore 12 g\nColoris : Kaki pailleté · dérive lente dans la veine de courant, près du fond [S] eau froide : loup moins actif\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt, en plus lent [S] eau froide\nSurface : court essai (5 min) [P] à vérifier : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s, en plus lent [S] eau froide\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nEmbouchure de l'Orb entre deux digues [C]. Loup de 9,2 kg pris sur l'Orb à Valras (Midi Libre, un mois de juillet) [V] ; jetée citée comme bonne grâce à l'arrivée de l'Orb (atout-pecheur.fr) [V].\n\nRèglement à vérifier avant d'y aller (voir Règles). ≈ 1,2 km à pied dans le sable, sans abri.\n\nAccès : Parking des Tellines, puis la plage des Orpellières jusqu'à la digue [C].\n\nRègles : Les deux digues sont sur la commune de Valras-Plage (geo.api.gouv.fr) [S]. Police des plages de Valras (arrêté AR 18/0204 de 2018, relevé par surfcasting-mediterranee.com) : pêche interdite depuis les jetées, enrochements et épis ; on ne sait pas si c'est seulement aux heures de surveillance des baignades → demander à la mairie. Plus à l'est, plages de Sérignan : aucune restriction (réponse de la mairie, 18 juil. 2023) [S].\n\nPosition : feu vert en tête de la digue de la rive gauche (OSM node 1420666440, photo aérienne du 27 août 2024) ; profondeur EMODnet ≈ 5 m à 300 m\n\nAutour (pêche de zone, points gris) : Pied de la digue, plage des Orpellières (≈ 110 m)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps) · parking\nWaze\nNoter une sortie ici\nCorriger la position",
+  "28": "Pointe Courte (canal de Sète, étang de Thau)\n63\n\nSète · 83 min de route · grau / sortie d'étang\n\nPoste connu, pas encore pêché par Nico : cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place. Dans l'étang : la note vient du modèle de la mer, elle n'a pas de sens ici. Hors du classement.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours.\n\nMeilleure heure de ta fenêtre : 08 h 00 · 69/100 pour le loup\n\nSituation : Calme, aube ou crépuscule.\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent.\n\nMer pour la pêche à 08 h 00 : 4/5 (bonne pour le loup)\n\nMer maintenant : houle ~0,2 m au poste (mesurée à la bouée Sète) → loup 4/5, dorade 5/5\n\nPourquoi cette note\nPoste\t90 %\tgrau / sortie d'étang\nSaison\t90 %\tle loup est près du bord de septembre à février\nMer\t85 %\n4/5\tmer calme (~0,2 m au poste), prévision corrigée par la bouée Sète (×0,83) → 4/5, bonne pour le loup\nLumière\t100 %\taube\nVent\t100 %\touest 16 km/h (au poste)\nPluie\t100 %\t26 mm en 7 j, dont 9 mm en 72 h\nEau\t100 %\teau à 14.0 °C\n\nLa note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.\n\nTa journée ici\nAuj.\nDemain\nmer. 23\njeu. 24\nven. 25\nsam. 26\n73\n1. 16 h 00 – 20 h 00\n\ncrépuscule · Vent de mer qui se lève · tramontane (NO) 28 km/h · mer peu agitée · départ de Poulx vers 14 h 37\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Kaki pailleté · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n69\n2. 04 h 00 – 10 h 00\n\naube · Calme, aube ou crépuscule · ouest 16 km/h · mer calme · départ de Poulx vers 02 h 37\n\nEau piquée · coloris pailleté, kaki ou nacré (eau légèrement piquée)\n\nSurface : S1 Patchinko 100 (flottant de surface)\nColoris : Kaki pailleté, Neo Pearl · zigzag (walking the dog) avec pauses de 1 à 3 s\nSous la surface : M2 Tide Minnow Slim 140 (jerkbait)\nColoris : Neo Pearl · linéaire lent, 2-3 à-coups puis arrêt\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Kaki pailleté · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n69\n3. 21 h 00 – 23 h 00\n\nnuit · Nuit sombre, mer calme · tramontane (NO) 27 km/h · mer peu agitée · départ de Poulx vers 19 h 37\n\nEau piquée · coloris clair (nuit sombre : un coloris clair se voit mieux)\n\nSurface : S2 Asturie 110 (stickbait)\nColoris : Bone, Mat White, Ghost Minnow · linéaire lent en surface, sillage régulier\nSous la surface (0-20 cm) : M1 Hagre Minnow 96 F\nColoris : Bone, Mat White, Ghost Minnow · linéaire très lent, jusque dans les pieds\nPrès du fond : L2 Black Minnow 120, tête Search 18 g\nColoris : Ghost Minnow · dérive dans la veine de courant, puis linéaire lent\n\nEnviron 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.\n\n48 prochaines heures\nLe poste\n\nPrincipal passage entre l'étang de Thau et la mer (peche.com) [S] ; poste connu pour la daurade à l'automne (chtipecheur.com) [V].\n\nPassage de bateaux : relever les lignes.\n\nRègles : Port de Sète : pêche tolérée hors zones closes, jamais sous les ponts (guide de la préfecture, 2020) [S]. Quais de la Daurade et du Mistral : pas de pêche de 20 h à 6 h du 1er sept. au 15 nov. (chtipecheur.com) [V].\n\nPosition : feu vert « Canal de Sète » au bout de la Pointe Courte (OSM node 1420666387, photo aérienne du 24 déc. 2023) ; ≈ 2 m de fond (EMODnet)\n\nPas de webcam trouvée près de ce poste.\n\nTon carnet ici : 0 sortie(s).\n\nY aller (Maps)\nWaze\nNoter une sortie ici\nCorriger la position"
+ },
+ "communes": {
+  "21": "",
+  "22": "",
+  "23": "",
+  "24": "",
+  "25": "Agde",
+  "26": "Agde",
+  "27": "Valras-Plage",
+  "28": "Sète",
+  "27 pied": "Valras-Plage",
+  "27 plage": "Valras-Plage"
+ },
+ "bilan": "13/14"
+}
