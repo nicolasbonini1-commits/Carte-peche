@@ -1,0 +1,37 @@
+# Postes de l'ouest, Frontignan → Valras (21 déc. 2026). Ne tourne que sur la branche essai-postes-ouest ;
+# résultats dans « essais-postes-ouest », un dossier par passage (jamais « donnees », jamais réécrit).
+# outils/ouest/a_faire.txt : liste des étapes à lancer (osm, donnees, …)
+name: postes-ouest
+on:
+  push:
+    branches: [essai-postes-ouest]
+    paths: ["outils/ouest/a_faire.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: postes-ouest
+  cancel-in-progress: false
+jobs:
+  go:
+    if: github.ref_name == 'essai-postes-ouest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p /tmp/sortie
+          if grep -q donnees outils/ouest/a_faire.txt; then node outils/ouest/donnees.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_donnees.txt; fi
+          if grep -q osm outils/ouest/a_faire.txt; then node outils/ouest/releve.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_osm.txt; fi
+          if grep -q points outils/ouest/a_faire.txt; then node outils/ouest/points.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_points.txt; fi
+      - name: Enregistrer
+        if: always()
+        run: |
+          D="passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M')"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b essais-postes-ouest "$U" /tmp/d || { mkdir /tmp/d && cd /tmp/d && git init -q && git checkout -q -b essais-postes-ouest && git remote add origin "$U"; }
+          cd /tmp/d && mkdir -p "$D" && cp -r /tmp/sortie/. "$D"/
+          git config user.name "ouest-bot"; git config user.email "ouest@users.noreply.github.com"
+          git add -A && git commit -qm "$D (commit ${GITHUB_SHA::7})" && git push -q origin essais-postes-ouest
