@@ -18,3 +18,13 @@ Passage 1 (21 déc.) : 14/14 ; 2620 notes des postes 1 à 20 identiques à `main
 
 ## À vérifier
 Règlement de Valras (heures), du port de Marseillan-Plage et de la jetée de la Tamarissière ; règlement du port du Cap d'Agde (texte ancien) ; types et notes [P] à caler avec le carnet.
+
+## Confirmation (21 déc. 2026, 11 h)
+- En ligne : v29 servie par Pages, fichiers identiques à `main`, 28 postes, 0 erreur.
+- **Sentinel-2, Tamarissière** (`essais-postes-ouest`, dossier `…-sentinel`) : pendant le dragage, 7, 12 et 14 déc. vers 11 h 50, eau ≈ 2 à 4 FNU au pied du phare et entre les jetées, pas de panache visible (3 instantanés, valeurs relatives). Le dragage n'entre pas dans la note. Aucune image dégagée depuis la crue du 18.
+- **YouTube** (API officielle, 266 vidéos ; 11 regardées par Gemini sans titre) :
+  - 26 : confirmé (`DXx_Ko7e8R4`, février, chasse sous-marine, 2 loups ; `YveO0bYMuJE`, France 3 ; `8HY_jjNKZ7E`, daurade depuis une jetée, côté non précisé).
+  - 22 : confirmé (`lI5vGYkq-lE`, « Trois Digues » dit dans la vidéo). 28 : confirmé (nombreuses vidéos). 21 : confirmé pour le calamar en déc.-janv. (`c-Bk9ilEquo`, `wyzdHf9qvNM`), pas pour le loup.
+  - 24 : la vidéo (`lRbgQ9K2cDM`, loups au leurre au lever du jour, juillet) est sur la **digue Richelieu**, en face de notre point → à revoir avec Nico.
+  - 23, 25, 27 : pas confirmés par une vidéo.
+  - Limites : la consigne décrivait les ouvrages (peut orienter Gemini) ; une erreur certaine (`G2KmAzJzffU`, corniche de Sète prise pour la Grande Conque).
