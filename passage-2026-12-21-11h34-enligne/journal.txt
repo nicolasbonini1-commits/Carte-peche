@@ -1,0 +1,7 @@
+OK identique à main : sw.js
+OK identique à main : js/spots.js
+OK identique à main : js/app.js
+OK identique à main : js/model.js
+OK identique à main : js/data.js
+OK identique à main : index.html
+postes affichés 28 erreurs 0 
