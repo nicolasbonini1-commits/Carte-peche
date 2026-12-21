@@ -25,6 +25,6 @@ Règlement de Valras (heures), du port de Marseillan-Plage et de la jetée de la
 - **YouTube** (API officielle, 266 vidéos ; 11 regardées par Gemini sans titre) :
   - 26 : confirmé (`DXx_Ko7e8R4`, février, chasse sous-marine, 2 loups ; `YveO0bYMuJE`, France 3 ; `8HY_jjNKZ7E`, daurade depuis une jetée, côté non précisé).
   - 22 : confirmé (`lI5vGYkq-lE`, « Trois Digues » dit dans la vidéo). 28 : confirmé (nombreuses vidéos). 21 : confirmé pour le calamar en déc.-janv. (`c-Bk9ilEquo`, `wyzdHf9qvNM`), pas pour le loup.
-  - 24 : la vidéo (`lRbgQ9K2cDM`, loups au leurre au lever du jour, juillet) est sur la **digue Richelieu**, en face de notre point → à revoir avec Nico.
+  - 24 : confirmé (`lRbgQ9K2cDM`, juillet 2022, loups et tassergals au leurre au lever du jour). La vidéo est sur la **digue Richelieu = digue est = poste 24** ; écrit d'abord « en face », c'était faux. Preuves : DOCOB Natura 2000 FR9101414 (« digue Est, dite digue Richelieu ») ; balise La Lauze à ≈ 200 m du bout (lechasseursousmarin.com), 220 m mesurés depuis la digue est contre 363 m depuis l'ouest ; dans la vidéo, feu vert au bout de la digue du pêcheur, et le vert est sur la jetée est (Figaro Nautisme). Prises au bout et côté chenal, interdits par le règlement du port (texte ancien). Pas de poste ajouté ; fiche 24 renommée (v30).
   - 23, 25, 27 : pas confirmés par une vidéo.
   - Limites : la consigne décrivait les ouvrages (peut orienter Gemini) ; une erreur certaine (`G2KmAzJzffU`, corniche de Sète prise pour la Grande Conque).

@@ -358,10 +358,10 @@ window.SPOTS = [
     zone: "S"
   },
   {
-    id: 24, explore: true, origine: "publie", name: "Cap d'Agde – grande digue, côté large", commune: "Agde",
+    id: 24, explore: true, origine: "publie", name: "Cap d'Agde – digue Richelieu, côté large", commune: "Agde",
     pos: "face extérieure de la digue est, au tiers de sa longueur (OSM way 289130654, photo aérienne du 4 juil. 2022) ; profondeur EMODnet ≈ 4 m à 200 m",
     lat: 43.27138, lon: 3.50901, type: "digue", seaward: 124, river: false, lit: false,
-    structure: "Digue de 850 m [C]. Les digues du Cap d'Agde sont citées pour le loup, la dorade et le mulet, surtout au lever du jour et le soir (agde-immobilier.fr, nov. 2025 ; Figaro Nautisme, 2025) [V].",
+    structure: "Digue est du port, dite digue Richelieu, 850 m [C]. Loups et tassergals pris au leurre au lever du jour en juillet (vidéo lRbgQ9K2cDM, 2022), mais au bout et côté chenal, là où le règlement interdit de pêcher [V]. Les digues du Cap d'Agde sont citées pour le loup, la dorade et le mulet, surtout au lever du jour et le soir (agde-immobilier.fr, nov. 2025 ; Figaro Nautisme, 2025) [V].",
     attention: "Gros enrochements.",
     reglement: "Règlement du port : pêche interdite dans le port, la rade et les passes, tolérée depuis les digues côté large seulement, musoirs exclus (règlement particulier de police, texte des années 2000 : à vérifier à la capitainerie) [S].",
     zone: "A"
