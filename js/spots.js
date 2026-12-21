@@ -317,6 +317,100 @@ window.SPOTS = [
     acces: "Parking du Vidourle (OSM way 204019682) à ≈ 95 m [C].",
     reglement: "Côté étang : pêche maritime de loisir (déduit). Côté Vidourle : limite de salure des eaux à vérifier (en amont, carte de pêche) [S].",
     zone: "C"
+  },
+  // ---------- Postes de l'ouest, Sète → Valras (21 déc. 2026, demande de Nico) : ESSAI, en attente de son contrôle Géoportail ----------
+  // Postes connus, cités par des guides ou la presse de pêche (source dans « structure »), jamais pêchés par Nico → explore: true (violet),
+  // origine "publie" (bandeau propre). Positions : OpenStreetMap (relevé du 21 déc., branche essais-postes-ouest) + photo aérienne Esri + EMODnet.
+  // seaward : normale au trait de côte OSM moyenné sur 600 m autour du point (même méthode que les postes 3 à 9), sauf 24 (normale à la digue, côté autorisé).
+  // Couleur de l'eau : calée par satellite pour chaque poste (outils/ouest/eau_analyse.py). Zones météo S et A : voir WX_POINTS.
+  {
+    id: 21, explore: true, origine: "publie", name: "Corniche de Sète – digue du Lazaret", commune: "Sète",
+    pos: "racine de la digue du Lazaret, au contact des roches de la corniche (OSM way 662313316) ; profondeur EMODnet ≈ 6 m à 200 m au large ; photo aérienne du 24 déc. 2023",
+    lat: 43.39147, lon: 3.67303, type: "digue", seaward: 185, river: false, lit: true,
+    autour: [{ name: "Roches du cap de la Corniche", lat: 43.39146, lon: 3.67765, src: "OSM node 5352764727 [C]", note: "≈ 400 m à l'est, par la corniche" }],
+    structure: "Digue de 113 m et roches au pied de la corniche, fond qui plonge vite (≈ 6 m à 200 m) [M]. Sète est cité pour la daurade, avec loup et sar (Figaro Nautisme, juin 2026) [S].",
+    attention: "Roches glissantes, mer de sud en plein dessus.",
+    reglement: "Pêche interdite dans les zones de baignade balisées du 1er juin au 30 sept. (arrêté AR2024-077, relevé par surfcasting-mediterranee.com) [S].",
+    zone: "S"
+  },
+  {
+    id: 22, explore: true, origine: "publie", name: "Les Trois Digues", commune: "Sète (lido)",
+    pos: "bout du 1er des trois épis côté Sète (OSM way 1516179163, contrôlé sur photo aérienne du 11 mai 2024) ; profondeur EMODnet ≈ 4,5 m à 100 m",
+    lat: 43.36650, lon: 3.61800, type: "digue", seaward: 136, river: false, lit: false,
+    autour: [
+      { name: "2e épi", lat: 43.36548, lon: 3.61663, src: "OSM way 1516179162 [C]", note: "≈ 160 m par la plage" },
+      { name: "3e épi", lat: 43.36459, lon: 3.61519, src: "OSM way 1516179161 [C]", note: "≈ 310 m par la plage" }
+    ],
+    structure: "Trois épis de 65 à 90 m sur le lido [C]. Cité pour le loup, le marbré et la daurade au surfcasting et aux leurres (chtipecheur.com, pechecustom34) [V].",
+    attention: "Plage exposée au vent. Épis bas, en partie recouverts.",
+    acces: "Parking gratuit « Les 3 Digues » à ≈ 200 m (OSM way 135734859) [C].",
+    reglement: "Pêche interdite dans les zones de baignade balisées du 1er juin au 30 sept. (arrêté AR2024-077) [S].",
+    zone: "S"
+  },
+  {
+    id: 23, explore: true, origine: "publie", name: "Grau de Marseillan (Pisse-Saumes)", commune: "Marseillan-Plage",
+    pos: "tête de la jetée nord-est, feu vert (OSM node 1424156772 et way 1516179158, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 3,7 m à 200 m",
+    lat: 43.31797, lon: 3.56004, type: "grau", seaward: 130, river: false, lit: true,
+    autour: [{ name: "Pied de la jetée, plage Robinson", lat: 43.31943, lon: 3.55854, src: "OSM way 1516179158 [C]", note: "≈ 210 m par la jetée" }],
+    structure: "Débouché à la mer du canal de Pisse-Saumes, un des deux passages entre l'étang de Thau et la mer (peche.com, déc. 2026) [S]. Loup dans le chenal l'hiver (lechasseursousmarin.com, 2025) [V].",
+    attention: "Entrée de port : laisser passer les bateaux, relever les lignes.",
+    reglement: "Règlement du port de Marseillan-Plage non trouvé : regarder les panneaux. Plage : pêche interdite aux heures de surveillance des baignades (arrêté 2021-229) [S].",
+    zone: "S"
+  },
+  {
+    id: 24, explore: true, origine: "publie", name: "Cap d'Agde – grande digue, côté large", commune: "Agde",
+    pos: "face extérieure de la digue est, au tiers de sa longueur (OSM way 289130654, photo aérienne du 4 juil. 2022) ; profondeur EMODnet ≈ 4 m à 200 m",
+    lat: 43.27138, lon: 3.50901, type: "digue", seaward: 124, river: false, lit: false,
+    structure: "Digue de 850 m [C]. Les digues du Cap d'Agde sont citées pour le loup, la dorade et le mulet, surtout au lever du jour et le soir (agde-immobilier.fr, nov. 2025 ; Figaro Nautisme, 2025) [V].",
+    attention: "Gros enrochements.",
+    reglement: "Règlement du port : pêche interdite dans le port, la rade et les passes, tolérée depuis les digues côté large seulement, musoirs exclus (règlement particulier de police, texte des années 2000 : à vérifier à la capitainerie) [S].",
+    zone: "A"
+  },
+  {
+    id: 25, explore: true, origine: "publie", name: "Cap d'Agde – roches de la Grande Conque", commune: "Agde",
+    pos: "pointe rocheuse au sud de la Grande Conque, face aux Deux Frères (OSM node 2854310396, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 5,4 m à 200 m",
+    lat: 43.27495, lon: 3.51573, type: "roche", seaward: 138, river: false, lit: false,
+    structure: "Roches volcaniques [C]. Le site est référencé pour le bar, le sar et la dorade royale (carnet-de-peche.com) [V].",
+    attention: "Roches glissantes, falaise au-dessus.",
+    acces: "Parking gratuit de la Falaise à ≈ 230 m à pied (OSM way 47411200) [C].",
+    reglement: "Sentier sous-marin (de la Plagette aux îlots) : pêche interdite du 1er juin au 30 sept. ; bande des 300 m balisée l'été : pas de 9 h 30 à 19 h 30 (arrêtés d'Agde 2021 et 2023) [S].",
+    zone: "A"
+  },
+  {
+    id: 26, explore: true, origine: "publie", name: "La Tamarissière – jetée de l'Hérault", commune: "Agde",
+    pos: "feu rouge en tête de la jetée de la rive droite (OSM node 431419325, photo aérienne du 20 août 2025) ; profondeur EMODnet ≈ 5,8 m dès 50 m",
+    lat: 43.28043, lon: 3.44276, type: "embouchure", seaward: 206, river: "herault", lit: true,
+    autour: [
+      { name: "Épi de la plage", lat: 43.28514, lon: 3.44026, src: "OSM way 361337878 [C]", note: "≈ 560 m" },
+      { name: "Épi suivant", lat: 43.28568, lon: 3.43925, src: "OSM way 361337884 [C]", note: "≈ 650 m" }
+    ],
+    structure: "Embouchure de l'Hérault. Jetées du Grau d'Agde et phare de la Tamarissière cités pour le loup et la dorade (pecheaucapdagde.com, cannes-peche, agde-croisiere-peche.com) [V].",
+    attention: "Eau chargée après une crue de l'Hérault : regarder la couleur de l'eau. Pierres disjointes sur la jetée (mairie d'Agde, nov. 2025). Dragage de sable au pied du phare en déc. 2026.",
+    acces: "On va en voiture jusqu'au parking près de la jetée, puis à pied jusqu'au phare (office de tourisme) [S]. La jetée d'en face (Grau d'Agde) demande un détour par Agde.",
+    reglement: "Bande des 300 m balisée l'été : pas de pêche de 9 h 30 à 19 h 30 (arrêtés d'Agde 2021 et 2023) [S]. Aucun texte trouvé qui interdise la jetée : regarder les panneaux.",
+    zone: "A"
+  },
+  {
+    id: 27, explore: true, origine: "publie", name: "Embouchure de l'Orb – rive gauche (Orpellières)", commune: "COMMUNE27",
+    pos: "feu vert en tête de la digue de la rive gauche (OSM node 1420666440, photo aérienne du 27 août 2024) ; profondeur EMODnet ≈ 5 m à 300 m",
+    lat: 43.24563, lon: 3.29945, type: "embouchure", seaward: 147, river: "orb", lit: false,
+    parking: { lat: 43.25632, lon: 3.30381, src: "OSM way 644880385 « Parking des Tellines » (access=yes, fee=no) [C]" },
+    marche_min: 20,
+    autour: [{ name: "Pied de la digue, plage des Orpellières", lat: 43.24648, lon: 3.29891, src: "OSM way 660336894 [C]", note: "≈ 110 m" }],
+    structure: "Embouchure de l'Orb entre deux digues [C]. Loup de 9,2 kg pris sur l'Orb à Valras (Midi Libre, un mois de juillet) [V] ; jetée citée comme bonne grâce à l'arrivée de l'Orb (atout-pecheur.fr) [V].",
+    attention: "≈ 1,2 km à pied dans le sable, sans abri. Rive droite (Valras) : autre règle, voir ci-dessous.",
+    acces: "Parking des Tellines, puis la plage des Orpellières jusqu'à la digue [C].",
+    reglement: "Sérignan : aucune restriction de pêche sur les plages (réponse de la mairie, 18 juil. 2023). Valras : pêche interdite depuis les jetées, enrochements et épis (arrêté AR 18/0204 de 2018 ; heures à vérifier) [S], relevés par surfcasting-mediterranee.com.",
+    zone: "A"
+  },
+  {
+    id: 28, explore: true, origine: "publie", horsClassement: true, name: "Pointe Courte (canal de Sète, étang de Thau)", commune: "Sète",
+    pos: "feu vert « Canal de Sète » au bout de la Pointe Courte (OSM node 1420666387, photo aérienne du 24 déc. 2023) ; ≈ 2 m de fond (EMODnet)",
+    lat: 43.41423, lon: 3.69039, type: "grau", seaward: 330, river: false, lit: true,
+    structure: "Principal passage entre l'étang de Thau et la mer (peche.com) [S] ; poste connu pour la daurade à l'automne (chtipecheur.com) [V].",
+    attention: "Passage de bateaux : relever les lignes.",
+    reglement: "Port de Sète : pêche tolérée hors zones closes, jamais sous les ponts (guide de la préfecture, 2020) [S]. Quais de la Daurade et du Mistral : pas de pêche de 20 h à 6 h du 1er sept. au 15 nov. (chtipecheur.com) [V].",
+    zone: "S"
   }
 ];
 // Point à explorer dans le classement ? true = classé comme les autres (décision de Nico le 23 nov. 2026), marqueur violet gardé.
@@ -330,7 +424,12 @@ window.WX_POINTS = {
   C: { name: "Golfe d'Aigues-Mortes", land: [43.54, 4.08], sea: [43.48, 4.06] },
   E: { name: "Petite Camargue", land: [43.46, 4.30], sea: [43.40, 4.30] },
   RV: { name: "Bassin du Vidourle (pluie)", land: [43.90, 3.92] },
-  RL: { name: "Bassin du Lez (pluie)", land: [43.70, 3.86] }
+  RL: { name: "Bassin du Lez (pluie)", land: [43.70, 3.86] },
+  // 21 déc. 2026 (postes de l'ouest) : S et A = nouvelles zones côte + mer ; RH et RO = pluie des bassins (points choisis en amont [P]).
+  S: { name: "Sète – Marseillan", land: [43.395, 3.69], sea: [43.30, 3.62] },
+  A: { name: "Agde – Valras", land: [43.285, 3.45], sea: [43.25, 3.45] },
+  RH: { name: "Bassin de l'Hérault (pluie)", land: [43.80, 3.60] },
+  RO: { name: "Bassin de l'Orb (pluie)", land: [43.62, 3.10] }
 };
 // Points pluie : RV = haut Vidourle, entre Saint-Hippolyte-du-Fort et Sommières (les crues du Vidourle viennent surtout des pluies sur les Cévennes) [P] ;
 // RL = nord de Montpellier, sur le bassin du Lez [C]. Le Rhône est suivi par son débit (bassin trop grand pour un point de pluie).
@@ -341,7 +440,10 @@ window.WX_POINTS = {
 window.RIVERS = {
   rhone: { name: "Rhône à Tarascon", station: "V720001002", div: 1000 },
   vidourle: { name: "Vidourle à Gallargues", station: "Y346400501", div: 1000 },
-  lez: { name: "Lez à Lattes", station: "Y321002001", div: 1000 }
+  lez: { name: "Lez à Lattes", station: "Y321002001", div: 1000 },
+  // Orb : Thézan plutôt que Béziers-Pont neuf (hauteur tenue par un seuil : 7,66 m sans changer du 15 nov. au 21 déc. 2026).
+  herault: { name: "Hérault à Agde", station: "Y237002001", div: 1000 },
+  orb: { name: "Orb à Thézan", station: "Y257002001", div: 1000 }
 };
 
 // Point de départ par défaut (coordonnées approximatives de Poulx)

@@ -1,0 +1,33 @@
+# Essai des postes de l'ouest dans la vraie appli (21 déc. 2026). Branche essai-postes-ouest seulement, sur changement de a_essayer.txt.
+# Résultats dans « essais-postes-ouest » (un dossier par passage). Jamais « donnees », aucun secret.
+name: essai-ouest
+on:
+  push:
+    branches: [essai-postes-ouest]
+    paths: ["outils/essai_ouest/a_essayer.txt"]
+permissions:
+  contents: write
+jobs:
+  essai:
+    if: github.ref_name == 'essai-postes-ouest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - run: |
+          mkdir -p /tmp/web /tmp/out; git fetch -q --depth=1 origin main && mkdir /tmp/web/main && git archive FETCH_HEAD | tar -x -C /tmp/web/main
+          mkdir /tmp/web/new && git archive HEAD | tar -x -C /tmp/web/new
+          (cd /tmp/web && python3 -m http.server 8080 > /dev/null 2>&1 &) ; sleep 2
+          node outils/essai_ouest/essai.js 2>&1 | tee /tmp/out/journal.txt
+      - name: Enregistrer
+        if: always()
+        run: |
+          D="passage-$(date '+%Y-%m-%d-%Hh%M')-appli"; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b essais-postes-ouest "$U" /tmp/d && cd /tmp/d && mkdir -p "$D" && cp -r /tmp/out/. "$D"/
+          git config user.name "ouest-bot"; git config user.email "ouest@users.noreply.github.com"; git add -A && git commit -qm "$D (commit ${GITHUB_SHA::7})" && git push -q origin essais-postes-ouest

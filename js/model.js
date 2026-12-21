@@ -197,12 +197,18 @@
             // Poste 17 (Beauduc, point à explorer) : point satellite à 300 m de P, calage 2020-2024, test 2025-2026 : R² 0,41, rang 0,68,
             // bonne classe 73 % (ancienne règle 9 %) [M] (branche essai-poste17, outils/poste17/turbidite/RESULTATS.md). Choix de Nico le 23 nov. 2026.
             // Attention : à 300 m, P est plus trouble que ses voisins (médiane 8,4 FNU contre 4,4 aux postes 1 et 2) : à caler avec le carnet.
-            17: 0.596 },
+            17: 0.596,
+            // Postes de l'ouest (21 déc. 2026) : point satellite à 300 m, ≈ 115 jours de calage 2020-2024, ≈ 85 de test 2025-2026 [M]
+            // (outils/ouest/eau_analyse.py). Test R² / bonne classe : 21 0,49 / 87 %, 22 0,10 / 82 %, 23 0,25 / 79 %, 24 0,42 / 83 %, 25 0,38 / 87 %,
+            // 26 0,64 / 79 %, 27 0,34 / 79 %. Témoin : la même chaîne redonne 0,0942 au poste 16 (appli : 0,095). 28 (étang) : pas de mesure, pas de base.
+            21: -0.1426, 22: -0.0256, 23: 0.0152, 24: -0.0997, 25: -0.1374, 26: -0.0571, 27: 0.0036 },
     hsmax48: 0.3653, hs: 0.1732, ws24: 0.1049, api: 0.0431,
     rivers: {
       rhone: { tau: 8, k: { 1: 1.9528, 2: 0.8459, 3: 0.6727, 4: 0.4994, 17: 0.3776 } }, // 17 : Beauduc, voir base
       vidourle: { tau: 1, k: { 5: 0.0827, 6: 0.3506, 7: 0.2038, 8: 0.3506, 9: 0.1642 } },
-      lez: { tau: 5, k: { 11: 0.0073 } }
+      lez: { tau: 5, k: { 11: 0.0073 } },
+      herault: { tau: 1, k: { 26: 0.8743 } }, // ± 0,12 ; effet nul ou non significatif à 23, 24 et 25
+      orb: { tau: 1, k: { 27: 0.4512 } }      // ± 0,13
     },
     classes: [4, 10, 30],
     names: ["claire", "piquée", "teintée", "très chargée"]
