@@ -632,13 +632,16 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
 
+  // Zone météo du poste ; W en secours si les prévisions gardées sur le téléphone datent d'avant les zones S et A (21 déc. 2026).
+  const zoneOf = spot => state.data.F[spot.zone] && state.data.S[spot.zone] ? spot.zone : "W";
+
   // Séries de pluie calculées une seule fois par zone et par bassin (sommes 72 h / 7 j, indice de pluie antérieure).
   const rainCache = {};
   function rainSeries(spot) {
-    const D = state.data, key = `${D.fetchedAt.getTime()}|${spot.zone}|${spot.river}`;
+    const D = state.data, key = `${D.fetchedAt.getTime()}|${zoneOf(spot)}|${spot.river}`;
     if (rainCache[key]) return rainCache[key];
-    const coast = D.F[spot.zone].rain;
-    const basin = spot.river === "vidourle" ? D.F.RV : spot.river === "lez" ? D.F.RL : null;
+    const coast = D.F[zoneOf(spot)].rain;
+    const basin = { vidourle: D.F.RV, lez: D.F.RL, herault: D.F.RH, orb: D.F.RO }[spot.river] || null;
     const mx = basin ? coast.map((v, k) => Math.max(v || 0, basin.rain[k] || 0)) : coast;
     const n = mx.length, s72 = new Array(n), s168 = new Array(n), api = new Array(n), apiCoast = new Array(n);
     const kh = Math.pow(M.API_K, 1 / 24);
@@ -660,15 +663,15 @@
   const waveCache = {};
   function offshoreSeries(spot) {
     const D = state.data, H = state.houle, camp = M.buoyFor(spot);
-    const key = `${D.fetchedAt.getTime()}|${H ? H.genere : "-"}|${camp}|${spot.zone}`;
+    const key = `${D.fetchedAt.getTime()}|${H ? H.genere : "-"}|${camp}|${zoneOf(spot)}`;
     if (waveCache[key]) return waveCache[key];
-    const S = D.S[spot.zone], b = H && H.bouees ? H.bouees.find(x => x.camp === camp) : null;
+    const S = D.S[zoneOf(spot)], b = H && H.bouees ? H.bouees.find(x => x.camp === camp) : null;
     return (waveCache[key] = D.times.map((t, k) => M.offshoreWave(b, t.getTime(), { hs: S.hs[k], dir: S.dir[k], per: S.per[k] })));
   }
 
   // ---------- Conditions à un poste et à une heure ----------
   function conditions(spot, i) {
-    const D = state.data, z = spot.zone;
+    const D = state.data, z = zoneOf(spot);
     const F = D.F[z], S = D.S[z];
     const W = offshoreSeries(spot);
     const hsAt = k => k >= 0 && W[k].hs != null ? M.localWave(spot, W[k].hs, W[k].dir) : null;
@@ -915,7 +918,7 @@
     const D = state.data, r = state.results[0];
     const i = r && r.best ? r.best.i : D.times.findIndex(t => t >= new Date());
     const t = D.times[i];
-    const rows = ["W", "C", "E"].map(z => {
+    const rows = ["W", "C", "E", "S", "A"].filter(z => D.F[z] && D.S[z]).map(z => {
       const F = D.F[z], S = D.S[z];
       return `<tr><th>${window.WX_POINTS[z].name}</th>
         <td>${M.compass(F.dir[i])} ${Math.round(F.wind[i])} km/h<br><small>rafales ${Math.round(F.gust[i])}</small></td>
@@ -994,6 +997,10 @@
     const turb = M.TURB.base[s.id] == null;
     // 26 nov. 2026 : points du Ponant (origine « prospection ») : pas une vidéo, dans le secteur, mais dans l'étang.
     if (s.origine === "prospection") return `<div class="explore-banner"><b>Point à explorer ${esc(s.lettre || "")} :</b> repéré sur OpenStreetMap et photo aérienne, jamais pêché, position à recaler sur place. Dans l'étang : la note vient du modèle de la mer (houle, couleur de l'eau côté mer), elle n'a pas de sens ici. Hors du classement et des alertes.</div>`;
+    // 21 déc. 2026 : postes de l'ouest (origine « publie ») : connus, cités par des guides ou la presse, jamais pêchés par Nico.
+    if (s.origine === "publie") return `<div class="explore-banner"><b>Poste connu, pas encore pêché par Nico :</b> cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place.`
+      + (s.horsClassement ? " Dans l'étang : la note vient du modèle de la mer, elle n'a pas de sens ici. Hors du classement." : " Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.")
+      + `${s.marche_min ? ` Temps de route compté jusqu'au parking + ${s.marche_min} min de marche.` : ""}</div>`;
     return `<div class="explore-banner"><b>Point à explorer :</b> trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, note indicative (bouée et météo de zone éloignées).`
       + (turb ? " Couleur de l'eau : pas encore calée ici, l'appli utilise l'ancienne règle (houle, Rhône, pluie)."
         : " Couleur de l'eau : calée sur les photos satellite à 300 m du bord, à vérifier sur place.")

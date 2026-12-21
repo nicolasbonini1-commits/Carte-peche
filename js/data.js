@@ -1,6 +1,7 @@
 // Lecture des réponses d'Open-Meteo, commune à l'appli (navigateur) et à la tâche des alertes (GitHub, Node).
 (function () {
-  const ZL = ["W", "C", "E", "RV", "RL"], ZS = ["W", "C", "E"];
+  // 21 déc. 2026 : S, A (côte et mer), RH, RO (pluie) ajoutés À LA FIN : les réponses déjà gardées (sans ces zones) restent lisibles.
+  const ZL = ["W", "C", "E", "RV", "RL", "S", "A", "RH", "RO"], ZS = ["W", "C", "E", "S", "A"];
   const toMin = s => { const t = s.split("T")[1]; return +t.slice(0, 2) * 60 + +t.slice(3, 5); };
   // Fusionne les modèles heure par heure : Météo-France tant qu'il donne une valeur, sinon ECMWF.
   function mergeModels(h, v) {
@@ -16,7 +17,7 @@
   }
 
   function parseData(raw) {
-    const zl = ZL.filter((z, i) => raw.f[i]), zs = ZS;
+    const zl = ZL.filter((z, i) => raw.f[i]), zs = ZS.filter((z, i) => raw.s[i]);
     const times = raw.f[0].hourly.time;
     const F = {}, S = {}, sun = {}, alt = {};
     let srcC = null, mfEnd = null;
