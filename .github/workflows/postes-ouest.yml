@@ -24,7 +24,7 @@ jobs:
       - run: |
           mkdir -p /tmp/sortie
           if grep -q donnees outils/ouest/a_faire.txt; then node outils/ouest/donnees.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_donnees.txt; fi
-          if grep -q osm outils/ouest/a_faire.txt; then node outils/ouest/releve.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_osm.txt; fi
+          if grep -q osm outils/ouest/a_faire.txt; then node outils/ouest/releve.js /tmp/sortie "$(grep -o 'osm=[a-z,]*' outils/ouest/a_faire.txt | cut -d= -f2)" 2>&1 | tee /tmp/sortie/journal_osm.txt; fi
           if grep -q points outils/ouest/a_faire.txt; then node outils/ouest/points.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal_points.txt; fi
       - name: Enregistrer
         if: always()

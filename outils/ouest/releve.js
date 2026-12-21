@@ -18,8 +18,10 @@ async function op(q) {
     } catch (e) { err.push(u + " " + e.message); } } }
   return { serveur: null, err, elements: [] };
 }
+const SEUL = (process.argv[3] || "").split(",").filter(Boolean); // secteurs demandés (vide = tous)
 (async () => {
   for (const [nom, b] of Object.entries(B)) {
+    if (SEUL.length && !SEUL.includes(nom)) continue;
     const bb = b.join(","); const out = { nom, bbox: b, date: new Date().toISOString() };
     const q = {
       ouvrages: `[out:json][timeout:80];(way["man_made"~"^(breakwater|groyne|pier)$"](${bb});way["seamark:type"~"shoreline_construction|breakwater"](${bb}););out body geom;`,

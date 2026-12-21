@@ -1,1 +1,1 @@
-donnees osm
+osm=agde,vias,valras
