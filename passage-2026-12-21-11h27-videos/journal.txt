@@ -1,0 +1,92 @@
+gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. 
+gemini-3.6-flash 429 You exceeded your current quota, please check your plan and billing details. For more info
+gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. 
+gemini-flash-latest The operation was aborted due to timeout
+===== gemini-flash-latest 
+Voici les réponses basées exclusivement sur les éléments visibles et audibles dans la vidéo :
+
+---
+
+### 1. Feux, tourelles et balises
+* **00:48 - 00:52 & 07:07 - 07:11 (puis en journée, ex. 12:08, 14:14, 15:37, 16:36) :** 
+  * **Tourelle blanche à sommet rouge (feu rouge)** : posée sur la digue d'en face (môle d'entrée du port).
+  * **Phare / tourelle blanche à lanterne rouge** : posé sur le fort insulaire (Fort de Brescou).
+  * **Balise pyramidale métallique** : isolée en mer (sur des roches au large).
+* **01:46 - 01:58 :** **Feu blanc à éclats** : isolé au large en pleine mer.
+* **02:40 - 02:43 & 03:05 :** **Feu vert sur mât** : posé sur la digue du pêcheur, tout au bout.
+
+---
+
+### 2. Le fort sur l'îlot (Fort de Brescou)
+* **Timecodes :** 00:48 – 00:52, 11:22, 12:04 – 12:08, 14:02.
+* **Position :** À **droite** lorsque le pêcheur regarde vers le bout de sa digue / vers le large.
+
+---
+
+### 3. Le soleil levant
+* **Timecodes :** 00:42 – 00:44, 13:10, 16:48 – 16:53.
+* **Position :** À **gauche** lorsque le pêcheur regarde vers le bout de sa digue (côté est / chenal et port).
+
+---
+
+### 4. La digue
+* **Forme / longueur :** Digue longue en enrochements rocheux noirs/basaltiques.
+* **Plage de sable :** **Pas visible** dans la vidéo (le parcours d'accès se fait de nuit et seuls les rochers et l'eau sont cadrés).
+
+---
+
+### 5. Prises de poisson
+1. **02:11 – 04:30 : Tassergal** (décroché au bord) | Pêché au bout de la digue / côté mer-entrée.
+2. **04:40 – 11:20 : Tassergal** (mis au sec à 10:57) | Pêché au bout / entrée du port, le poisson tirant vers le chenal.
+3. **13:03 – 13:25 : Loup (bar)** | Pêché côté chenal / port (dans le courant).
+4. **13:51 – 14:55 : Loup (bar)** | Pêché côté chenal / port (dans le courant).
+5. **15:18 – 17:20 : Loup (bar)** | Pêché côté chenal / port (dans le courant).
+
+---
+
+### 6. Phrases sur le lieu, l'accès, le parking et l'autorisation
+* *« Là on est au Cap d'Agde »* (00:18)
+* *« On est pas loin des boîtes de nuit »* (00:20)
+* *« on se rejoint sur le spot »* (00:31)
+* *« Désolé pour la qualité d'image, filmer de nuit pas facile... »* (01:00 - texte)
+* *« Je vais pêcher sur la digue Richelieu »* (01:07)
+* *« Le petit périple jusqu'au bout là-bas »* (01:23)
+* *« Là il y a le cap où y a les lumières »* (01:27)
+* *« On va pêcher dans l'entrée »* (01:31)
+* *« À la sortie du port »* (17:28)
+gemini-3.5-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. 
+gemini-3.5-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. 
+===== gemini-3.5-flash-lite 
+Voici les informations demandées sur la vidéo.
+1. Chaque feu, tourelle ou balise vu :
+- 00:48 : feu rouge à gauche, au bout de la digue en face, et feu vert à droite, au bout de la digue du pêcheur.
+- 01:27 : même repérage, en vision nocturne.
+- 08:57 : feu rouge visible sur la digue en face à gauche.
+- 11:02 : feu rouge sur la digue en face à gauche.
+- 12:09 : feu rouge sur la digue en face à gauche.
+
+2. Le fort sur l'îlot :
+- 00:48 : à droite du phare.
+- 05:32 : à gauche du phare, loin au large.
+- 06:33 : à gauche du phare.
+- 10:41 : au milieu au large.
+- 11:22 : à gauche, en face de la digue.
+
+3. Le soleil levant :
+- 00:43 : visible à l'horizon au fond, légèrement à gauche de l'axe de la digue.
+- 04:31 : soleil levant à l'horizon en face.
+- 13:06 : soleil levant dans le dos du pêcheur.
+
+4. La digue où il marche :
+- 00:32 : digue de gros blocs de pierre enrobant, rectiligne, longue. Pas de plage visible le long, juste la mer.
+
+5. Où il pêche quand il prend chaque poisson :
+- 02:11 : au bout de la digue, dans le chenal (1er poisson).
+- 04:33 : au bout de la digue, dans le chenal (2e poisson).
+- 11:02 : pas de combat, photo du poisson pêché auparavant.
+- 13:03 : à mi-longueur de la digue, côté chenal (3e poisson).
+- 16:48 : à mi-longueur, côté chenal (4e poisson).
+
+6. Phrases sur le lieu, l'accès, le parking, l'autorisation de pêcher :
+- 00:20 : « On est pas loin des boîtes de nuit là. »
+- 01:04 : « Je vais pêcher sur la digue là-bas. »
