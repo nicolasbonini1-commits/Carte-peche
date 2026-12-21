@@ -1,0 +1,10 @@
+[
+ {"id":21,"nom":"Corniche de Sète, digue du Lazaret","lat":43.39147,"lon":3.67303,"seaward":185,"zone":"S","m":[300]},
+ {"id":22,"nom":"Les Trois Digues","lat":43.36611,"lon":3.61836,"seaward":136,"zone":"S","m":[300,1000]},
+ {"id":23,"nom":"Grau de Marseillan (Pisse-Saumes)","lat":43.31797,"lon":3.56004,"seaward":130,"zone":"S","m":[300]},
+ {"id":24,"nom":"Cap d'Agde, digue est côté large","lat":43.27138,"lon":3.50901,"seaward":124,"zone":"A","m":[300]},
+ {"id":25,"nom":"Cap d'Agde, roches de la Grande Conque","lat":43.27509,"lon":3.51604,"seaward":138,"zone":"A","m":[300]},
+ {"id":26,"nom":"La Tamarissière","lat":43.28043,"lon":3.44276,"seaward":206,"zone":"A","m":[300,1000]},
+ {"id":27,"nom":"Embouchure de l'Orb, rive gauche","lat":43.24563,"lon":3.29945,"seaward":147,"zone":"A","m":[300,1000]},
+ {"id":16,"nom":"Frontignan (témoin, déjà calé)","lat":43.43031,"lon":3.77745,"seaward":140,"zone":"W","m":[300]}
+]

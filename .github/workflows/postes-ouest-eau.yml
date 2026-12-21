@@ -1,0 +1,38 @@
+# Postes de l'ouest : contrôles des points (profondeur, route, photo) et couleur de l'eau par satellite (21 déc. 2026).
+# Branche essai-postes-ouest seulement ; résultats dans « essais-postes-ouest » (un dossier par passage, jamais « donnees »).
+name: postes-ouest-eau
+on:
+  push:
+    branches: [essai-postes-ouest]
+    paths: ["outils/ouest/a_faire_eau.txt"]
+permissions:
+  contents: write
+jobs:
+  go:
+    if: github.ref_name == 'essai-postes-ouest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        etape: [points, historique, eau]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p /tmp/sortie /tmp/avant
+          git fetch -q --depth=1 origin essais-postes-ouest && for f in $(git ls-tree -r --name-only FETCH_HEAD | grep 'osm_.*json$'); do git show FETCH_HEAD:$f > /tmp/avant/$(basename $f); done
+          case ${{ matrix.etape }} in
+            points) node outils/ouest/points.js /tmp/sortie /tmp/avant 2>&1 | tee /tmp/sortie/journal_points.txt ;;
+            historique) python3 outils/ouest/historique.py /tmp/sortie 2>&1 | tee /tmp/sortie/journal_historique.txt ;;
+            eau) git fetch -q --depth=1 origin essais-turbidite-satellite && git show FETCH_HEAD:turbidite.json > /tmp/anc.json && python3 outils/ouest/eau_telecharger.py /tmp/anc.json /tmp/sortie 2>&1 | tee /tmp/sortie/journal_eau.txt ;;
+          esac
+      - name: Enregistrer
+        if: always()
+        run: |
+          D="passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M')-${{ matrix.etape }}"; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b essais-postes-ouest "$U" /tmp/d && cd /tmp/d && mkdir -p "$D" && cp -r /tmp/sortie/. "$D"/
+          git config user.name "ouest-bot"; git config user.email "ouest@users.noreply.github.com"; git add -A && git commit -qm "$D (commit ${GITHUB_SHA::7})"
+          for k in 1 2 3 4 5; do git push -q origin essais-postes-ouest && break; git pull -q --rebase origin essais-postes-ouest; done
