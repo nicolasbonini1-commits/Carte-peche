@@ -1,0 +1,18 @@
+agde ouvrages https://overpass-api.de/api/interpreter 56 
+agde feux https://overpass-api.de/api/interpreter 6 
+agde cote https://overpass-api.de/api/interpreter 6 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+agde eaux https://overpass-api.de/api/interpreter 27 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+agde noms https://overpass-api.de/api/interpreter 19 
+agde parkings https://overpass-api.de/api/interpreter 106 
+vias ouvrages https://overpass-api.de/api/interpreter 15 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+vias feux https://overpass-api.de/api/interpreter 2 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+vias cote https://overpass-api.de/api/interpreter 3 
+vias eaux https://overpass-api.de/api/interpreter 6 
+vias noms https://overpass-api.de/api/interpreter 27 
+vias parkings null 0 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+valras ouvrages https://overpass-api.de/api/interpreter 33 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+valras feux https://overpass-api.de/api/interpreter 5 https://overpass-api.de/api/interpreter 502 ; https://overpass.private.coffee/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON ; https://overpass.kumi.systems/api/interpreter Unexpected token '<', "<?xml vers"... is not valid JSON
+valras cote https://overpass-api.de/api/interpreter 23 
+valras eaux https://overpass-api.de/api/interpreter 4 
+valras noms https://overpass-api.de/api/interpreter 27 
+valras parkings https://overpass-api.de/api/interpreter 157 
