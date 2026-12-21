@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        etape: [videos]
+        etape: [enligne]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,7 +28,7 @@ jobs:
             youtube) node outils/ouest/youtube.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal.txt ;;
             videos) node outils/ouest/video_digue.js /tmp/sortie 2>&1 | tee /tmp/sortie/journal.txt ;;
             enligne) U=https://nicolasbonini1-commits.github.io/Carte-peche; git fetch -q --depth=1 origin main
-              for k in 1 2 3 4 5 6 7 8; do curl -sS -m 30 "$U/sw.js?x=$RANDOM" | grep -q carte-peche-v29 && break; sleep 20; done
+              for k in 1 2 3 4 5 6 7 8; do curl -sS -m 30 "$U/sw.js?x=$RANDOM" | grep -q carte-peche-v30 && break; sleep 20; done
               for f in sw.js js/spots.js js/app.js js/model.js js/data.js index.html; do curl -sS -m 30 "$U/$f?x=$RANDOM" -o /tmp/f; git show FETCH_HEAD:$f | cmp - /tmp/f && echo "OK identique à main : $f"; done 2>&1 | tee /tmp/sortie/journal.txt
               npm i --no-save --silent puppeteer@23 >/dev/null 2>&1; node -e '
               const p=require("puppeteer");(async()=>{const b=await p.launch({args:["--no-sandbox"]}),g=await b.newPage();const e=[];g.on("pageerror",x=>e.push(x.message));await g.goto(process.argv[1]+"/",{waitUntil:"domcontentloaded"});await g.waitForFunction(()=>document.querySelectorAll("#list .spot").length>=28,{timeout:200000});console.log("postes affichés",await g.$$eval("#list .spot",x=>x.length),"erreurs",e.length,e.join(";"));await b.close()})().catch(x=>{console.log("RATÉ",x.message);process.exit(1)})' $U 2>&1 | tee -a /tmp/sortie/journal.txt ;;
