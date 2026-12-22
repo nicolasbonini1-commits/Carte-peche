@@ -351,7 +351,9 @@ window.SPOTS = [
     id: 23, explore: true, origine: "publie", name: "Grau de Marseillan (Pisse-Saumes)", commune: "Marseillan-Plage",
     pos: "tête de la jetée nord-est, feu vert (OSM node 1424156772 et way 1516179158, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 3,7 m à 200 m",
     lat: 43.31797, lon: 3.56004, type: "grau", seaward: 130, river: false, lit: true,
-    autour: [{ name: "Pied de la jetée, plage Robinson", lat: 43.31943, lon: 3.55854, src: "OSM way 1516179158 [C]", note: "≈ 210 m par la jetée" }],
+    autour: [{ name: "Pied de la jetée, plage Robinson", lat: 43.31943, lon: 3.55854, src: "OSM way 1516179158 [C]", note: "≈ 210 m par la jetée" },
+      { name: "Canal des Allemands (nom donné sur place)", lat: 43.31850, lon: 3.55737, src: "point GPS de Nico sur place, 22 déc. 2026, ± 9 m [M]", note: "≈ 220 m à l'ouest ; « ça a l'air très bon » (22 déc.), pas encore de prise notée" }
+    ],
     structure: "Débouché à la mer du canal de Pisse-Saumes, un des deux passages entre l'étang de Thau et la mer (peche.com, déc. 2026) [S]. Loup dans le chenal l'hiver (lechasseursousmarin.com, 2025) [V].",
     attention: "Entrée de port : laisser passer les bateaux, relever les lignes.",
     reglement: "Règlement du port de Marseillan-Plage non trouvé : regarder les panneaux. Plage : pêche interdite aux heures de surveillance des baignades (arrêté 2021-229) [S].",
