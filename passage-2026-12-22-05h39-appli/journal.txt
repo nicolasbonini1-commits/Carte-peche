@@ -1,0 +1,16 @@
+OK   main : liste affichée 
+OK   main : notes lues 3606
+OK   nouvelle version avec les prévisions gardées par l'ancienne : 28 postes 
+OK   0 erreur avec les anciennes prévisions []
+OK   nouvelle version, tout retéléchargé : 28 postes 
+OK   postes 1 à 20 : notes identiques à main {"comparees":2588,"differentes":0,"ex":[]}
+OK   notes de demain lues pour les 10 postes, 7 h à 19 h 
+OK   5 fleuves reçus "Météo du mar. 22 déc. à 05 h 37 · Météo-France jusqu'au sam. 26 déc. 7 h, puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis Poulx"
+OK   8 fiches ouvertes avec leur bandeau 
+OK   « Autour » affiché (fiche 26) 
+RATÉ cache v29 présent ["carte-peche-v30","carte-peche-tuiles","carte-peche-photos"]
+OK   sans réseau : 28 postes affichés 
+OK   retour du réseau : bandeau parti 
+OK   0 erreur JS []
+{"21":"","22":"","23":"","24":"","25":"Agde","26":"Agde","27":"Valras-Plage","28":"Sète","27 pied":"Valras-Plage","27 plage":"Valras-Plage"}
+BILAN 13/14
