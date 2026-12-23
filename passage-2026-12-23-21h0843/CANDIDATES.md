@@ -1,0 +1,82 @@
+# Mode technique — candidates
+
+Lues : 2257 ; gardées : 76 (7 tutos). Recherche : 600 unités.
+
+| note | genre | via | min | date | chaîne | titre |
+|---|---|---|---|---|---|---|
+| 17 | tuto | chaîne | 20 | 2024-12-21 | GUIDE DE PECHE Méditerranée Fishing | [Tuto pêche du Loup à la traîne aux poissons nageurs + Capture d'une belle prise en direct!!!](https://www.youtube.com/watch?v=Ta4SpUgikVw) |
+| 17 | tuto | chaîne | 13 | 2023-11-20 | GUIDE DE PECHE Méditerranée Fishing | [Vidéo Explicative de la pêche du Loup aux Leurres du bords](https://www.youtube.com/watch?v=KYvR0J4k_hA) |
+| 16 | tuto | chaîne | 10 | 2025-08-15 | La_luna | [BARLOUP.FR - Tuto montage teaser pour le Loup et présentation des leurres SICO LURE ... MERCI ♥️♥️](https://www.youtube.com/watch?v=3x5_TunKhlA) |
+| 16 | tuto | recherche | 20 | 2022-01-07 | David Allard Fishing | [JE VOUS DIS TOUT : comment pêcher le loup en mer](https://www.youtube.com/watch?v=nQsZs2Duv08) |
+| 15 | tuto | chaîne | 12 | 2023-03-28 | GUIDE DE PECHE Méditerranée Fishing | [TUTO Pêche en mer Montage de  Mitraillette avec Leurres Souple](https://www.youtube.com/watch?v=T6fF5c96xXw) |
+| 14 | tuto | chaîne | 21 | 2025-03-30 | GUIDE DE PECHE Méditerranée Fishing | [TUTO Montage Mitraillette de Raglou Pêche Bonite et Loup](https://www.youtube.com/watch?v=q4xK64JQreo) |
+| 13 | tuto | chaîne | 35 | 2023-12-28 | Fada2pêche  | [La PÊCHE du BAR/LOUP. Tout ce qu'il vous faut pour débuter !](https://www.youtube.com/watch?v=DPqICj6EEiw) |
+| 8 | sortie | chaîne | 7 | 2026-10-29 | Aubibou Fishing | [Pêche du loup au leurre du bord en Méditerranée](https://www.youtube.com/watch?v=P2nVUSCp9rg) |
+| 8 | sortie | chaîne | 11 | 2026-09-25 | chassepechestories | [🐟 Pêche du Bar en étang : des attaques de Folie au leurre de surface !🔥](https://www.youtube.com/watch?v=3ImhamyHwQI) |
+| 8 | sortie | chaîne | 10 | 2022-09-13 | Ghost-Lure Méditerranée | [Loup au leurre de surface au GRAU DU ROI](https://www.youtube.com/watch?v=iQH3y3ZD2Ls) |
+| 8 | sortie | recherche | 2 | 2020-01-23 | ARTWATER | [Loups aux leurres du bord, Méditerranée / ARTWATER FISHING](https://www.youtube.com/watch?v=bcXVbT6n-us) |
+| 7 | sortie | recherche | 4 | 2026-08-28 | fishing usa | [Belle pêche du loup 🐺/ bar au leurre de surface dans le canal de frontignan](https://www.youtube.com/watch?v=JDZKJVaitaI) |
+| 7 | sortie | chaîne | 8 | 2026-08-20 | Ghost-Lure Méditerranée | [Gros loup au leurre de surface ](https://www.youtube.com/watch?v=Vl__TLwQHm8) |
+| 7 | sortie | chaîne | 15 | 2025-07-16 | La_luna | [BARLOUP.FR - Je cherche le Loup en surface de nuit !](https://www.youtube.com/watch?v=UjDC919lhNY) |
+| 7 | sortie | chaîne | 29 | 2025-02-14 | Fada2pêche  | [PECHE DU LOUP/BAR EN BORD DE MER AU LEURRE](https://www.youtube.com/watch?v=o3griasr7t8) |
+| 7 | sortie | recherche | 12 | 2024-03-21 | Paradis du pecheur cap d'agde | [2 Leurres souples pour pêcher le loup en eau froide](https://www.youtube.com/watch?v=jz6sSloNrUk) |
+| 7 | sortie | chaîne | 10 | 2024-01-11 | GUIDE DE PECHE Méditerranée Fishing | [Pêche Hivernale du loup aux leurres à l'embouchure du Rhône](https://www.youtube.com/watch?v=LmcFiqX2zCY) |
+| 7 | sortie | chaîne | 15 | 2023-10-12 | Ghost-Lure Méditerranée | [NOUVEAU LEURRE, Pêche du loup en surface !](https://www.youtube.com/watch?v=Lrm_VbwNw1o) |
+| 7 | sortie | chaîne | 13 | 2023-08-30 | Ghost-Lure Méditerranée | [loup au leurre de surface en méditerranée](https://www.youtube.com/watch?v=cuVg3R9c7u4) |
+| 7 | sortie | chaîne | 5 | 2022-10-24 | Ghost-Lure Méditerranée | [Vent = loups au leurre de surface](https://www.youtube.com/watch?v=ZbKLalQbM8U) |
+| 7 | sortie | chaîne | 24 | 2022-10-18 | Fada2pêche  | [Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko](https://www.youtube.com/watch?v=e2zwitS39ks) |
+| 7 | sortie | chaîne | 23 | 2022-07-21 | Fada2pêche  | [Pêche du loup/bar au leurre de surface en CAMARGUE !!! EXCEPTIONNEL !!!](https://www.youtube.com/watch?v=U_PWDFpHs_Q) |
+| 7 | sortie | recherche | 2 | 2022-02-23 | Fish&Chill | [Un lancer un poisson (2) - Loup - Pêche au leurre méditerranée](https://www.youtube.com/watch?v=HuRbTaVeJYM) |
+| 7 | sortie | recherche | 10 | 2019-12-11 | Delalande® Pêche - Official Page | [PÊCHE du LOUP (BAR) du BORD en MÉDITERRANÉE 🎣 aux LEURRES SOUPLES #136](https://www.youtube.com/watch?v=ivyYxg75idw) |
+| 7 | sortie | recherche | 39 | 2019-09-03 | Savage Gear France | [Savage Salt à Marseille : pêche du bord aux leurres  (loup, barracuda, pélamide...)](https://www.youtube.com/watch?v=XPdlNUNOyx8) |
+| 7 | sortie | recherche | 6 | 2018-04-28 | Royale Fishing | [Pêche du loup au leurre souple en Méditerranée avril 2018](https://www.youtube.com/watch?v=gZaSR7nSXLs) |
+| 6 | sortie | chaîne | 9 | 2026-08-27 | chassepechestories | [Bar et Chinchards en folie aux leurres 🎣 (4k)](https://www.youtube.com/watch?v=--rHozk7h8M) |
+| 6 | sortie | recherche | 24 | 2026-01-14 | Ultimate Fishing | [Pêche du LOUP en ÉTANG - Samir Kerdjou et Guillaume Baylac](https://www.youtube.com/watch?v=PmFZDofV0M4) |
+| 6 | sortie | chaîne | 11 | 2025-12-09 | Stephane Maquinay | [Pêche du loup (bar) aux leurres sur une plage sauvage de Méditerranée.](https://www.youtube.com/watch?v=ngazKM8zF5s) |
+| 6 | sortie | recherche | 26 | 2025-08-04 | CHASSE ET PÊCHE | [PECHE AU LOUP AVEC LEURRES EN MEDITERRANEE](https://www.youtube.com/watch?v=zfkiRUqXnGw) |
+| 6 | sortie | recherche | 10 | 2024-11-14 | MLP Fishing - Algérie | [Spinning: Pêcher le Loup de Mer au Leurres Du Bord / تعلم صيد القاروص بتقنية الرمي و الجر خطوة بخطوة](https://www.youtube.com/watch?v=A_1ZmjHHNxo) |
+| 6 | sortie | chaîne | 32 | 2024-11-03 | GUIDE DE PECHE Méditerranée Fishing | [Mini Reportage sur la pêche du loup aux leurres à l'embouchure du Rhône](https://www.youtube.com/watch?v=WsffPicPoTU) |
+| 6 | sortie | chaîne | 6 | 2024-06-04 | Bernard 84 | [PECHE D UN JOLI  LOUP EN PLAGE AU LEURRE](https://www.youtube.com/watch?v=_erJEHmVvTE) |
+| 6 | sortie | chaîne | 34 | 2023-07-20 | Fada2pêche  | [Pêche loup/bar au leurre en méditerranée. Let's go !](https://www.youtube.com/watch?v=kPUIv2sHMX8) |
+| 6 | sortie | chaîne | 6 | 2023-06-11 | Bernard 84 | [PECHE AU LEURRE D UN BEAU LOUP EN MEDITERRANEE](https://www.youtube.com/watch?v=X1xLIbYjXDg) |
+| 6 | sortie | chaîne | 14 | 2023-05-16 | Bernard 84 | [PECHE DU LOUP EN PLAGES AUX LEURRES EN MEDITERRANEE](https://www.youtube.com/watch?v=_7eGpQjCA34) |
+| 6 | sortie | chaîne | 6 | 2022-09-01 | Ghost-Lure Méditerranée | [Peche de surface au loup](https://www.youtube.com/watch?v=ok_6QJfnJiI) |
+| 6 | sortie | chaîne | 4 | 2021-11-22 | GUIDE DE PECHE Méditerranée Fishing | [PECHE DU LOUP aux LEURRES en Méditerranée](https://www.youtube.com/watch?v=1W78AEhAfiQ) |
+| 6 | sortie | chaîne | 7 | 2021-10-29 | Ghost-Lure Méditerranée | [Je bat mon record LOUP/BAR avec mon nouveau STICKBAIT ! 🎣😁](https://www.youtube.com/watch?v=MevQn6bm2aY) |
+| 6 | sortie | chaîne | 14 | 2021-08-10 | Bernard 84 | [PECHE AU LOUP AU LEURRE EN PLAGE](https://www.youtube.com/watch?v=vcQTqTTsgvg) |
+| 6 | sortie | recherche | 9 | 2021-01-10 | YAKUTSU FISHING | [pêche du loup aux leurres en embouchure du bord en méditerranée](https://www.youtube.com/watch?v=pq5btP9N9Lg) |
+| 6 | sortie | recherche | 6 | 2018-12-05 | Royale Fishing | [pêche loups leurre  de nuit dans les ports - méditerranée novembre 2018](https://www.youtube.com/watch?v=9Z_sC4Yablg) |
+| 6 | sortie | recherche | 6 | 2018-11-17 | Royale Fishing | [Pêche loups leurre - Méditerranée octobre 2018](https://www.youtube.com/watch?v=II_3TiaYgeU) |
+| 6 | sortie | recherche | 5 | 2018-05-09 | Royale Fishing | [Pêche du loup au leurre de nuit dans les ports méditerranée mai 2018](https://www.youtube.com/watch?v=ISShAHD-XbY) |
+| 5 | sortie | chaîne | 36 | 2026-11-27 | O Bord 2 Lo | [Grosse touche en direct mais... Les aléas de la pêche sur le quai du canal ! 🎣](https://www.youtube.com/watch?v=X_LCZewCBM4) |
+| 5 | sortie | chaîne | 15 | 2026-09-18 | L.A.S.T. Fishing | [PÊCHE EN MER : LOUPS et chasses multi-espèces au rendez-vous !](https://www.youtube.com/watch?v=8jg31gZpaMg) |
+| 5 | sortie | chaîne | 8 | 2025-11-19 | Stephane Maquinay | [Pêche du loup/bar aux leurres en plage par coup de mer](https://www.youtube.com/watch?v=v-2wBcyS1Bw) |
+| 5 | sortie | chaîne | 28 | 2025-11-06 | Bernard 84 | [PECHE AU LOUP AUX LEURRES / UNE  BELLE SORTIE](https://www.youtube.com/watch?v=TA3SnOSJ9gg) |
+| 5 | sortie | chaîne | 8 | 2025-10-28 | Bernard 84 | [JE PECHE UN JOLI LOUP AU LEURRE EN PLAGE](https://www.youtube.com/watch?v=8WC9pAxGRXM) |
+| 5 | sortie | chaîne | 10 | 2025-10-19 | Bernard 84 | [PECHE DU LOUP EN PLAGE AU LEURRE](https://www.youtube.com/watch?v=2KOCZWDgLGk) |
+| 5 | sortie | chaîne | 16 | 2025-07-21 | La_luna | [BARLOUP.FR - Je pêche l'embouchure du Rhône en Camargue ... et ça finit mal !](https://www.youtube.com/watch?v=7hUJuNaDG-g) |
+| 5 | sortie | chaîne | 10 | 2025-05-27 | Bernard 84 | [PECHE DU LOUP AUX LEURRES / BRAVO MATHIEU](https://www.youtube.com/watch?v=nOAtwsL2Tww) |
+| 5 | sortie | chaîne | 9 | 2025-04-22 | Bernard 84 | [PECHE DU LOUP AUX LEURRES :  ils sont là et ils sont gros](https://www.youtube.com/watch?v=QIgBer5OIg4) |
+| 5 | sortie | chaîne | 11 | 2025-04-01 | Bernard 84 | [PECHE DU LOUP EN PLAGE AUX LEURRES    TROP DE VENT  / FIN MARS 2025](https://www.youtube.com/watch?v=hqYzKAb-0P0) |
+| 5 | sortie | chaîne | 18 | 2024-08-20 | Bernard 84 | [PECHE DU LOUP AUX LEURRES .... MER AGITEE](https://www.youtube.com/watch?v=kIAhYtoFLbw) |
+| 5 | sortie | chaîne | 13 | 2024-06-28 | Bernard 84 | [PECHE DU LOUP AUX LEURRES .....C ETAIT BIEN](https://www.youtube.com/watch?v=hU831guRhvo) |
+| 5 | sortie | chaîne | 12 | 2023-08-09 | Bernard 84 | [PECHE DU LOUP EN PLAGE : MES NOUVEAUX LEURRES](https://www.youtube.com/watch?v=7tGFCat_BjY) |
+| 5 | sortie | chaîne | 15 | 2023-07-06 | Bernard 84 | [PECHE DU LOUP AUX LEURRES  / BRAVO MATHIEU](https://www.youtube.com/watch?v=2pXf24mA7Dg) |
+| 5 | sortie | chaîne | 12 | 2023-06-25 | Bernard 84 | [PECHE DU LOUP AUX LEURRES EN PLAGE 2023](https://www.youtube.com/watch?v=TiStUXuUgGg) |
+| 5 | sortie | chaîne | 15 | 2023-02-10 | Armand Fishing | [Pêche du loup au leurre](https://www.youtube.com/watch?v=Tk1NrUigIWQ) |
+| 5 | sortie | chaîne | 10 | 2022-11-07 | Bernard 84 | [PECHE DU LOUP EN PLAGE AUX LEURRES    HD 720p](https://www.youtube.com/watch?v=NT63Boqyfa0) |
+| 5 | sortie | chaîne | 13 | 2022-10-03 | Bernard 84 | [PECHE DU LOUP AUX LEURRES : PETITE MATINEE   HD 720p](https://www.youtube.com/watch?v=X9nzpXOYmg4) |
+| 5 | sortie | chaîne | 22 | 2022-09-16 | Fada2pêche  | [PÊCHE ÉNORME LOUP/BAR AU LEURRE !!!](https://www.youtube.com/watch?v=UPfk5mPfxBM) |
+| 5 | sortie | chaîne | 13 | 2022-07-10 | Bernard 84 | [PECHE DU LOUP EN PLAGE AUX LEURRES  : DEBUT JUILLET 2022    HD 720p](https://www.youtube.com/watch?v=68SXnlqbk9w) |
+| 5 | sortie | chaîne | 11 | 2022-05-31 | Bernard 84 | [PECHE DU LOUP EN PLAGE AUX LEURRES : MAI 2022    HD 720p](https://www.youtube.com/watch?v=N500AOtnGkw) |
+| 5 | sortie | chaîne | 13 | 2021-11-17 | Bernard 84 | [PECHE DU LOUP EN PLAGE AUX LEURRES / BEAU TEMP BELLE SORTIE  - HD 720p](https://www.youtube.com/watch?v=0z5uxdfoRrA) |
+| 4 | sortie | chaîne | 5 | 2026-12-18 | O Bord 2 Lo | [Ce que j'ai vu avant de partir... incroyable !](https://www.youtube.com/watch?v=OE-iaGfGZKc) |
+| 4 | sortie | chaîne | 6 | 2026-04-18 | Ghost-Lure Méditerranée | [Pêche du loup à vue au crab-sea, la discrétion est la clé ! ](https://www.youtube.com/watch?v=qF056CJ7GIY) |
+| 4 | sortie | chaîne | 11 | 2026-04-09 | Ghost-Lure Méditerranée | [Pêche du Loup en Buzzing et à vue ](https://www.youtube.com/watch?v=WdUdvEad9tY) |
+| 4 | sortie | chaîne | 14 | 2026-03-02 | Carna Sup-Fishing  | [Première sortie Loup 🐺 en étang..!gros vent....! Gros poisson 🐟🐟...?🔥🔥](https://www.youtube.com/watch?v=xPRiA-kHPyQ) |
+| 4 | sortie | chaîne | 40 | 2026-01-02 | O Bord 2 Lo | [Pêche du Bord en Méditerranée – Première Sortie de l’Année / O BORD 2 LO](https://www.youtube.com/watch?v=3vYsBDdaBXU) |
+| 4 | sortie | chaîne | 30 | 2025-09-12 | La_luna | [BARLOUP.FR - Pêche aux leurres sur l'embouchure du Rhône en Camargue !](https://www.youtube.com/watch?v=7QcD9Jp7y4s) |
+| 4 | sortie | chaîne | 29 | 2024-10-21 | Fada2pêche  | [🎣Matériel de pêche TEMU testé et validé ! Haul🐟](https://www.youtube.com/watch?v=BfKFvG700Mg) |
+| 3 | sortie | chaîne | 10 | 2022-12-26 | Bernard 84 | [PECHE DU LOUP EN PLAGE : LA BASE DU MATERIEL QU IL FAUT AVOIR    HD 720p](https://www.youtube.com/watch?v=cU-xRlqeSAI) |
+| 3 | sortie | chaîne | 17 | 2022-08-15 | Carna Sup-Fishing  | [[rockfishing] du bord maquereaux, Gascons, aiguilles,pêche du bord sortez les micros jig !!☑️🔥🔥](https://www.youtube.com/watch?v=RufGxIG_okc) |
+| 3 | sortie | chaîne | 15 | 2021-11-11 | Bernard 84 | [PECHE DU LOUP EN PLAGE /MON MATERIEL  -](https://www.youtube.com/watch?v=K85hB2SQnzQ) |
