@@ -2,7 +2,7 @@
 const { RACINE, serveur, Reseau, instrumenter, sha, TEL, dormir, fs, path } = require("./outil.js");
 
 // Carnet fabriqué (valeurs inventées pour l'essai) : 8 sorties, dont 2 écartées (relevé « pêchable : non », moins d'1 h).
-const sn = (l, d) => ({ scoreLoup: l, scoreDorade: d });
+const sn = (l, d) => ({ wind: 12, windDir: 315, gust: 20, sea: "peu agitée", falling: false, light: "aube", scoreLoup: l, scoreDorade: d });
 const CARNET = [
   [1, 5, 2, "loup", 1, 0, sn(70, 40)], [2, 5, 3, "loup", 0, 0, sn(65, 40)], [3, 5, 2, "les deux", 2, 1, sn(80, 55)], [4, 5, 2.5, "loup", 1, 0, sn(60, 30)], [5, 5, 2, "loup", 1, 0, null],
   [6, 5, 2, "loup", 0, 0, sn(75, 20)], [7, 8, 0.5, "loup", 0, 0, sn(75, 20)], [8, 11, 2, "loup", 0, 0, sn(72, 20)], [9, 11, 2, "dorade", 0, 2, sn(50, 66)], [10, 22, 3, "loup", 0, 0, sn(58, 20)]
@@ -20,19 +20,20 @@ const PLANS = () => {
   Object.assign(P, garde); return out;
 };
 const NOTE = (T, s, i, e) => { const r = T.scoreAt(s, i, e); return [r.score, r.scenario, r.safety, r.factors.map(f => [f.k, f.v, f.note ?? null, f.why])]; };
+// merProv (branche) : « mer pas encore reçue ». Absent de main ; il doit valoir null une fois tout arrivé, sinon c'est une différence.
 const NOTES = async src => {
   const T = window.__T, f = eval(src), out = {}, n = T.state.data.times.length;
   const h = async x => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(x))))].map(b => b.toString(16).padStart(2, "0")).join("");
   let cas = 0;
   for (const s of T.SPOTS) {
     for (const e of ["loup", "dorade"]) { const l = []; for (let i = 0; i < n; i++) { l.push(f(T, s, i, e)); cas++; } out[`${s.id}|${e}`] = await h(l); }
-    const c = []; for (let i = 0; i < n; i++) { const { spot, ...r } = T.conditions(s, i); c.push(r); } out[`${s.id}|conditions`] = await h(c);
+    const c = []; for (let i = 0; i < n; i++) { const { spot, ...r } = T.conditions(s, i); if (r.merProv === null) delete r.merProv; c.push(r); } out[`${s.id}|conditions`] = await h(c);
   }
   return { cas, heures: n, out };
 };
 const DETAIL = ({ src, cle }) => { // toutes les heures d'un poste, pour montrer la 1re différence
   const T = window.__T, f = eval(src), [id, e] = cle.split("|"), s = T.SPOTS.find(x => x.id === +id);
-  return T.state.data.times.map((t, i) => e === "conditions" ? (({ spot, ...r }) => r)(T.conditions(s, i)) : f(T, s, i, e));
+  return T.state.data.times.map((t, i) => e === "conditions" ? (({ spot, merProv, ...r }) => merProv == null ? r : { ...r, merProv })(T.conditions(s, i)) : f(T, s, i, e));
 };
 const ECRAN = () => {
   const tx = q => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s+/g, " ").trim() : null; };

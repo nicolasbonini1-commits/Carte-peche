@@ -27,7 +27,7 @@ const TOURS = +process.env.TOURS || 3;
       await dormir(100);
     }
     await dormir(800); await Promise.all(ecrits); Object.assign(o, { liste_s: vu.liste ?? null, complet_s: vu.complet ?? null, erreurs }); res.ouvertures.push(o); console.log(JSON.stringify(o).slice(0, 500));
-    return { ctx, page, erreurs, o, net };
+    return { ctx, page, erreurs, o, net: net || { journal: [] } }; // en direct : pas de journal rejoué, rien en vol à attendre (complet déjà vérifié)
   }
   for (let k = 1; k <= TOURS; k++) {
     try {
@@ -48,7 +48,7 @@ const TOURS = +process.env.TOURS || 3;
   }
   try {
     const o = await direct(SB, "service worker", { sw: true }); await o.page.evaluate(() => navigator.serviceWorker.ready); await dormir(3000);
-    const couper = async x => { if (o.net) o.net.toutCoupe = x; await o.ctx.setOffline(x); };
+    const couper = async x => { o.net.toutCoupe = x; await o.ctx.setOffline(x); };
     await couper(true); let t = Date.now(); await o.page.goto(SB.url, { waitUntil: "domcontentloaded" }); await o.page.waitForFunction(() => document.querySelectorAll("#list .spot").length >= 16, null, { timeout: 20000 });
     let v = await o.page.evaluate(VUE); ok("vraies API", "sans réseau : liste et bandeau", /pas de réseau/i.test(v.bandeau || ""), `${((Date.now() - t) / 1000).toFixed(1)} s ; ${v.bandeau}`); await o.page.screenshot({ path: path.join(OUT, "vrai_sans_reseau.png") });
     await couper(false); t = Date.now(); const parti = await o.page.waitForFunction(() => document.querySelector("#banner").hidden, null, { timeout: 90000 }).then(() => true).catch(() => false);
