@@ -1,0 +1,42 @@
+# Mode « technique » (loup au leurre du bord) : séparé du robot des lieux (robot.yml).
+# Ne part que sur un commit de demande.json dans la branche essai-technique. Résultats : branche essais-technique, un dossier par passage.
+# Groupe « technique » à part : dans le groupe « robot », il pourrait annuler un passage du samedi en attente.
+name: technique
+on:
+  push:
+    branches: [essai-technique]
+    paths: ["outils/technique/demande.json"]
+permissions:
+  contents: write
+concurrency:
+  group: technique
+  cancel-in-progress: false
+jobs:
+  technique:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Compteur du jour
+        run: if git fetch -q --depth=1 origin essais-technique; then git show FETCH_HEAD:compteur.json > /tmp/compteur.json 2>/dev/null || rm -f /tmp/compteur.json; fi
+      - name: Recherche ou analyse
+        run: |
+          mkdir -p /tmp/sortie
+          if [ "$(node -p 'require("./outils/technique/demande.json").mode')" = recherche ]; then node outils/technique/recherche.js; else node outils/technique/technique.js; fi
+      - name: Enregistrer
+        if: always()
+        run: |
+          D=passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M%S')
+          mkdir /tmp/d && cd /tmp/d && git init -q
+          if git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" essais-technique; then git checkout -q -b essais-technique FETCH_HEAD; else git checkout -q --orphan essais-technique; fi
+          mkdir -p "$D" && cp -r /tmp/sortie/. "$D"/
+          [ -f /tmp/sortie/compteur.json ] && mv "$D"/compteur.json compteur.json || true
+          git config user.name "technique-bot"; git config user.email "technique@users.noreply.github.com"
+          git add -A && git commit -qm "technique $D (commit ${GITHUB_SHA::7})"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" essais-technique

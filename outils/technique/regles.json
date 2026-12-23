@@ -1,0 +1,22 @@
+{
+ "_note": "Mode « technique » (23 déc. 2026) : loup AU LEURRE, DU BORD, en Méditerranée française. Séparé du robot des lieux (outils/robot) : aucun fichier, branche, tâche ou base Notion en commun. Mots comparés sans accents ni majuscules ; « * » = début de mot.",
+ "max_analyses_par_jour": 12,
+ "_note_max": "Demande de Nico : 12 vidéos par jour au plus. On compte les ANALYSES (une vidéo vue deux fois = 2), car c'est le quota Gemini gratuit partagé avec le robot du samedi qui limite.",
+ "depuis": "2018-01-01",
+ "duree_min_s": 120,
+ "duree_max_s": 2700,
+ "requetes": [
+  "pêche du loup au leurre du bord méditerranée tuto",
+  "pêche du loup méditerranée quel leurre choisir",
+  "loup au leurre souple du bord méditerranée animation",
+  "pêche du loup au leurre de surface méditerranée conseils",
+  "pêche du loup coup de mer leurre méditerranée du bord",
+  "pêche du loup de nuit au leurre méditerranée"
+ ],
+ "loup": ["loup", "loups", "bar", "bars", "seabass", "labrax"],
+ "leurre": ["leurre*", "stickbait*", "popper*", "jerkbait*", "poisson nageur", "poissons nageurs", "black minnow", "souple*", "jig", "jigs", "patchinko", "surface", "teaser"],
+ "tuto": ["tuto*", "technique*", "conseil*", "comment", "astuce*", "debuter", "debutant*", "erreur*", "explicat*", "expliqu*", "choisir", "quel", "quels", "quelle", "secret*", "strategie", "methode*", "guide", "animation*", "animer", "cles", "tout ce qu"],
+ "medit": ["medit*", "camargue", "languedoc", "herault", "gard", "occitanie", "palavas", "grau du roi", "sete", "agde", "frontignan", "grande motte", "carnon", "espiguette", "saintes maries", "port saint louis", "fos", "martigues", "marseille", "toulon", "var", "hyeres", "cote d azur", "nice", "antibes", "leucate", "gruissan", "narbonne", "port la nouvelle", "perpignan", "argeles", "canet", "corse", "berre", "thau", "sud de la france", "paca"],
+ "exclus_titre": ["bateau*", "kayak*", "float tube", "belly boat", "paddle", "sup", "mouche", "fly", "flyfishing", "streamer", "appat*", "eschage", "ver", "vers", "bibi", "crabe", "surfcasting", "bouchon", "vif", "tenya", "atlantique", "bretagne", "bretonne", "breton", "normandie", "manche", "vendee", "morbihan", "finistere", "gironde", "arcachon", "landes", "pays basque", "oleron", "re", "la rochelle", "black bass", "blackbass", "tassergal*", "dorade*", "daurade*", "cuisine*", "recette*", "apnee", "chasse", "mulet*", "brochet*", "truite*", "sandre*", "espagne", "maroc", "tunisie", "algerie", "italie", "portugal"],
+ "exclus_desc": ["atlantique", "bretagne", "normandie", "vendee", "morbihan", "finistere", "gironde", "arcachon"]
+}

@@ -1,0 +1,89 @@
+// Mode « technique » — Gemini regarde une vidéo depuis son lien public (jamais téléchargée) et en sort une fiche technique.
+// Lancé seulement par un commit sur demande.json dans la branche essai-technique. N'écrit RIEN dans Notion ni dans la branche « robot ».
+// Le titre et la description ne sont PAS donnés à Gemini : il ne rapporte que ce qu'il voit et entend ; la description sert ensuite à contrôler le leurre.
+// Deux passages indépendants : le second ne voit pas la réponse du premier. Garde-fous : rien le samedi, 12 analyses par jour au plus, pause autour du robot de 21 h 40.
+const fs = require("fs");
+const OUT = "/tmp/sortie"; fs.mkdirSync(OUT, { recursive: true });
+const GK = process.env.GEMINI_API_KEY;
+const R = JSON.parse(fs.readFileSync(`${__dirname}/regles.json`, "utf8"));
+const { fichesVideo } = require("../robot/inventaire.js");
+const journal = [], pause = ms => new Promise(r => setTimeout(r, ms));
+const paris = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { jour: `${p.year}-${p.month}-${p.day}`, samedi: /^sam/i.test(p.weekday), min: +p.hour * 60 + +p.minute }; };
+
+const S = { type: "STRING" }, E = l => ({ type: "STRING", enum: l });
+const PREUVE = ["dit à l'oral", "vu à l'image", "écrit à l'écran"];
+const CHAMPS = ["mois ou saison", "ciel", "vent", "mer", "couleur de l'eau", "température de l'eau", "moment de la journée", "type de poste", "lieu (commune ou secteur)"];
+const SCHEMA = { type: "OBJECT", properties: {
+  filme_depuis: E(["bord", "bateau", "kayak ou paddle", "mélange", "incertain"]),
+  mer: E(["Méditerranée (dit ou montré)", "Atlantique ou Manche (dit ou montré)", "non dit"]),
+  peche: E(["leurre", "appât", "mouche", "mélange", "incertain"]),
+  parole: E(["pêcheur qui explique", "quelques commentaires", "musique ou bruit seulement"]),
+  type_video: E(["tuto", "sortie commentée", "sortie peu commentée", "présentation de produit", "autre"]),
+  interet_commercial: S,
+  conditions: { type: "ARRAY", items: { type: "OBJECT", properties: { champ: E(CHAMPS), valeur: S, minute: S, preuve: E(PREUVE) }, required: ["champ", "valeur", "minute", "preuve"] } },
+  conseils: { type: "ARRAY", items: { type: "OBJECT", properties: {
+    minute: S, sujet: E(["choix du leurre", "coloris", "taille ou poids", "animation", "vitesse", "profondeur", "moment", "poste ou placement", "mer ou vent", "couleur de l'eau", "saison ou température", "matériel ou montage"]),
+    dans_quelles_conditions: S, leurre_famille: E(["surface", "stickbait", "popper", "poisson nageur", "jerkbait", "souple", "jig", "teaser", "autre", "non dit"]),
+    leurre_modele: S, taille: S, poids: S, coloris: S, animation: S, profondeur: S,
+    conseil: S, pourquoi: S, citation: S, preuve: E(PREUVE) },
+    required: ["minute", "sujet", "dans_quelles_conditions", "leurre_famille", "leurre_modele", "taille", "poids", "coloris", "animation", "profondeur", "conseil", "pourquoi", "citation", "preuve"] } },
+  resultats: { type: "ARRAY", items: { type: "OBJECT", properties: { minute: S, quoi: S, leurre: S, preuve: E(PREUVE) }, required: ["minute", "quoi", "leurre", "preuve"] } },
+  bredouille: E(["oui", "non", "non dit"]), resume: S
+}, required: ["filme_depuis", "mer", "peche", "parole", "type_video", "interet_commercial", "conditions", "conseils", "resultats", "bredouille", "resume"] };
+
+const CONSIGNE = `Tu écoutes et regardes une vidéo de pêche pour un débutant qui pêche le loup (bar) AU LEURRE, DU BORD, en Méditerranée. Il veut comprendre QUEL leurre et QUELLE animation selon les conditions, et surtout POURQUOI selon le pêcheur de la vidéo.
+
+Règles strictes :
+- Rapporte seulement ce qui est DIT, ÉCRIT À L'ÉCRAN ou VU dans cette vidéo. N'ajoute jamais tes connaissances de la pêche, même si elles sont justes.
+- Info absente : écris exactement « non dit ». C'est une réponse normale et fréquente. Ne déduis rien (ni la saison d'après les vêtements, ni le modèle d'un leurre d'après sa forme, ni la température d'après le mois).
+- Mois ou saison : seulement si c'est dit à l'oral ou écrit à l'écran.
+- « conditions » : ce qui est constaté pendant cette vidéo. N'y mets que les champs réellement dits ou visibles, avec la minute.
+- « conseils » : un élément par conseil technique distinct, dans l'ordre de la vidéo, 15 au plus, en gardant d'abord ceux qui ont une raison.
+- « pourquoi » : la raison donnée PAR LE PÊCHEUR. S'il donne un conseil sans raison, écris « non dit ». N'invente pas de raison à sa place.
+- « citation » : ses mots exacts à cette minute, 20 mots au plus, sans les corriger. Si tu n'es pas sûr des mots : « inaudible ». Si c'est seulement vu à l'image : « non dit ».
+- « minute » : mm:ss du moment où c'est dit ou montré.
+- « interet_commercial » : marque, magasin, guide ou leurre que le vidéaste vend, reçoit ou met en avant ; sinon « aucun vu ».
+- « resultats » : chaque prise, touche ou décroché, avec le leurre s'il est dit ou visible. Une sortie sans poisson est un résultat utile : dis-le.
+- Ne nomme aucune personne. Lieu : commune ou secteur seulement. Aucune coordonnée.
+- Français simple. Durées, tailles et poids tels que dits.`;
+
+async function g(chemin, corps, delai) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${chemin}`, { method: corps ? "POST" : "GET", headers: { "Content-Type": "application/json", "x-goog-api-key": GK }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(delai || 60000) });
+  return { code: r.status, ok: r.ok, j: await r.json().catch(() => ({})) };
+}
+const MODELES = ["gemini-3.6-flash", "gemini-3.5-flash-lite"]; // ordre mesuré par le robot des lieux (LECONS, 3-18 déc.)
+async function analyser(v, passage) {
+  // Le son porte l'explication : images espacées pour tenir dans le quota (≤ 15 min : 1 image / 2 s ; au-delà : 1 / 5 s).
+  const fps = (v.duree_s || 0) <= 900 ? 0.5 : 0.2;
+  const corps = { contents: [{ parts: [{ file_data: { file_uri: v.lien }, video_metadata: { fps } }, { text: CONSIGNE }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 32000, responseMimeType: "application/json", responseSchema: SCHEMA } };
+  let derniere = "";
+  for (const m of MODELES) for (let essai = 1; essai <= 3; essai++) {
+    const p = paris(); if (p.min >= 21 * 60 + 34 && p.min < 21 * 60 + 50) { console.log("pause : robot du soir"); await pause((21 * 60 + 50 - p.min) * 60000); }
+    try {
+      const x = await g(`models/${m}:generateContent`, corps, 420000), u = x.j.usageMetadata || {};
+      journal.push({ le: new Date().toISOString(), video: v.id, passage, modele: m, essai, fps, code: x.code, fin: x.j.candidates?.[0]?.finishReason, jetons: u.totalTokenCount, entree: u.promptTokenCount, sortie: u.candidatesTokenCount, reflexion: u.thoughtsTokenCount, detail: u.promptTokensDetails, message: x.ok ? undefined : (x.j.error?.message || "").slice(0, 200) });
+      if (x.ok) return { modele: m, fps, jetons: u.totalTokenCount, r: JSON.parse((x.j.candidates?.[0]?.content?.parts || []).filter(q => !q.thought).map(q => q.text || "").join("")) };
+      derniere = `${m} ${x.code} ${(x.j.error?.message || "").slice(0, 160)}`;
+      if (x.code === 429) await pause(65000); else if (x.code >= 500) await pause(25000); else break;
+    } catch (e) { derniere = `${m} ${e.message}`; journal.push({ video: v.id, passage, modele: m, essai, erreur: e.message }); }
+  }
+  throw new Error(derniere);
+}
+
+(async () => {
+  const D = JSON.parse(fs.readFileSync(`${__dirname}/demande.json`, "utf8"));
+  const p = paris(), compteur = fs.existsSync("/tmp/compteur.json") ? JSON.parse(fs.readFileSync("/tmp/compteur.json", "utf8")) : {};
+  const fin = (o) => { fs.writeFileSync(`${OUT}/compteur.json`, JSON.stringify(compteur, null, 1)); fs.writeFileSync(`${OUT}/journal.json`, JSON.stringify(journal, null, 1)); fs.writeFileSync(`${OUT}/analyses.json`, JSON.stringify(o, null, 1)); };
+  if (p.samedi) { console.log("samedi : aucune vidéo (réservé au robot des lieux)"); return fin({ refus: "samedi" }); }
+  const infos = await fichesVideo(D.videos.map(v => v.id), process.env.YOUTUBE_API_KEY, journal);
+  const o = { le: new Date().toISOString(), analyses: [], erreurs: [] };
+  for (const passage of D.passages) for (const d of D.videos) {
+    const v = { ...infos[d.id], ...d }; if (!v.lien) { o.erreurs.push(`${d.id} : introuvable`); continue; }
+    if ((compteur[p.jour] || 0) >= R.max_analyses_par_jour) { o.erreurs.push(`${d.id} passage ${passage} : plafond de ${R.max_analyses_par_jour} analyses du jour atteint`); continue; }
+    compteur[p.jour] = (compteur[p.jour] || 0) + 1;
+    try { const a = await analyser(v, passage); o.analyses.push({ id: v.id, passage, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, description: (v.desc || "").slice(0, 1200), ...a }); console.log(v.id, passage, a.modele, a.jetons, "conseils", a.r.conseils.length); }
+    catch (e) { o.erreurs.push(`${v.id} passage ${passage} : ${e.message}`); console.log("échec", v.id, passage, e.message); }
+    fin(o);
+  }
+  fin(o); console.log("analyses", o.analyses.length, "| erreurs", o.erreurs.length);
+})();
