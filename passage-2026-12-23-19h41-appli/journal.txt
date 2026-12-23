@@ -1,0 +1,8 @@
+OK   v32 servie 
+OK   29 postes affichés 
+OK   29 hors classement 
+OK   fiche 29 complète 
+OK   « Y aller » mène au parking ["https://www.google.com/maps/dir/?api=1&destination=43.34935,4.78403&travelmode=driving"]
+OK   sans réseau : 29 postes 
+OK   0 erreur JS []
+BILAN 7/7
