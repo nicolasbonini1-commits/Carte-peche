@@ -41,5 +41,10 @@ Décompte : 3 / 5 au premier tour strict, 4 / 5 après le passage refait, 3 / 5 
 - « Bredouille : non » peut venir de photos d'autres sorties incrustées (KYvR0J4k_hA) : la vraie session n'a qu'une touche. Lire les résultats un par un.
 - Minutes à 1 image / 5 s : écarts jusqu'à 1 min 20 (prise de v-2wBcyS1Bw : 04:56 / 06:16).
 
-### Suite (session 2, attend l'accord de Nico)
-≈ 35 vidéos de plus, 2 passages chacune = 6 vidéos par jour, soit 6 jours hors samedi. Commencer par XPhaNDNptU0 (loup en hiver, les bases, 52 min, Paradis du pêcheur).
+## Session 2 (accord de Nico, 23 déc. 2026, 22 h 25 : ≈ 35 vidéos de plus, 6 par jour, sans celles qui mêlent appâts et leurres)
+- File : `outils/technique/file.json` (36 vidéos + 10 de réserve, cible 36 ; avec les 4 gardées de la session 1 = 40). KYvR0J4k_hA (appâts + leurres) ne compte plus.
+- Chaque jour sauf samedi, une tâche planifiée Claude lance `gh workflow run technique.yml --ref essai-technique`. 2 passages par vidéo, 12 analyses par jour au plus ; vidéo de bateau, d'appâts, de mouche ou d'Atlantique écartée après le passage A.
+- Heure : après 9 h, car le quota Gemini se remet à zéro à minuit heure du Pacifique.
+- Résultats : branche `essais-technique`, `suivi.json` (état), `fiches/<id>.json` (passages A et B), `compteur.json`. Fin prévue le 30 déc. si Gemini répond.
+- Ensuite : trier, recouper (2 chaînes indépendantes + 1 source écrite relue), revérifier le guide, ranger dans Notion (page Pêche) une base de fiches et une synthèse d'une page par condition. Session 3 après accord de Nico.
+- 2 chaînes liées à la même marque ou au même magasin ne sont PAS indépendantes.
