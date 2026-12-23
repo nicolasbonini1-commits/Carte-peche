@@ -51,11 +51,15 @@ Règles strictes :
 const REPONSE = { type: "OBJECT", properties: { reponses: { type: "ARRAY", items: { type: "OBJECT", properties: { numero: S, reponse: S, minutes: S, citation: S }, required: ["numero", "reponse", "minutes", "citation"] } } }, required: ["reponses"] };
 const QUESTION = q => `Regarde et écoute cette vidéo de pêche, puis réponds à chaque question numérotée. Rapporte seulement ce qui est dit, écrit ou vu ; sinon « non dit ». Donne les minutes (mm:ss) et les mots exacts du pêcheur (20 mots au plus) quand il parle. Ne nomme aucune personne.\n${q}`;
 
+// Sites cités dans la description (boutique, marque…) : Gemini a répondu « aucun » pour nQsZs2Duv08 alors que la description renvoie à une boutique.
+// Seulement les domaines : le dépôt est public, pas de lien vers un profil personnel.
+const sites = d => [...new Set([...(d || "").matchAll(/https?:\/\/(?:www\.)?([a-z0-9.-]+)/gi)].map(m => m[1].toLowerCase()))].filter(x => !/facebook|instagram|tiktok|youtu/.test(x));
+
 async function g(chemin, corps, delai) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${chemin}`, { method: corps ? "POST" : "GET", headers: { "Content-Type": "application/json", "x-goog-api-key": GK }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(delai || 60000) });
   return { code: r.status, ok: r.ok, j: await r.json().catch(() => ({})) };
 }
-const MODELES = JSON.parse(fs.readFileSync(`${__dirname}/demande.json`, "utf8")).modeles || ["gemini-3.6-flash", "gemini-3.5-flash-lite"]; // ordre mesuré par le robot des lieux (LECONS, 3-18 déc.)
+const MODELES = JSON.parse(fs.readFileSync(`${__dirname}/demande.json`, "utf8")).modeles || ["gemini-3.6-flash"]; // pas de modèle de secours : le 23 déc., 3.5-flash-lite a rendu 2 conseils là où 3.6-flash en rend 6 à 8 (jz6sSloNrUk). Un échec se refait un autre jour.
 async function analyser(v, passage) {
   // Le son porte l'explication : images espacées pour tenir dans le quota (≤ 15 min : 1 image / 2 s ; au-delà : 1 / 5 s).
   const fps = (v.duree_s || 0) <= 900 ? 0.5 : 0.2;
@@ -85,7 +89,7 @@ async function analyser(v, passage) {
     const v = { ...infos[d.id], ...d }; if (!v.lien) { o.erreurs.push(`${d.id} : introuvable`); continue; }
     if ((compteur[p.jour] || 0) >= R.max_analyses_par_jour) { o.erreurs.push(`${d.id} passage ${passage} : plafond de ${R.max_analyses_par_jour} analyses du jour atteint`); continue; }
     compteur[p.jour] = (compteur[p.jour] || 0) + 1;
-    try { const a = await analyser(v, passage); o.analyses.push({ id: v.id, passage, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, description: (v.desc || "").slice(0, 1200), ...a }); console.log(v.id, passage, a.modele, a.jetons, a.r.conseils ? "conseils " + a.r.conseils.length : "réponses " + a.r.reponses.length); }
+    try { const a = await analyser(v, passage); o.analyses.push({ id: v.id, passage, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, sites_description: sites(v.desc), ...a }); console.log(v.id, passage, a.modele, a.jetons, a.r.conseils ? "conseils " + a.r.conseils.length : "réponses " + a.r.reponses.length); }
     catch (e) { o.erreurs.push(`${v.id} passage ${passage} : ${e.message}`); console.log("échec", v.id, passage, e.message); }
     fin(o);
   }

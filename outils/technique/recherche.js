@@ -48,7 +48,7 @@ async function main() {
   for (const id of utiles) if (f[id]) parId.set(id, { ...parId.get(id), ...f[id] });
   const videos = [...parId.values()].map(trier).sort((a, b) => b.note - a.note || (b.date || "").localeCompare(a.date || ""));
   const gardees = videos.filter(v => !v.ecartee);
-  fs.writeFileSync(`${OUT}/candidates.json`, JSON.stringify({ le: new Date().toISOString(), videos: videos.filter(v => !v.ecartee || v.via === "recherche").map(v => ({ ...v, desc: (v.desc || "").slice(0, v.ecartee ? 0 : 600) })) }, null, 1));
+  fs.writeFileSync(`${OUT}/candidates.json`, JSON.stringify({ le: new Date().toISOString(), videos: videos.filter(v => !v.ecartee || v.via === "recherche").map(v => ({ ...v, desc: (v.desc || "").replace(/https?:\/\/\S+/g, "").slice(0, v.ecartee ? 0 : 600) })) }, null, 1));
   fs.writeFileSync(`${OUT}/journal.json`, JSON.stringify(journal, null, 1));
   fs.writeFileSync(`${OUT}/CANDIDATES.md`, [`# Mode technique — candidates`, "", `Lues : ${videos.length} ; gardées : ${gardees.length} (${gardees.filter(v => v.genre === "tuto").length} tutos). Recherche : ${unites} unités.`, "", "| note | genre | via | min | date | chaîne | titre |", "|---|---|---|---|---|---|---|",
     ...gardees.map(v => `| ${v.note} | ${v.genre} | ${v.via} | ${Math.round((v.duree_s || 0) / 60)} | ${v.date} | ${v.chaine} | [${v.titre.replace(/\|/g, "/")}](${v.lien}) |`)].join("\n") + "\n");
