@@ -100,7 +100,7 @@ async function file(p, compteur, fin) {
   const infos = aFaire.length ? await fichesVideo(aFaire.slice(0, 50).map(v => v.id), process.env.YOUTUBE_API_KEY, journal) : {};
   let rates = 0;
   for (const d of aFaire) {
-    if (reste() <= 0 || rates >= 2) break; // 2 vidéos ratées de suite = Gemini saturé ou quota épuisé : on reprend un autre jour
+    if (reste() <= 0 || rates >= 2 || Object.values(suivi).filter(x => x.etat === "faite").length >= F.cible) break; // 2 vidéos ratées de suite = Gemini saturé ou quota épuisé : on reprend un autre jour
     const v = { ...infos[d.id], ...d };
     if (!v.lien) { suivi[d.id] = { etat: "écartée", raison: "introuvable", le: p.jour }; continue; }
     const fiche = lire(`/tmp/fiches/${v.id}.json`) || { id: v.id, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, sites_description: sites(v.desc), passages: {} };
