@@ -35,9 +35,9 @@ module.exports = async function scenarios({ nav, MAIN, REP, OUT, ok, info }) {
   // --- Mer d'Open-Meteo muette, toute première ouverture (rien de gardé), main et branche en même temps
   await cas("mer muette, 1re ouverture", async () => {
     const regles = { mer: "muet" }, t = t0(), [a, b] = await Promise.all([page(SM, { regles: { ...regles } }), page(SB, { regles: { ...regles } })]);
-    const [ra, rb] = await Promise.all([suivre(a.page, t, { liste: listeOk }, 75000), suivre(b.page, t, { liste: listeOk, prov: v => listeOk(v) && v.prov }, 12000)]);
+    const [ra, rb] = await Promise.all([suivre(a.page, t, { liste: listeOk }, 75000), suivre(b.page, t, { liste: listeOk, prov: v => listeOk(v) && v.prov, dit: v => listeOk(v) && v.prov && /pas reçue/.test(v.prov) }, 75000)]);
     info.fils["mer muette, main"] = ra.fil; info.fils["mer muette, branche"] = rb.fil;
-    ok(P, "mer muette, 1re ouverture : la liste s'affiche en moins de 12 s", rb.vus.liste, `branche ${s1(rb.vus.liste)} ; main ${ra.vus.liste ? s1(ra.vus.liste) : "rien après 75 s"}`);
+    ok(P, "mer muette, 1re ouverture : la liste s'affiche en moins de 12 s", rb.vus.liste && rb.vus.liste.t < 12, `branche ${s1(rb.vus.liste)} ; main ${ra.vus.liste ? s1(ra.vus.liste) : "rien après 75 s"}`);
     const v = rb.vus.prov && rb.vus.prov.v;
     ok(P, "mer muette : bandeau provisoire qui parle de la mer et des bouées", v && /mer/.test(v.manque) && /bou[ée]e/i.test(v.prov), v && v.prov);
     ok(P, "mer muette : « Meilleur choix » marqué provisoire", v && /provisoire/i.test(v.tag || ""), v && v.tag);
@@ -45,8 +45,7 @@ module.exports = async function scenarios({ nav, MAIN, REP, OUT, ok, info }) {
     ok(P, "mer muette : la houle des bouées compte dans la note de chaque poste faisable", mer.length > 10 && mer.every(x => x[1] != null), { sans: mer.filter(x => x[1] == null).map(x => x[0]), exemple: mer[0] });
     ok(P, "mer muette : l'appli dit que les coups de mer ne sont pas calculés", /coups? de mer pas encore calcul/i.test((await b.page.evaluate(VUE)).alertes), null);
     // Après le délai (60 s) : la liste reste ; puis la mer revient, l'essai automatique la prend.
-    const r2 = await suivre(b.page, t, { dit: v => listeOk(v) && v.prov && /pas reçue/.test(v.prov) }, 75000);
-    ok(P, "mer muette, après l'abandon (60 s) : la liste reste et l'appli dit « pas reçue »", r2.vus.dit, `${s1(r2.vus.dit)} ; ${r2.vus.dit && r2.vus.dit.v.prov}`);
+    ok(P, "mer muette, après l'abandon (60 s) : la liste reste et l'appli dit « pas reçue »", rb.vus.dit, `${s1(rb.vus.dit)} ; ${rb.vus.dit && rb.vus.dit.v.prov}`);
     b.net.regles.mer = "ok"; await finalOk(b, "mer revenue après la panne (essai automatique)"); js0(b, "mer muette"); await a.ctx.close(); await b.ctx.close();
   });
   await cas("mer en échec", async () => {
