@@ -1,0 +1,1542 @@
+{
+ "le": "2026-12-23T20:09:36.943Z",
+ "analyses": [
+  {
+   "id": "jz6sSloNrUk",
+   "passage": "A",
+   "genre": "tuto",
+   "chaine": "Paradis du pecheur cap d'agde",
+   "titre": "2 Leurres souples pour pêcher le loup en eau froide",
+   "publiee": "2024-03-21",
+   "duree_s": 742,
+   "lien": "https://www.youtube.com/watch?v=jz6sSloNrUk",
+   "description": "Déjouez la méfiance des poissons léthargiques avec ses deux familles de leurres souples\n\nFacebook : https://www.facebook.com/TPPcapdagde/\n\nTikTok : https://www.tiktok.com/@matt.paradiscap?lang=fr\n\nInsta : https://www.instagram.com/matt.paradiscap/",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 47660,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "Marque Z-Man montrée en magasin et citée à l'oral",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "hiver",
+      "minute": "00:02",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:15",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en hiver quand les poissons sont sur le fond et peu actifs",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "passer au plus près du fond",
+      "profondeur": "près du fond",
+      "conseil": "Utiliser des leurres souples plombés pour pêcher près du fond",
+      "pourquoi": "En eau froide, le loup est léthargique au fond et ne monte pas en surface ni ne poursuit un leurre distant",
+      "citation": "l'hiver le loup il est sur le fond",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:21",
+      "sujet": "animation",
+      "dans_quelles_conditions": "poissons méfiants ou léthargiques",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramener très doucement",
+      "profondeur": "près du fond",
+      "conseil": "Ramener très doucement le leurre souple",
+      "pourquoi": "La souplesse permet au leurre d'émettre des vibrations même à très faible vitesse sans effrayer les poissons éduqués",
+      "citation": "on peut ramener très doucement et lui il peut nager très doucement en vibrant beaucoup",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:49",
+      "sujet": "animation",
+      "dans_quelles_conditions": "utilisation d'un leurre souple type shad",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire, yoyo / dents de scie ou par à-coups",
+      "profondeur": "non dit",
+      "conseil": "Varier les animations du shad (linéaire, dents de scie, à-coups)",
+      "pourquoi": "Modifier la fréquence de vibration déclenche les attaques des carnassiers indifférents à une nappe constante",
+      "citation": "ce changement de vibration c'est sur ça qu'on peut essayer de jouer",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:03",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "selon la réactivité du loup au niveau de vibration",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "adapter la taille de la bavette/queue du shad",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Ajuster la taille du leurre et de sa caudale",
+      "pourquoi": "Les gros shads émettent de fortes vibrations et les petits shads de plus fines vibrations selon la préférence du jour",
+      "citation": "c'est à vous de jouer avec la taille des shads",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:27",
+      "sujet": "animation",
+      "dans_quelles_conditions": "utilisation d'un jerk shad / finesse",
+      "leurre_famille": "souple",
+      "leurre_modele": "jerk shad / finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "jerker (donner des coups secs de canne)",
+      "profondeur": "non dit",
+      "conseil": "Animer le leurre finesse par des coups de scion secs",
+      "pourquoi": "Ce type de leurre ne nage pas tout seul en linéaire simple et doit sautiller comme un poisson affolé",
+      "citation": "si on prend et qu'on donne des coups il va vraiment partir dans tous les sens",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:15",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au gratter sur le fond ou en verticale",
+      "leurre_famille": "souple",
+      "leurre_modele": "finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "gratter le fond et marquer des pauses",
+      "profondeur": "sur le fond",
+      "conseil": "Animer lentement sur le fond et laisser agir les micro-vibrations à la pause",
+      "pourquoi": "La queue ultrafine continue de frétiller sous le courant à l'arrêt et imite une proie agonisante",
+      "citation": "une fois que le leurre est à l'arrêt le leurre il continue à bouger",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:21",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "selon la clarté de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "flashy/très foncé en eau sale, naturel/translucide en eau claire",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Choisir des coloris très flashy ou très foncés en eau sale et translucides en eau claire",
+      "pourquoi": "Les couleurs contrastées se voient mieux dans l'eau meuble tandis que le naturel imite le poisson en eau transparente",
+      "citation": "quand l'eau elle est très sale on va plutôt utiliser des couleurs très flashy",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:09",
+      "sujet": "saison ou température",
+      "dans_quelles_conditions": "capture de loups de taille moyenne à grosse en hiver",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Relâcher les gros loups capturés en période hivernale",
+      "pourquoi": "Ce sont des géniteurs (femelles pleines d'œufs) en phase de reproduction",
+      "citation": "essayez de le relâcher s'il vous plaît parce que c'est probablement des femelles",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Dans ce tutoriel, un pêcheur explique en magasin comment choisir et animer les leurres souples (shads et finesse/jerk shads) pour la pêche du loup (bar) en hiver. Il détaille l'intérêt de prospecter lentement au plus près du fond, la gestion des vibrations selon la sensibilité des poissons, l'adaptation des coloris à la clarté de l'eau et encourage la gracieuse remise à l'eau des géniteurs."
+   }
+  },
+  {
+   "id": "KYvR0J4k_hA",
+   "passage": "A",
+   "genre": "tuto",
+   "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+   "titre": "Vidéo Explicative de la pêche du Loup aux Leurres du bords",
+   "publiee": "2023-11-20",
+   "duree_s": 799,
+   "lien": "https://www.youtube.com/watch?v=KYvR0J4k_hA",
+   "description": "Petite Session pêche au Loup du bord aux Leurres (Leurres Durs et Leurres souples)",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 50085,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "mélange",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Présentation et utilisation de leurres et appâts des marques Pexeo (Ready 2 Fish), Rapala, Delalande, Savage Gear et Storm.",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "novembre",
+      "minute": "00:30",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "près d'une écluse / sortie d'eau",
+      "minute": "00:25",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau un peu sale, sombres et mâte suite aux pluies",
+      "minute": "01:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "canal relié au Rhône",
+      "minute": "07:20",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:06",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Rapala X-Rap",
+      "taille": "13 cm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "80 cm maximum",
+      "conseil": "Utiliser un poisson nageur bavette courte de 13 cm qui plonge jusqu'à 80 cm de profondeur.",
+      "pourquoi": "non dit",
+      "citation": "là je suis avec un X-Rap de Rapala en 13 cm qui va plonger au maximum à 80 cm",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:30",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eaux sales ou sombres suite aux pluies et à l'ouverture de l'écluse",
+      "leurre_famille": "souple",
+      "leurre_modele": "Shad Delalande",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc, jaune ou orange fluo",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Privilégier des coloris voyants comme le blanc, le jaune ou l'orange fluo plutôt que des couleurs naturelles.",
+      "pourquoi": "L'eau est mâte et sale, les couleurs naturelles sont peu visibles.",
+      "citation": "je prends de couleur blanc parce que les eaux elles sont un peu sales",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:00",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au leurre souple dans le courant près de l'écluse",
+      "leurre_famille": "souple",
+      "leurre_modele": "Shad Delalande",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "linéaire avec petits twitchs",
+      "profondeur": "non dit",
+      "conseil": "Animer le leurre souple en récupération linéaire régulière en ajoutant de petits coups de scion (twitchs).",
+      "pourquoi": "Le leurre souple possède sa propre nage naturelle dans le courant.",
+      "citation": "c'est une animation presque linéaire avec des petits twitchs",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:45",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "courant d'écluse",
+      "leurre_famille": "souple",
+      "leurre_modele": "Savage Gear",
+      "taille": "non dit",
+      "poids": "environ 25 g",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Alléger le plombage du leurre (passer à environ 25 g au lieu de 30 g).",
+      "pourquoi": "Le leurre précédent était trop lourd pour laisser flotter/nager correctement dans le courant.",
+      "citation": "là je mets un leurre un peu plus léger",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:37",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "secteur encombré de rochers, d'algues ou d'herbiers",
+      "leurre_famille": "souple",
+      "leurre_modele": "Savage Gear",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre souple sur un hameçon texan enfoui dans la matière synthétique.",
+      "pourquoi": "Évite d'accrocher le fond rocheux, les algues ou les débris charriés par l'eau.",
+      "citation": "la pointe de l'hameçon elle est cachée dans le leurre",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:10",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "pêche en canal au niveau de la lisière du courant",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Prospecter plus près du bord en réduisant la longueur de lancer.",
+      "pourquoi": "Les carnassiers restent parfois postés juste devant à la lisière du courant plutôt qu'au large.",
+      "citation": "j'ai réduit à peu près de moitié mon lancer pour pouvoir prospecter devant",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:00",
+      "quoi": "Loup pris au leurre de surface",
+      "leurre": "Leurre de surface STORM",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "11:57",
+      "quoi": "Touche / petit tac ressenti sans ferrage abouti",
+      "leurre": "Leurre souple Savage Gear sur hameçon texan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:08",
+      "quoi": "Autre loup pris au leurre de surface",
+      "leurre": "Leurre de surface STORM Vert",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "13:14",
+      "quoi": "3 loups pris avec leurres de surface",
+      "leurre": "Rapala Chug Bug 10 cm",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au loup du bord en novembre près d'une écluse sur un canal débouchant sur la mer. Le pêcheur combine de la pêche posée aux chipirons et du lancer-ramener au leurre souple (Shad Delalande et Savage Gear monte en texan) et au leurre dur. Il donne plusieurs conseils sur le choix des coloris en eau sale, le lestage adapté au courant et les stratégies d'animation à la lisière des remous."
+   }
+  },
+  {
+   "id": "nQsZs2Duv08",
+   "passage": "A",
+   "genre": "tuto",
+   "chaine": "David Allard Fishing",
+   "titre": "JE VOUS DIS TOUT : comment pêcher le loup en mer",
+   "publiee": "2022-01-07",
+   "duree_s": 1216,
+   "lien": "https://www.youtube.com/watch?v=nQsZs2Duv08",
+   "description": "Dans cette vidéo, je vous explique avec quels leurres je pêche tout au long de l'année le loup de méditerranée.\n\nLEURRES DE LA VIDEO :\n\nSLOW-ROLL SHINER  : https://floridafishing.fr/live-target-slow-roll-shiner/\n\nFLUTTER SHAD : https://floridafishing.fr/live-target-flutter-shad/\n\nERRACTIC SHINER : https://floridafishing.fr/live-target-erratic-shiner/\n\nLE STICKBAIT ( leurre de surface) : plus au catalogue\n\nLE JERK : leurre peinture maison\n\nFLORIDA FISHING : 💥 https://floridafishing.fr/\n\nFACEBOOK : 💥 https://www.facebook.com/david.allard.9\n\nINSTAGRAM : 💥 https://www.instagram.com/david_allard__/",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 53241,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "03:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang",
+      "minute": "03:57",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "épis de pierres le long des plages",
+      "minute": "17:26",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:33",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "vent fort ou étang peu profond",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "50 à 60 cm",
+      "conseil": "Utiliser des jerkbaits flottants en étang peu profond",
+      "pourquoi": "Ils plongent peu (50-60 cm) et remontent doucement lors des pauses",
+      "citation": "des leurres qui vont plonger à 50 60 cm",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:55",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au jerkbait",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "twitching avec des tirées de canne",
+      "profondeur": "non dit",
+      "conseil": "Donner des petits coups sur la canne (twitching) lors de la récupération",
+      "pourquoi": "Cela désaxe le leurre de gauche à droite pour inciter le carnassier à attaquer",
+      "citation": "donner des à-coups sur la canne",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche en surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog",
+      "profondeur": "surface",
+      "conseil": "Animer en walking the dog avec des coups de scion synchronisés à une récupération régulière",
+      "pourquoi": "Produit des vagues, un claquement d'eau et un bruit de billes qui attirent le loup vers la surface",
+      "citation": "donner des petits coups sur le scion de la canne",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:35",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "poisson fourrage visible au bord de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "3.5 à 5 pouces",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Adapter immédiatement la taille du leurre à la taille des petits poissons proies observés",
+      "pourquoi": "Les carnassiers ciblent préférentiellement la taille des proies présentes sur le moment",
+      "citation": "adapter votre leurre en rapport de la taille de ces poissons",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:16",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "absence de touche après 20 à 30 minutes de pêche",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "3.5 pouces",
+      "poids": "non dit",
+      "coloris": "conservé identique",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Commencer la session en 5 pouces puis réduire la taille en 3.5 pouces en gardant le même coloris",
+      "pourquoi": "Changer de taille permet de débloquer les touches si les poissons refusent les gros leurres",
+      "citation": "je reste sur le même coloris et je descends en taille",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:28",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "absence de touche après changement de taille",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces",
+      "poids": "non dit",
+      "coloris": "changement de coloris",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Repasser sur la grande taille et changer de couleur de leurre",
+      "pourquoi": "Le changement de coloris peut déclencher l'attaque du loup",
+      "citation": "je reviens sur cette taille-là mais je change de coloris",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:12",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "tôt le matin, tombée de la nuit ou eaux très claires",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc, rouge, vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser le blanc comme valeur sûre, le rouge le matin/soir et le vert en pleine journée par eau très claire",
+      "pourquoi": "La luminosité ambiante conditionne la visibilité du leurre dans l'eau",
+      "citation": "le rouge marche très bien le soir à la tombée de la nuit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:37",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche du loup au shad",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent avec quelques arrêts",
+      "profondeur": "fond ou mi-eau",
+      "conseil": "Laisser couler 2-3 secondes puis ramener lentement en linéaire avec de rares pauses",
+      "pourquoi": "Les loups peuvent être postés au fond ou entre deux eaux selon leur activité",
+      "citation": "je laisse couler 2 3 secondes et après je ramène",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:37",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "montage d'un shad sur tête plombée",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "15 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Placer l'hameçon le long du leurre et repérer le point de sortie avec le pouce avant d'enfiler",
+      "pourquoi": "Garantit un montage parfaitement droit sans brider la nage du leurre souple",
+      "citation": "je viens caler mon pouce là sur l'arrondi de l'hameçon",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:34",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "repérage des postes sur secteur d'épis de pierres",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser Google Earth pour identifier les épis atypiques (plus longs, coupés ou créant des courants)",
+      "pourquoi": "Les poissons se concentrent sur les structures rocheuses qui créent des particularités de courant",
+      "citation": "il y en a qui sont différents des autres",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "19:24",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple shad sur tête plombée",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "19:50",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple shad sur tête plombée",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Dans ce tutoriel, le pêcheur explique sa méthode pour débuter la pêche du loup (bar) au leurre. Il passe en revue quatre familles de leurres (jerkbaits, cuillères ondulantes/jigs, stickbaits de surface et shads souples) en précisant leurs animations (linéaire, twitching, walking the dog), l'adaptation des tailles et des couleurs selon la présence de poissons fourrages ou la luminosité, ainsi que la technique d'armement d'un shad sur tête plombée de 15g. Il conseille également d'analyser les épis de roches sur Google Earth pour repérer les postes stratégiques. La vidéo s'achève sur des captures de loups au leurre souple depuis les rochers du bord."
+   }
+  },
+  {
+   "id": "v-2wBcyS1Bw",
+   "passage": "A",
+   "genre": "sortie",
+   "chaine": "Stephane Maquinay",
+   "titre": "Pêche du loup/bar aux leurres en plage par coup de mer",
+   "publiee": "2025-11-19",
+   "duree_s": 493,
+   "lien": "https://www.youtube.com/watch?v=v-2wBcyS1Bw",
+   "description": "pêche du loup/bar en plage au leurres par coup de mer",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 34150,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "marron et dégueu",
+      "minute": "00:09",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée avec des rouleaux et du courant",
+      "minute": "00:19",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "couvert et nuageux",
+      "minute": "00:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de galets et bordure",
+      "minute": "00:46",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:15",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "eau sale et dégueu avec du courant et des vagues",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie 150",
+      "taille": "150 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "bruitage en surface",
+      "profondeur": "surface",
+      "conseil": "Utiliser un leurre de surface à grosse bille pour faire du bruit",
+      "pourquoi": "l'eau est sale et le leurre doit se faire entendre dans les vagues",
+      "citation": "Il va falloir en tout cas que le leurre se fasse entendre",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:41",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "mer agitée et rouleaux de bordure",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "30 cm",
+      "conseil": "Ne pas négliger la bordure très proche",
+      "pourquoi": "les loups peuvent se trouver au bord dans 30 cm d'eau",
+      "citation": "les loups ils peuvent être là là dans 30 cm",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:24",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "fortes vagues qui balayent les leurres de surface",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "20 cm",
+      "poids": "50 g",
+      "coloris": "non dit",
+      "animation": "lancer ramener",
+      "profondeur": "non dit",
+      "conseil": "Passer sur un gros leurre souple bien plombé",
+      "pourquoi": "le leurre de surface se fait trop balayer par les vagues et il préfère les grosses bouchées",
+      "citation": "l'asturie 150 il se fait un petit peu trop balayer par les vagues",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:45",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche au gros leurre pour le loup",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter un anneau soudé et un split ring avec noeud palomar sur du 40 centièmes sans agrafe",
+      "pourquoi": "il n'aime pas les agrafes et préfère la fiabilité d'un montage type thon",
+      "citation": "J'aime pas moi les agrafes. Donc je fais comme pour le thon",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:30",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pour peigner la zone de bordure",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Smart Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "imitation muge",
+      "animation": "non dit",
+      "profondeur": "bordure",
+      "conseil": "Utiliser un poisson nageur imitation muge pour la bordure",
+      "pourquoi": "permet de peigner efficacement la zone proche du bord",
+      "citation": "comme ça je peigne un petit peu plus à la bordure",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:16",
+      "quoi": "prise d'un beau loup (bar) de 3 kg",
+      "leurre": "Smart Minnow",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord sur une plage de galets avec mer agitée et eau sale. Après avoir essayé un stickbait de surface (Asturie 150) puis un gros leurre souple (Black Minnow 20cm), le pêcheur s'adapte et touche un magnifique loup de 3 kg au bord avec un poisson nageur Smart Minnow."
+   }
+  },
+  {
+   "id": "e2zwitS39ks",
+   "passage": "A",
+   "genre": "sortie",
+   "chaine": "Fada2pêche ",
+   "titre": "Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko",
+   "publiee": "2022-10-18",
+   "duree_s": 1421,
+   "lien": "https://www.youtube.com/watch?v=e2zwitS39ks",
+   "description": "Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko.\nEncore une superbe cession au leurre de surface avec le binôme... Un vrai régal avec des poissons partout ! Je vous met dans la description  les liens où je me sers en leurre Ali Express... Bonne vidéo bise à vous ;))\n\n#daiwafrance #teamdaiwa #okumaeurope #sakura.peche #sakurafishing_official #tailwalk_france #pennfishing #penn_europe #decathlon #aliexpress #cabesto #shimano_france_fishing #shimanofrance\n\n*Matériel utilisé : LIENS \n\n- https://fr.aliexpress.com/af/es-fishing-officiel-store.html?d=y&origin=n&SearchText=es+fishing+officiel+store&catId=0&spm=a2g0o.productlist.1000002.0&initiative_id=AS_20221019055019\n\n- https://fr.aliexpress.com/item/10000192945147.html?spm=a2g0o.productlist.0.0.549d4766Pf7O2L&algo_pvid=d4cc2058-1e35-470b-b56e-4329c248c65d&aem_p4p_detail=202210190646389492483280593800000151724&algo_exp_id=d4cc2058-1e35-470b-b56e-4329c248c65d-0&pdp_ext_f=%7B%22sku_id%22%3A%2212000027792338741%22%7D&pdp_npi=2%40dis%21EUR%216.36%215.09%21%21%21%21%21%402100bdd716661871983075306e8854%2112000027792338741%21sea&curPageLogUid=Qk4saaeckunp&ad_pvid=20221019064638949248328059380000",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 57267,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "17 octobre",
+      "minute": "00:43",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "6h30 du matin / lever du soleil",
+      "minute": "00:48",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "sud-est, 40 à 50 km/h en rafales",
+      "minute": "01:59",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "forte houle et gros courant",
+      "minute": "02:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "zone de courant et d'écume en bord de plage",
+      "minute": "12:09",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:08",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "selon la clarté de l'eau",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "foncé pour eau sale / naturel pour eau claire",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Mettre un leurre foncé quand l'eau est sale et un leurre au coloris naturel quand l'eau est claire.",
+      "pourquoi": "Cela réussit bien au pêcheur selon son expérience.",
+      "citation": "Quand l'eau est sale leurre foncé, quand l'eau est claire leurre naturel.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "18:48",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "quand les poissons chassent de grands proies comme des mulets",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "130 à 160",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Ne pas hésiter à utiliser de grands leurres de surface (130, 140, 150, 160 mm).",
+      "pourquoi": "L'examen de l'estomac d'un loup montre qu'il se nourrit de mulets de 20 cm, il n'a donc pas peur d'attaquer de gros leurres.",
+      "citation": "faut pas hésiter à mettre des leurres assez conséquents ils ont vraiment pas peur",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:41",
+      "quoi": "décroché",
+      "leurre": "Spook 10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:19",
+      "quoi": "doublé de loups",
+      "leurre": "Asturie 110 et teaser Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:35",
+      "quoi": "loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:15",
+      "quoi": "loup",
+      "leurre": "teaser Raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:10",
+      "quoi": "loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "16:30",
+      "quoi": "loup",
+      "leurre": "teaser Raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:12",
+      "quoi": "décroché",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface et en waders dans le sud de la France le 17 octobre au petit matin. Malgré un vent fort et du courant, les deux pêcheurs enchaînent les attaques et réalisent plusieurs prises, dont un doublé (loup sur le leurre de surface et un autre sur le teaser Raglou). Après l'ouverture de l'estomac d'un poisson conservé, ils constatent la présence de mulets de 20 cm et conseillent d'adapter la taille des leurres en conséquence."
+   }
+  },
+  {
+   "id": "jz6sSloNrUk",
+   "passage": "B",
+   "genre": "tuto",
+   "chaine": "Paradis du pecheur cap d'agde",
+   "titre": "2 Leurres souples pour pêcher le loup en eau froide",
+   "publiee": "2024-03-21",
+   "duree_s": 742,
+   "lien": "https://www.youtube.com/watch?v=jz6sSloNrUk",
+   "description": "Déjouez la méfiance des poissons léthargiques avec ses deux familles de leurres souples\n\nFacebook : https://www.facebook.com/TPPcapdagde/\n\nTikTok : https://www.tiktok.com/@matt.paradiscap?lang=fr\n\nInsta : https://www.instagram.com/matt.paradiscap/",
+   "modele": "gemini-3.5-flash-lite",
+   "fps": 0.5,
+   "jetons": 44156,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "hiver",
+      "minute": "00:02",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:07",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "hiver",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "lancé ramené, linéaire, yoyo",
+      "profondeur": "près du fond",
+      "conseil": "utiliser des shads",
+      "pourquoi": "la queue plate émet de grosses vibrations et imite un poisson qui nage",
+      "citation": "le premier type de leurre souple [...] ça va être les shads",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:00",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "quand les shads et leurs grosses vibrations ne fonctionnent pas",
+      "leurre_famille": "souple",
+      "leurre_modele": "finesse ou jerk shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "donner des coups secs dans la canne",
+      "profondeur": "près du fond",
+      "conseil": "utiliser des finesses",
+      "pourquoi": "la queue très fine émet des vibrations plus naturelles, subtiles, idéales pour les poissons fatigués ou éduqués",
+      "citation": "ce sont les finesses [...] la queue se termine non pas par une grosse palette plate mais par quelque chose de très fin",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Le vidéaste explique comment choisir entre deux familles de leurs souples, les shads et les finesses, pour pêcher le loup au leurre du bord en hiver."
+   }
+  },
+  {
+   "id": "KYvR0J4k_hA",
+   "passage": "B",
+   "genre": "tuto",
+   "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+   "titre": "Vidéo Explicative de la pêche du Loup aux Leurres du bords",
+   "publiee": "2023-11-20",
+   "duree_s": 799,
+   "lien": "https://www.youtube.com/watch?v=KYvR0J4k_hA",
+   "description": "Petite Session pêche au Loup du bord aux Leurres (Leurres Durs et Leurres souples)",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 50682,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "mélange",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Présentation des chipirons Pexeo et de leurres des marques Rapala, Delalande, Savage Gear, Storm.",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "novembre",
+      "minute": "00:30",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "près d'une écluse sur un canal relié au Rhône",
+      "minute": "00:25",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau sombre / mate suite aux pluies et ouvertures d'écluse",
+      "minute": "01:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "dégagé et ensoleillé",
+      "minute": "00:06",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "sortie d'écluse et bordures rocheuses",
+      "minute": "01:45",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:30",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau sale et mate",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad Delalande",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre souple blanc.",
+      "pourquoi": "L'eau est mate à cause des lâchers d'eau de l'écluse et des pluies, le blanc ressort mieux.",
+      "citation": "je prends de couleur blanc parce que les eaux elles sont un peu sales",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:27",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau mate et teintée",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "jaune, orange fluo ou blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Préférer les couleurs flashs (jaune, orange fluo) et éviter les coloris naturels comme le bleu.",
+      "pourquoi": "Les coloris naturels sont trop discrets quand l'eau est sombre.",
+      "citation": "tous les coloris naturels bleu tout ça c'est un peu compliqué vaut mieux pêcher avec des couleurs un peu flash",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:00",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche en courant de sortie d'écluse",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire avec petits twitchs",
+      "profondeur": "non dit",
+      "conseil": "Animer le leurre souple en linéaire en ajoutant des petits coups de scion.",
+      "pourquoi": "Le leurre souple nage déjà sous l'action du courant.",
+      "citation": "c'est de l'animation presque linéaire avec des petits twitchs",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:54",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "courant fort de l'écluse",
+      "leurre_famille": "souple",
+      "leurre_modele": "Savage Gear",
+      "taille": "non dit",
+      "poids": "25 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Réduire le poids de la tête plombée à environ 25g au lieu de 30g.",
+      "pourquoi": "Un ensemble trop lourd s'enfonce trop vite et dérive moins naturellement.",
+      "citation": "là je mets un leurre un peu plus léger... ça doit être à peu près 25 g",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:15",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "courant fort d'écluse",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Viser la lisière du courant plutôt que le plein courant.",
+      "pourquoi": "Les loups se mettent à la limite du courant pour intercepter les poissons emportés.",
+      "citation": "ils vont se mettre à la limite du courant pour pouvoir attaquer les poissons",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:39",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "secteur encombré de roches ou d'algues",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre souple sur un hameçon texan.",
+      "pourquoi": "La pointe cachée évite d'accrocher les algues et le fond rocheux.",
+      "citation": "la pointe de l'hameçon elle est cachée dans le leurre... c'est fait exprès pour les milieux comme ça",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:10",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "prospection depuis la berge",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Raccourcir la distance de lancer pour peigner plus près de soi.",
+      "pourquoi": "Les poissons se trouvent parfois juste devant la bordure et non au large.",
+      "citation": "j'ai réduit à peu près de moitié mon lancer pour pouvoir prospecter devant",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:00",
+      "quoi": "Loup pris au leurre de surface",
+      "leurre": "Leurre de surface STORM",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "11:57",
+      "quoi": "Touche légère ressentie",
+      "leurre": "Leurre souple Savage Gear sur hameçon texan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:08",
+      "quoi": "Un autre loup pris au leurre de surface",
+      "leurre": "Leurre de surface STORM Vert",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "13:14",
+      "quoi": "3 loups pris",
+      "leurre": "Rapala CHUG BUG 10 cm",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au loup du bord près d'une écluse en novembre. Le pêcheur combine des cannes posées aux appâts (chipirons) et de la prospection aux leurres souples et poissons nageurs. Il explique le choix des coloris (blanc, fluo) en eau teinte, le réglage du poids dans le courant, l'usage de l'hameçon texan en zone rocheuse et le positionnement à la limite du courant."
+   }
+  },
+  {
+   "id": "nQsZs2Duv08",
+   "passage": "B",
+   "genre": "tuto",
+   "chaine": "David Allard Fishing",
+   "titre": "JE VOUS DIS TOUT : comment pêcher le loup en mer",
+   "publiee": "2022-01-07",
+   "duree_s": 1216,
+   "lien": "https://www.youtube.com/watch?v=nQsZs2Duv08",
+   "description": "Dans cette vidéo, je vous explique avec quels leurres je pêche tout au long de l'année le loup de méditerranée.\n\nLEURRES DE LA VIDEO :\n\nSLOW-ROLL SHINER  : https://floridafishing.fr/live-target-slow-roll-shiner/\n\nFLUTTER SHAD : https://floridafishing.fr/live-target-flutter-shad/\n\nERRACTIC SHINER : https://floridafishing.fr/live-target-erratic-shiner/\n\nLE STICKBAIT ( leurre de surface) : plus au catalogue\n\nLE JERK : leurre peinture maison\n\nFLORIDA FISHING : 💥 https://floridafishing.fr/\n\nFACEBOOK : 💥 https://www.facebook.com/david.allard.9\n\nINSTAGRAM : 💥 https://www.instagram.com/david_allard__/",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 51153,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "03:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "énormément de vent",
+      "minute": "03:34",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang (peu d'eau)",
+      "minute": "03:55",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "épis de pierres / digues bord de mer",
+      "minute": "17:25",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:55",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "en étang avec peu de profondeur",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent ou twitching (tirés sur la canne)",
+      "profondeur": "50 à 60 cm",
+      "conseil": "Utiliser un jerkbait flottant en étang peu profond",
+      "pourquoi": "Ces leurres plongent peu (50-60 cm) et remontent en ondulant lors des pauses",
+      "citation": "notamment en étang voilà en étang quand il y a peu d'eau",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:03",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en étang pour des prospections rapides",
+      "leurre_famille": "jig",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramené rapide avec reflets",
+      "profondeur": "non dit",
+      "conseil": "Employer de petites cuillères pour battre du terrain rapidement",
+      "pourquoi": "Ce sont des leurres d'attraction et d'agressivité très efficaces dans peu d'eau",
+      "citation": "c'est des leurres que j'utilise par contre régulièrement",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche du loup au leurre de surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog (petits coups de scion réguliers et synchronisés avec le moulinet)",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre en walking the dog à une vitesse régulière",
+      "pourquoi": "Créer des clapotis, des mouvements d'eau et des sons de billes pour déclencher l'attaque des carnassiers",
+      "citation": "il faut donner des petits coups sur le scion de la canne et ramener en même temps",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:16",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "au début d'une session sans indice sur la taille des proies",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces (environ 11 cm)",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent avec petites pauses",
+      "profondeur": "non dit",
+      "conseil": "Commencer la prospection avec un shad de 5 pouces (11 cm), puis réduire la taille (3.5 pouces) si rien ne touche après 15 à 30 minutes",
+      "pourquoi": "Adapte le leurre à la taille de la friture présente sur la zone d'action",
+      "citation": "moi je commence toujours avec cette taille-là 5 pouces",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:12",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "selon le moment de la journée et la clarté de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc, rouge ou vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher avec du blanc ou du rouge tôt le matin / le soir, et privilégier le vert en plein jour par eau très claire",
+      "pourquoi": "Optimiser le contraste et la visibilité selon la luminosité ambiante",
+      "citation": "le matin par exemple très tôt ou le soir j'aime utiliser des leurres blancs et rouges",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:40",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "montage d'un shad sur tête plombée",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces",
+      "poids": "15 g",
+      "coloris": "vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Placer la tête plombée à côté du leurre et marquer le point de sortie de l'hameçon avec le pouce avant d'enfiler le plastique",
+      "pourquoi": "Assurer un montage parfait sans brider la nage du leurre souple",
+      "citation": "je viens caler mon pouce là sur l'arrondi de l'hameçon",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "19:24",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple (shad)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "19:49",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple (shad)",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Dans ce tutoriel dédié aux débutants, le pêcheur passe en revue son panel de leurres pour le loup (bar) en Méditerranée (Camargue) : jerkbaits, cuillères ondulantes/jigs, stickbaits de surface et shads souples. Il explique les animations (linéaire, twitching, walking the dog), le choix des tailles et coloris selon la luminosité et la clarté de l'eau, ainsi que la technique pas à pas pour monter un shad sur une tête plombée. La vidéo s'achève sur des séquences de captures de loups du bord depuis les digues de roches."
+   }
+  },
+  {
+   "id": "v-2wBcyS1Bw",
+   "passage": "B",
+   "genre": "sortie",
+   "chaine": "Stephane Maquinay",
+   "titre": "Pêche du loup/bar aux leurres en plage par coup de mer",
+   "publiee": "2025-11-19",
+   "duree_s": 493,
+   "lien": "https://www.youtube.com/watch?v=v-2wBcyS1Bw",
+   "description": "pêche du loup/bar en plage au leurres par coup de mer",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 32381,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "couvert / nuageux",
+      "minute": "00:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "marron / teintee",
+      "minute": "00:09",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée / vagues",
+      "minute": "00:19",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de galets",
+      "minute": "00:36",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:50",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "mer agitée et eau teintée",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie 150",
+      "taille": "150 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog / bruitage en surface",
+      "profondeur": "surface",
+      "conseil": "Utiliser un stickbait bruyant à grosse bille.",
+      "pourquoi": "Pour que le leurre se fasse entendre dans le bruit des vagues et le courant.",
+      "citation": "falloir en tout cas que le leurre se fasse entendre quoi",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:24",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "mer très agitée où le leurre de surface se fait balayer",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "20 cm",
+      "poids": "50 g",
+      "coloris": "non dit",
+      "animation": "lancer-ramener",
+      "profondeur": "non dit",
+      "conseil": "Passer sur un gros leurre souple lourdement plombé.",
+      "pourquoi": "Le leurre de surface se fait trop balayer par les vagues.",
+      "citation": "l'asturie 150 il se fait un petit peu trop balayer par les vagues",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:45",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup au gros leurre",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre avec un anneau soudé et un anneau brisé sur du bas de ligne en 40/100 sans agrafe.",
+      "pourquoi": "Éviter les risques d'ouverture d'agrafe sur les gros poissons.",
+      "citation": "j'aime pas moi les agrafes",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:30",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche près de la bordure dans les vagues",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Smart Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "imitation mulet",
+      "animation": "lancer-ramener",
+      "profondeur": "sous-surface / bordure",
+      "conseil": "Utiliser un minnow imitation mulet pour peigner la bordure.",
+      "pourquoi": "Permet de peigner efficacement la zone proche du bord.",
+      "citation": "comme ça je peigne un petit peu plus à la bordure",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:18",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "mer agitée avec de l'écume",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Insister sur la bordure plutôt que d'essayer de lancer très loin.",
+      "pourquoi": "Les gros loups viennent chercher leur nourriture très près du bord dans les vagues.",
+      "citation": "la bordure ça servait à rien de chercher loin",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:56",
+      "quoi": "prise d'un gros loup (bar) d'environ 3 kg",
+      "leurre": "Smart Minnow",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord en Méditerranée par mer agitée et eau teintée. Après avoir essayé un stickbait de surface puis un leurre souple lourd, le pêcheur capture un magnifique loup d'environ 3 kg dans la bordure au poisson nageur (Smart Minnow)."
+   }
+  },
+  {
+   "id": "e2zwitS39ks",
+   "passage": "B",
+   "genre": "sortie",
+   "chaine": "Fada2pêche ",
+   "titre": "Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko",
+   "publiee": "2022-10-18",
+   "duree_s": 1421,
+   "lien": "https://www.youtube.com/watch?v=e2zwitS39ks",
+   "description": "Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko.\nEncore une superbe cession au leurre de surface avec le binôme... Un vrai régal avec des poissons partout ! Je vous met dans la description  les liens où je me sers en leurre Ali Express... Bonne vidéo bise à vous ;))\n\n#daiwafrance #teamdaiwa #okumaeurope #sakura.peche #sakurafishing_official #tailwalk_france #pennfishing #penn_europe #decathlon #aliexpress #cabesto #shimano_france_fishing #shimanofrance\n\n*Matériel utilisé : LIENS \n\n- https://fr.aliexpress.com/af/es-fishing-officiel-store.html?d=y&origin=n&SearchText=es+fishing+officiel+store&catId=0&spm=a2g0o.productlist.1000002.0&initiative_id=AS_20221019055019\n\n- https://fr.aliexpress.com/item/10000192945147.html?spm=a2g0o.productlist.0.0.549d4766Pf7O2L&algo_pvid=d4cc2058-1e35-470b-b56e-4329c248c65d&aem_p4p_detail=202210190646389492483280593800000151724&algo_exp_id=d4cc2058-1e35-470b-b56e-4329c248c65d-0&pdp_ext_f=%7B%22sku_id%22%3A%2212000027792338741%22%7D&pdp_npi=2%40dis%21EUR%216.36%215.09%21%21%21%21%21%402100bdd716661871983075306e8854%2112000027792338741%21sea&curPageLogUid=Qk4saaeckunp&ad_pvid=20221019064638949248328059380000",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 58372,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "17 octobre",
+      "minute": "00:43",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "6h30 du matin",
+      "minute": "00:46",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "vent de sud-est, 40 à 50 km/h en rafales",
+      "minute": "01:58",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "mer agitée avec fort courant",
+      "minute": "02:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau sale",
+      "minute": "07:01",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:08",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "quand l'eau est sale",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "jaune doré noir sur le dessus, gris sur le dessous",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser un leurre foncé quand l'eau est sale et un leurre couleur naturelle quand l'eau est claire",
+      "pourquoi": "non dit",
+      "citation": "Quand l'eau est sale leurre foncé, quand l'eau est claire leurre naturel.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "19:42",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "lorsque les loups chassent de grands proies comme les muges",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "130 à 160 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Ne pas hésiter à employer de gros leurres de surface (130, 140, 150, 160 mm)",
+      "pourquoi": "Les loups se nourrissent de gros muges (jusqu'à 20 cm) et n'ont pas peur des gros leurres",
+      "citation": "faut pas hésiter à mettre des leurres assez conséquents ils ont vraiment pas peur",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:40",
+      "quoi": "attaque manquée et décroché",
+      "leurre": "Spook 10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:19",
+      "quoi": "doublé de loups (deux loups capturés en même temps)",
+      "leurre": "Asturie 110 + teaser (raglou)",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:35",
+      "quoi": "loup maillé capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:22",
+      "quoi": "loup maillé capturé",
+      "leurre": "teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:14",
+      "quoi": "loup maillé capturé",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "16:30",
+      "quoi": "loup capturé puis relâché",
+      "leurre": "teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:11",
+      "quoi": "décroché",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "20:30",
+      "quoi": "loup capturé",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup aux leurres de surface et au teaser depuis le bord en Méditerranée par forte mer et vent soutenu. Les pêcheurs enchaînent les attaques, décrochés et captures de loups maillés, observant le contenu de l'estomac d'un loup conservé pour adapter la taille de leurs leurres."
+   }
+  }
+ ],
+ "erreurs": []
+}
