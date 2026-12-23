@@ -1,0 +1,211 @@
+{
+ "debut": "2026-12-23T23:35:11.584Z",
+ "version_node": "v22.24.0",
+ "reponses": {
+  "meteo_modeles": {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=43.5,43.54,43.46,43.9,43.7,43.395,43.285,43.8,43.62&longitude=3.88,4.08,4.3,3.92,3.86,3.69,3.45,3.6,3.1&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,precipitation&daily=sunrise,sunset&past_days=14&forecast_days=7&timezone=Europe%2FParis&wind_speed_unit=kmh&models=meteofrance_seamless,ecmwf_ifs025",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:11.584Z",
+     "code": 200,
+     "ms": 892,
+     "octets": 312155
+    }
+   ]
+  },
+  "meteo_defaut": {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=43.5,43.54,43.46,43.9,43.7,43.395,43.285,43.8,43.62&longitude=3.88,4.08,4.3,3.92,3.86,3.69,3.45,3.6,3.1&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,precipitation&daily=sunrise,sunset&past_days=14&forecast_days=7&timezone=Europe%2FParis&wind_speed_unit=kmh",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:12.479Z",
+     "code": 200,
+     "ms": 41,
+     "octets": 197268
+    }
+   ]
+  },
+  "mer": {
+   "url": "https://marine-api.open-meteo.com/v1/marine?latitude=43.44,43.48,43.4,43.3,43.25&longitude=3.9,4.06,4.3,3.62,3.45&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature&past_days=7&forecast_days=7&timezone=Europe%2FParis",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:12.521Z",
+     "code": 200,
+     "ms": 397,
+     "octets": 65854
+    }
+   ]
+  },
+  "vent_postes": {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=43.4500,43.4481,43.4725,43.4824,43.5108,43.5347,43.5442,43.5529,43.5553,43.5534,43.5399,43.5260,43.5180,43.5051,43.4662,43.4303,43.3615,43.5577,43.5625,43.5603,43.3915,43.3665,43.3180,43.2714,43.2749,43.2804,43.2456,43.4142,43.3309&longitude=4.3977,4.4156,4.1650,4.1385,4.1165,4.1322,4.1224,4.0991,4.0882,4.0149,3.9772,3.9345,3.9152,3.8836,3.8256,3.7774,4.5926,4.1044,4.1124,4.1427,3.6730,3.6180,3.5600,3.5090,3.5157,3.4428,3.2995,3.6904,4.8385&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&past_days=1&forecast_days=7&timezone=Europe%2FParis&wind_speed_unit=kmh&models=meteofrance_seamless,ecmwf_ifs025",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:12.918Z",
+     "code": 200,
+     "ms": 50,
+     "octets": 279207
+    }
+   ]
+  },
+  "routes": {
+   "url": "https://router.project-osrm.org/table/v1/driving/4.418,43.909;4.39771,43.44995;4.4156,43.44815;4.165,43.47247;4.13854,43.48239;4.11645,43.51076;4.13225,43.53468;4.12236,43.5442;4.09911,43.55286;4.08816,43.55528;4.0149,43.55337;3.97724,43.53989;3.93449,43.52598;3.91524,43.51802;3.88363,43.50514;3.82565,43.46623;3.77745,43.43031;4.59691,43.40731;4.10443,43.55772;4.11236,43.56246;4.14274,43.56035;3.67303,43.39147;3.618,43.3665;3.56004,43.31797;3.50901,43.27138;3.51573,43.27495;3.44276,43.28043;3.30381,43.25632;3.69039,43.41423;4.78403,43.34935?sources=0&annotations=duration",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:12.969Z",
+     "code": 200,
+     "ms": 570,
+     "octets": 6547
+    }
+   ]
+  },
+  "houle": {
+   "url": "https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/donnees/houle.json",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:13.539Z",
+     "code": 200,
+     "ms": 74,
+     "octets": 21069
+    }
+   ]
+  },
+  "photos": {
+   "url": "https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/photos/photos.json",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:13.613Z",
+     "code": 200,
+     "ms": 55,
+     "octets": 3096
+    }
+   ]
+  },
+  "debit_rhone": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=V720001002&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-07T23:35:11&size=500&fields=date_obs,resultat_obs",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:13.668Z",
+     "code": 200,
+     "ms": 2549,
+     "octets": 23604
+    }
+   ]
+  },
+  "habituel_rhone": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=V720001002&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:16.217Z",
+     "code": 200,
+     "ms": 1718,
+     "octets": 23415
+    }
+   ]
+  },
+  "debit_vidourle": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y346400501&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-07T23:35:11&size=500&fields=date_obs,resultat_obs",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:17.935Z",
+     "code": 200,
+     "ms": 1183,
+     "octets": 20653
+    }
+   ]
+  },
+  "habituel_vidourle": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=Y346400501&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:19.118Z",
+     "code": 200,
+     "ms": 154,
+     "octets": 12066
+    }
+   ]
+  },
+  "debit_lez": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y321002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-07T23:35:11&size=500&fields=date_obs,resultat_obs",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:19.272Z",
+     "code": 200,
+     "ms": 2635,
+     "octets": 21792
+    }
+   ]
+  },
+  "habituel_lez": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=Y321002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:21.907Z",
+     "code": 200,
+     "ms": 147,
+     "octets": 13142
+    }
+   ]
+  },
+  "debit_herault": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y237002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-07T23:35:11&size=500&fields=date_obs,resultat_obs",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:22.055Z",
+     "code": 200,
+     "ms": 2294,
+     "octets": 22190
+    }
+   ]
+  },
+  "habituel_herault": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=Y237002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:24.350Z",
+     "code": 200,
+     "ms": 206,
+     "octets": 25681
+    }
+   ]
+  },
+  "debit_orb": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y257002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-07T23:35:11&size=500&fields=date_obs,resultat_obs",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:24.556Z",
+     "code": 200,
+     "ms": 1807,
+     "octets": 22030
+    }
+   ]
+  },
+  "habituel_orb": {
+   "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=Y257002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab",
+   "ok": true,
+   "essais": [
+    {
+     "heure": "2026-12-23T23:35:26.363Z",
+     "code": 200,
+     "ms": 139,
+     "octets": 10112
+    }
+   ]
+  }
+ },
+ "fin": "2026-12-23T23:35:26.502Z"
+}
