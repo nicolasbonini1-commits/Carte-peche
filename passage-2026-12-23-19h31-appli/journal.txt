@@ -1,0 +1,17 @@
+OK   main : liste affichée 
+OK   main : notes lues 3722
+OK   nouvelle version avec les prévisions gardées par l'ancienne : 29 postes 
+OK   0 erreur avec les anciennes prévisions []
+OK   nouvelle version, tout retéléchargé : 29 postes 
+OK   postes 1 à 28 : notes identiques à main {"comparees":3722,"differentes":0,"ex":[]}
+OK   notes de demain lues pour 4 postes, 7 h à 19 h 
+OK   5 fleuves reçus "Météo du mer. 23 déc. à 19 h 29 · Météo-France jusqu'au dim. 27 déc. 19 h, puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis Poulx"
+OK   fiche 29 : bandeau vidéo, hors classement, 1 h 25 "Embouchure du Grand Rhône – rive ouest (vidéo)\n61\n\nArles (Salin-de-Giraud) · 174 min de route · embouchure\n\nPoint à explorer : trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, note indicative (bouée et météo de zone éloignées). Couleur de l'eau : pas encore calée ici, l'appli utilise l'an"
+OK   29 sous « hors classement » 
+OK   « Autour » affiché (fiche 29) 
+OK   cache v32 présent ["carte-peche-tuiles","carte-peche-photos","carte-peche-v32"]
+OK   sans réseau : 29 postes affichés 
+OK   retour du réseau : bandeau parti 
+OK   0 erreur JS []
+{"29":""}
+BILAN 15/15
