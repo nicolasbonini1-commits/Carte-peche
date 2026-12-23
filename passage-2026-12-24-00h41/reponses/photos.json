@@ -1,0 +1,142 @@
+{
+ "genere": "2026-12-23T21:34+00:00",
+ "source": "Copernicus Sentinel-2 L2A (ESA), catalogue Earth Search (Element 84, AWS)",
+ "regle": "photo dégagée : < 3% de nuages à ±600 m du poste, < 5% sur l'image, < 5% sans donnée ; 5 jours au plus ; 2 photos max par poste",
+ "postes": {
+  "1": [
+   {
+    "date": "2026-12-21T10:38:52.949000Z",
+    "fichier": "p1_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 8,
+    "scene": "S2A_31TFJ_20261221_0_L2A"
+   }
+  ],
+  "2": [
+   {
+    "date": "2026-12-21T10:38:52.949000Z",
+    "fichier": "p2_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 8,
+    "scene": "S2A_31TFJ_20261221_0_L2A"
+   },
+   {
+    "date": "2026-12-19T10:38:54.510000Z",
+    "fichier": "p2_2026-12-19_1038.jpg",
+    "nuages_poste": 1,
+    "nuages_photo": 3,
+    "nuages_image": 84,
+    "scene": "S2C_31TFJ_20261219_0_L2A"
+   }
+  ],
+  "3": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p3_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   }
+  ],
+  "4": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p4_2026-12-21_1038.jpg",
+    "nuages_poste": 1,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   }
+  ],
+  "5": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p5_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   }
+  ],
+  "6": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p6_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   }
+  ],
+  "7": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p7_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   },
+   {
+    "date": "2026-12-19T10:38:59.051000Z",
+    "fichier": "p7_2026-12-19_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 3,
+    "nuages_image": 41,
+    "scene": "S2C_31TEJ_20261219_0_L2A"
+   }
+  ],
+  "8": [],
+  "9": [],
+  "10": [],
+  "11": [],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": [],
+  "16": [],
+  "17": [
+   {
+    "date": "2026-12-21T10:38:52.949000Z",
+    "fichier": "p17_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 8,
+    "scene": "S2A_31TFJ_20261221_0_L2A"
+   }
+  ],
+  "18": [],
+  "19": [],
+  "20": [
+   {
+    "date": "2026-12-21T10:38:57.504000Z",
+    "fichier": "p20_2026-12-21_1038.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TEJ_20261221_0_L2A"
+   }
+  ],
+  "21": [],
+  "22": [],
+  "23": [],
+  "24": [],
+  "25": [],
+  "26": [],
+  "27": [],
+  "28": [],
+  "29": [
+   {
+    "date": "2026-12-21T10:39:02.298000Z",
+    "fichier": "p29_2026-12-21_1039.jpg",
+    "nuages_poste": 0,
+    "nuages_photo": 0,
+    "nuages_image": 0,
+    "scene": "S2A_31TFH_20261221_0_L2A"
+   }
+  ]
+ }
+}
