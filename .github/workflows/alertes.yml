@@ -36,13 +36,15 @@ jobs:
           ls -la /tmp/m
       - name: Houle mesurée (Candhis) et prévue au même endroit
         # Une panne de Candhis ne doit pas bloquer les alertes : les mesures précédentes sont alors gardées.
+        # Délai 60 → 20 s (24 déc. 2026, audit) : sur 125 passages (11-23 déc.), toute l'étape a pris 1 à 4 s quand Candhis répond (112 fois)
+        # et 7 min 20 quand il est muet (13 fois) ; aucune réponse entre 4 et 60 s. Panne : 3 min 20 au plus au lieu de 7 min 20.
         env:
           K: ${{ secrets.CANDHIS_TOKEN }}
         run: |
           mkdir -p /tmp/h
           node notif/houle.js urls | while read -r n u; do
             case "$n" in
-              candhis_*) [ -n "$K" ] && curl -sS -m 60 --retry 2 --retry-delay 20 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
+              candhis_*) [ -n "$K" ] && curl -sS -m 20 --retry 2 --retry-delay 20 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
               *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
             esac
           done
