@@ -420,7 +420,7 @@ window.SPOTS = [
   // une des meilleures notes de poste. À lever après calage satellite (comme le poste 17), sur décision de Nico.
   {
     id: 29, explore: true, horsClassement: true, name: "Embouchure du Grand Rhône – rive ouest (vidéo)", commune: "Arles (Salin-de-Giraud)",
-    pos: "rive du fleuve, à la pointe au bout de la plage de Piémanson : repérée dans une vidéo Armand Fishing [V], lue sur la photo IGN du 16 avril 2026 [C], à ± 300 m",
+    pos: "rive du fleuve, à la pointe au bout de la plage de Piémanson : repérée dans une vidéo Armand Fishing [V], lue sur la photo IGN du 16 avril 2026 [C], à ± 300 m, validée par Nico sur Géoportail le 23 déc. 2026",
     lat: 43.3309, lon: 4.83848, type: "embouchure", seaward: 120, river: "rhone", lit: false,
     parking: { lat: 43.34935, lon: 4.78403, src: "IGN BD TOPO EQ_RESEA0000002292264096 (nature Parking), au bout de la D36D ; voitures visibles sur la photo IGN du 16 avril 2026 [C]" },
     marche_min: 85, // ≈ 5,6 km : 0,25 km parking → plage + 5,3 km le long du trait de côte IGN ; ≈ 4 km/h sur le sable [P]

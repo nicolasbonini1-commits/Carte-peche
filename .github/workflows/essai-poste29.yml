@@ -24,7 +24,7 @@ jobs:
           mkdir -p /tmp/web /tmp/out; git fetch -q --depth=1 origin main && mkdir /tmp/web/main && git archive FETCH_HEAD | tar -x -C /tmp/web/main
           mkdir /tmp/web/new && git archive HEAD | tar -x -C /tmp/web/new
           (cd /tmp/web && python3 -m http.server 8080 > /dev/null 2>&1 &) ; sleep 2
-          node outils/essai_poste29/essai.js 2>&1 | tee /tmp/out/journal.txt
+          S=essai; grep -q en_ligne outils/essai_poste29/a_essayer.txt && S=en_ligne; node outils/essai_poste29/$S.js 2>&1 | tee /tmp/out/journal.txt
       - name: Enregistrer
         if: always()
         run: |

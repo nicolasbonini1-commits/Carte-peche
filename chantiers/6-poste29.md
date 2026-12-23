@@ -1,7 +1,7 @@
 # Chantier 6 — Poste 29, embouchure du Grand Rhône, rive ouest (23 déc. 2026)
 
 Demande de Nico (23 déc., 19 h 26). Vidéo Armand Fishing [V] (auteur donné par Nico le 23 déc., 19 h 37 ; « Big Zander Fishing » sur une capture = nom affiché dans un encadré, pris à tort pour la chaîne) : lien, titre et date inconnus. Fiche Notion « Points à explorer (vidéos) ».
-Branche `essai-poste29`, résultats `essais-poste29`. Rien sur `main` avant contrôle Géoportail et accord de Nico.
+Branche `essai-poste29`, résultats `essais-poste29` (essai run 51406994766 : 15/15). Contrôle Géoportail et accord de Nico le 23 déc., 19 h 39 → `main` (v32).
 
 ## Lieu
 - Repère rare : un mât isolé sur la rive d'en face = seule construction ponctuelle de l'IGN BD TOPO à l'embouchure (antenne, 43,33801 / 4,84683), ombre visible sur la photo IGN du 16 avril 2026.
