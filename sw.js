@@ -1,10 +1,11 @@
 // Service worker : garde l'appli disponible sans réseau ou avec un réseau faible sur la digue.
 // - L'appli elle-même (pages, scripts, Leaflet) : réseau d'abord pour recevoir les mises à jour (au plus 5 s), mémoire en secours.
-// - Les morceaux de carte (tuiles) et les polices : ceux déjà regardés sont gardés et resservis sans réseau
+//   Leaflet et les polices sont copiés dans le dépôt (vendor/) depuis le 24 déc. 2026 : même traitement que le reste de l'appli.
+// - Les morceaux de carte (tuiles) : ceux déjà regardés sont gardés et resservis sans réseau
 //   (au plus 3000 tuiles, les plus anciennes sont effacées). On ne télécharge jamais de zone en avance :
 //   les règles d'OpenStreetMap l'interdisent.
 // - La météo, la mer, la houle mesurée et les débits ne passent pas par ici : l'appli garde la dernière réponse dans le téléphone.
-const CACHE = "carte-peche-v32";
+const CACHE = "carte-peche-v33";
 const TILES = "carte-peche-tuiles";
 const MAX_TILES = 3000;
 // Photos satellite des postes (4 déc. 2026) : chaque image a un nom daté qui ne change jamais, donc gardée et resservie
@@ -12,14 +13,26 @@ const MAX_TILES = 3000;
 const PHOTOS = "carte-peche-photos";
 const MAX_PHOTOS = 120;
 const PHOTO_RE = /^\/nicolasbonini1-commits\/Carte-peche\/(essais-)?photos\/p\d+_[\d-]+_\d{4}\.jpg$/;
-const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/model.js", "js/data.js", "js/app.js", "icon.svg", "manifest.webmanifest",
-  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
-const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com", "fonts.googleapis.com", "fonts.gstatic.com"];
-self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/regles.js", "js/model.js", "js/data.js", "js/app.js", "icon.svg", "manifest.webmanifest",
+  "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js"];
+// Polices : gardées aussi, mais une police qui ne se télécharge pas ne doit pas empêcher l'installation (l'appli marche sans).
+const POLICES = ["ibm-plex-sans", "space-grotesk"].flatMap(p => [400, 600, 700].map(w => `vendor/polices/${p}-latin-${w}-normal.woff2`));
+const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com"];
+// addAll est tout ou rien : si un fichier de SHELL manque, l'ancien service worker et son cache restent en place.
+// cache: "reload" (24 déc. 2026) : GitHub Pages laisse le navigateur garder un fichier 10 min ; sans ça, le nouveau cache pouvait
+// recevoir l'ancienne page (qui demande Leaflet à unpkg) et l'appli n'aurait plus eu de carte sans réseau.
+const frais = u => new Request(u, { cache: "reload" });
+self.addEventListener("install", e => e.waitUntil(caches.open(CACHE)
+  .then(c => c.addAll(SHELL.map(frais)).then(() => Promise.race([
+    Promise.all(POLICES.map(u => c.add(frais(u)).catch(() => { }))),
+    new Promise(r => setTimeout(r, 15000)) // police trop lente : on n'attend pas plus [P]
+  ])))
+  .then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TILES && k !== PHOTOS).map(k => caches.delete(k))))
-  // Anciennes tuiles CARTO (fond de nuit abandonné le 18 nov. 2026, marquées « API KEY REQUIRED ») : effacées.
-  .then(() => caches.open(TILES)).then(c => c.keys().then(ks => Promise.all(ks.filter(k => k.url.includes("cartocdn.com")).map(k => c.delete(k)))))
+  // Entrées qui ne servent plus : tuiles CARTO (fond de nuit abandonné le 18 nov. 2026, « API KEY REQUIRED ») et polices Google (24 déc. 2026).
+  .then(() => caches.open(TILES)).then(c => c.keys().then(ks => Promise.all(ks
+    .filter(k => /(^|\.)(cartocdn\.com|googleapis\.com|gstatic\.com|unpkg\.com)$/.test(new URL(k.url).hostname)).map(k => c.delete(k)))))
   .then(() => self.clients.claim())));
 
 async function trimTiles() {
@@ -51,8 +64,7 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  const isShell = url.origin === location.origin || url.hostname === "unpkg.com";
-  if (!isShell) return; // météo, mer, débits, routes : toujours en direct
+  if (url.origin !== location.origin) return; // météo, mer, débits, routes : toujours en direct
   // Réseau d'abord, mais au plus 5 s [P] quand une copie est gardée (22 nov. 2026) : sur la digue avec un réseau faible,
   // l'appli s'ouvrait seulement quand le navigateur abandonnait (parfois plus de 30 s). La réponse du réseau, si elle arrive,
   // remplace la copie pour la fois suivante.
