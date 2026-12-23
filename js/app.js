@@ -124,9 +124,11 @@
         markers[s.id] = { halo, dot };
       }
       markers[s.id].halo.setStyle({ fillColor: c });
-      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, r.rank <= 3 && r.feasible ? r.rank : ""));
+      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, numero(r)));
     });
   }
+  // Numéro sur la carte : 1, 2, 3 ; « 1= » pour tous les ex aequo de la 1re place (comme dans la liste).
+  const numero = r => !r.feasible ? "" : r.paquet && r.paquet.length > 1 && r.paquet[0].rank === 1 ? "1=" : r.rank <= 3 ? r.rank : "";
   function dotIcon(c, label, extra) {
     const big = label !== "";
     const sz = extra === "explore" ? 22 : big ? 28 : 18;
@@ -855,6 +857,20 @@
   }
   function computePlan() {
     state.results = planFor(departDate());
+    paquets(state.results);
+  }
+  // Ex aequo (24 déc. 2026, audit action 5) : un écart de 3 points ou moins ne veut rien dire (grille [P], règle du 20 nov.).
+  // Paquets faits en descendant : le 1er poste ouvre un paquet, ceux à 3 points ou moins de lui y entrent, le suivant ouvre
+  // le paquet d'après. Affichage seulement : l'ordre, le rang et les notes ne changent pas.
+  const EX_AEQUO = 3;
+  function paquets(res) {
+    const out = [];
+    res.filter(r => r.feasible && classe(r.spot)).forEach(r => {
+      const p = out[out.length - 1];
+      if (p && p[0].score - r.score <= EX_AEQUO) p.push(r); else out.push([r]);
+    });
+    out.forEach(p => p.forEach(r => { r.paquet = p; }));
+    return out;
   }
   function planFor(dep) {
     const D = state.data;
@@ -907,7 +923,7 @@
       const c = rows[+b.dataset.when];
       state.plan.day = String(c.d); state.plan.depart = `${pad(c.dep.getHours())}:${pad(c.dep.getMinutes())}`;
       $("#pDay").value = state.plan.day; $("#pDepart").value = state.plan.depart; LS.set("cp_plan", state.plan); render();
-      window.scrollTo({ top: $("#reco").offsetTop - 70, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" }); // « Meilleur choix » est en haut depuis le 24 déc. 2026
     });
   }
 
@@ -1029,7 +1045,9 @@
     if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
     const b = r.best, sc = M.SCENARIOS[b.scenario];
     const past = departDate() < Date.now() - 30 * 60000;
-    const second = state.results.slice(1, 3).filter(x => x.feasible && classe(x.spot)).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
+    // Ex aequo avec le meilleur choix, puis les 2 postes qui suivent ce paquet.
+    const egaux = r.paquet.slice(1), n = r.paquet.length;
+    const second = state.results.slice(n, n + 2).filter(x => x.feasible && classe(x.spot)).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
     $("#reco").innerHTML = `
       ${past ? `<p class="warn-soft">Ton heure de départ (${state.plan.depart}) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.</p>` : ""}
       <div class="reco-top"><span class="tag">Meilleur choix${state.provisoire ? " (provisoire)" : ""}</span>${pill(r.score, true)}</div>
@@ -1038,9 +1056,11 @@
       <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b></p>
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}${merDanger(r.spot, b.i)}
+      ${egaux.length ? `<p class="reco-egaux"><b>Ex aequo</b> (${EX_AEQUO} points d'écart ou moins, la note ne les départage pas) : ${egaux.slice(0, 4).map(x =>
+        `<button type="button" class="link" data-open="${x.spot.id}">${esc(x.spot.name)}</button> (${x.score}, ${x.drive} min de route)`).join(" · ")}${egaux.length > 4 ? ` · et ${egaux.length - 4} autre(s), voir la liste` : ""}</p>` : ""}
       <p class="sub">Ensuite : ${second || "—"}</p>
       <div class="row">${goButtons(r.spot)}<button class="btn" data-open="${r.spot.id}">Détails</button></div>`;
-    $("#reco").querySelector("[data-open]").onclick = () => openSpot(r.spot.id);
+    $("#reco").querySelectorAll("[data-open]").forEach(b => { b.onclick = () => openSpot(+b.dataset.open); });
   }
 
   // Houle inconnue : le modèle ne peut pas prévenir d'une mer dangereuse, il faut le dire (24 déc. 2026).
@@ -1062,7 +1082,15 @@
         ${strip(r.spot)}</span>
       </button>`;
     const hors = state.results.filter(r => !classe(r.spot));
-    $("#list").innerHTML = state.results.filter(r => classe(r.spot)).map(item).join("") + (hors.length ? `
+    // Paquets d'ex aequo : un cadre et une phrase autour des postes que la note ne départage pas.
+    const classes = state.results.filter(r => classe(r.spot));
+    let html = "";
+    for (let k = 0; k < classes.length;) {
+      const p = classes[k].paquet, n = p ? p.length : 1;
+      html += n > 1 ? `<div class="exaequo"><p class="exaequo-titre">Ex aequo : ${n} postes ${p[0].score === p[n - 1].score ? `à ${p[0].score}` : `de ${p[0].score} à ${p[n - 1].score}`} (la note ne les départage pas)</p>${p.map(item).join("")}</div>` : item(classes[k]);
+      k += n;
+    }
+    $("#list").innerHTML = html + (hors.length ? `
       <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement, note indicative)</h3>` + hors.map(item).join("") : "");
     document.querySelectorAll("#list .spot").forEach(b => b.onclick = () => openSpot(+b.dataset.id));
   }
