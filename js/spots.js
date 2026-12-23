@@ -413,6 +413,26 @@ window.SPOTS = [
     attention: "Passage de bateaux : relever les lignes.",
     reglement: "Port de Sète : pêche tolérée hors zones closes, jamais sous les ponts (guide de la préfecture, 2020) [S]. Quais de la Daurade et du Mistral : pas de pêche de 20 h à 6 h du 1er sept. au 15 nov. (chtipecheur.com) [V].",
     zone: "S"
+  },
+  // ---------- Point à explorer 29 (vidéo Armand Fishing, demande de Nico le 23 déc. 2026) : chantiers/6-poste29.md ----------
+  // Lieu : antenne isolée de la rive est (IGN BD TOPO 43,33801 / 4,84683) + grues de Fos + ordre des repères gauche → droite sur 5 captures.
+  // horsClassement : couleur de l'eau pas calée ici (pas de M.TURB.base), bouée à ≈ 55 km, et le type « embouchure » donnerait d'office
+  // une des meilleures notes de poste. À lever après calage satellite (comme le poste 17), sur décision de Nico.
+  {
+    id: 29, explore: true, horsClassement: true, name: "Embouchure du Grand Rhône – rive ouest (vidéo)", commune: "Arles (Salin-de-Giraud)",
+    pos: "rive du fleuve, à la pointe au bout de la plage de Piémanson : repérée dans une vidéo Armand Fishing [V], lue sur la photo IGN du 16 avril 2026 [C], à ± 300 m, validée par Nico sur Géoportail le 23 déc. 2026",
+    lat: 43.3309, lon: 4.83848, type: "embouchure", seaward: 120, river: "rhone", lit: false,
+    parking: { lat: 43.34935, lon: 4.78403, src: "IGN BD TOPO EQ_RESEA0000002292264096 (nature Parking), au bout de la D36D ; voitures visibles sur la photo IGN du 16 avril 2026 [C]" },
+    marche_min: 85, // ≈ 5,6 km : 0,25 km parking → plage + 5,3 km le long du trait de côte IGN ; ≈ 4 km/h sur le sable [P]
+    autour: [
+      { name: "Bout de la pointe, côté mer", lat: 43.3268, lon: 4.8400, src: "photo IGN du 16 avril 2026 [C]", note: "≈ 470 m au sud ; la pointe bouge avec les crues et les tempêtes" },
+      { name: "Crochet de sable, côté fleuve", lat: 43.3346, lon: 4.8393, src: "photo IGN du 16 avril 2026 [C]", note: "≈ 420 m au nord" }
+    ],
+    structure: "Pointe de sable entre le Grand Rhône et la mer [C] : rencontre de l'eau douce et de l'eau salée, courant. Bancs de sable devant la rive sur la photo du 16 avril 2026 ; pointe toujours en place sur Sentinel-2 le 21 décembre 2026 [C]. Le pêcheur de la vidéo annonce 6 km de vélo électrique [V].",
+    attention: "Point à explorer : jamais pêché. Loin de tout, jamais seul de nuit. Fleuve large et courant fort en crue : prudence en wading, les bancs de sable se déplacent [P].",
+    acces: "Parking au bout de la D36D, puis plage de Piémanson vers l'est jusqu'à l'embouchure : ≈ 5,6 km à pied (≈ 1 h 25) ou à vélo [C]. À partir d'environ 1 km, la plage est naturiste jusqu'au Rhône (office de tourisme d'Arles) [S].",
+    reglement: "Stationnement de 6 h à 22 h seulement (office de tourisme d'Arles) [S]. Plage fermée aux véhicules à moteur depuis 2016, accessible à pied et à vélo (observatoire des paysages, PNR) [S]. Pêche permise à Piémanson selon surfcasting-mediterranee.com [V]. Limite eau douce / mer du Grand Rhône et consommation du poisson : à vérifier auprès de la DDTM 13.",
+    zone: "E"
   }
 ];
 // Point à explorer dans le classement ? true = classé comme les autres (décision de Nico le 23 nov. 2026), marqueur violet gardé.
