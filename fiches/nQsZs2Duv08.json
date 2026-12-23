@@ -1,0 +1,424 @@
+{
+ "id": "nQsZs2Duv08",
+ "genre": "tuto",
+ "chaine": "David Allard Fishing",
+ "titre": "JE VOUS DIS TOUT : comment pêcher le loup en mer",
+ "publiee": "2022-01-07",
+ "duree_s": 1216,
+ "lien": "https://www.youtube.com/watch?v=nQsZs2Duv08",
+ "sites_description": [
+  "floridafishing.fr"
+ ],
+ "session": 1,
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 53241,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "03:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang",
+      "minute": "03:57",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "épis de pierres le long des plages",
+      "minute": "17:26",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:33",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "vent fort ou étang peu profond",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "50 à 60 cm",
+      "conseil": "Utiliser des jerkbaits flottants en étang peu profond",
+      "pourquoi": "Ils plongent peu (50-60 cm) et remontent doucement lors des pauses",
+      "citation": "des leurres qui vont plonger à 50 60 cm",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:55",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au jerkbait",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "twitching avec des tirées de canne",
+      "profondeur": "non dit",
+      "conseil": "Donner des petits coups sur la canne (twitching) lors de la récupération",
+      "pourquoi": "Cela désaxe le leurre de gauche à droite pour inciter le carnassier à attaquer",
+      "citation": "donner des à-coups sur la canne",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche en surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog",
+      "profondeur": "surface",
+      "conseil": "Animer en walking the dog avec des coups de scion synchronisés à une récupération régulière",
+      "pourquoi": "Produit des vagues, un claquement d'eau et un bruit de billes qui attirent le loup vers la surface",
+      "citation": "donner des petits coups sur le scion de la canne",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:35",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "poisson fourrage visible au bord de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "3.5 à 5 pouces",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Adapter immédiatement la taille du leurre à la taille des petits poissons proies observés",
+      "pourquoi": "Les carnassiers ciblent préférentiellement la taille des proies présentes sur le moment",
+      "citation": "adapter votre leurre en rapport de la taille de ces poissons",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:16",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "absence de touche après 20 à 30 minutes de pêche",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "3.5 pouces",
+      "poids": "non dit",
+      "coloris": "conservé identique",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Commencer la session en 5 pouces puis réduire la taille en 3.5 pouces en gardant le même coloris",
+      "pourquoi": "Changer de taille permet de débloquer les touches si les poissons refusent les gros leurres",
+      "citation": "je reste sur le même coloris et je descends en taille",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:28",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "absence de touche après changement de taille",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces",
+      "poids": "non dit",
+      "coloris": "changement de coloris",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Repasser sur la grande taille et changer de couleur de leurre",
+      "pourquoi": "Le changement de coloris peut déclencher l'attaque du loup",
+      "citation": "je reviens sur cette taille-là mais je change de coloris",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:12",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "tôt le matin, tombée de la nuit ou eaux très claires",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc, rouge, vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser le blanc comme valeur sûre, le rouge le matin/soir et le vert en pleine journée par eau très claire",
+      "pourquoi": "La luminosité ambiante conditionne la visibilité du leurre dans l'eau",
+      "citation": "le rouge marche très bien le soir à la tombée de la nuit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:37",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche du loup au shad",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent avec quelques arrêts",
+      "profondeur": "fond ou mi-eau",
+      "conseil": "Laisser couler 2-3 secondes puis ramener lentement en linéaire avec de rares pauses",
+      "pourquoi": "Les loups peuvent être postés au fond ou entre deux eaux selon leur activité",
+      "citation": "je laisse couler 2 3 secondes et après je ramène",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:37",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "montage d'un shad sur tête plombée",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "15 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Placer l'hameçon le long du leurre et repérer le point de sortie avec le pouce avant d'enfiler",
+      "pourquoi": "Garantit un montage parfaitement droit sans brider la nage du leurre souple",
+      "citation": "je viens caler mon pouce là sur l'arrondi de l'hameçon",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:34",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "repérage des postes sur secteur d'épis de pierres",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser Google Earth pour identifier les épis atypiques (plus longs, coupés ou créant des courants)",
+      "pourquoi": "Les poissons se concentrent sur les structures rocheuses qui créent des particularités de courant",
+      "citation": "il y en a qui sont différents des autres",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "19:24",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple shad sur tête plombée",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "19:50",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple shad sur tête plombée",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Dans ce tutoriel, le pêcheur explique sa méthode pour débuter la pêche du loup (bar) au leurre. Il passe en revue quatre familles de leurres (jerkbaits, cuillères ondulantes/jigs, stickbaits de surface et shads souples) en précisant leurs animations (linéaire, twitching, walking the dog), l'adaptation des tailles et des couleurs selon la présence de poissons fourrages ou la luminosité, ainsi que la technique d'armement d'un shad sur tête plombée de 15g. Il conseille également d'analyser les épis de roches sur Google Earth pour repérer les postes stratégiques. La vidéo s'achève sur des captures de loups au leurre souple depuis les rochers du bord."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 51153,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "03:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "énormément de vent",
+      "minute": "03:34",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang (peu d'eau)",
+      "minute": "03:55",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "épis de pierres / digues bord de mer",
+      "minute": "17:25",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:55",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "en étang avec peu de profondeur",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent ou twitching (tirés sur la canne)",
+      "profondeur": "50 à 60 cm",
+      "conseil": "Utiliser un jerkbait flottant en étang peu profond",
+      "pourquoi": "Ces leurres plongent peu (50-60 cm) et remontent en ondulant lors des pauses",
+      "citation": "notamment en étang voilà en étang quand il y a peu d'eau",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:03",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en étang pour des prospections rapides",
+      "leurre_famille": "jig",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramené rapide avec reflets",
+      "profondeur": "non dit",
+      "conseil": "Employer de petites cuillères pour battre du terrain rapidement",
+      "pourquoi": "Ce sont des leurres d'attraction et d'agressivité très efficaces dans peu d'eau",
+      "citation": "c'est des leurres que j'utilise par contre régulièrement",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche du loup au leurre de surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog (petits coups de scion réguliers et synchronisés avec le moulinet)",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre en walking the dog à une vitesse régulière",
+      "pourquoi": "Créer des clapotis, des mouvements d'eau et des sons de billes pour déclencher l'attaque des carnassiers",
+      "citation": "il faut donner des petits coups sur le scion de la canne et ramener en même temps",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:16",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "au début d'une session sans indice sur la taille des proies",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces (environ 11 cm)",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "linéaire lent avec petites pauses",
+      "profondeur": "non dit",
+      "conseil": "Commencer la prospection avec un shad de 5 pouces (11 cm), puis réduire la taille (3.5 pouces) si rien ne touche après 15 à 30 minutes",
+      "pourquoi": "Adapte le leurre à la taille de la friture présente sur la zone d'action",
+      "citation": "moi je commence toujours avec cette taille-là 5 pouces",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:12",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "selon le moment de la journée et la clarté de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc, rouge ou vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher avec du blanc ou du rouge tôt le matin / le soir, et privilégier le vert en plein jour par eau très claire",
+      "pourquoi": "Optimiser le contraste et la visibilité selon la luminosité ambiante",
+      "citation": "le matin par exemple très tôt ou le soir j'aime utiliser des leurres blancs et rouges",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:40",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "montage d'un shad sur tête plombée",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "5 pouces",
+      "poids": "15 g",
+      "coloris": "vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Placer la tête plombée à côté du leurre et marquer le point de sortie de l'hameçon avec le pouce avant d'enfiler le plastique",
+      "pourquoi": "Assurer un montage parfait sans brider la nage du leurre souple",
+      "citation": "je viens caler mon pouce là sur l'arrondi de l'hameçon",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "19:24",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple (shad)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "19:49",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple (shad)",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Dans ce tutoriel dédié aux débutants, le pêcheur passe en revue son panel de leurres pour le loup (bar) en Méditerranée (Camargue) : jerkbaits, cuillères ondulantes/jigs, stickbaits de surface et shads souples. Il explique les animations (linéaire, twitching, walking the dog), le choix des tailles et coloris selon la luminosité et la clarté de l'eau, ainsi que la technique pas à pas pour monter un shad sur une tête plombée. La vidéo s'achève sur des séquences de captures de loups du bord depuis les digues de roches."
+   }
+  },
+  "controle": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 48930,
+   "r": {
+    "reponses": [
+     {
+      "numero": "1",
+      "reponse": "Sur un bateau : de 07:45 à 08:06. À terre (sur une digue rocheuse) : de 19:00 à 19:54.",
+      "minutes": "07:45-08:06, 19:00-19:54",
+      "citation": "non dit"
+     },
+     {
+      "numero": "2",
+      "reponse": "Ils sont pris depuis la terre. Les séquences vidéo montrent directement le pêcheur debout sur les rochers en bord de mer pendant la prise.",
+      "minutes": "19:00-19:54",
+      "citation": "non dit"
+     },
+     {
+      "numero": "3",
+      "reponse": "Non, il ne précise pas explicitement si l'ensemble de ses conseils vaut pour le bord, le bateau ou les deux.",
+      "minutes": "00:00-18:59",
+      "citation": "non dit"
+     },
+     {
+      "numero": "4",
+      "reponse": "Il conseille le blanc comme valeur sûre (car c'est ce qui se voit le mieux), le blanc et le rouge le matin tôt ou le soir à la tombée de la nuit, et le vert en journée lorsque l'eau est très claire. La raison donnée est l'adaptation à la luminosité ambiante et à la transparence de l'eau.",
+      "minutes": "13:38-14:26",
+      "citation": "Le matin par exemple très tôt ou le soir j'aime utiliser des leurres blancs et rouges aussi"
+     },
+     {
+      "numero": "5",
+      "reponse": "Au bout de 15 à 30 minutes sans touche, il conserve la même couleur mais réduit la taille du leurre. Si cela ne fonctionne toujours pas, il revient à la taille initiale et change de couleur.",
+      "minutes": "13:19-13:34",
+      "citation": "au bout d'un quart d'heure 20 minutes au plus une demi-heure je prends pas de touche avec ça je reste sur le même colori et je descends en taille"
+     },
+     {
+      "numero": "6",
+      "reponse": "Non, il ne cite ni ne montre aucun magasin, marque de leurre spécifique ou site d'achat.",
+      "minutes": "00:00-20:16",
+      "citation": "non dit"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "id": "e2zwitS39ks",
+ "genre": "sortie",
+ "chaine": "Fada2pêche ",
+ "titre": "Pêche du loup leurre de surface méditerranée, une cession magnifique !  Asturi, spook et pachinko",
+ "publiee": "2022-10-18",
+ "duree_s": 1421,
+ "lien": "https://www.youtube.com/watch?v=e2zwitS39ks",
+ "sites_description": [
+  "fr.aliexpress.com"
+ ],
+ "session": 1,
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 57267,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "17 octobre",
+      "minute": "00:43",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "6h30 du matin / lever du soleil",
+      "minute": "00:48",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "sud-est, 40 à 50 km/h en rafales",
+      "minute": "01:59",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "forte houle et gros courant",
+      "minute": "02:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "zone de courant et d'écume en bord de plage",
+      "minute": "12:09",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:08",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "selon la clarté de l'eau",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "foncé pour eau sale / naturel pour eau claire",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Mettre un leurre foncé quand l'eau est sale et un leurre au coloris naturel quand l'eau est claire.",
+      "pourquoi": "Cela réussit bien au pêcheur selon son expérience.",
+      "citation": "Quand l'eau est sale leurre foncé, quand l'eau est claire leurre naturel.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "18:48",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "quand les poissons chassent de grands proies comme des mulets",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "130 à 160",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Ne pas hésiter à utiliser de grands leurres de surface (130, 140, 150, 160 mm).",
+      "pourquoi": "L'examen de l'estomac d'un loup montre qu'il se nourrit de mulets de 20 cm, il n'a donc pas peur d'attaquer de gros leurres.",
+      "citation": "faut pas hésiter à mettre des leurres assez conséquents ils ont vraiment pas peur",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:41",
+      "quoi": "décroché",
+      "leurre": "Spook 10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:19",
+      "quoi": "doublé de loups",
+      "leurre": "Asturie 110 et teaser Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:35",
+      "quoi": "loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:15",
+      "quoi": "loup",
+      "leurre": "teaser Raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:10",
+      "quoi": "loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "16:30",
+      "quoi": "loup",
+      "leurre": "teaser Raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:12",
+      "quoi": "décroché",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface et en waders dans le sud de la France le 17 octobre au petit matin. Malgré un vent fort et du courant, les deux pêcheurs enchaînent les attaques et réalisent plusieurs prises, dont un doublé (loup sur le leurre de surface et un autre sur le teaser Raglou). Après l'ouverture de l'estomac d'un poisson conservé, ils constatent la présence de mulets de 20 cm et conseillent d'adapter la taille des leurres en conséquence."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 58372,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "17 octobre",
+      "minute": "00:43",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "6h30 du matin",
+      "minute": "00:46",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "vent de sud-est, 40 à 50 km/h en rafales",
+      "minute": "01:58",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "mer agitée avec fort courant",
+      "minute": "02:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau sale",
+      "minute": "07:01",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:08",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "quand l'eau est sale",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "jaune doré noir sur le dessus, gris sur le dessous",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser un leurre foncé quand l'eau est sale et un leurre couleur naturelle quand l'eau est claire",
+      "pourquoi": "non dit",
+      "citation": "Quand l'eau est sale leurre foncé, quand l'eau est claire leurre naturel.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "19:42",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "lorsque les loups chassent de grands proies comme les muges",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "130 à 160 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Ne pas hésiter à employer de gros leurres de surface (130, 140, 150, 160 mm)",
+      "pourquoi": "Les loups se nourrissent de gros muges (jusqu'à 20 cm) et n'ont pas peur des gros leurres",
+      "citation": "faut pas hésiter à mettre des leurres assez conséquents ils ont vraiment pas peur",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:40",
+      "quoi": "attaque manquée et décroché",
+      "leurre": "Spook 10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:19",
+      "quoi": "doublé de loups (deux loups capturés en même temps)",
+      "leurre": "Asturie 110 + teaser (raglou)",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:35",
+      "quoi": "loup maillé capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:22",
+      "quoi": "loup maillé capturé",
+      "leurre": "teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:14",
+      "quoi": "loup maillé capturé",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "16:30",
+      "quoi": "loup capturé puis relâché",
+      "leurre": "teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:11",
+      "quoi": "décroché",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "20:30",
+      "quoi": "loup capturé",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup aux leurres de surface et au teaser depuis le bord en Méditerranée par forte mer et vent soutenu. Les pêcheurs enchaînent les attaques, décrochés et captures de loups maillés, observant le contenu de l'estomac d'un loup conservé pour adapter la taille de leurs leurres."
+   }
+  }
+ }
+}

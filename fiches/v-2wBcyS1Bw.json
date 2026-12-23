@@ -1,0 +1,275 @@
+{
+ "id": "v-2wBcyS1Bw",
+ "genre": "sortie",
+ "chaine": "Stephane Maquinay",
+ "titre": "Pêche du loup/bar aux leurres en plage par coup de mer",
+ "publiee": "2025-11-19",
+ "duree_s": 493,
+ "lien": "https://www.youtube.com/watch?v=v-2wBcyS1Bw",
+ "sites_description": [],
+ "session": 1,
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 34150,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "marron et dégueu",
+      "minute": "00:09",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée avec des rouleaux et du courant",
+      "minute": "00:19",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "couvert et nuageux",
+      "minute": "00:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de galets et bordure",
+      "minute": "00:46",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:15",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "eau sale et dégueu avec du courant et des vagues",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie 150",
+      "taille": "150 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "bruitage en surface",
+      "profondeur": "surface",
+      "conseil": "Utiliser un leurre de surface à grosse bille pour faire du bruit",
+      "pourquoi": "l'eau est sale et le leurre doit se faire entendre dans les vagues",
+      "citation": "Il va falloir en tout cas que le leurre se fasse entendre",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:41",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "mer agitée et rouleaux de bordure",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "30 cm",
+      "conseil": "Ne pas négliger la bordure très proche",
+      "pourquoi": "les loups peuvent se trouver au bord dans 30 cm d'eau",
+      "citation": "les loups ils peuvent être là là dans 30 cm",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:24",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "fortes vagues qui balayent les leurres de surface",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "20 cm",
+      "poids": "50 g",
+      "coloris": "non dit",
+      "animation": "lancer ramener",
+      "profondeur": "non dit",
+      "conseil": "Passer sur un gros leurre souple bien plombé",
+      "pourquoi": "le leurre de surface se fait trop balayer par les vagues et il préfère les grosses bouchées",
+      "citation": "l'asturie 150 il se fait un petit peu trop balayer par les vagues",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:45",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche au gros leurre pour le loup",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter un anneau soudé et un split ring avec noeud palomar sur du 40 centièmes sans agrafe",
+      "pourquoi": "il n'aime pas les agrafes et préfère la fiabilité d'un montage type thon",
+      "citation": "J'aime pas moi les agrafes. Donc je fais comme pour le thon",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:30",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pour peigner la zone de bordure",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Smart Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "imitation muge",
+      "animation": "non dit",
+      "profondeur": "bordure",
+      "conseil": "Utiliser un poisson nageur imitation muge pour la bordure",
+      "pourquoi": "permet de peigner efficacement la zone proche du bord",
+      "citation": "comme ça je peigne un petit peu plus à la bordure",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:16",
+      "quoi": "prise d'un beau loup (bar) de 3 kg",
+      "leurre": "Smart Minnow",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord sur une plage de galets avec mer agitée et eau sale. Après avoir essayé un stickbait de surface (Asturie 150) puis un gros leurre souple (Black Minnow 20cm), le pêcheur s'adapte et touche un magnifique loup de 3 kg au bord avec un poisson nageur Smart Minnow."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 32381,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "couvert / nuageux",
+      "minute": "00:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "marron / teintee",
+      "minute": "00:09",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée / vagues",
+      "minute": "00:19",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de galets",
+      "minute": "00:36",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:50",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "mer agitée et eau teintée",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie 150",
+      "taille": "150 mm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog / bruitage en surface",
+      "profondeur": "surface",
+      "conseil": "Utiliser un stickbait bruyant à grosse bille.",
+      "pourquoi": "Pour que le leurre se fasse entendre dans le bruit des vagues et le courant.",
+      "citation": "falloir en tout cas que le leurre se fasse entendre quoi",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:24",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "mer très agitée où le leurre de surface se fait balayer",
+      "leurre_famille": "souple",
+      "leurre_modele": "Black Minnow",
+      "taille": "20 cm",
+      "poids": "50 g",
+      "coloris": "non dit",
+      "animation": "lancer-ramener",
+      "profondeur": "non dit",
+      "conseil": "Passer sur un gros leurre souple lourdement plombé.",
+      "pourquoi": "Le leurre de surface se fait trop balayer par les vagues.",
+      "citation": "l'asturie 150 il se fait un petit peu trop balayer par les vagues",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:45",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup au gros leurre",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre avec un anneau soudé et un anneau brisé sur du bas de ligne en 40/100 sans agrafe.",
+      "pourquoi": "Éviter les risques d'ouverture d'agrafe sur les gros poissons.",
+      "citation": "j'aime pas moi les agrafes",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:30",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche près de la bordure dans les vagues",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Smart Minnow",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "imitation mulet",
+      "animation": "lancer-ramener",
+      "profondeur": "sous-surface / bordure",
+      "conseil": "Utiliser un minnow imitation mulet pour peigner la bordure.",
+      "pourquoi": "Permet de peigner efficacement la zone proche du bord.",
+      "citation": "comme ça je peigne un petit peu plus à la bordure",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:18",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "mer agitée avec de l'écume",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Insister sur la bordure plutôt que d'essayer de lancer très loin.",
+      "pourquoi": "Les gros loups viennent chercher leur nourriture très près du bord dans les vagues.",
+      "citation": "la bordure ça servait à rien de chercher loin",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:56",
+      "quoi": "prise d'un gros loup (bar) d'environ 3 kg",
+      "leurre": "Smart Minnow",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord en Méditerranée par mer agitée et eau teintée. Après avoir essayé un stickbait de surface puis un leurre souple lourd, le pêcheur capture un magnifique loup d'environ 3 kg dans la bordure au poisson nageur (Smart Minnow)."
+   }
+  }
+ }
+}
