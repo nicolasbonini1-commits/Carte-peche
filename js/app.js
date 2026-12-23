@@ -1040,6 +1040,11 @@
     return `<span class="pill" style="background:${c}">${feasible ? score : "—"}</span>`;
   }
 
+  // Points hors classement (étang, embouchure pas calée) : le modèle n'est pas fait pour eux, donc aucune note affichée, ni pastille,
+  // ni bande de couleurs (24 déc. 2026, audit action 4). Le calcul reste fait en interne, rien d'autre ne change.
+  const sansNote = s => !!s.horsClassement;
+  const HORS = `<span class="hors">hors classement</span>`;
+
   function renderReco() {
     const r = state.results[0];
     if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
@@ -1076,10 +1081,10 @@
   function renderList() {
     const item = r => `
       <button class="spot" data-id="${r.spot.id}">
-        ${pill(r.score, r.feasible)}
+        ${sansNote(r.spot) ? HORS : pill(r.score, r.feasible)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche · meilleure heure ${hm(r.best.t)}` : "pas assez de temps sur place"}</small>
-        ${strip(r.spot)}</span>
+        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : "pas assez de temps sur place"}</small>
+        ${sansNote(r.spot) ? "" : strip(r.spot)}</span>
       </button>`;
     const hors = state.results.filter(r => !classe(r.spot));
     // Paquets d'ex aequo : un cadre et une phrase autour des postes que la note ne départage pas.
@@ -1091,7 +1096,7 @@
       k += n;
     }
     $("#list").innerHTML = html + (hors.length ? `
-      <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement, note indicative)</h3>` + hors.map(item).join("") : "");
+      <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement${hors.every(r => sansNote(r.spot)) ? ", sans note" : ", note indicative"})</h3>` + hors.map(item).join("") : "");
     document.querySelectorAll("#list .spot").forEach(b => b.onclick = () => openSpot(+b.dataset.id));
   }
 
@@ -1133,7 +1138,10 @@
     const r = state.results.find(x => x.spot.id === id); if (!r) return;
     const s = r.spot, b = r.best;
     state.selected = id;
-    const facts = b ? b.factors.map(f => `<tr><th>${f.k}</th><td>${Math.round(f.v * 100)} %${f.note != null ? `<br><b>${f.note}/5</b>` : ""}</td><td>${esc(f.why)}</td></tr>`).join("") : "";
+    const nn = sansNote(s);
+    // Sans note : on garde ce que l'appli sait (vent, lumière, eau…), sans les pourcentages ni les « x/5 ».
+    const facts = nn ? (b ? b.factors.filter(f => f.k !== "Poste" && f.k !== "Saison" && f.k !== "Carnet").map(f => `<tr><th>${f.k}</th><td>${esc(f.why.replace(/ → \d\/5.*$/, "").replace(/ · facteur adouci.*$/, ""))}</td></tr>`).join("") : "")
+      : b ? b.factors.map(f => `<tr><th>${f.k}</th><td>${Math.round(f.v * 100)} %${f.note != null ? `<br><b>${f.note}/5</b>` : ""}</td><td>${esc(f.why)}</td></tr>`).join("") : "";
     const sc = b ? M.SCENARIOS[b.scenario] : null;
     const seaF = b ? b.factors.find(f => f.k === "Mer") : null;
     // Note houle de maintenant (mesurée à la bouée), en plus de celle de la meilleure heure
@@ -1141,25 +1149,25 @@
     const now = iNow >= 0 ? seaNow(s, iNow) : null;
     const mine = state.carnet.filter(e => e.spotId === id);
     $("#sheetBody").innerHTML = `
-      <h2>${esc(s.name)} ${pill(r.score, r.feasible)}</h2>
+      <h2>${esc(s.name)} ${nn ? HORS : pill(r.score, r.feasible)}</h2>
       <p class="sub">${esc(s.commune)} · ${r.drive} min de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
       ${s.explore ? exploreBanner(s) : ""}
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
       ${pechableHtml(s, b ? b.t : new Date())}${waterHelp()}
       <div id="photoBox"></div>
-      ${b ? `<p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
+      ${b ? `<p><b>${nn ? "Heure regardée ci-dessous :" : "Meilleure heure de ta fenêtre :"}</b> ${hm(b.t)}${nn ? "" : ` · ${b.score}/100`} pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
       <p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : ""}
-      ${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
-      ${now ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
+      ${!nn && seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
+      ${now && !nn ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${merDanger(s, b.i)}
-      <h3>Pourquoi cette note</h3>
-      <table class="facts"><tbody>${facts}</tbody></table>
-      <p class="sub">La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.</p>` : ""}
+      <h3>${nn ? `Les conditions à ${hm(b.t)}` : "Pourquoi cette note"}</h3>
+      <table class="facts${nn ? " sansnote" : ""}"><tbody>${facts}</tbody></table>
+      <p class="sub">${nn ? "Pas de note ici : le modèle est fait pour les postes de mer calés. Vent, houle et eau sont ceux de la côte la plus proche." : "La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux."}</p>` : ""}
       <h3>Ta journée ici</h3>
       <div class="row daypick">${[0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<button class="btn small${d === (state.dayView ?? 0) ? " on" : ""}" data-day="${d}">${d === 0 ? "Auj." : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })}</button>`; }).join("")}</div>
       <div id="dayBox"></div>
-      <h3>48 prochaines heures</h3>${strip(s)}
+      ${nn ? "" : `<h3>48 prochaines heures</h3>${strip(s)}`}
       <h3>Le poste</h3><p>${esc(s.structure)}</p><p class="warn-soft">${esc(s.attention)}</p>
       ${s.acces ? `<p><b>Accès :</b> ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p><b>Règles :</b> ${esc(s.reglement)}</p>` : ""}
       <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
@@ -1205,12 +1213,12 @@
   function exploreBanner(s) {
     const turb = M.TURB.base[s.id] == null;
     // 26 nov. 2026 : points du Ponant (origine « prospection ») : pas une vidéo, dans le secteur, mais dans l'étang.
-    if (s.origine === "prospection") return `<div class="explore-banner"><b>Point à explorer ${esc(s.lettre || "")} :</b> repéré sur OpenStreetMap et photo aérienne, jamais pêché, position à recaler sur place. Dans l'étang : la note vient du modèle de la mer (houle, couleur de l'eau côté mer), elle n'a pas de sens ici. Hors du classement et des alertes.</div>`;
+    if (s.origine === "prospection") return `<div class="explore-banner"><b>Point à explorer ${esc(s.lettre || "")} :</b> repéré sur OpenStreetMap et photo aérienne, jamais pêché, position à recaler sur place. Dans l'étang : pas de note, car le modèle est fait pour la mer (houle, couleur de l'eau côté mer). Hors du classement et des alertes.</div>`;
     // 21 déc. 2026 : postes de l'ouest (origine « publie ») : connus, cités par des guides ou la presse, jamais pêchés par Nico.
     if (s.origine === "publie") return `<div class="explore-banner"><b>Poste connu, pas encore pêché par Nico :</b> cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place.`
-      + (s.horsClassement ? " Dans l'étang : la note vient du modèle de la mer, elle n'a pas de sens ici. Hors du classement." : " Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.")
+      + (s.horsClassement ? " Dans l'étang : pas de note, car le modèle est fait pour la mer. Hors du classement." : " Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.")
       + `${s.marche_min ? ` Temps de route compté jusqu'au parking + ${s.marche_min} min de marche.` : ""}</div>`;
-    return `<div class="explore-banner"><b>Point à explorer :</b> trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, note indicative (bouée et météo de zone éloignées).`
+    return `<div class="explore-banner"><b>Point à explorer :</b> trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, ${sansNote(s) ? "sans note" : "note indicative"} (bouée et météo de zone éloignées).`
       + (turb ? " Couleur de l'eau : pas encore calée ici, l'appli utilise l'ancienne règle (houle, Rhône, pluie)."
         : " Couleur de l'eau : calée sur les photos satellite à 300 m du bord, à vérifier sur place.")
       + `${classe(s) ? "" : " Hors du classement des postes."}${s.marche_min ? ` Temps de route compté jusqu'au parking + ${Math.floor(s.marche_min / 60)} h ${pad(s.marche_min % 60)} de piste et de marche.` : ""}</div>`;
@@ -1249,7 +1257,7 @@
       } else {
         body = `<p class="sub">Dorade : calée 40-60 g, près des enrochements ou dans la veine de courant du grau ; appâts durs (crabe, couteau, moule) [P].</p>`;
       }
-      return `<div class="win"><div class="win-top">${pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
+      return `<div class="win"><div class="win-top">${sansNote(spot) ? HORS : pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
         <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} · départ de ${esc(state.origin.name)} vers ${hm(dep)}</p>
         ${p.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${merDanger(spot, p.i)}${body}</div>`;
     }).join("");
