@@ -16,6 +16,9 @@ concurrency: alertes-${{ github.ref_name }}
 jobs:
   alertes:
     runs-on: ubuntu-latest
+    # 20 min au plus (24 déc. 2026) : un passage bloqué retient tous les suivants (17 déc. : 3 h 54 sur l'étape météo ; 23 déc. : plus de 3 h).
+    # Pire cas où le calcul aboutit encore : météo principale muette 6 min 45 + Candhis muet 3 min 20 + houle prévue muette 6 min 45 ≈ 17 min.
+    timeout-minutes: 20
     env:
       TZ: Europe/Paris
       DEST: ${{ github.ref_name == 'main' && 'donnees' || 'essais-houle' }}
