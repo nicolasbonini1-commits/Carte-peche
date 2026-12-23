@@ -45,7 +45,7 @@ const ECRAN = () => {
 // ----------------------------
 
 async function pret(page, ms = 40000) { // toutes les données arrivées
-  await page.waitForFunction(() => { const s = window.__T && window.__T.state; return s && s.data && s.ventRaw && s.houle && s.drive && s.drive.src === "OSRM" && s.flows && Object.keys(s.flows).length === 5 && Object.values(s.flows).every(f => f.ref) && document.querySelectorAll("#list .spot").length === window.SPOTS.length; }, null, { timeout: ms, polling: 200 });
+  await page.waitForFunction(() => { const s = window.__T && window.__T.state; return s && s.data && !s.data.mer /* branche : mer du jour reçue */ && s.ventRaw && s.houle && s.drive && s.drive.src === "OSRM" && s.flows && Object.keys(s.flows).length === 5 && Object.values(s.flows).every(f => f.ref) && document.querySelectorAll("#list .spot").length === window.SPOTS.length; }, null, { timeout: ms, polling: 200 });
 }
 async function ouvrir(nav, srv, rep, heure, { regles = {}, carnet = false, avant = null } = {}) {
   const ctx = await nav.newContext({ ...TEL, serviceWorkers: "block" }), net = new Reseau(rep, regles); await net.brancher(ctx);
@@ -111,4 +111,4 @@ module.exports = async function egalite({ nav, MAIN, REP, ok, info }) {
   await ref.oa.ctx.close(); await SM.fermer(); await SB.fermer();
   info.notes_comparees = total;
 };
-Object.assign(module.exports, { ouvrir, pret, ECRAN, CARNET, RELEVES });
+Object.assign(module.exports, { ouvrir, pret, mesurer, comparer, ECRAN, CARNET, RELEVES });

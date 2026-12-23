@@ -1,7 +1,7 @@
 // Outils communs du banc : serveur de fichiers, Chrome sans écran, faux réseau qui rejoue les réponses enregistrées.
 const fs = require("fs"), path = require("path"), http = require("http"), crypto = require("crypto");
 const { chromium } = require("playwright");
-const RACINE = path.join(__dirname, "..", ".."); // la branche essayée
+const RACINE = process.env.BR || path.join(__dirname, "..", ".."); // la branche essayée (BR : autre copie, pour essayer un lot pas encore fusionné)
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml",
   ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".json": "application/json" };
 
