@@ -11,7 +11,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: alertes
+# Une file par branche (24 déc. 2026) : un essai lancé sur une autre branche n'annule pas un vrai passage en attente.
+concurrency: alertes-${{ github.ref_name }}
 jobs:
   alertes:
     runs-on: ubuntu-latest
