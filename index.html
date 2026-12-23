@@ -107,10 +107,15 @@
     <div id="carnetList" class="list"></div>
     <div class="card">
       <h3>Sauvegarde</h3>
-      <p class="sub">Le carnet est gardé sur ce téléphone. Copie-le de temps en temps pour le sauvegarder ou me l'envoyer.</p>
-      <div class="row"><button class="btn" id="exportBtn" type="button">Copier le carnet</button><button class="btn" id="importBtn" type="button">Importer</button></div>
+      <p class="sub">Le carnet est gardé sur ce téléphone seulement : effacer les données de Chrome l'efface. Enregistre-le de temps en temps, puis mets le fichier ailleurs (Drive, courriel…).</p>
+      <div class="row"><button class="btn primary" id="exportFileBtn" type="button">Enregistrer le carnet (fichier)</button><button class="btn" id="exportBtn" type="button">Copier le carnet</button></div>
+      <p class="sub" id="exportInfo"></p>
+      <h3>Remettre un carnet</h3>
+      <p class="sub">Ajoute les sorties qui manquent, sans rien effacer.</p>
+      <label>Depuis un fichier <input type="file" id="importFile" accept=".json,application/json"></label>
       <label class="sr" for="importBox">Texte du carnet à importer</label>
-      <textarea id="importBox" rows="3" placeholder="Colle ici un carnet copié pour l'importer"></textarea>
+      <textarea id="importBox" rows="3" placeholder="Ou colle ici un carnet copié"></textarea>
+      <div class="row"><button class="btn" id="importBtn" type="button">Importer le texte collé</button></div>
     </div>
   </section>
 

@@ -644,6 +644,7 @@
   function renderReleves() {
     const box = $("#relevesBox"); if (!box) return;
     const todo = state.releves.filter(r => !r.envoye);
+    renderExport();
     box.innerHTML = `<h3 class="nomt">Mes relevés sur place</h3>
       <p class="sub">${state.releves.length} relevé(s) sur ce téléphone${todo.length ? `, <b>${todo.length} à envoyer</b>` : ", tous envoyés"}.
       Ils partent dans un ticket du dépôt GitHub (public) : poste, heure, ce que tu as vu, les estimations de l'appli et, si tu as noté la sortie, touches et prises ; jamais ta position.</p>
@@ -1085,8 +1086,8 @@
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}${merDanger(r.spot, b.i)}
       ${r.regle ? `<p class="warn-soft">Heures interdites retirées de ta fenêtre : ${esc(R.resume(r.regle))}.</p>` : ""}
-      ${egaux.length ? `<p class="reco-egaux"><b>Ex aequo</b> (${EX_AEQUO} points d'écart ou moins, la note ne les départage pas) : ${egaux.slice(0, 4).map(x =>
-        `<button type="button" class="link" data-open="${x.spot.id}">${esc(x.spot.name)}</button> (${x.score}, ${x.drive} min de route)`).join(" · ")}${egaux.length > 4 ? ` · et ${egaux.length - 4} autre(s), voir la liste` : ""}</p>` : ""}
+      ${egaux.length ? `<p class="reco-egaux"><b>Ex aequo</b> (${EX_AEQUO} points d'écart ou moins, la note ne les départage pas) : ${egaux.slice(0, 3).map(x =>
+        `<button type="button" class="link" data-open="${x.spot.id}">${esc(x.spot.name)}</button> (${x.score}, ${x.drive} min de route)`).join(" · ")}${egaux.length > 3 ? ` · et ${egaux.length - 3} autre(s), voir la liste` : ""}</p>` : ""}
       <p class="sub">Ensuite : ${second || "—"}</p>
       <div class="row">${goButtons(r.spot)}<button class="btn" data-open="${r.spot.id}">Détails</button></div>`;
     $("#reco").querySelectorAll("[data-open]").forEach(b => { b.onclick = () => openSpot(+b.dataset.open); });
@@ -1369,15 +1370,94 @@
       try { await navigator.clipboard.writeText(txt); toast("Carnet copié : colle-le à Claude ou dans Notion"); }
       catch (e) { $("#importBox").value = txt; toast("Copie impossible : le texte est dans la zone ci-dessous"); }
     };
-    $("#importBtn").onclick = () => {
-      try {
-        const arr = JSON.parse($("#importBox").value);
-        const ids = new Set(state.carnet.map(e => e.id));
-        arr.forEach(e => { if (!ids.has(e.id)) state.carnet.push(e); });
-        state.carnet.sort((a, b) => b.id - a.id); LS.set("cp_carnet", state.carnet); renderCarnet(); render(); toast("Carnet importé");
-      } catch (e) { toast("Texte illisible"); }
+    $("#exportFileBtn").onclick = enregistrerFichier;
+    $("#importBtn").onclick = () => importer($("#importBox").value);
+    $("#importFile").onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (f.size > 5e6) { toast("Fichier trop gros : ce n'est pas un carnet"); e.target.value = ""; return; }
+      let txt = ""; try { txt = await f.text(); } catch (err) { }
+      e.target.value = ""; importer(txt); // vidé : on peut reprendre le même fichier
     };
     renderCarnet(); renderReleves();
+  }
+  // ---------- Sauvegarde du carnet dans un fichier (24 déc. 2026, audit action 7) ----------
+  // Le carnet n'existe que dans ce téléphone : effacer les données de Chrome l'efface. Un bouton l'enregistre dans
+  // « Téléchargements » : { format, version, exporte, carnet, releves } (les relevés servent au facteur « Carnet »).
+  // cp_export = { at, carnet: [numéros], releves: [numéros] } : ce qui est déjà dans le dernier fichier.
+  const FORMAT = "carte-peche-carnet";
+  function enregistrerFichier() {
+    if (!state.carnet.length && !state.releves.length) return toast("Carnet vide : rien à enregistrer");
+    const now = new Date();
+    const blob = new Blob([JSON.stringify({ format: FORMAT, version: 1, exporte: now.toISOString(), carnet: state.carnet, releves: state.releves }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"), url = URL.createObjectURL(blob);
+    a.href = url; a.download = `carnet-peche-${localKey(now)}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    LS.set("cp_export", { at: now.getTime(), carnet: state.carnet.map(e => e.id), releves: state.releves.map(r => r.id) });
+    renderExport(); toast("Carnet enregistré dans les téléchargements");
+  }
+  function renderExport() {
+    const x = LS.get("cp_export", null), a = new Set(x && x.carnet), b = new Set(x && x.releves);
+    const n = state.carnet.filter(e => !a.has(e.id)).length, r = state.releves.filter(e => !b.has(e.id)).length;
+    const reste = [n ? `${n} sortie(s)` : "", r ? `${r} relevé(s)` : ""].filter(Boolean).join(" et ");
+    $("#exportInfo").innerHTML = `Dernier fichier : ${x ? esc(quand(x.at)) : "jamais"}. ${reste ? `<b>${reste} pas encore dans un fichier.</b>` : state.carnet.length || state.releves.length ? "Tout y est." : "Carnet vide."}`;
+  }
+  // Import : fichier ou texte collé, nouveau format ou ancien (tableau de « Copier le carnet »). Rien n'est effacé ni remplacé :
+  // on ajoute seulement ce qui manque. Chaque valeur est contrôlée (un fichier abîmé ou piégé ne doit rien casser ni afficher de code).
+  const nb = (v, min = 0, max = 1e6) => { const x = typeof v === "string" && v.trim() === "" ? NaN : Number(v); return v != null && typeof v !== "boolean" && isFinite(x) && x >= min && x <= max ? x : null; };
+  const txt = (v, max = 2000) => typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v) : "";
+  const parmi = (v, l) => l.includes(v) ? v : null;
+  const numId = v => nb(v, 1, 9e15);
+  // Objet simple (nombres, textes courts, oui/non, listes) : le reste est jeté.
+  function propre(v, prof = 4) {
+    if (v === null || typeof v === "boolean") return v;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v === "string") return v.slice(0, 2000);
+    if (typeof v !== "object" || !prof) return null;
+    if (Array.isArray(v)) return v.slice(0, 200).map(x => propre(x, prof - 1));
+    const o = {}; Object.keys(v).slice(0, 100).forEach(k => { if (/^[A-Za-z_]\w*$/.test(k) && k !== "__proto__") o[k] = propre(v[k], prof - 1); }); return o;
+  }
+  // Conditions gardées avec la sortie : textes attendus ici, tout le reste doit être un nombre, vrai/faux ou vide.
+  const SNAP_TXT = ["windSrc", "sea", "light", "model", "waveSrc", "waveBuoy", "scenario", "waterPred", "merProvisoire"];
+  function snapPropre(v) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    const o = {}, p = propre(v, 1);
+    Object.keys(p).forEach(k => { o[k] = SNAP_TXT.includes(k) ? (typeof p[k] === "string" ? p[k].slice(0, 60) : null) : typeof p[k] === "boolean" ? p[k] : nb(p[k], -1e6); });
+    return o;
+  }
+  function sortiePropre(e) {
+    if (!e || typeof e !== "object") return null;
+    const id = numId(e.id), spotId = nb(e.spotId, 1, 1e4), species = parmi(e.species, ["loup", "dorade", "les deux"]);
+    if (!id || !spotId || !species || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !/^\d{2}:\d{2}$/.test(e.start)) return null;
+    return { ...propre(e, 1), id, spotId, date: e.date, start: e.start, dur: nb(e.dur, 0, 48) ?? 0, species,
+      nLoup: nb(e.nLoup) ?? 0, nDorade: nb(e.nDorade) ?? 0, maxSize: nb(e.maxSize) || null, lure: txt(e.lure), notes: txt(e.notes),
+      bites: nb(e.bites), nets: parmi(e.nets, ["aucun", "loin", "pres"]), trawlers: parmi(e.trawlers, ["0", "1", "2+"]),
+      water: txt(e.water, 40) || null, releveId: numId(e.releveId), snapshot: snapPropre(e.snapshot) };
+  }
+  function relevePropre(r) {
+    if (!r || typeof r !== "object") return null;
+    const id = numId(r.id), poste = nb(r.poste, 1, 1e4), vu = r.vu && typeof r.vu === "object" ? r.vu : {};
+    if (!id || !poste || typeof r.t !== "string" || !isFinite(Date.parse(r.t))) return null;
+    return { ...propre(r), id, poste, t: r.t, nom: txt(r.nom, 200), appli: r.appli && typeof r.appli === "object" && !Array.isArray(r.appli) ? propre(r.appli) : null,
+      vu: { eau: parmi(vu.eau, REL.eau.opts), mer: parmi(vu.mer, REL.mer.opts), pechable: parmi(vu.pechable, REL.pechable.opts) },
+      envoye: typeof r.envoye === "string" ? r.envoye.slice(0, 40) : null };
+  }
+  function importer(texteJson) {
+    let j; try { j = JSON.parse(texteJson); } catch (e) { return toast("Texte illisible : rien n'a été changé"); }
+    const nouveau = j && typeof j === "object" && !Array.isArray(j) && j.format === FORMAT;
+    const sorties = Array.isArray(j) ? j : nouveau && Array.isArray(j.carnet) ? j.carnet : null, rels = nouveau && Array.isArray(j.releves) ? j.releves : [];
+    if (!sorties) return toast("Ce n'est pas un carnet de pêche : rien n'a été changé");
+    let refus = 0, doublons = 0;
+    const ajouter = (l, cible, verif) => {
+      const ids = new Set(cible.map(e => e.id)), plus = [];
+      l.forEach(x => { let e = null; try { e = verif(x); } catch (err) { } if (!e) refus++; else if (ids.has(e.id)) doublons++; else { ids.add(e.id); plus.push(e); } });
+      return plus;
+    };
+    const s2 = ajouter(sorties, state.carnet, sortiePropre), r2 = ajouter(rels, state.releves, relevePropre);
+    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); LS.set("cp_carnet", state.carnet); }
+    if (r2.length) { state.releves = state.releves.concat(r2).sort((a, b) => b.id - a.id); saveReleves(); }
+    renderCarnet(); renderReleves(); render();
+    $("#importBox").value = "";
+    toast(`Import : ${s2.length} sortie(s)${r2.length ? ` et ${r2.length} relevé(s)` : ""} ajoutée(s)${doublons ? `, ${doublons} déjà là` : ""}${refus ? `, ${refus} illisible(s) ignorée(s)` : ""}`);
   }
   function bindCarnetDefaults() { const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`; }
   function snapshot(e) {
@@ -1399,19 +1479,20 @@
       turb: c.turb ? +c.turb.fnu.toFixed(1) : null, waterPred: c.turb ? c.turb.cls : null };
   }
   function renderCarnet() {
+    renderExport();
     const list = state.carnet;
     if (!list.length) { $("#carnetList").innerHTML = `<p class="sub">Aucune sortie notée. Chaque sortie, même bredouille, affine les notes du poste.</p>`; return; }
     $("#carnetList").innerHTML = list.map(e => {
       const s = SPOTS.find(x => x.id === e.spotId) || { name: "?" };
-      const res = e.nLoup || e.nDorade ? `${e.nLoup ? e.nLoup + " loup(s) " : ""}${e.nDorade ? e.nDorade + " dorade(s)" : ""}${e.maxSize ? " · max " + e.maxSize + " cm" : ""}` : "bredouille";
+      const res = e.nLoup || e.nDorade ? esc(`${e.nLoup ? e.nLoup + " loup(s) " : ""}${e.nDorade ? e.nDorade + " dorade(s)" : ""}${e.maxSize ? " · max " + e.maxSize + " cm" : ""}`) : "bredouille";
       const sn = e.snapshot;
       return `<div class="entry"><b>${esc(e.date)} ${esc(e.start)} · ${esc(s.name)}</b>
-        <small>${res}${e.bites != null ? ` · ${e.bites} touche(s)` : ""} · ${esc(e.lure || "")}</small>
-        ${e.water ? `<small>Eau vue : ${esc(e.water)}${e.snapshot && e.snapshot.waterPred ? ` (estimée : ${esc(e.snapshot.waterPred)}, ${String(e.snapshot.turb).replace(".", ",")} FNU)` : ""}</small>` : ""}
+        <small>${res}${e.bites != null ? ` · ${esc(e.bites)} touche(s)` : ""} · ${esc(e.lure || "")}</small>
+        ${e.water ? `<small>Eau vue : ${esc(e.water)}${e.snapshot && e.snapshot.waterPred ? ` (estimée : ${esc(e.snapshot.waterPred)}, ${esc(String(e.snapshot.turb).replace(".", ","))} FNU)` : ""}</small>` : ""}
         ${e.nets || e.trawlers ? `<small>Filets : ${{ aucun: "aucun", loin: "au large", pres: "près du bord" }[e.nets] || "pas regardé"} · chalutiers : ${e.trawlers == null ? "pas regardé" : e.trawlers === "0" ? "aucun" : esc(e.trawlers)}</small>` : ""}
-        ${sn ? `<small>Vent ${sn.wind} km/h ${M.compass(sn.windDir)}, mer ${sn.sea}${sn.falling ? " qui retombe" : ""}, ${sn.light} · note prévue : loup ${sn.scoreLoup}, dorade ${sn.scoreDorade}</small>` : ""}
+        ${sn ? `<small>Vent ${esc(sn.wind)} km/h ${M.compass(+sn.windDir || 0)}, mer ${esc(sn.sea)}${sn.falling ? " qui retombe" : ""}, ${esc(sn.light)} · note prévue : loup ${esc(sn.scoreLoup)}, dorade ${esc(sn.scoreDorade)}${sn.merProvisoire ? ` (${esc(sn.merProvisoire)} : note provisoire)` : ""}</small>` : ""}
         ${e.notes ? `<small>${esc(e.notes)}</small>` : ""}
-        <button class="link" data-del="${e.id}">Supprimer</button></div>`;
+        <button class="link" data-del="${esc(e.id)}">Supprimer</button></div>`;
     }).join("");
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
       state.carnet = state.carnet.filter(e => e.id !== +b.dataset.del); LS.set("cp_carnet", state.carnet); renderCarnet(); render();
