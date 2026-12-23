@@ -1,6 +1,6 @@
 // Carte de pêche loup & dorade — application
 (function () {
-  const M = window.MODEL;
+  const M = window.MODEL, R = window.REGLES;
   const $ = s => document.querySelector(s);
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -22,6 +22,9 @@
   // window.EXPLORE_DANS_CLASSEMENT = true. classe(s) = ce poste compte dans le classement.
   const EXPLORE_COULEUR = "#8e44ad";
   const classe = s => !s.explore || (window.EXPLORE_DANS_CLASSEMENT === true && !s.horsClassement); // horsClassement : points du Ponant (26 nov.)
+  // Interdictions par période (champ « interdit », js/regles.js) : une règle refusée (sans source, mal écrite…) est signalée ici.
+  R.controler(SPOTS).forEach(x => console.warn(`Règle d'interdiction ignorée, poste ${x.poste} (${x.nom})${x.k != null ? `, n° ${x.k + 1}` : ""} : ${x.pb}`));
+  const interditA = (spot, t) => spot.interdit ? R.interditA(spot, t) : null;
   const state = {
     data: null, // {times:[Date], F:{W,C,E,R}, S:{W,C,E}, sun:{'YYYY-MM-DD':{rise,set}}, fetchedAt}
     drive: LS.get("cp_drive", null),
@@ -109,7 +112,7 @@
     const pal = PAL[theme()];
     state.results.forEach(r => {
       const s = r.spot;
-      const c = s.explore ? EXPLORE_COULEUR : r.feasible ? pal[M.classOf(r.score)] : "#8a8f96";
+      const c = r.interdit ? "#8a8f96" : s.explore ? EXPLORE_COULEUR : r.feasible ? pal[M.classOf(r.score)] : "#8a8f96";
       if (!markers[s.id]) {
         const halo = L.circle([s.lat, s.lon], { radius: 600, stroke: false, fillOpacity: 0.28 }).addTo(map);
         const dot = L.marker([s.lat, s.lon], { icon: dotIcon(c, ""), draggable: false }).addTo(map);
@@ -119,17 +122,19 @@
           overrides[s.id] = [+p.lat.toFixed(5), +p.lng.toFixed(5)]; LS.set("cp_pos", overrides);
           s.lat = p.lat; s.lon = p.lng; halo.setLatLng(p); dot.dragging.disable(); dragging = false;
           toast("Position enregistrée sur ce téléphone");
-          state.drive = null; computeDrive().then(render);
+          majRoutes();
         });
         markers[s.id] = { halo, dot };
       }
       markers[s.id].halo.setStyle({ fillColor: c });
-      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, r.rank <= 3 && r.feasible ? r.rank : ""));
+      markers[s.id].dot.setIcon(r.interdit ? dotIcon(c, "✕", "nope") : s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, numero(r)));
     });
   }
+  // Numéro sur la carte : 1, 2, 3 ; « 1= » pour tous les ex aequo de la 1re place (comme dans la liste).
+  const numero = r => !r.feasible ? "" : r.paquet && r.paquet.length > 1 && r.paquet[0].rank === 1 ? "1=" : r.rank <= 3 ? r.rank : "";
   function dotIcon(c, label, extra) {
     const big = label !== "";
-    const sz = extra === "explore" ? 22 : big ? 28 : 18;
+    const sz = extra ? 22 : big ? 28 : 18;
     return L.divIcon({
       className: extra ? `dot ${extra}` : "dot", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
       html: `<span style="background:${c};width:${sz}px;height:${sz}px">${label}</span>`
@@ -152,8 +157,11 @@
   // Pas de réponse (réseau absent, trop faible, ou délai dépassé) ≠ réponse d'erreur du service.
   const pasDeReponse = e => navigator.onLine === false || e instanceof TypeError || (e && (e.name === "AbortError" || e.name === "TimeoutError"));
   const attendre = ms => new Promise(r => setTimeout(r, ms));
-  // Débits, houle et routes : l'appli les attend au plus 8 s avant de s'afficher [P] ; s'ils arrivent après, elle se redessine.
-  const ATTENTE_SECONDAIRE = 8000;
+  // Dès que la météo est là, l'appli attend au plus 1,5 s la mer, les débits, la houle des bouées et les routes [P], pour ne pas
+  // redessiner la liste 4 fois de suite quand tout répond vite ; ensuite elle s'affiche avec ce qu'elle a, le bandeau
+  // « Classement provisoire » dit ce qui manque, et elle se redessine à chaque arrivée (24 déc. 2026 ; avant : 8 s, et la mer
+  // était attendue jusqu'au bout, ≈ 105 s quand marine-api ne répondait pas).
+  const ATTENTE_AVANT_AFFICHAGE = 1500;
 
   // ---------- Données : météo, mer ----------
   function localKey(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -167,42 +175,92 @@
   // Jours passés (14 pour la météo depuis le 20 nov. 2026, 7 pour la mer) : pour la pluie des jours d'avant (état des fleuves et de l'eau).
   // lastOk : le dernier essai de téléchargement a-t-il marché ? (sert aux nouveaux essais automatiques et au message du bouton)
   let lastOk = true;
-  async function fetchData(force) {
-    const cached = LS.get("cp_data2", null);
-    if (!force && cached && Date.now() - cached.at < 45 * 60 * 1000) {
+  const NEUF = 45 * 60 * 1000, MER_GARDEE_MAX = 4 * 86400000;
+  // 24 déc. 2026 (audit, point ouvert « mer d'Open-Meteo ») : la météo n'attend plus la mer. Deux clés dans le téléphone :
+  //  - cp_data2 : météo + mer complètes, comme avant (jamais à moitié rempli : l'ancienne version de l'appli sait toujours le lire) ;
+  //  - cp_meteo : météo seule { at, f, multi }, rangée quand la mer tarde ou échoue, effacée dès que la mer arrive.
+  const oublier = k => { try { localStorage.removeItem(k); } catch (e) { } };
+  // Météo sans mer neuve : on prend la mer de la dernière prévision complète (moins de 4 jours), sinon une mer vide
+  // (la bouée prend alors la main, voir offshoreSeries). D.mer dit laquelle ; absent = mer du jour, rien de provisoire.
+  function donneesProvisoires(m) {
+    const c = LS.get("cp_data2", null), garde = !!(c && Array.isArray(c.s) && Date.now() - c.at < MER_GARDEE_MAX);
+    const s = garde ? c.s : window.DATA.ZS.map(() => ({ hourly: { time: [] } }));
+    const D = parseData({ at: m.at, f: m.f, multi: m.multi, s });
+    D.mer = garde ? { mode: "gardee", at: c.at } : { mode: "vide", at: null };
+    return D;
+  }
+  // Dernières prévisions gardées : les plus récentes des deux clés. null si rien.
+  function donneesGardees() {
+    const c = LS.get("cp_data2", null), m = LS.get("cp_meteo", null);
+    try { if (m && Array.isArray(m.f) && (!c || m.at > c.at)) return { at: m.at, data: donneesProvisoires(m) }; } catch (e) { }
+    return c ? { at: c.at, data: parseData(c) } : null;
+  }
+  const quand = at => `le ${dayName(new Date(at))} à ${hm(new Date(at))}`;
+  const getJson = async (url, ms) => { const { j } = await fetchT(url, ms); if (!Array.isArray(j)) throw new Error(j.reason || "réponse inattendue"); return j; };
+  const SANS_METEO = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>";
+  // n = numéro du passage (voir charger) ; manuel = bouton « Mettre à jour » (redemande tout).
+  async function chargerMeteoMer(force, manuel, n) {
+    const actuel = () => n === passe; // un passage plus récent est parti : on ne touche plus ni au bandeau ni à lastOk
+    const cached = LS.get("cp_data2", null), seule = LS.get("cp_meteo", null);
+    const seuleNeuve = seule && Array.isArray(seule.f) && Date.now() - seule.at < NEUF ? seule : null;
+    if (!force && !seuleNeuve && cached && Date.now() - cached.at < NEUF) {
       // Prévisions récentes (moins de 45 min) : pas de téléchargement. Correction du 20 nov. 2026 (défaut vu sur l'A55) :
       // si le téléphone se sait hors ligne, on le dit quand même, et lastOk = false pour que le retour du réseau relance la mise à jour.
-      if (navigator.onLine === false) {
+      if (actuel()) {
+        lastOk = navigator.onLine !== false;
+        if (!lastOk) banner(`Pas de réseau. J'affiche les prévisions reçues ${quand(cached.at)}. Nouvel essai automatique dès qu'il revient.`);
+      }
+      const data = parseData(cached);
+      return ranger("meteo", n, () => { state.data = data; etat.mer = "ok"; });
+    }
+    const U = window.DATA.urls(window.WX_POINTS), base = U.forecast;
+    const sP = getJson(U.marine, DELAI.mer).then(s => ({ s }), e => ({ e })); // l'échec de la mer n'arrête rien
+    // Météo reçue il y a moins de 45 min et mer manquante : on ne redemande que la mer (sauf bouton « Mettre à jour »).
+    let m = manuel ? null : seuleNeuve;
+    const deja = !!m;
+    if (!m) {
+      try {
+        let f, multi = true;
+        try { f = await getJson(U.forecastModels, DELAI.meteo); }
+        catch (e) {
+          if (navigator.onLine === false || e instanceof TypeError) throw e; // pas de réseau du tout : inutile d'essayer le secours
+          // Réponse d'erreur, ou trop lente : secours = modèle par défaut d'Open-Meteo (réponse plus petite), délai plus court si c'était la lenteur
+          multi = false; f = await getJson(base, pasDeReponse(e) ? DELAI.meteoSecours : DELAI.meteo);
+        }
+        m = { at: Date.now(), f, multi };
+      } catch (e) {
+        if (!actuel()) return;
+        const g = donneesGardees();
+        const when = g ? ` J'affiche les prévisions reçues ${quand(g.at)}.` : "";
         lastOk = false;
-        banner(`Pas de réseau. J'affiche les prévisions reçues le ${dayName(new Date(cached.at))} à ${hm(new Date(cached.at))}. Nouvel essai automatique dès qu'il revient.`);
+        // « Failed to fetch » (Chrome) / « NetworkError » (Firefox) / « Load failed » (Safari) = aucune réponse : réseau absent ou trop faible.
+        // C'est aussi le cas d'un Wi-Fi connecté sans internet (le téléphone se croit alors en ligne).
+        const noNet = pasDeReponse(e); // délai dépassé compris (22 nov. 2026)
+        banner((noNet ? "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient." : `Météo indisponible (${e.message}).`) + when);
+        if (!g && !state.data) $("#reco").innerHTML = SANS_METEO;
+        return ranger("meteo", n, () => { if (g) state.data = g.data; etat.mer = "echec"; });
       }
-      return parseData(cached);
     }
-    const U = window.DATA.urls(window.WX_POINTS), base = U.forecast, sUrl = U.marine;
-    const getJson = async (url, ms) => { const { j } = await fetchT(url, ms); if (!Array.isArray(j)) throw new Error(j.reason || "réponse inattendue"); return j; };
-    try {
-      const sP = getJson(sUrl, DELAI.mer);
-      sP.catch(() => { }); // si la météo échoue avant, l'échec de la mer n'est pas une « erreur non rattrapée »
-      let f, multi = true;
-      try { f = await getJson(U.forecastModels, DELAI.meteo); }
-      catch (e) {
-        if (navigator.onLine === false || e instanceof TypeError) throw e; // pas de réseau du tout : inutile d'essayer le secours
-        // Réponse d'erreur, ou trop lente : secours = modèle par défaut d'Open-Meteo (réponse plus petite), délai plus court si c'était la lenteur
-        multi = false; f = await getJson(base, pasDeReponse(e) ? DELAI.meteoSecours : DELAI.meteo);
-      }
-      const raw = { at: Date.now(), f, s: await sP, multi };
-      LS.set("cp_data2", raw);
-      lastOk = true; banner("");
-      return parseData(raw);
-    } catch (e) {
-      const when = cached ? ` J'affiche les prévisions reçues le ${dayName(new Date(cached.at))} à ${hm(new Date(cached.at))}.` : "";
-      lastOk = false;
-      // « Failed to fetch » (Chrome) / « NetworkError » (Firefox) / « Load failed » (Safari) = aucune réponse : réseau absent ou trop faible.
-      // C'est aussi le cas d'un Wi-Fi connecté sans internet (le téléphone se croit alors en ligne).
-      const noNet = pasDeReponse(e); // délai dépassé compris (22 nov. 2026)
-      banner((noNet ? "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient." : `Météo indisponible (${e.message}).`) + when);
-      return cached ? parseData(cached) : null;
+    if (actuel()) banner(deja && navigator.onLine === false ? `Pas de réseau. J'affiche la météo reçue ${quand(m.at)}. Nouvel essai automatique dès qu'il revient.` : "");
+    meteoLa();
+    let r = await Promise.race([sP, attendre(ATTENTE_AVANT_AFFICHAGE).then(() => null)]);
+    if (!r || !r.s) {
+      // La mer tarde (r null) ou a échoué : on affiche sans elle.
+      if (!deja) LS.set("cp_meteo", m);
+      const D = donneesProvisoires(m), tarde = !r;
+      if (!tarde && actuel()) lastOk = false;
+      ranger("meteo", n, () => { state.data = D; etat.mer = tarde ? "attente" : "echec"; });
+      if (tarde) r = await sP;
     }
+    if (r.s) {
+      const raw = { at: m.at, f: m.f, s: r.s, multi: m.multi };
+      LS.set("cp_data2", raw); oublier("cp_meteo");
+      if (actuel()) lastOk = true;
+      const data = parseData(raw);
+      return ranger("meteo", n, () => { state.data = data; etat.mer = "ok"; });
+    }
+    if (actuel()) lastOk = false;
+    ranger("meteo", n, () => { etat.mer = "echec"; });
   }
 
   const parseData = raw => window.DATA.parse(raw);
@@ -216,22 +274,20 @@
   const VENT_MAX_RETARD = 6 * 3600000;
   const ventSig = () => SPOTS.map(s => `${s.lat.toFixed(4)},${s.lon.toFixed(4)}`).join(";");
   state.ventRaw = LS.get("cp_vent", null);
+  let ventDemande = 0, ventRecu = 0; // une réponse ancienne n'écrase pas une plus récente
   async function fetchVent(force) {
-    const cached = state.ventRaw;
+    const cached = state.ventRaw, nv = ++ventDemande;
     if (!force && cached && cached.sig === ventSig() && Date.now() - cached.at < 45 * 60 * 1000) return cached;
     try {
       const { j } = await fetchT(window.DATA.ventUrl(SPOTS), DELAI.vent);
       if (!Array.isArray(j) || j.length !== SPOTS.length) throw new Error("réponse inattendue");
       const raw = { at: Date.now(), ids: SPOTS.map(s => s.id), sig: ventSig(), pos: SPOTS.map(s => [+s.lat.toFixed(4), +s.lon.toFixed(4)]), r: j };
+      if (nv < ventRecu) return state.ventRaw;
+      ventRecu = nv;
       LS.set("cp_vent", raw);
       state.ventRaw = raw;
       return raw;
     } catch (e) { return cached; } // pas grave : vent des zones
-  }
-  // Lancée sans être attendue ; redessine seulement si une nouvelle réponse est arrivée.
-  function lancerVent(force) {
-    const avant = state.ventRaw && state.ventRaw.at;
-    return fetchVent(force).then(v => { if (v && v.at !== avant && state.data) render(); }).catch(() => { });
   }
   const ventCache = { key: null, map: {} };
   function ventPoste(spot) {
@@ -246,9 +302,11 @@
 
   // ---------- Débits des fleuves (Hub'Eau, données Vigicrues) ----------
   // Une station par fleuve (window.RIVERS). Débit horaire des 7 derniers jours. Gardé 30 min sur le téléphone.
+  // debitsGardes : heure des débits gardés, quand aucune station n'a répondu et que l'appli montre les derniers reçus (sinon null).
+  let debitsGardes = null;
   async function fetchFlows(force) {
     const cached = LS.get("cp_flow", null);
-    if (!force && cached && Date.now() - cached.at < 30 * 60 * 1000) return withRefs(cached.rivers);
+    if (!force && cached && Date.now() - cached.at < 30 * 60 * 1000) { debitsGardes = null; return withRefs(cached.rivers); }
     const since = new Date(Date.now() - 16 * 86400000).toISOString().slice(0, 19); // 16 j : mémoire des crues (couleur de l'eau)
     const refs = await fetchFlowRefs();
     const rivers = {};
@@ -261,7 +319,8 @@
       } catch (e) { /* station muette : on se rabat sur la pluie */ }
     }));
     // Sans réseau (aucune station n'a répondu) : on garde les derniers débits reçus au lieu de les effacer.
-    if (!Object.keys(rivers).length && cached) return withRefs(cached.rivers);
+    if (!Object.keys(rivers).length && cached) { debitsGardes = cached.at; return withRefs(cached.rivers); }
+    debitsGardes = null;
     LS.set("cp_flow", { at: Date.now(), rivers });
     return rivers;
   }
@@ -328,7 +387,9 @@
     const fl = sp => M.score(spot, sp, c).factors.find(f => f.k === "Mer");
     const a = fl("loup"), d = fl("dorade");
     const f1 = v => v.toFixed(1).replace(".", ",");
-    const src = c.waveSrc === "mesure" ? `mesurée à la bouée ${c.waveBuoy}` : c.waveSrc === "prévision corrigée" ? `prévue, corrigée par la bouée ${c.waveBuoy}` : "prévue";
+    const src = (c.waveSrc === "mesure" ? `mesurée à la bouée ${c.waveBuoy}` : c.waveSrc === "bouée gardée" ? `dernière mesure de la bouée ${c.waveBuoy}, prévision pas encore reçue`
+      : c.waveSrc === "prévision corrigée" ? `prévue, corrigée par la bouée ${c.waveBuoy}` : "prévue")
+      + (merMode() === "gardee" && c.waveSrc !== "mesure" ? `, prévision reçue ${quand(state.data.mer.at)}` : "");
     return { loup: a.note, dorade: d.note, hs: c.hsLocal, src: c.waveSrc, falling: c.falling, long: M.seaClass(c.hsLocal, c.period, spot.type).long,
       txt: `houle ~${f1(c.hsLocal)} m au poste (${src}) → loup ${a.note}/5, dorade ${d.note}/5` };
   }
@@ -359,7 +420,7 @@
       const list = SPOTS.filter(s => M.buoyFor(s) === b.camp && classe(s)).map(s => ({ s, n: seaNow(s, iNow) })).filter(x => x.n);
       if (!list.length) return "";
       const lo = Math.min(...list.map(x => Math.min(x.n.loup, x.n.dorade))), hi = Math.max(...list.map(x => Math.max(x.n.loup, x.n.dorade)));
-      const src = list[0].n.src === "mesure" ? "mesurée" : list[0].n.src === "prévision corrigée" ? "prévue, corrigée par la bouée" : "prévue (pas de mesure récente)";
+      const src = list[0].n.src === "mesure" ? "mesurée" : list[0].n.src === "prévision corrigée" ? "prévue, corrigée par la bouée" : list[0].n.src === "bouée gardée" ? "dernière mesure de la bouée, prévision pas encore reçue" : "prévue (pas de mesure récente)";
       return `<details class="houle-effet"><summary><b>Effet sur la pêche, postes de la bouée ${esc(b.nom)}</b> : de ${lo} à ${hi}/5 (houle ${src})</summary>
         <table><thead><tr><th>Poste</th><th>Houle au poste</th><th>Loup</th><th>Dorade</th></tr></thead><tbody>${list.map(x =>
           `<tr><td>${x.s.id}. ${esc(x.s.name)}</td><td>${f1(x.n.hs)} m${x.n.long ? " · houle longue" : ""}${x.n.falling ? " · retombe" : ""}</td><td><b>${x.n.loup}/5</b></td><td><b>${x.n.dorade}/5</b></td></tr>`).join("")}</tbody></table></details>`;
@@ -501,6 +562,7 @@
     const i = state.data ? state.data.times.findIndex(x => Math.abs(x - t) < 1800001) : -1;
     if (i < 0) return out;
     const c = conditions(spot, i);
+    if (c.merProv) out.mer_provisoire = c.merProv; // prévision de mer pas encore reçue (24 déc. 2026)
     Object.assign(out, {
       eau: c.turb ? c.turb.cls : null, fnu: c.turb ? +c.turb.fnu.toFixed(1) : null,
       mer: M.seaState(c.hsLocal), houle_poste: c.hsLocal != null ? +c.hsLocal.toFixed(2) : null, houle_large: c.hsOff ?? null,
@@ -582,6 +644,7 @@
   function renderReleves() {
     const box = $("#relevesBox"); if (!box) return;
     const todo = state.releves.filter(r => !r.envoye);
+    renderExport();
     box.innerHTML = `<h3 class="nomt">Mes relevés sur place</h3>
       <p class="sub">${state.releves.length} relevé(s) sur ce téléphone${todo.length ? `, <b>${todo.length} à envoyer</b>` : ", tous envoyés"}.
       Ils partent dans un ticket du dépôt GitHub (public) : poste, heure, ce que tu as vu, les estimations de l'appli et, si tu as noté la sortie, touches et prises ; jamais ta position.</p>
@@ -607,7 +670,7 @@
 
   // ---------- Temps de route (OSRM) ----------
   async function computeDrive() {
-    const o = state.origin;
+    const o = state.origin; // si le départ change pendant la requête, la réponse de l'ancien départ est jetée (24 déc. 2026)
     const sig = `${o.lat.toFixed(3)},${o.lon.toFixed(3)}|` + SPOTS.map(s => `${s.lat.toFixed(3)},${s.lon.toFixed(3)}`).join(";");
     // Temps OSRM déjà calculés pour ces positions : gardés. Une estimation (OSRM injoignable) est recalculée à la prochaine ouverture
     // (22 nov. 2026 : avant, elle restait gardée tant que les postes et le départ ne changeaient pas).
@@ -623,6 +686,7 @@
       src = "estimation";
       SPOTS.forEach(s => { const km = haversine(o.lat, o.lon, dest(s).lat, dest(s).lon) * 1.35; mins[s.id] = Math.round(km / 65 * 60) + apres(s); });
     }
+    if (state.origin !== o) return;
     state.drive = { sig, mins, src };
     LS.set("cp_drive", state.drive);
   }
@@ -660,11 +724,36 @@
 
   // ---------- Houle au large heure par heure : mesure de la bouée la plus proche, sinon prévision (corrigée si possible) ----------
   // Calculée une fois par bouée et par zone de prévision, à chaque nouvelle prévision ou nouveau relevé des bouées.
+  // 24 déc. 2026 : tant que la prévision de mer n'est pas reçue (state.data.mer), trois cas, du plus sûr au moins sûr :
+  //  « gardee »   : la prévision de mer précédente (moins de 4 jours), corrigée par les bouées comme d'habitude ;
+  //  « bouee »    : pas de prévision gardée → dernière mesure de la bouée (24 h au plus [P]), supposée constante pour la suite ;
+  //  « inconnue » : ni l'une ni l'autre → le facteur « Mer » vaut 1 (modèle inchangé), la note est trop haute, et on le dit.
+  const BOUEE_GARDEE_MAX = 24 * 3600000;
+  function boueeGardee(camp) {
+    const H = state.houle, l = H && Array.isArray(H.bouees) ? H.bouees : [];
+    const der = b => { const ms = (b && b.mesures || []).filter(m => m.h != null), m = ms[ms.length - 1]; return m && Date.now() - Date.parse(m.t) <= BOUEE_GARDEE_MAX ? { b, m, t: Date.parse(m.t) } : null; };
+    // Bouée du poste d'abord ; si elle est muette, l'autre (≈ 30 km à côté) plutôt que rien.
+    return der(l.find(b => b.camp === camp)) || l.filter(b => b.camp !== camp).map(der).find(Boolean) || null;
+  }
+  // "ok" = mer du jour reçue ; sinon ce qui la remplace en ce moment.
+  function merMode() {
+    const X = state.data && state.data.mer; if (!X) return "ok";
+    return X.mode === "gardee" ? "gardee" : boueeGardee("03001") ? "bouee" : "inconnue";
+  }
   const waveCache = {};
   function offshoreSeries(spot) {
-    const D = state.data, H = state.houle, camp = M.buoyFor(spot);
-    const key = `${D.fetchedAt.getTime()}|${H ? H.genere : "-"}|${camp}|${zoneOf(spot)}`;
+    const D = state.data, H = state.houle, camp = M.buoyFor(spot), vide = !!D.mer && D.mer.mode === "vide";
+    const g = vide ? boueeGardee(camp) : null;
+    const key = `${D.fetchedAt.getTime()}|${H ? H.genere : "-"}|${camp}|${zoneOf(spot)}|${!D.mer ? "" : D.mer.mode + D.mer.at + (g ? g.b.camp + g.m.t : "")}`;
     if (waveCache[key]) return waveCache[key];
+    if (vide) return (waveCache[key] = D.times.map(t => {
+      const rien = { hs: null, dir: null, per: null, src: "inconnue" };
+      if (!g) return rien;
+      // prevu vidé : la correction « mesuré ÷ prévu » n'a pas de sens sans prévision.
+      const w = M.offshoreWave({ ...g.b, prevu: [] }, t.getTime(), { hs: null, dir: null, per: null });
+      if (w.hs != null) return w;
+      return t.getTime() > g.t ? { hs: g.m.h, dir: g.m.dir ?? null, per: g.m.per ?? null, src: "bouée gardée", at: g.t, buoy: g.b.nom } : rien;
+    }));
     const S = D.S[zoneOf(spot)], b = H && H.bouees ? H.bouees.find(x => x.camp === camp) : null;
     return (waveCache[key] = D.times.map((t, k) => M.offshoreWave(b, t.getTime(), { hs: S.hs[k], dir: S.dir[k], per: S.per[k] })));
   }
@@ -696,6 +785,7 @@
     const flow = spot.river ? flowAt(spot.river, D.times[i]) : null;
     let sst = S.sst[i];
     if (sst == null) for (const zz of ["C", "W", "E"]) if (D.S[zz].sst[i] != null) { sst = D.S[zz].sst[i]; break; }
+    if (sst == null && D.mer && D.mer.mode === "vide") { const g = boueeGardee(M.buoyFor(spot)); if (g && g.m.sst != null) sst = g.m.sst; } // eau à la bouée en attendant
     const t = D.times[i];
     const sun = D.sun[localKey(t)] || { rise: 450, set: 1035 };
     const light = M.lightPeriod(t.getHours() * 60 + t.getMinutes(), sun.rise, sun.set);
@@ -712,6 +802,7 @@
       wind, windDir, gust, windSrc: auPoste ? "poste" : "zone",
       onshore: M.onshore(spot, wind, windDir),
       hsLocal, hsOff: w.hs, waveDir: w.dir, period: w.per, waveSrc: w.src, waveBuoy: w.buoy, waveRatio: w.ratio, waveAt: w.at, falling, rising, rain72, rain7, apiCoast, apiBasin, flow, sst, turb,
+      merProv: !D.mer ? null : hsLocal == null ? "mer inconnue" : D.mer.mode === "gardee" ? "ancienne prévision de mer" : "houle de la bouée",
       future: D.times[i].getTime() > Date.now() + 3 * 3600000
     };
   }
@@ -744,7 +835,16 @@
     const c = conditions(spot, i);
     const base = M.score(spot, species, c, null);
     const learn = learnFor(spot, species, base.score / 100);
-    return learn.n || learn.ecart ? M.score(spot, species, c, learn) : base;
+    return direMer(learn.n || learn.ecart ? M.score(spot, species, c, learn) : base, c);
+  }
+  // Mer provisoire : la phrase du facteur « Mer » le dit (la valeur du facteur, elle, vient du modèle sans changement).
+  function direMer(r, c) {
+    if (!c.merProv || c.waveSrc === "mesure") return r;
+    const f = r.factors.find(x => x.k === "Mer");
+    f.why += c.hsLocal == null ? " : houle pas encore reçue, comptée 100 %, la note est donc trop haute"
+      : c.waveSrc === "bouée gardée" ? `, houle de la bouée ${c.waveBuoy} (mesurée à ${hm(new Date(c.waveAt))}) supposée constante : prévision pas encore reçue`
+      : ` · prévision de mer reçue ${quand(state.data.mer.at)}, la nouvelle n'est pas encore là`;
+    return r;
   }
   function bestSpecies(spot, i) {
     const sp = state.plan.species;
@@ -761,6 +861,20 @@
   }
   function computePlan() {
     state.results = planFor(departDate());
+    paquets(state.results);
+  }
+  // Ex aequo (24 déc. 2026, audit action 5) : un écart de 3 points ou moins ne veut rien dire (grille [P], règle du 20 nov.).
+  // Paquets faits en descendant : le 1er poste ouvre un paquet, ceux à 3 points ou moins de lui y entrent, le suivant ouvre
+  // le paquet d'après. Affichage seulement : l'ordre, le rang et les notes ne changent pas.
+  const EX_AEQUO = 3;
+  function paquets(res) {
+    const out = [];
+    res.filter(r => r.feasible && classe(r.spot)).forEach(r => {
+      const p = out[out.length - 1];
+      if (p && p[0].score - r.score <= EX_AEQUO) p.push(r); else out.push([r]);
+    });
+    out.forEach(p => p.forEach(r => { r.paquet = p; }));
+    return out;
   }
   function planFor(dep) {
     const D = state.data;
@@ -773,12 +887,26 @@
       const idx = [];
       D.times.forEach((t, i) => { const mid = t.getTime() + 30 * 60000; if (mid >= start.getTime() && t.getTime() < end.getTime()) idx.push(i); });
       if (!idx.length) { const k = D.times.findIndex(t => t >= start); if (k >= 0) idx.push(k); }
+      // Heures interdites (champ « interdit », 24 déc. 2026) : retirées de la fenêtre. Toutes interdites = poste non proposé.
+      let regle = null, minutesRetirees = 0, interdit = false;
+      if (spot.interdit && idx.length) {
+        const permis = idx.filter(i => {
+          const g = interditA(spot, D.times[i]); if (!g) return true;
+          regle = regle || g;
+          minutesRetirees += Math.max(0, Math.min(end, D.times[i].getTime() + 3600000) - Math.max(start, D.times[i])) / 60000;
+          return false;
+        });
+        interdit = !permis.length;
+        idx.splice(0, idx.length, ...permis);
+      }
       const hours = idx.map(i => ({ i, t: D.times[i], ...bestSpecies(spot, i) }));
       const scores = hours.map(h => h.score);
       const max = scores.length ? Math.max(...scores) : 0;
       const mean = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
       const best = hours.reduce((a, b) => (b.score > (a ? a.score : -1) ? b : a), null);
-      return { spot, drive, start, end, fishMin, feasible: fishMin >= 45 && hours.length > 0, hours, best, score: Math.round(0.6 * max + 0.4 * mean) };
+      const reste = fishMin - minutesRetirees;
+      return { spot, drive, start, end, fishMin: reste, feasible: reste >= 45 && hours.length > 0, hours, best, score: Math.round(0.6 * max + 0.4 * mean),
+        ...(regle ? { regle, interdit } : {}) }; // regle : une partie au moins de la fenêtre est interdite ; interdit : toute la fenêtre
     });
     res.sort((a, b) => (b.feasible - a.feasible) || (b.score - a.score));
     // Points à explorer hors classement : mis à la fin, sans rang (le rang et l'ordre des postes classés ne changent pas).
@@ -813,7 +941,7 @@
       const c = rows[+b.dataset.when];
       state.plan.day = String(c.d); state.plan.depart = `${pad(c.dep.getHours())}:${pad(c.dep.getMinutes())}`;
       $("#pDay").value = state.plan.day; $("#pDepart").value = state.plan.depart; LS.set("cp_plan", state.plan); render();
-      window.scrollTo({ top: $("#reco").offsetTop - 70, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" }); // « Meilleur choix » est en haut depuis le 24 déc. 2026
     });
   }
 
@@ -821,8 +949,10 @@
   function render() {
     applyThemeOnly();
     if (!state.data) return;
+    const remettre = repere();
     computePlan();
     drawMarkers();
+    renderProvisoire();
     renderAlerts();
     renderReco();
     renderWhen();
@@ -831,7 +961,69 @@
     $("#legend").innerHTML = PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<small class="sub">&nbsp;faible → forte</small>`;
     const D = state.data;
     const mfUntil = D.multi && D.mfEnd > 0 ? ` · Météo-France jusqu'au ${dayName(D.times[D.mfEnd])} ${D.times[D.mfEnd].getHours()} h, puis ECMWF` : D.multi ? "" : " · modèle par défaut d'Open-Meteo (Météo-France indisponible)";
-    $("#fresh").textContent = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${Object.keys(state.flows || {}).length}/${Object.keys(window.RIVERS).length} fleuves${refMissing().length ? ` (débit habituel manquant : ${refMissing().map(k => window.RIVERS[k].name.split(" ")[0]).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}`;
+    $("#fresh").textContent = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${Object.keys(state.flows || {}).length}/${Object.keys(window.RIVERS).length} fleuves${refMissing().length ? ` (débit habituel manquant : ${refMissing().map(k => window.RIVERS[k].name.split(" ")[0]).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}${ventPoste(SPOTS[0]) ? "" : " · vent des zones (vent au poste pas reçu)"}`;
+    remettre();
+  }
+  // Un redessin change la hauteur des blocs du haut : sans repère, la liste (ou le réglage qu'on touche) sauterait sous le doigt.
+  // Repère = le réglage en cours d'utilisation s'il est à l'écran, sinon le bloc situé en haut de l'écran (24 déc. 2026).
+  function repere() {
+    const sec = $("#sortie"); if (sec.hidden || window.scrollY < 5 && !sec.contains(document.activeElement)) return () => { };
+    const haut = $("header.top").getBoundingClientRect().bottom, vu = el => { const r = el.getBoundingClientRect(); return r.bottom > haut && r.top < innerHeight; };
+    const a = document.activeElement, el = a && a.id && sec.contains(a) && vu(a) ? a : [...sec.children].find(x => !x.hidden && x.getBoundingClientRect().bottom > haut);
+    if (!el) return () => { };
+    const y = el.getBoundingClientRect().top;
+    return () => { const d = el.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy(0, d); };
+  }
+
+  // ---------- Classement provisoire (24 déc. 2026, audit actions 2 et « afficher sans la mer ») ----------
+  // etat : où en est chaque service. "attente" = requête en cours, "ok", "echec" = pas reçu.
+  // Constat de l'audit : sans les débits, le Petit Rhône était 1er (95) ; avec, 2e (81). Tant qu'une donnée qui compte manque,
+  // on le dit au-dessus du « Meilleur choix ». Ne tiennent PAS le bandeau allumé pour toujours, car l'appli a un secours normal :
+  // vent au poste (vent de la zone), routes (estimation), bouées (prévision seule) : dits en bas de page, dans #fresh.
+  const etat = { mer: "", debits: "", houle: "", vent: "", routes: "" };
+  let miseAJour = false; // vrai tant qu'on montre les prévisions gardées, en attendant la nouvelle météo (bandeau du haut)
+  const nomFleuve = k => window.RIVERS[k].name.split(" ")[0];
+  function manques() {
+    const D = state.data, out = []; if (!D) return out;
+    // Bandeau du haut déjà affiché (pas de réseau, ou mise à jour en cours) : on ne répète pas « en route ».
+    const muet = navigator.onLine === false || miseAJour || !$("#banner").hidden;
+    const F = state.flows || {}, absents = Object.keys(window.RIVERS).filter(k => !F[k]), sansRef = refMissing();
+    const attente = etat.debits === "attente" && !muet;
+    if (attente) out.push({ k: "debits", attente, txt: "débits des fleuves" + (absents.length === Object.keys(window.RIVERS).length ? " (en attendant, la pluie sert d'estimation : une crue peut tout changer)" : " (en attendant, les derniers reçus)") });
+    else {
+      const l = [];
+      if (absents.length) l.push(`débit pas reçu : ${absents.map(nomFleuve).join(", ")} (la pluie sert d'estimation, une crue n'est pas comptée)`);
+      if (sansRef.length) l.push(`débit habituel pas reçu : ${sansRef.map(nomFleuve).join(", ")} (une crue n'est pas comptée)`);
+      if (debitsGardes && !muet) l.push(`débits pas reçus : j'utilise ceux gardés ${quand(debitsGardes)}`);
+      if (l.length) out.push({ k: "debits", attente: false, txt: l.join(" ; ") });
+    }
+    const mode = merMode();
+    if (mode !== "ok") {
+      const g = mode === "bouee" ? boueeGardee("03001") : null, b = etat.mer === "attente" ? "prévision de mer en route" : "prévision de mer pas reçue";
+      const r = state.results[0], loin = mode !== "inconnue" && r && r.best && conditions(r.spot, r.best.i).hsLocal == null;
+      out.push({ k: "mer", mer: true, attente: etat.mer === "attente", txt: mode === "inconnue" || loin
+        ? `${b}, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué`
+        : mode === "gardee" ? `${b} : en attendant, celle reçue ${quand(D.mer.at)}`
+        : `${b} : en attendant, houle mesurée aux bouées (${g.b.nom} ${g.m.h.toFixed(1).replace(".", ",")} m ${quand(g.t)}), supposée constante` });
+    }
+    if (!muet) {
+      if (etat.houle === "attente") out.push({ k: "houle", attente: true, txt: "houle des bouées" });
+      if (etat.vent === "attente") out.push({ k: "vent", attente: true, txt: "vent au poste" });
+      if (etat.routes === "attente") out.push({ k: "routes", attente: true, txt: "temps de route" });
+    }
+    return out;
+  }
+  function renderProvisoire() {
+    const el = $("#provisoire"), l = manques();
+    el.hidden = !l.length; el.dataset.manque = l.map(x => x.k).join(",");
+    state.provisoire = !!l.length || miseAJour;
+    if (!l.length) { el.innerHTML = ""; return; }
+    const route = l.filter(x => x.attente && !x.mer), reste = l.filter(x => !x.attente || x.mer), rate = l.some(x => !x.attente);
+    const auto = retryT != null || navigator.onLine === false; // un nouvel essai est-il vraiment prévu ?
+    el.innerHTML = `<b>Classement provisoire :</b> il peut encore changer.<ul>`
+      + (route.length ? `<li>En route : ${esc(route.map(x => x.txt).join(", "))}.</li>` : "")
+      + reste.map(x => `<li>${esc(x.txt[0].toUpperCase() + x.txt.slice(1))}.</li>`).join("") + "</ul>"
+      + (rate ? `<small>${auto && l.some(x => x.mer && !x.attente) ? "Nouvel essai automatique, ou touche" : "Touche"} « Mettre à jour » pour réessayer.</small>` : "");
   }
 
   // ---------- Alertes des 3 prochains jours ----------
@@ -848,9 +1040,13 @@
     }).join("");
     const icon = { mer: "🌊", chance: "🎣", vent: "💨", pluie: "🌧️", fiabilite: "❔" };
     const cls = ["a-ok", "a-info", "a-warn", "a-danger"];
+    const mode = merMode(); // mer pas encore reçue : les coups de mer ne sont pas calculés, ou le sont sur l'ancienne prévision
+    const sansMer = mode === "bouee" || mode === "inconnue";
     $("#alerts").innerHTML = `<h3 class="nomt">Les 3 prochains jours</h3>` +
+      (sansMer ? `<div class="alert a-info" id="alertesSansMer"><b>Coups de mer pas encore calculés</b><br><small>La prévision de mer n'est pas reçue : méfie-toi, il peut y en avoir un.</small></div>` : "") +
       (list.length ? list.map(a => `<div class="alert ${cls[a.level]}"><b>${icon[a.kind] || ""} ${esc(a.title)}</b><br><small>${esc(a.text)}</small></div>`).join("")
-        : `<p class="sub">Rien de marquant : ni coup de mer, ni vent fort, ni fortes pluies prévus.</p>`) +
+        : `<p class="sub">Rien de marquant : ${sansMer ? "ni vent fort" : "ni coup de mer, ni vent fort"}, ni fortes pluies prévus.</p>`) +
+      (mode === "gardee" ? `<p class="sub">Coups de mer calculés avec la prévision de mer reçue ${quand(state.data.mer.at)}.</p>` : "") +
       `<details><summary>Fleuves maintenant</summary><ul class="rivers">${rivers}</ul>
        <p class="sub"><a href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues</a> · <a href="https://www.meteolanguedoc.com/" target="_blank" rel="noopener">Météo Languedoc</a> (prévisionnistes, à lire en complément)</p></details>`;
   }
@@ -862,24 +1058,43 @@
     return `<span class="pill" style="background:${c}">${feasible ? score : "—"}</span>`;
   }
 
+  // Points hors classement (étang, embouchure pas calée) : le modèle n'est pas fait pour eux, donc aucune note affichée, ni pastille,
+  // ni bande de couleurs (24 déc. 2026, audit action 4). Le calcul reste fait en interne, rien d'autre ne change.
+  const sansNote = s => !!s.horsClassement;
+  const HORS = `<span class="hors">hors classement</span>`;
+  const NOPE = `<span class="interdit">interdit</span>`;
+  // Étiquette d'un poste : interdit > hors classement > pastille de note.
+  const etiquette = r => r.interdit ? NOPE : sansNote(r.spot) ? HORS : pill(r.score, r.feasible);
+
   function renderReco() {
     const r = state.results[0];
-    if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
+    if (!r || !r.feasible || !classe(r.spot)) {
+      const nope = state.results.filter(x => x.interdit && classe(x.spot)).length;
+      $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>${nope ? `<p>${nope} poste(s) où la pêche est interdite à ces heures : change d'heure ou de jour.</p>` : ""}`; return;
+    }
     const b = r.best, sc = M.SCENARIOS[b.scenario];
     const past = departDate() < Date.now() - 30 * 60000;
-    const second = state.results.slice(1, 3).filter(x => x.feasible && classe(x.spot)).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
+    // Ex aequo avec le meilleur choix, puis les 2 postes qui suivent ce paquet.
+    const egaux = r.paquet.slice(1), n = r.paquet.length;
+    const second = state.results.slice(n, n + 2).filter(x => x.feasible && classe(x.spot)).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
     $("#reco").innerHTML = `
       ${past ? `<p class="warn-soft">Ton heure de départ (${state.plan.depart}) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.</p>` : ""}
-      <div class="reco-top"><span class="tag">Meilleur choix</span>${pill(r.score, true)}</div>
+      <div class="reco-top"><span class="tag">Meilleur choix${state.provisoire ? " (provisoire)" : ""}</span>${pill(r.score, true)}</div>
       <h2>${esc(r.spot.name)}</h2>
       <p class="sub">${esc(r.spot.commune)} · ${r.drive} min de route · en pêche de ${hm(r.start)} à ${hm(r.end)}</p>
       <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b></p>
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
-      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}
+      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}${merDanger(r.spot, b.i)}
+      ${r.regle ? `<p class="warn-soft">Heures interdites retirées de ta fenêtre : ${esc(R.resume(r.regle))}.</p>` : ""}
+      ${egaux.length ? `<p class="reco-egaux"><b>Ex aequo</b> (${EX_AEQUO} points d'écart ou moins, la note ne les départage pas) : ${egaux.slice(0, 3).map(x =>
+        `<button type="button" class="link" data-open="${x.spot.id}">${esc(x.spot.name)}</button> (${x.score}, ${x.drive} min de route)`).join(" · ")}${egaux.length > 3 ? ` · et ${egaux.length - 3} autre(s), voir la liste` : ""}</p>` : ""}
       <p class="sub">Ensuite : ${second || "—"}</p>
       <div class="row">${goButtons(r.spot)}<button class="btn" data-open="${r.spot.id}">Détails</button></div>`;
-    $("#reco").querySelector("[data-open]").onclick = () => openSpot(r.spot.id);
+    $("#reco").querySelectorAll("[data-open]").forEach(b => { b.onclick = () => openSpot(+b.dataset.open); });
   }
+
+  // Houle inconnue : le modèle ne peut pas prévenir d'une mer dangereuse, il faut le dire (24 déc. 2026).
+  const merDanger = (s, i) => conditions(s, i).hsLocal == null ? `<p class="warn" data-mer-inconnue>Houle inconnue : le danger de la mer n'est pas évalué. Regarde la mer avant de t'engager.</p>` : "";
 
   function goButtons(s) {
     // Poste loin de la route (champ parking de js/spots.js) : le GPS mène au parking, pas au poste.
@@ -890,15 +1105,24 @@
 
   function renderList() {
     const item = r => `
-      <button class="spot" data-id="${r.spot.id}">
-        ${pill(r.score, r.feasible)}
+      <button class="spot${r.interdit ? " nope" : ""}" data-id="${r.spot.id}">
+        ${etiquette(r)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche · meilleure heure ${hm(r.best.t)}` : "pas assez de temps sur place"}</small>
-        ${strip(r.spot)}</span>
+        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : r.interdit ? "pêche interdite à ces heures" : "pas assez de temps sur place"}</small>
+        ${r.regle ? `<small class="regle">${esc(R.resume(r.regle))}${r.interdit ? "" : " : heures retirées"}</small>` : ""}
+        ${sansNote(r.spot) ? "" : strip(r.spot)}</span>
       </button>`;
     const hors = state.results.filter(r => !classe(r.spot));
-    $("#list").innerHTML = state.results.filter(r => classe(r.spot)).map(item).join("") + (hors.length ? `
-      <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement, note indicative)</h3>` + hors.map(item).join("") : "");
+    // Paquets d'ex aequo : un cadre et une phrase autour des postes que la note ne départage pas.
+    const classes = state.results.filter(r => classe(r.spot));
+    let html = "";
+    for (let k = 0; k < classes.length;) {
+      const p = classes[k].paquet, n = p ? p.length : 1;
+      html += n > 1 ? `<div class="exaequo"><p class="exaequo-titre">Ex aequo : ${n} postes ${p[0].score === p[n - 1].score ? `à ${p[0].score}` : `de ${p[0].score} à ${p[n - 1].score}`} (la note ne les départage pas)</p>${p.map(item).join("")}</div>` : item(classes[k]);
+      k += n;
+    }
+    $("#list").innerHTML = html + (hors.length ? `
+      <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement${hors.every(r => sansNote(r.spot)) ? ", sans note" : ", note indicative"})</h3>` + hors.map(item).join("") : "");
     document.querySelectorAll("#list .spot").forEach(b => b.onclick = () => openSpot(+b.dataset.id));
   }
 
@@ -908,6 +1132,8 @@
     let cells = "";
     D.times.forEach((t, i) => {
       if (t.getTime() < now - 3600000 || t.getTime() > now + 48 * 3600000) return;
+      const g = interditA(spot, t);
+      if (g) { cells += `<i class="nope" title="${dayName(t)} ${t.getHours()} h : interdit"></i>`; return; }
       const s = bestSpecies(spot, i).score;
       cells += `<i style="background:${pal[M.classOf(s)]}" title="${dayName(t)} ${t.getHours()} h : ${s}"></i>`;
     });
@@ -927,17 +1153,23 @@
     }).join("");
     const moon = M.moon(t);
     const sun = D.sun[localKey(t)];
+    const merTxt = !D.mer ? "" : D.mer.mode === "gardee" ? `<p class="sub">Houle et eau : prévision de mer reçue ${quand(D.mer.at)}, la nouvelle n'est pas encore là.</p>`
+      : `<p class="sub">Houle prévue et température de l'eau pas encore reçues : voir la mesure des bouées ci-dessous.</p>`;
     $("#cond").innerHTML = `<p class="sub">Au moment conseillé : ${dayName(t)} ${t.getHours()} h · ${M.windName(D.F.C.dir[i])}</p>
-      <table><thead><tr><th>Zone</th><th>Vent</th><th>Houle (large)</th><th>Eau</th></tr></thead><tbody>${rows}</tbody></table>
+      <table><thead><tr><th>Zone</th><th>Vent</th><th>Houle (large)</th><th>Eau</th></tr></thead><tbody>${rows}</tbody></table>${merTxt}
       <p class="sub">Soleil ${sun ? `${pad(Math.floor(sun.rise / 60))} h ${pad(sun.rise % 60)} – ${pad(Math.floor(sun.set / 60))} h ${pad(sun.set % 60)}` : ""} · Lune : ${moon.name}, ${Math.round(moon.illum * 100)} % éclairée</p>` + renderHoule();
   }
 
   // ---------- Fiche poste ----------
-  function openSpot(id) {
+  // surPlace = vrai : fiche déjà ouverte, récrite avec de nouvelles données (la carte ne bouge pas).
+  function openSpot(id, surPlace) {
     const r = state.results.find(x => x.spot.id === id); if (!r) return;
     const s = r.spot, b = r.best;
     state.selected = id;
-    const facts = b ? b.factors.map(f => `<tr><th>${f.k}</th><td>${Math.round(f.v * 100)} %${f.note != null ? `<br><b>${f.note}/5</b>` : ""}</td><td>${esc(f.why)}</td></tr>`).join("") : "";
+    const nn = sansNote(s);
+    // Sans note : on garde ce que l'appli sait (vent, lumière, eau…), sans les pourcentages ni les « x/5 ».
+    const facts = nn ? (b ? b.factors.filter(f => f.k !== "Poste" && f.k !== "Saison" && f.k !== "Carnet").map(f => `<tr><th>${f.k}</th><td>${esc(f.why.replace(/ → \d\/5.*$/, "").replace(/ · facteur adouci.*$/, ""))}</td></tr>`).join("") : "")
+      : b ? b.factors.map(f => `<tr><th>${f.k}</th><td>${Math.round(f.v * 100)} %${f.note != null ? `<br><b>${f.note}/5</b>` : ""}</td><td>${esc(f.why)}</td></tr>`).join("") : "";
     const sc = b ? M.SCENARIOS[b.scenario] : null;
     const seaF = b ? b.factors.find(f => f.k === "Mer") : null;
     // Note houle de maintenant (mesurée à la bouée), en plus de celle de la meilleure heure
@@ -945,27 +1177,28 @@
     const now = iNow >= 0 ? seaNow(s, iNow) : null;
     const mine = state.carnet.filter(e => e.spotId === id);
     $("#sheetBody").innerHTML = `
-      <h2>${esc(s.name)} ${pill(r.score, r.feasible)}</h2>
+      <h2>${esc(s.name)} ${etiquette(r)}</h2>
       <p class="sub">${esc(s.commune)} · ${r.drive} min de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
-      ${s.explore ? exploreBanner(s) : ""}
+      ${s.explore ? exploreBanner(s) : ""}${interditHtml(s, r)}
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
       ${pechableHtml(s, b ? b.t : new Date())}${waterHelp()}
       <div id="photoBox"></div>
-      ${b ? `<p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
+      ${b ? `<p><b>${nn ? "Heure regardée ci-dessous :" : "Meilleure heure de ta fenêtre :"}</b> ${hm(b.t)}${nn ? "" : ` · ${b.score}/100`} pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
       <p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : ""}
-      ${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
-      ${now ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
-      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}
-      <h3>Pourquoi cette note</h3>
-      <table class="facts"><tbody>${facts}</tbody></table>
-      <p class="sub">La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.</p>` : ""}
+      ${!nn && seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
+      ${now && !nn ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
+      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${merDanger(s, b.i)}
+      <h3>${nn ? `Les conditions à ${hm(b.t)}` : "Pourquoi cette note"}</h3>
+      <table class="facts${nn ? " sansnote" : ""}"><tbody>${facts}</tbody></table>
+      <p class="sub">${nn ? "Pas de note ici : le modèle est fait pour les postes de mer calés. Vent, houle et eau sont ceux de la côte la plus proche." : "La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux."}</p>` : ""}
       <h3>Ta journée ici</h3>
       <div class="row daypick">${[0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<button class="btn small${d === (state.dayView ?? 0) ? " on" : ""}" data-day="${d}">${d === 0 ? "Auj." : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })}</button>`; }).join("")}</div>
       <div id="dayBox"></div>
-      <h3>48 prochaines heures</h3>${strip(s)}
+      ${nn ? "" : `<h3>48 prochaines heures</h3>${strip(s)}`}
       <h3>Le poste</h3><p>${esc(s.structure)}</p><p class="warn-soft">${esc(s.attention)}</p>
       ${s.acces ? `<p><b>Accès :</b> ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p><b>Règles :</b> ${esc(s.reglement)}</p>` : ""}
+      ${R.valides(s).length ? "" : `<p class="sub">Interdictions par période : aucune enregistrée pour ce poste. Ça ne vaut pas autorisation : vérifie les arrêtés de la commune et du port.</p>`}
       <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
       ${s.autour && s.autour.length ? `<p><b>Autour (pêche de zone, points gris) :</b> ${s.autour.map(a => `${esc(a.name)} <span class="sub">(${esc(a.note)})</span>`).join(" · ")}</p>` : ""}
       <p class="sub">${s.webcams && s.webcams.length ? `Webcam (de jour, vue à vérifier) : ${s.webcams.map(w => `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(" · ")}` : "Pas de webcam trouvée près de ce poste."}</p>
@@ -990,18 +1223,39 @@
       map.setView([s.lat, s.lon], 15);
       toast("Fais glisser le point à sa vraie place");
     };
-    map.panTo([s.lat, s.lon]);
+    if (!surPlace) map.panTo([s.lat, s.lon]);
+  }
+  // Encart des interdictions enregistrées pour ce poste (toutes, même hors période : on prépare une sortie à l'avance).
+  function interditHtml(s, r) {
+    const l = R.valides(s); if (!l.length) return "";
+    return `<div class="interdit-encart"><b>${r.interdit ? "Pêche interdite pendant ta fenêtre" : r.regle ? "Une partie de ta fenêtre est interdite" : "Interdictions à connaître"}</b><ul>${l.map(g => {
+      const u = R.lien(g);
+      return `<li>${esc(R.resume(g))}.<br><small>Source : ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(g.source)} · texte lu le ${esc(R.jour(g.verifie))}</small></li>`;
+    }).join("")}</ul><small>D'autres règles peuvent exister : vérifie les arrêtés de la commune et du port.</small></div>`;
+  }
+  // Données arrivées pendant qu'une fiche est ouverte (24 déc. 2026) : on la récrit sur place, sans la fermer ni bouger le défilement.
+  // Relevé « Je suis sur place » en cours de saisie : on n'y touche pas, une ligne prévient.
+  function majFiche() {
+    const id = state.selected; if ($("#sheet").hidden || id == null) return;
+    if (!$("#releveBox").hidden) {
+      if (!$("#ficheMaj")) $("#releveBox").insertAdjacentHTML("beforebegin", `<p class="sub" id="ficheMaj">Nouvelles données reçues : ferme puis rouvre la fiche pour les voir.</p>`);
+      return;
+    }
+    const inner = $("#sheet .sheet-inner"), y = inner.scrollTop, ouverts = [...inner.querySelectorAll("details")].map(d => d.open);
+    openSpot(id, true);
+    inner.querySelectorAll("details").forEach((d, k) => { d.open = !!ouverts[k]; });
+    inner.scrollTop = y;
   }
   // Bandeau des points à explorer (23 nov. 2026)
   function exploreBanner(s) {
     const turb = M.TURB.base[s.id] == null;
     // 26 nov. 2026 : points du Ponant (origine « prospection ») : pas une vidéo, dans le secteur, mais dans l'étang.
-    if (s.origine === "prospection") return `<div class="explore-banner"><b>Point à explorer ${esc(s.lettre || "")} :</b> repéré sur OpenStreetMap et photo aérienne, jamais pêché, position à recaler sur place. Dans l'étang : la note vient du modèle de la mer (houle, couleur de l'eau côté mer), elle n'a pas de sens ici. Hors du classement et des alertes.</div>`;
+    if (s.origine === "prospection") return `<div class="explore-banner"><b>Point à explorer ${esc(s.lettre || "")} :</b> repéré sur OpenStreetMap et photo aérienne, jamais pêché, position à recaler sur place. Dans l'étang : pas de note, car le modèle est fait pour la mer (houle, couleur de l'eau côté mer). Hors du classement et des alertes.</div>`;
     // 21 déc. 2026 : postes de l'ouest (origine « publie ») : connus, cités par des guides ou la presse, jamais pêchés par Nico.
     if (s.origine === "publie") return `<div class="explore-banner"><b>Poste connu, pas encore pêché par Nico :</b> cité par des guides ou la presse, position prise sur OpenStreetMap, à confirmer sur place.`
-      + (s.horsClassement ? " Dans l'étang : la note vient du modèle de la mer, elle n'a pas de sens ici. Hors du classement." : " Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.")
+      + (s.horsClassement ? " Dans l'étang : pas de note, car le modèle est fait pour la mer. Hors du classement." : " Couleur de l'eau calée sur les photos satellite à 300 m du bord ; houle corrigée par la bouée de Sète.")
       + `${s.marche_min ? ` Temps de route compté jusqu'au parking + ${s.marche_min} min de marche.` : ""}</div>`;
-    return `<div class="explore-banner"><b>Point à explorer :</b> trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, note indicative (bouée et météo de zone éloignées).`
+    return `<div class="explore-banner"><b>Point à explorer :</b> trouvé sur une vidéo, jamais pêché par Nico ; hors secteur, ${sansNote(s) ? "sans note" : "note indicative"} (bouée et météo de zone éloignées).`
       + (turb ? " Couleur de l'eau : pas encore calée ici, l'appli utilise l'ancienne règle (houle, Rhône, pluie)."
         : " Couleur de l'eau : calée sur les photos satellite à 300 m du bord, à vérifier sur place.")
       + `${classe(s) ? "" : " Hors du classement des postes."}${s.marche_min ? ` Temps de route compté jusqu'au parking + ${Math.floor(s.marche_min / 60)} h ${pad(s.marche_min % 60)} de piste et de marche.` : ""}</div>`;
@@ -1011,11 +1265,13 @@
     const D = state.data, day = new Date(); day.setDate(day.getDate() + dayOff);
     const key = localKey(day), now = Date.now();
     const drive = state.drive && state.drive.mins[spot.id] != null ? state.drive.mins[spot.id] : 60;
-    const hrs = [];
+    const hrs = []; let nope = null;
     D.times.forEach((t, i) => {
       if (localKey(t) !== key || t.getHours() < 4 || t.getHours() > 22 || t.getTime() < now - 3600000) return;
+      const g = interditA(spot, t); if (g) { nope = nope || g; return; }
       hrs.push({ i, t, ...bestSpecies(spot, i) });
     });
+    if (!hrs.length && nope) { $("#dayBox").innerHTML = `<p class="warn">Pêche interdite ce jour-là : ${esc(R.resume(nope))}.</p>`; return; }
     if (!hrs.length) { $("#dayBox").innerHTML = `<p class="sub">Pas de prévision pour ce jour.</p>`; return; }
     const max = Math.max(...hrs.map(h => h.score));
     const thr = Math.max(max - 8, 35);
@@ -1026,7 +1282,7 @@
     });
     wins.forEach(w => { w.peak = w.hours.reduce((a, b) => b.score > a.score ? b : a); });
     wins.sort((a, b) => b.peak.score - a.peak.score);
-    const far = dayOff >= 3 ? `<p class="warn-soft">Prévision à ${dayOff} jours : fiabilité moyenne, à revérifier la veille.</p>` : "";
+    const far = (nope ? `<p class="warn-soft">Heures interdites retirées : ${esc(R.resume(nope))}.</p>` : "") + (dayOff >= 3 ? `<p class="warn-soft">Prévision à ${dayOff} jours : fiabilité moyenne, à revérifier la veille.</p>` : "");
     $("#dayBox").innerHTML = far + wins.slice(0, 3).map((w, k) => {
       const a = w.hours[0].t, b = new Date(w.hours[w.hours.length - 1].t.getTime() + 3600000), p = w.peak;
       const c = conditions(spot, p.i), sc = M.SCENARIOS[p.scenario];
@@ -1040,9 +1296,9 @@
       } else {
         body = `<p class="sub">Dorade : calée 40-60 g, près des enrochements ou dans la veine de courant du grau ; appâts durs (crabe, couteau, moule) [P].</p>`;
       }
-      return `<div class="win"><div class="win-top">${pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
+      return `<div class="win"><div class="win-top">${sansNote(spot) ? HORS : pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
         <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} · départ de ${esc(state.origin.name)} vers ${hm(dep)}</p>
-        ${p.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${body}</div>`;
+        ${p.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${merDanger(spot, p.i)}${body}</div>`;
     }).join("");
   }
   // Pêche de zone : petits points gris des postes voisins, visibles seulement quand la fiche du poste est ouverte.
@@ -1071,10 +1327,10 @@
       if (!navigator.geolocation) return toast("Localisation indisponible");
       navigator.geolocation.getCurrentPosition(pos => {
         state.origin = { name: "ma position", lat: pos.coords.latitude, lon: pos.coords.longitude };
-        LS.set("cp_origin", state.origin); state.drive = null; computeDrive().then(render);
+        LS.set("cp_origin", state.origin); majRoutes();
       }, () => toast("Localisation refusée"), { timeout: 10000 });
     };
-    $("#homeBtn").onclick = () => { state.origin = window.HOME; LS.set("cp_origin", state.origin); state.drive = null; computeDrive().then(render); };
+    $("#homeBtn").onclick = () => { state.origin = window.HOME; LS.set("cp_origin", state.origin); majRoutes(); };
     $("#goSpot").innerHTML = SPOTS.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
     $("#goDay").innerHTML = [0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<option value="${d}">${d === 0 ? "Aujourd'hui" : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" })}</option>`; }).join("");
     $("#goBtn").onclick = () => { state.dayView = +$("#goDay").value; openSpot(+$("#goSpot").value); };
@@ -1114,15 +1370,94 @@
       try { await navigator.clipboard.writeText(txt); toast("Carnet copié : colle-le à Claude ou dans Notion"); }
       catch (e) { $("#importBox").value = txt; toast("Copie impossible : le texte est dans la zone ci-dessous"); }
     };
-    $("#importBtn").onclick = () => {
-      try {
-        const arr = JSON.parse($("#importBox").value);
-        const ids = new Set(state.carnet.map(e => e.id));
-        arr.forEach(e => { if (!ids.has(e.id)) state.carnet.push(e); });
-        state.carnet.sort((a, b) => b.id - a.id); LS.set("cp_carnet", state.carnet); renderCarnet(); render(); toast("Carnet importé");
-      } catch (e) { toast("Texte illisible"); }
+    $("#exportFileBtn").onclick = enregistrerFichier;
+    $("#importBtn").onclick = () => importer($("#importBox").value);
+    $("#importFile").onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (f.size > 5e6) { toast("Fichier trop gros : ce n'est pas un carnet"); e.target.value = ""; return; }
+      let txt = ""; try { txt = await f.text(); } catch (err) { }
+      e.target.value = ""; importer(txt); // vidé : on peut reprendre le même fichier
     };
     renderCarnet(); renderReleves();
+  }
+  // ---------- Sauvegarde du carnet dans un fichier (24 déc. 2026, audit action 7) ----------
+  // Le carnet n'existe que dans ce téléphone : effacer les données de Chrome l'efface. Un bouton l'enregistre dans
+  // « Téléchargements » : { format, version, exporte, carnet, releves } (les relevés servent au facteur « Carnet »).
+  // cp_export = { at, carnet: [numéros], releves: [numéros] } : ce qui est déjà dans le dernier fichier.
+  const FORMAT = "carte-peche-carnet";
+  function enregistrerFichier() {
+    if (!state.carnet.length && !state.releves.length) return toast("Carnet vide : rien à enregistrer");
+    const now = new Date();
+    const blob = new Blob([JSON.stringify({ format: FORMAT, version: 1, exporte: now.toISOString(), carnet: state.carnet, releves: state.releves }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"), url = URL.createObjectURL(blob);
+    a.href = url; a.download = `carnet-peche-${localKey(now)}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    LS.set("cp_export", { at: now.getTime(), carnet: state.carnet.map(e => e.id), releves: state.releves.map(r => r.id) });
+    renderExport(); toast("Carnet enregistré dans les téléchargements");
+  }
+  function renderExport() {
+    const x = LS.get("cp_export", null), a = new Set(x && x.carnet), b = new Set(x && x.releves);
+    const n = state.carnet.filter(e => !a.has(e.id)).length, r = state.releves.filter(e => !b.has(e.id)).length;
+    const reste = [n ? `${n} sortie(s)` : "", r ? `${r} relevé(s)` : ""].filter(Boolean).join(" et ");
+    $("#exportInfo").innerHTML = `Dernier fichier : ${x ? esc(quand(x.at)) : "jamais"}. ${reste ? `<b>${reste} pas encore dans un fichier.</b>` : state.carnet.length || state.releves.length ? "Tout y est." : "Carnet vide."}`;
+  }
+  // Import : fichier ou texte collé, nouveau format ou ancien (tableau de « Copier le carnet »). Rien n'est effacé ni remplacé :
+  // on ajoute seulement ce qui manque. Chaque valeur est contrôlée (un fichier abîmé ou piégé ne doit rien casser ni afficher de code).
+  const nb = (v, min = 0, max = 1e6) => { const x = typeof v === "string" && v.trim() === "" ? NaN : Number(v); return v != null && typeof v !== "boolean" && isFinite(x) && x >= min && x <= max ? x : null; };
+  const txt = (v, max = 2000) => typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v) : "";
+  const parmi = (v, l) => l.includes(v) ? v : null;
+  const numId = v => nb(v, 1, 9e15);
+  // Objet simple (nombres, textes courts, oui/non, listes) : le reste est jeté.
+  function propre(v, prof = 4) {
+    if (v === null || typeof v === "boolean") return v;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v === "string") return v.slice(0, 2000);
+    if (typeof v !== "object" || !prof) return null;
+    if (Array.isArray(v)) return v.slice(0, 200).map(x => propre(x, prof - 1));
+    const o = {}; Object.keys(v).slice(0, 100).forEach(k => { if (/^[A-Za-z_]\w*$/.test(k) && k !== "__proto__") o[k] = propre(v[k], prof - 1); }); return o;
+  }
+  // Conditions gardées avec la sortie : textes attendus ici, tout le reste doit être un nombre, vrai/faux ou vide.
+  const SNAP_TXT = ["windSrc", "sea", "light", "model", "waveSrc", "waveBuoy", "scenario", "waterPred", "merProvisoire"];
+  function snapPropre(v) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    const o = {}, p = propre(v, 1);
+    Object.keys(p).forEach(k => { o[k] = SNAP_TXT.includes(k) ? (typeof p[k] === "string" ? p[k].slice(0, 60) : null) : typeof p[k] === "boolean" ? p[k] : nb(p[k], -1e6); });
+    return o;
+  }
+  function sortiePropre(e) {
+    if (!e || typeof e !== "object") return null;
+    const id = numId(e.id), spotId = nb(e.spotId, 1, 1e4), species = parmi(e.species, ["loup", "dorade", "les deux"]);
+    if (!id || !spotId || !species || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !/^\d{2}:\d{2}$/.test(e.start)) return null;
+    return { ...propre(e, 1), id, spotId, date: e.date, start: e.start, dur: nb(e.dur, 0, 48) ?? 0, species,
+      nLoup: nb(e.nLoup) ?? 0, nDorade: nb(e.nDorade) ?? 0, maxSize: nb(e.maxSize) || null, lure: txt(e.lure), notes: txt(e.notes),
+      bites: nb(e.bites), nets: parmi(e.nets, ["aucun", "loin", "pres"]), trawlers: parmi(e.trawlers, ["0", "1", "2+"]),
+      water: txt(e.water, 40) || null, releveId: numId(e.releveId), snapshot: snapPropre(e.snapshot) };
+  }
+  function relevePropre(r) {
+    if (!r || typeof r !== "object") return null;
+    const id = numId(r.id), poste = nb(r.poste, 1, 1e4), vu = r.vu && typeof r.vu === "object" ? r.vu : {};
+    if (!id || !poste || typeof r.t !== "string" || !isFinite(Date.parse(r.t))) return null;
+    return { ...propre(r), id, poste, t: r.t, nom: txt(r.nom, 200), appli: r.appli && typeof r.appli === "object" && !Array.isArray(r.appli) ? propre(r.appli) : null,
+      vu: { eau: parmi(vu.eau, REL.eau.opts), mer: parmi(vu.mer, REL.mer.opts), pechable: parmi(vu.pechable, REL.pechable.opts) },
+      envoye: typeof r.envoye === "string" ? r.envoye.slice(0, 40) : null };
+  }
+  function importer(texteJson) {
+    let j; try { j = JSON.parse(texteJson); } catch (e) { return toast("Texte illisible : rien n'a été changé"); }
+    const nouveau = j && typeof j === "object" && !Array.isArray(j) && j.format === FORMAT;
+    const sorties = Array.isArray(j) ? j : nouveau && Array.isArray(j.carnet) ? j.carnet : null, rels = nouveau && Array.isArray(j.releves) ? j.releves : [];
+    if (!sorties) return toast("Ce n'est pas un carnet de pêche : rien n'a été changé");
+    let refus = 0, doublons = 0;
+    const ajouter = (l, cible, verif) => {
+      const ids = new Set(cible.map(e => e.id)), plus = [];
+      l.forEach(x => { let e = null; try { e = verif(x); } catch (err) { } if (!e) refus++; else if (ids.has(e.id)) doublons++; else { ids.add(e.id); plus.push(e); } });
+      return plus;
+    };
+    const s2 = ajouter(sorties, state.carnet, sortiePropre), r2 = ajouter(rels, state.releves, relevePropre);
+    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); LS.set("cp_carnet", state.carnet); }
+    if (r2.length) { state.releves = state.releves.concat(r2).sort((a, b) => b.id - a.id); saveReleves(); }
+    renderCarnet(); renderReleves(); render();
+    $("#importBox").value = "";
+    toast(`Import : ${s2.length} sortie(s)${r2.length ? ` et ${r2.length} relevé(s)` : ""} ajoutée(s)${doublons ? `, ${doublons} déjà là` : ""}${refus ? `, ${refus} illisible(s) ignorée(s)` : ""}`);
   }
   function bindCarnetDefaults() { const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`; }
   function snapshot(e) {
@@ -1132,7 +1467,8 @@
     if (i < 0) return null;
     const spot = SPOTS.find(s => s.id === e.spotId);
     const c = conditions(spot, i);
-    return { wind: Math.round(c.wind), windDir: Math.round(c.windDir), gust: Math.round(c.gust), windSrc: c.windSrc, hsLocal: c.hsLocal != null ? +c.hsLocal.toFixed(2) : null,
+    return { ...(c.merProv ? { merProvisoire: c.merProv } : {}), // prévision de mer pas encore reçue : note à ne pas prendre pour argent comptant
+      wind: Math.round(c.wind), windDir: Math.round(c.windDir), gust: Math.round(c.gust), windSrc: c.windSrc, hsLocal: c.hsLocal != null ? +c.hsLocal.toFixed(2) : null,
       sea: M.seaState(c.hsLocal), falling: c.falling, light: c.light, moon: Math.round(c.moon.illum * 100), sst: c.sst, rain72: Math.round(c.rain72),
       rain7: Math.round(c.rain7), api: Math.round(c.apiBasin), flowRatio: c.flow && c.flow.ratio != null ? +c.flow.ratio.toFixed(2) : null, river: M.riverLevel(c).level,
       model: state.data.src ? state.data.src[i] : null,
@@ -1143,19 +1479,20 @@
       turb: c.turb ? +c.turb.fnu.toFixed(1) : null, waterPred: c.turb ? c.turb.cls : null };
   }
   function renderCarnet() {
+    renderExport();
     const list = state.carnet;
     if (!list.length) { $("#carnetList").innerHTML = `<p class="sub">Aucune sortie notée. Chaque sortie, même bredouille, affine les notes du poste.</p>`; return; }
     $("#carnetList").innerHTML = list.map(e => {
       const s = SPOTS.find(x => x.id === e.spotId) || { name: "?" };
-      const res = e.nLoup || e.nDorade ? `${e.nLoup ? e.nLoup + " loup(s) " : ""}${e.nDorade ? e.nDorade + " dorade(s)" : ""}${e.maxSize ? " · max " + e.maxSize + " cm" : ""}` : "bredouille";
+      const res = e.nLoup || e.nDorade ? esc(`${e.nLoup ? e.nLoup + " loup(s) " : ""}${e.nDorade ? e.nDorade + " dorade(s)" : ""}${e.maxSize ? " · max " + e.maxSize + " cm" : ""}`) : "bredouille";
       const sn = e.snapshot;
       return `<div class="entry"><b>${esc(e.date)} ${esc(e.start)} · ${esc(s.name)}</b>
-        <small>${res}${e.bites != null ? ` · ${e.bites} touche(s)` : ""} · ${esc(e.lure || "")}</small>
-        ${e.water ? `<small>Eau vue : ${esc(e.water)}${e.snapshot && e.snapshot.waterPred ? ` (estimée : ${esc(e.snapshot.waterPred)}, ${String(e.snapshot.turb).replace(".", ",")} FNU)` : ""}</small>` : ""}
+        <small>${res}${e.bites != null ? ` · ${esc(e.bites)} touche(s)` : ""} · ${esc(e.lure || "")}</small>
+        ${e.water ? `<small>Eau vue : ${esc(e.water)}${e.snapshot && e.snapshot.waterPred ? ` (estimée : ${esc(e.snapshot.waterPred)}, ${esc(String(e.snapshot.turb).replace(".", ","))} FNU)` : ""}</small>` : ""}
         ${e.nets || e.trawlers ? `<small>Filets : ${{ aucun: "aucun", loin: "au large", pres: "près du bord" }[e.nets] || "pas regardé"} · chalutiers : ${e.trawlers == null ? "pas regardé" : e.trawlers === "0" ? "aucun" : esc(e.trawlers)}</small>` : ""}
-        ${sn ? `<small>Vent ${sn.wind} km/h ${M.compass(sn.windDir)}, mer ${sn.sea}${sn.falling ? " qui retombe" : ""}, ${sn.light} · note prévue : loup ${sn.scoreLoup}, dorade ${sn.scoreDorade}</small>` : ""}
+        ${sn ? `<small>Vent ${esc(sn.wind)} km/h ${M.compass(+sn.windDir || 0)}, mer ${esc(sn.sea)}${sn.falling ? " qui retombe" : ""}, ${esc(sn.light)} · note prévue : loup ${esc(sn.scoreLoup)}, dorade ${esc(sn.scoreDorade)}${sn.merProvisoire ? ` (${esc(sn.merProvisoire)} : note provisoire)` : ""}</small>` : ""}
         ${e.notes ? `<small>${esc(e.notes)}</small>` : ""}
-        <button class="link" data-del="${e.id}">Supprimer</button></div>`;
+        <button class="link" data-del="${esc(e.id)}">Supprimer</button></div>`;
     }).join("");
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
       state.carnet = state.carnet.filter(e => e.id !== +b.dataset.del); LS.set("cp_carnet", state.carnet); renderCarnet(); render();
@@ -1180,25 +1517,60 @@
   // quand on revient sur l'appli, et au bout de 10 s, 30 s puis 60 s. Elle s'arrête au premier essai réussi.
   let busy = false, retryT = null, retryN = 0;
   const RETRY_S = [10, 30, 60];
+  function programmer() {
+    if (lastOk) { retryN = 0; return; }
+    if (retryN < RETRY_S.length) retryT = setTimeout(() => { retryT = null; refresh(false); }, RETRY_S[retryN++] * 1000);
+    if (state.data) renderProvisoire(); // « nouvel essai automatique » seulement s'il y en a un
+  }
+
+  // Chargement (24 déc. 2026) : chaque service range son résultat en arrivant (ranger) puis demande un redessin ; les redessins
+  // demandés à moins de 80 ms d'écart sont regroupés. Rien n'attend plus rien d'autre que la météo.
+  // passe = numéro du passage ; rang = dernier passage rangé par service : une vieille réponse n'écrase jamais une plus récente.
+  let passe = 0, pret = false, renduT = null;
+  const rang = {};
+  function ranger(service, n, fn) {
+    if (n < (rang[service] || 0)) return;
+    rang[service] = n; fn();
+    if (service === "meteo" && n === passe) miseAJour = false;
+    if (state.data && ![etat.mer, etat.debits, etat.houle, etat.routes].includes("attente")) pret = true; // tout est là : on n'attend plus
+    demanderRendu();
+  }
+  // La météo est là : affichage dans 1,5 s au plus, même si le reste n'a pas répondu.
+  const meteoLa = () => { if (!pret) setTimeout(() => { pret = true; demanderRendu(); }, ATTENTE_AVANT_AFFICHAGE); };
+  function demanderRendu() {
+    if (!pret || !state.data || renduT) return;
+    renduT = setTimeout(() => { renduT = null; applyTheme(); render(); majFiche(); }, 80);
+  }
+  function charger(force, manuel) {
+    const n = ++passe;
+    clearTimeout(retryT); retryT = null;
+    etat.debits = etat.houle = etat.vent = "attente"; etat.mer = "attente";
+    fetchPhotos(force); // photos satellite : jamais attendues (4 déc. 2026)
+    // Vent au poste : jamais attendu (22 nov. 2026)
+    fetchVent(force).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
+    const debits = fetchFlows(force).catch(() => state.flows || {}).then(fl => ranger("debits", n, () => { state.flows = fl; etat.debits = "ok"; }));
+    fetchHoule(force).catch(() => null).then(h => ranger("houle", n, () => { if (h) state.houle = h; etat.houle = "ok"; }));
+    // Routes : calculées une fois par départ ; redemandées si le service n'avait pas répondu (estimation).
+    if (!state.drive || state.drive.src !== "OSRM" || !force) { etat.routes = "attente"; computeDrive().catch(() => { }).then(() => ranger("routes", n, () => { etat.routes = "ok"; })); }
+    return Promise.all([chargerMeteoMer(force, manuel, n), Promise.race([debits, attendre(8000)])]);
+  }
+  // Départ ou position changés : nouveaux temps de route (les anciens restent en attendant : le bandeau le dit).
+  let routesN = 0;
+  function majRoutes() {
+    const n = ++routesN; etat.routes = "attente"; render();
+    computeDrive().catch(() => { }).then(() => { if (n === routesN) { etat.routes = "ok"; render(); } });
+  }
   async function refresh(manual) {
     if (busy) { if (manual) toast("Mise à jour déjà en cours…"); return; }
-    busy = true; clearTimeout(retryT);
+    busy = true;
     if (manual) toast("Mise à jour en cours…"); // réponse tout de suite au toucher (22 nov. 2026), la météo peut mettre du temps
     try {
-      // Météo d'abord ; débits et houle attendus au plus 8 s, sinon ils mettront l'affichage à jour en arrivant (22 nov. 2026).
-      lancerVent(true); // vent au poste : jamais attendu, redessine en arrivant
-      fetchPhotos(true); // photos satellite : jamais attendues (4 déc. 2026)
-      const autres = Promise.all([fetchFlows(true).catch(() => state.flows || {}), fetchHoule(true).catch(() => state.houle)]);
-      const [d, vite] = await Promise.all([fetchData(true), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
-      if (d) state.data = d;
-      if (vite) { state.flows = vite[0]; if (vite[1]) state.houle = vite[1]; }
-      else autres.then(([fl, hl]) => { state.flows = fl; if (hl) state.houle = hl; if (state.data) render(); });
-      if (state.data) { applyTheme(); render(); }
-      if (manual) toast(lastOk ? "Météo et débits mis à jour" : "Toujours pas de réseau : prévisions précédentes gardées");
-      else if (lastOk) toast("Réseau revenu : météo mise à jour");
+      await charger(true, manual);
+      const sansMer = !lastOk && state.data && state.data.mer && $("#banner").hidden;
+      if (manual) toast(lastOk ? (etat.debits === "attente" ? "Météo à jour, débits en route" : "Météo et débits mis à jour") : sansMer ? "Météo à jour, mais la mer n'a pas répondu" : "Toujours pas de réseau : prévisions précédentes gardées");
+      else if (lastOk) toast("Prévisions mises à jour");
     } finally { busy = false; }
-    if (lastOk) retryN = 0;
-    else if (retryN < RETRY_S.length) retryT = setTimeout(() => refresh(false), RETRY_S[retryN++] * 1000);
+    programmer();
   }
   const retryNow = () => { if (!lastOk) { retryN = 0; setTimeout(() => refresh(false), 3000); } }; // 3 s : laisser le réseau s'établir
   window.addEventListener("online", retryNow);
@@ -1207,6 +1579,7 @@
     lastOk = false;
     const at = state.data && state.data.fetchedAt;
     banner("Pas de réseau." + (at ? ` J'affiche les prévisions reçues le ${dayName(at)} à ${hm(at)}.` : "") + " Nouvel essai automatique dès qu'il revient.");
+    if (state.data) renderProvisoire();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") retryNow(); });
 
@@ -1214,37 +1587,23 @@
   async function start() {
     applyTheme();
     bindPlan(); bindCarnet();
-    $("#reco").innerHTML = "<p>Chargement de la météo et de la mer…</p>";
+    $("#reco").innerHTML = "<p>Chargement de la météo…</p>";
+    setInterval(() => { applyTheme(); }, 5 * 60 * 1000);
+    // En attendant les réponses : derniers débits et dernière houle gardés dans le téléphone.
+    const fl = LS.get("cp_flow", null), ho = LS.get("cp_houle", null);
+    state.flows = fl ? withRefs(fl.rivers) : {}; state.houle = ho ? ho.d : null;
     // Dernières prévisions gardées (plus de 45 min, moins de 4 jours) : affichées tout de suite, puis remplacées par les nouvelles
     // (22 nov. 2026 : sur la digue avec un réseau faible, l'appli restait sur « Chargement… » jusqu'à la réponse ou au délai).
-    const garde = LS.get("cp_data2", null);
-    if (garde && Date.now() - garde.at >= 45 * 60 * 1000 && Date.now() - garde.at < 4 * 86400000) {
-      try {
-        state.data = parseData(garde);
-        const fl = LS.get("cp_flow", null), ho = LS.get("cp_houle", null);
-        state.flows = fl ? withRefs(fl.rivers) : {}; state.houle = ho ? ho.d : null;
-        applyTheme(); render();
+    try {
+      const garde = donneesGardees();
+      if (garde && Date.now() - garde.at >= NEUF && Date.now() - garde.at < 4 * 86400000) {
+        state.data = garde.data; pret = miseAJour = true;
         banner(`Prévisions du ${dayName(new Date(garde.at))} à ${hm(new Date(garde.at))} : mise à jour en cours…`);
-      } catch (e) { state.data = null; }
-    }
-    // Météo d'abord ; débits, houle et routes attendus au plus 8 s (22 nov. 2026 : un service muet bloquait l'affichage).
-    // En retard : on affiche avec les dernières valeurs gardées dans le téléphone, puis on redessine quand ils arrivent.
-    lancerVent(false); // vent au poste : jamais attendu (22 nov. 2026)
-    fetchPhotos(false); // photos satellite : jamais attendues (4 déc. 2026)
-    const autres = Promise.all([fetchFlows(false).catch(() => ({})), fetchHoule(false).catch(() => null), computeDrive().catch(() => { })]);
-    const [data, vite] = await Promise.all([fetchData(false), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
-    if (data) state.data = data; // si la mise à jour échoue, on garde les prévisions déjà affichées
-    const data2 = state.data;
-    if (vite) { state.flows = vite[0]; state.houle = vite[1]; }
-    else {
-      const fl = LS.get("cp_flow", null), ho = LS.get("cp_houle", null);
-      state.flows = fl ? withRefs(fl.rivers) : {}; state.houle = ho ? ho.d : null;
-      autres.then(([f, h]) => { state.flows = f; if (h) state.houle = h; if (state.data) render(); });
-    }
-    setInterval(() => { applyTheme(); }, 5 * 60 * 1000);
-    if (!lastOk) retryT = setTimeout(() => refresh(false), RETRY_S[retryN++] * 1000);
-    if (!data2) { $("#reco").innerHTML = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>"; return; }
-    applyTheme(); render();
+        applyTheme(); render();
+      }
+    } catch (e) { state.data = null; pret = miseAJour = false; }
+    await charger(false, false);
+    programmer();
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
   start();
