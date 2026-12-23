@@ -122,3 +122,7 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .photos summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
 .photos figure { margin: 6px 0 10px; }
 .photos img { width: 100%; height: auto; border-radius: 6px; display: block; }
+/* Classement provisoire (24 déc. 2026) : dit ce qui manque encore, juste au-dessus du « Meilleur choix ». */
+.provisoire { margin: 12px 16px -4px; padding: 8px 12px; border-left: 4px solid #eea13f; border-radius: 8px; background: rgba(238, 161, 63, .16); font-size: 13px; line-height: 1.4; }
+.provisoire[hidden] { display: none; }
+.provisoire ul { margin: 2px 0; padding-left: 18px; } .provisoire small { color: var(--sub); }
