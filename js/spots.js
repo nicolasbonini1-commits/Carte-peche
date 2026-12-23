@@ -414,13 +414,13 @@ window.SPOTS = [
     reglement: "Port de Sète : pêche tolérée hors zones closes, jamais sous les ponts (guide de la préfecture, 2020) [S]. Quais de la Daurade et du Mistral : pas de pêche de 20 h à 6 h du 1er sept. au 15 nov. (chtipecheur.com) [V].",
     zone: "S"
   },
-  // ---------- Point à explorer 29 (vidéo Big Zander Fishing, demande de Nico le 23 déc. 2026) : chantiers/6-poste29.md ----------
+  // ---------- Point à explorer 29 (vidéo Armand Fishing, demande de Nico le 23 déc. 2026) : chantiers/6-poste29.md ----------
   // Lieu : antenne isolée de la rive est (IGN BD TOPO 43,33801 / 4,84683) + grues de Fos + ordre des repères gauche → droite sur 5 captures.
   // horsClassement : couleur de l'eau pas calée ici (pas de M.TURB.base), bouée à ≈ 55 km, et le type « embouchure » donnerait d'office
   // une des meilleures notes de poste. À lever après calage satellite (comme le poste 17), sur décision de Nico.
   {
     id: 29, explore: true, horsClassement: true, name: "Embouchure du Grand Rhône – rive ouest (vidéo)", commune: "Arles (Salin-de-Giraud)",
-    pos: "rive du fleuve, à la pointe au bout de la plage de Piémanson : repérée dans une vidéo Big Zander Fishing [V], lue sur la photo IGN du 16 avril 2026 [C], à ± 300 m",
+    pos: "rive du fleuve, à la pointe au bout de la plage de Piémanson : repérée dans une vidéo Armand Fishing [V], lue sur la photo IGN du 16 avril 2026 [C], à ± 300 m",
     lat: 43.3309, lon: 4.83848, type: "embouchure", seaward: 120, river: "rhone", lit: false,
     parking: { lat: 43.34935, lon: 4.78403, src: "IGN BD TOPO EQ_RESEA0000002292264096 (nature Parking), au bout de la D36D ; voitures visibles sur la photo IGN du 16 avril 2026 [C]" },
     marche_min: 85, // ≈ 5,6 km : 0,25 km parking → plage + 5,3 km le long du trait de côte IGN ; ≈ 4 km/h sur le sable [P]

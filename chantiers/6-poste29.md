@@ -1,6 +1,6 @@
 # Chantier 6 — Poste 29, embouchure du Grand Rhône, rive ouest (23 déc. 2026)
 
-Demande de Nico (23 déc., 19 h 26). Vidéo Big Zander Fishing [V] : lien, titre et date inconnus. Fiche Notion « Points à explorer (vidéos) ».
+Demande de Nico (23 déc., 19 h 26). Vidéo Armand Fishing [V] (auteur donné par Nico le 23 déc., 19 h 37 ; « Big Zander Fishing » sur une capture = nom affiché dans un encadré, pris à tort pour la chaîne) : lien, titre et date inconnus. Fiche Notion « Points à explorer (vidéos) ».
 Branche `essai-poste29`, résultats `essais-poste29`. Rien sur `main` avant contrôle Géoportail et accord de Nico.
 
 ## Lieu
@@ -15,3 +15,4 @@ Branche `essai-poste29`, résultats `essais-poste29`. Rien sur `main` avant cont
 ## Limites
 - Hors classement : couleur de l'eau pas calée, bouée Espiguette à ≈ 55 km, météo de la zone E éloignée, profondeur EMODnet non relevée.
 - À vérifier : limite de salure du Grand Rhône, consommation du poisson (DDTM 13), panneaux sur place.
+- Vidéo candidate, à confirmer par Nico : « Pêche du loup au leurre », Tk1NrUigIWQ, vers le 10 févr. 2023. Forme de la pointe contrôlée à cette époque : Sentinel-2 du 8 févr. 2023 et IGN Ortho-Express 2023 (même pointe ; rive côté fleuve ≈ 100-150 m plus à l'ouest qu'en avril 2026, pas de bancs de sable devant).
