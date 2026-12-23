@@ -1,0 +1,236 @@
+{
+ "_note": "Session 2 (accord de Nico, 23 déc. 2026, 22 h 25). Ordre : tutos, hiver, puis sorties variées ; 5 vidéos au plus par chaîne hors réserve ; la réserve remplace les vidéos écartées. Cible : 36 vidéos en plus des 4 gardées de la session 1.",
+ "cible": 36,
+ "videos": [
+  {
+   "id": "XPhaNDNptU0",
+   "genre": "tuto",
+   "choix": "hiver, les bases"
+  },
+  {
+   "id": "8ZdYBfkYMUg",
+   "genre": "tuto",
+   "choix": "coloris en crue"
+  },
+  {
+   "id": "yfKmgY4APOo",
+   "genre": "tuto",
+   "choix": "embouchure"
+  },
+  {
+   "id": "Fq90aoWEJr4",
+   "genre": "tuto",
+   "choix": "glidebait"
+  },
+  {
+   "id": "DPqICj6EEiw",
+   "genre": "tuto",
+   "choix": "débuter"
+  },
+  {
+   "id": "pq5btP9N9Lg",
+   "genre": "sortie",
+   "choix": "hiver, embouchure"
+  },
+  {
+   "id": "LmcFiqX2zCY",
+   "genre": "sortie",
+   "choix": "hiver, embouchure du Rhône"
+  },
+  {
+   "id": "WsffPicPoTU",
+   "genre": "sortie",
+   "choix": "embouchure du Rhône, conseils"
+  },
+  {
+   "id": "7zc8RtxRvno",
+   "genre": "tuto",
+   "choix": "surface en Méditerranée"
+  },
+  {
+   "id": "-MBYHbnTtfs",
+   "genre": "tuto",
+   "choix": "5 leurres en Méditerranée"
+  },
+  {
+   "id": "UjDC919lhNY",
+   "genre": "sortie",
+   "choix": "surface de nuit"
+  },
+  {
+   "id": "ngazKM8zF5s",
+   "genre": "sortie",
+   "choix": "plage"
+  },
+  {
+   "id": "P2nVUSCp9rg",
+   "genre": "sortie",
+   "choix": "digues et plages"
+  },
+  {
+   "id": "o3griasr7t8",
+   "genre": "sortie",
+   "choix": "bord de mer"
+  },
+  {
+   "id": "7QcD9Jp7y4s",
+   "genre": "sortie",
+   "choix": "embouchure du Rhône, matin"
+  },
+  {
+   "id": "9Z_sC4Yablg",
+   "genre": "sortie",
+   "choix": "nuit dans les ports, novembre au titre"
+  },
+  {
+   "id": "WdUdvEad9tY",
+   "genre": "sortie",
+   "choix": "buzzing et à vue"
+  },
+  {
+   "id": "kIAhYtoFLbw",
+   "genre": "sortie",
+   "choix": "plage, mer agitée"
+  },
+  {
+   "id": "iQH3y3ZD2Ls",
+   "genre": "sortie",
+   "choix": "surface, Grau-du-Roi"
+  },
+  {
+   "id": "ZbKLalQbM8U",
+   "genre": "sortie",
+   "choix": "vent et surface"
+  },
+  {
+   "id": "hqYzKAb-0P0",
+   "genre": "sortie",
+   "choix": "plage, trop de vent"
+  },
+  {
+   "id": "TA3SnOSJ9gg",
+   "genre": "sortie",
+   "choix": "plage"
+  },
+  {
+   "id": "Tk1NrUigIWQ",
+   "genre": "sortie",
+   "choix": "plage"
+  },
+  {
+   "id": "PmFZDofV0M4",
+   "genre": "sortie",
+   "choix": "étang"
+  },
+  {
+   "id": "ivyYxg75idw",
+   "genre": "sortie",
+   "choix": "souples, marque de leurres"
+  },
+  {
+   "id": "nuxT1x7Wd8U",
+   "genre": "sortie",
+   "choix": "buzzing et stickbait"
+  },
+  {
+   "id": "U_PWDFpHs_Q",
+   "genre": "sortie",
+   "choix": "surface en Camargue"
+  },
+  {
+   "id": "ISShAHD-XbY",
+   "genre": "sortie",
+   "choix": "nuit dans les ports"
+  },
+  {
+   "id": "7tGFCat_BjY",
+   "genre": "sortie",
+   "choix": "plage, nouveaux leurres"
+  },
+  {
+   "id": "3ImhamyHwQI",
+   "genre": "sortie",
+   "choix": "étang, surface"
+  },
+  {
+   "id": "qF056CJ7GIY",
+   "genre": "sortie",
+   "choix": "canal, à vue"
+  },
+  {
+   "id": "SKleSVTYyRc",
+   "genre": "sortie",
+   "choix": "Méditerranée"
+  },
+  {
+   "id": "NT63Boqyfa0",
+   "genre": "sortie",
+   "choix": "plage, mer agitée"
+  },
+  {
+   "id": "gZaSR7nSXLs",
+   "genre": "sortie",
+   "choix": "souple"
+  },
+  {
+   "id": "kPUIv2sHMX8",
+   "genre": "sortie",
+   "choix": "bord de mer"
+  },
+  {
+   "id": "WCp8AkqQ0Yc",
+   "genre": "sortie",
+   "choix": "étang de Thau"
+  },
+  {
+   "id": "bcXVbT6n-us",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "cuVg3R9c7u4",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "Vl__TLwQHm8",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "7hUJuNaDG-g",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "Lrm_VbwNw1o",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "XPdlNUNOyx8",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "XsaquNAiK04",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "JDZKJVaitaI",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "HuRbTaVeJYM",
+   "genre": "réserve",
+   "choix": ""
+  },
+  {
+   "id": "0z5uxdfoRrA",
+   "genre": "réserve",
+   "choix": ""
+  }
+ ]
+}

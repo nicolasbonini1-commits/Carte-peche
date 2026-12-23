@@ -3,6 +3,7 @@
 # Groupe « technique » à part : dans le groupe « robot », il pourrait annuler un passage du samedi en attente.
 name: technique
 on:
+  workflow_dispatch:
   push:
     branches: [essai-technique]
     paths: ["outils/technique/demande.json"]
@@ -24,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - name: Compteur du jour
-        run: if git fetch -q --depth=1 origin essais-technique; then git show FETCH_HEAD:compteur.json > /tmp/compteur.json 2>/dev/null || rm -f /tmp/compteur.json; fi
+        run: if git fetch -q --depth=1 origin essais-technique; then git show FETCH_HEAD:compteur.json > /tmp/compteur.json 2>/dev/null || rm -f /tmp/compteur.json; git show FETCH_HEAD:suivi.json > /tmp/suivi.json 2>/dev/null || rm -f /tmp/suivi.json; git archive FETCH_HEAD fiches 2>/dev/null | tar -x -C /tmp 2>/dev/null || true; fi
       - name: Recherche ou analyse
         run: |
           mkdir -p /tmp/sortie
@@ -37,6 +38,8 @@ jobs:
           if git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" essais-technique; then git checkout -q -b essais-technique FETCH_HEAD; else git checkout -q --orphan essais-technique; fi
           mkdir -p "$D" && cp -r /tmp/sortie/. "$D"/
           [ -f /tmp/sortie/compteur.json ] && mv "$D"/compteur.json compteur.json || true
+          [ -f /tmp/sortie/suivi.json ] && mv "$D"/suivi.json suivi.json || true
+          if [ -d /tmp/sortie/fiches ]; then mkdir -p fiches && cp -r "$D"/fiches/. fiches/ && rm -r "$D"/fiches; fi
           git config user.name "technique-bot"; git config user.email "technique@users.noreply.github.com"
           git add -A && git commit -qm "technique $D (commit ${GITHUB_SHA::7})"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" essais-technique
