@@ -10,7 +10,6 @@
    "publiee": "2024-03-21",
    "duree_s": 742,
    "lien": "https://www.youtube.com/watch?v=jz6sSloNrUk",
-   "description": "Déjouez la méfiance des poissons léthargiques avec ses deux familles de leurres souples\n\nFacebook : https://www.facebook.com/TPPcapdagde/\n\nTikTok : https://www.tiktok.com/@matt.paradiscap?lang=fr\n\nInsta : https://www.instagram.com/matt.paradiscap/",
    "modele": "gemini-3.6-flash",
    "fps": 0.5,
    "jetons": 47011,
@@ -130,7 +129,8 @@
     "resultats": [],
     "bredouille": "non dit",
     "resume": "Dans ce tutoriel enregistré en magasin, le pêcheur explique pourquoi et comment pêcher le loup au leurre souple durant l'hiver. Il compare l'utilisation des shads (grosses vibrations, pêche linéaire ou en yoyo) et des finesse / jerkshads (vibrations subtiles, animation jerquée ou grattée sur le fond) et donne des conseils sur le choix des coloris selon la clarté de l'eau."
-   }
+   },
+   "sites_description": []
   },
   {
    "id": "nQsZs2Duv08",
@@ -141,7 +141,6 @@
    "publiee": "2022-01-07",
    "duree_s": 1216,
    "lien": "https://www.youtube.com/watch?v=nQsZs2Duv08",
-   "description": "Dans cette vidéo, je vous explique avec quels leurres je pêche tout au long de l'année le loup de méditerranée.\n\nLEURRES DE LA VIDEO :\n\nSLOW-ROLL SHINER  : https://floridafishing.fr/live-target-slow-roll-shiner/\n\nFLUTTER SHAD : https://floridafishing.fr/live-target-flutter-shad/\n\nERRACTIC SHINER : https://floridafishing.fr/live-target-erratic-shiner/\n\nLE STICKBAIT ( leurre de surface) : plus au catalogue\n\nLE JERK : leurre peinture maison\n\nFLORIDA FISHING : 💥 https://floridafishing.fr/\n\nFACEBOOK : 💥 https://www.facebook.com/david.allard.9\n\nINSTAGRAM : 💥 https://www.instagram.com/david_allard__/",
    "modele": "gemini-3.6-flash",
    "fps": 0.2,
    "jetons": 48930,
@@ -184,7 +183,10 @@
       "citation": "non dit"
      }
     ]
-   }
+   },
+   "sites_description": [
+    "floridafishing.fr"
+   ]
   }
  ],
  "erreurs": []
