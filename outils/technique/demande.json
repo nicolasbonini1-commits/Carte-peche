@@ -1,1 +1,34 @@
-{ "mode": "recherche" }
+{
+ "mode": "analyse",
+ "passages": [
+  "A",
+  "B"
+ ],
+ "videos": [
+  {
+   "id": "jz6sSloNrUk",
+   "genre": "tuto",
+   "choix": "eau froide, souples ; magasin du Cap d'Agde"
+  },
+  {
+   "id": "KYvR0J4k_hA",
+   "genre": "tuto",
+   "choix": "leurres durs et souples du bord ; guide de pêche"
+  },
+  {
+   "id": "nQsZs2Duv08",
+   "genre": "tuto",
+   "choix": "leurres toute l'année pour le loup de Méditerranée ; liens vers une boutique"
+  },
+  {
+   "id": "v-2wBcyS1Bw",
+   "genre": "sortie",
+   "choix": "plage par coup de mer"
+  },
+  {
+   "id": "e2zwitS39ks",
+   "genre": "sortie",
+   "choix": "surface : Asturie et Patchinko, les S1 et S2 du guide"
+  }
+ ]
+}

@@ -4,7 +4,8 @@
  "_note_max": "Demande de Nico : 12 vidéos par jour au plus. On compte les ANALYSES (une vidéo vue deux fois = 2), car c'est le quota Gemini gratuit partagé avec le robot du samedi qui limite.",
  "depuis": "2018-01-01",
  "duree_min_s": 120,
- "duree_max_s": 2700,
+ "duree_max_s": 3600,
+ "chaines_plus": [{ "nom": "Paradis du pecheur cap d'agde", "id": "UCiX649HxumYFS8Df_UaA9jA" }],
  "requetes": [
   "pêche du loup au leurre du bord méditerranée tuto",
   "pêche du loup méditerranée quel leurre choisir",

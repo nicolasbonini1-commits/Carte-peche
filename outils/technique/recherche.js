@@ -16,7 +16,7 @@ function trier(v) {
   else if (!m.loup.length) ecartee = "ni loup ni bar dans le texte";
   else if (!m.leurre.length) ecartee = "pas de leurre dans le texte";
   else if (exd.length && !trouve(tt, R.medit).length) ecartee = "description : " + exd.join(", ");
-  else if (!m.medit.length && !v.chaine_robot) ecartee = "Méditerranée non citée";
+  else if (!m.medit.length && !v.chaine_robot && !trouve(tt, ["loup", "loups"]).length) ecartee = "Méditerranée non citée"; // « loup » dans le titre = nom méditerranéen du bar : gardée, mer à confirmer par l'analyse
   else if (v.duree_s != null && v.duree_s < R.duree_min_s) ecartee = `trop courte (${v.duree_s} s)`;
   else if (v.duree_s > R.duree_max_s) ecartee = `trop longue (${Math.round(v.duree_s / 60)} min)`;
   const genre = m.tuto.length ? "tuto" : "sortie";
@@ -27,7 +27,7 @@ function trier(v) {
 async function main() {
   const cle = process.env.YOUTUBE_API_KEY, OUT = "/tmp/sortie", journal = []; fs.mkdirSync(OUT, { recursive: true });
   const parId = new Map();
-  const chaines = JSON.parse(fs.readFileSync(`${__dirname}/../robot/chaines.json`, "utf8"));
+  const chaines = JSON.parse(fs.readFileSync(`${__dirname}/../robot/chaines.json`, "utf8")).concat(R.chaines_plus || []);
   const listes = await uploads(chaines.map(c => c.id), cle, journal);
   for (const c of chaines) if (listes[c.id]) try {
     for (const v of (await lireChaine(listes[c.id], R.depuis, cle, journal)).videos) parId.set(v.id, { ...v, chaine: c.nom, chaine_robot: true, via: "chaîne" });
