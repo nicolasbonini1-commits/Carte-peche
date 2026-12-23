@@ -1,0 +1,191 @@
+{
+ "le": "2026-12-23T20:32:06.092Z",
+ "analyses": [
+  {
+   "id": "jz6sSloNrUk",
+   "passage": "C",
+   "genre": "tuto",
+   "chaine": "Paradis du pecheur cap d'agde",
+   "titre": "2 Leurres souples pour pêcher le loup en eau froide",
+   "publiee": "2024-03-21",
+   "duree_s": 742,
+   "lien": "https://www.youtube.com/watch?v=jz6sSloNrUk",
+   "description": "Déjouez la méfiance des poissons léthargiques avec ses deux familles de leurres souples\n\nFacebook : https://www.facebook.com/TPPcapdagde/\n\nTikTok : https://www.tiktok.com/@matt.paradiscap?lang=fr\n\nInsta : https://www.instagram.com/matt.paradiscap/",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 47011,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "Présentation des leurres souples Z-Man",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "hiver",
+      "minute": "00:02",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:20",
+      "sujet": "saison ou température",
+      "dans_quelles_conditions": "En hiver lorsque l'eau est froide et les poissons sont au fond",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Pêcher près du fond très lentement",
+      "profondeur": "près du fond",
+      "conseil": "Utiliser des leurres souples pour passer très près du fond et pêcher lentement",
+      "pourquoi": "En hiver les poissons sont léthargiques et ne dépensent pas d'énergie pour poursuivre un leurre trop éloigné",
+      "citation": "l'hiver le loup il est sur le fond",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:49",
+      "sujet": "animation",
+      "dans_quelles_conditions": "Pêche au shad",
+      "leurre_famille": "souple",
+      "leurre_modele": "shad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Ramener en linéaire ou alterner les accélérations et les pauses en yoyo",
+      "profondeur": "non dit",
+      "conseil": "Faire varier le rythme et les vibrations de l'animation",
+      "pourquoi": "Déclencher l'attaque des poissons inactifs qui ne réagissent pas à une vibration constante",
+      "citation": "ces changements de vibration c'est sur ça qu'on peut essayer de jouer",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:01",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "Quand les shads et leurs fortes vibrations ne fonctionnent pas",
+      "leurre_famille": "souple",
+      "leurre_modele": "finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Opter pour un leurre souple de type finesse ou jerkshad",
+      "pourquoi": "Leur queue fine produit des vibrations plus subtiles et naturelles adaptées aux poissons méfiants ou éduqués",
+      "citation": "ce type de leurre qui va avoir des vibrations beaucoup plus subtiles",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:26",
+      "sujet": "animation",
+      "dans_quelles_conditions": "Pêche au jerkshad / finesse",
+      "leurre_famille": "souple",
+      "leurre_modele": "jerkshad",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Jerker avec des coups secs dans la canne puis laisser planer à la descente",
+      "profondeur": "non dit",
+      "conseil": "Donner des coups de scion secs suivis de pauses",
+      "pourquoi": "Le leurre désaxe comme un poisson affolé puis descend doucement comme un poisson blessé",
+      "citation": "ça va partir dans tous les sens comme un poisson affolé",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:13",
+      "sujet": "animation",
+      "dans_quelles_conditions": "Pêche à gratter le fond",
+      "leurre_famille": "souple",
+      "leurre_modele": "finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Gratter doucement le fond et effectuer des pauses",
+      "profondeur": "sur le fond",
+      "conseil": "Laisser reposer le leurre sur le fond de temps en temps",
+      "pourquoi": "À l'arrêt, le courant continue de faire bouger la queue avec de très légères micro-vibrations",
+      "citation": "une fois que le leurre est à l'arrêt il continue à bouger",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:21",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "Selon la clarté de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "Flashy ou foncé en eau sale / naturel et translucide en eau claire",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Choisir des couleurs très flashy ou très sombres dans l'eau moussue/sale, et naturelles/translucides dans l'eau claire",
+      "pourquoi": "Créer du contraste dans l'eau opaque et proposer un aspect réaliste dans l'eau cristalline",
+      "citation": "eau très sale on va plutôt utiliser des couleurs très flashy ou très foncées",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Dans ce tutoriel enregistré en magasin, le pêcheur explique pourquoi et comment pêcher le loup au leurre souple durant l'hiver. Il compare l'utilisation des shads (grosses vibrations, pêche linéaire ou en yoyo) et des finesse / jerkshads (vibrations subtiles, animation jerquée ou grattée sur le fond) et donne des conseils sur le choix des coloris selon la clarté de l'eau."
+   }
+  },
+  {
+   "id": "nQsZs2Duv08",
+   "passage": "C",
+   "genre": "tuto",
+   "chaine": "David Allard Fishing",
+   "titre": "JE VOUS DIS TOUT : comment pêcher le loup en mer",
+   "publiee": "2022-01-07",
+   "duree_s": 1216,
+   "lien": "https://www.youtube.com/watch?v=nQsZs2Duv08",
+   "description": "Dans cette vidéo, je vous explique avec quels leurres je pêche tout au long de l'année le loup de méditerranée.\n\nLEURRES DE LA VIDEO :\n\nSLOW-ROLL SHINER  : https://floridafishing.fr/live-target-slow-roll-shiner/\n\nFLUTTER SHAD : https://floridafishing.fr/live-target-flutter-shad/\n\nERRACTIC SHINER : https://floridafishing.fr/live-target-erratic-shiner/\n\nLE STICKBAIT ( leurre de surface) : plus au catalogue\n\nLE JERK : leurre peinture maison\n\nFLORIDA FISHING : 💥 https://floridafishing.fr/\n\nFACEBOOK : 💥 https://www.facebook.com/david.allard.9\n\nINSTAGRAM : 💥 https://www.instagram.com/david_allard__/",
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 48930,
+   "r": {
+    "reponses": [
+     {
+      "numero": "1",
+      "reponse": "Sur un bateau : de 07:45 à 08:06. À terre (sur une digue rocheuse) : de 19:00 à 19:54.",
+      "minutes": "07:45-08:06, 19:00-19:54",
+      "citation": "non dit"
+     },
+     {
+      "numero": "2",
+      "reponse": "Ils sont pris depuis la terre. Les séquences vidéo montrent directement le pêcheur debout sur les rochers en bord de mer pendant la prise.",
+      "minutes": "19:00-19:54",
+      "citation": "non dit"
+     },
+     {
+      "numero": "3",
+      "reponse": "Non, il ne précise pas explicitement si l'ensemble de ses conseils vaut pour le bord, le bateau ou les deux.",
+      "minutes": "00:00-18:59",
+      "citation": "non dit"
+     },
+     {
+      "numero": "4",
+      "reponse": "Il conseille le blanc comme valeur sûre (car c'est ce qui se voit le mieux), le blanc et le rouge le matin tôt ou le soir à la tombée de la nuit, et le vert en journée lorsque l'eau est très claire. La raison donnée est l'adaptation à la luminosité ambiante et à la transparence de l'eau.",
+      "minutes": "13:38-14:26",
+      "citation": "Le matin par exemple très tôt ou le soir j'aime utiliser des leurres blancs et rouges aussi"
+     },
+     {
+      "numero": "5",
+      "reponse": "Au bout de 15 à 30 minutes sans touche, il conserve la même couleur mais réduit la taille du leurre. Si cela ne fonctionne toujours pas, il revient à la taille initiale et change de couleur.",
+      "minutes": "13:19-13:34",
+      "citation": "au bout d'un quart d'heure 20 minutes au plus une demi-heure je prends pas de touche avec ça je reste sur le même colori et je descends en taille"
+     },
+     {
+      "numero": "6",
+      "reponse": "Non, il ne cite ni ne montre aucun magasin, marque de leurre spécifique ou site d'achat.",
+      "minutes": "00:00-20:16",
+      "citation": "non dit"
+     }
+    ]
+   }
+  }
+ ],
+ "erreurs": []
+}

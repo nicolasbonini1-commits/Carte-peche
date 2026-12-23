@@ -1,0 +1,76 @@
+[
+ {
+  "api": "videos",
+  "essai": 1,
+  "code": 200,
+  "nb": 2
+ },
+ {
+  "le": "2026-12-23T20:32:09.151Z",
+  "video": "jz6sSloNrUk",
+  "passage": "C",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-23T20:32:58.331Z",
+  "video": "jz6sSloNrUk",
+  "passage": "C",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 47011,
+  "entree": 43520,
+  "sortie": 1611,
+  "reflexion": 1880,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 43025
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-23T20:32:58.408Z",
+  "video": "nQsZs2Duv08",
+  "passage": "C",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+ },
+ {
+  "le": "2026-12-23T20:50:29.946Z",
+  "video": "nQsZs2Duv08",
+  "passage": "C",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 48930,
+  "entree": 46731,
+  "sortie": 609,
+  "reflexion": 1590,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 291
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 46440
+   }
+  ]
+ }
+]
