@@ -1,0 +1,66 @@
+# Essai des actions de l'audit (mission T1, 24 déc. 2026) : voir outils/essai_audit_suite/LISEZMOI.md.
+# Lancée SEULEMENT quand le fichier outils/essai_audit_suite/LANCER change sur la branche essai-audit-suite.
+# 1er mot de LANCER : « enregistre » (vraies réponses gardées) ou « tout » (enregistre + banc rejoué + vraies API).
+# N'écrit QUE dans la branche essais-audit-suite, un dossier par passage, jamais réécrite. Aucun secret.
+name: essai-audit-suite
+on:
+  push:
+    branches: [essai-audit-suite]
+    paths: ["outils/essai_audit_suite/LANCER"]
+permissions:
+  contents: write
+concurrency: essai-audit-suite
+jobs:
+  essai:
+    if: github.ref_name == 'essai-audit-suite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dossier du passage
+        run: |
+          echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+          echo "MODE=$(cut -d' ' -f1 outils/essai_audit_suite/LANCER | head -1)" >> "$GITHUB_ENV"
+          git rev-parse HEAD > /tmp/out/commit.txt
+      - name: Enregistrer les vraies réponses
+        run: node outils/essai_audit_suite/enregistre.js /tmp/out/reponses 2>&1 | tee /tmp/out/enregistre.txt; exit ${PIPESTATUS[0]}
+      - name: Version main à côté (pour comparer)
+        if: env.MODE == 'tout'
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+      - name: Installer Chrome sans écran
+        if: env.MODE == 'tout'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --silent playwright@1.56 leaflet@1.9.4 > /dev/null 2>&1
+          npx playwright install --with-deps chromium > /tmp/out/installation.txt 2>&1 || (tail -20 /tmp/out/installation.txt; exit 1)
+      - name: Banc rejoué (réponses enregistrées)
+        if: env.MODE == 'tout'
+        id: banc
+        continue-on-error: true
+        run: NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main REP=/tmp/out/reponses OUT=/tmp/out/banc node outils/essai_audit_suite/banc.js
+      - name: Vraies API
+        if: env.MODE == 'tout'
+        id: vrai
+        continue-on-error: true
+        run: NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main OUT=/tmp/out/vrai node outils/essai_audit_suite/vrai.js
+      - name: Enregistrer dans la branche essais-audit-suite (un dossier par passage, jamais réécrite)
+        if: always()
+        run: |
+          cd /tmp
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b essais-audit-suite "$URL" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-audit-suite && git remote add origin "$URL"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai audit-suite $P" && git push -q origin essais-audit-suite
+      - name: Verdict
+        if: env.MODE == 'tout' && (steps.banc.outcome != 'success' || steps.vrai.outcome != 'success')
+        run: |
+          echo "banc ${{ steps.banc.outcome }}, vraies API ${{ steps.vrai.outcome }}"
+          exit 1
