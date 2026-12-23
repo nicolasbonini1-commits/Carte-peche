@@ -1,6 +1,6 @@
 // Carte de pêche loup & dorade — application
 (function () {
-  const M = window.MODEL;
+  const M = window.MODEL, R = window.REGLES;
   const $ = s => document.querySelector(s);
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -22,6 +22,9 @@
   // window.EXPLORE_DANS_CLASSEMENT = true. classe(s) = ce poste compte dans le classement.
   const EXPLORE_COULEUR = "#8e44ad";
   const classe = s => !s.explore || (window.EXPLORE_DANS_CLASSEMENT === true && !s.horsClassement); // horsClassement : points du Ponant (26 nov.)
+  // Interdictions par période (champ « interdit », js/regles.js) : une règle refusée (sans source, mal écrite…) est signalée ici.
+  R.controler(SPOTS).forEach(x => console.warn(`Règle d'interdiction ignorée, poste ${x.poste} (${x.nom})${x.k != null ? `, n° ${x.k + 1}` : ""} : ${x.pb}`));
+  const interditA = (spot, t) => spot.interdit ? R.interditA(spot, t) : null;
   const state = {
     data: null, // {times:[Date], F:{W,C,E,R}, S:{W,C,E}, sun:{'YYYY-MM-DD':{rise,set}}, fetchedAt}
     drive: LS.get("cp_drive", null),
@@ -109,7 +112,7 @@
     const pal = PAL[theme()];
     state.results.forEach(r => {
       const s = r.spot;
-      const c = s.explore ? EXPLORE_COULEUR : r.feasible ? pal[M.classOf(r.score)] : "#8a8f96";
+      const c = r.interdit ? "#8a8f96" : s.explore ? EXPLORE_COULEUR : r.feasible ? pal[M.classOf(r.score)] : "#8a8f96";
       if (!markers[s.id]) {
         const halo = L.circle([s.lat, s.lon], { radius: 600, stroke: false, fillOpacity: 0.28 }).addTo(map);
         const dot = L.marker([s.lat, s.lon], { icon: dotIcon(c, ""), draggable: false }).addTo(map);
@@ -124,14 +127,14 @@
         markers[s.id] = { halo, dot };
       }
       markers[s.id].halo.setStyle({ fillColor: c });
-      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, numero(r)));
+      markers[s.id].dot.setIcon(r.interdit ? dotIcon(c, "✕", "nope") : s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, numero(r)));
     });
   }
   // Numéro sur la carte : 1, 2, 3 ; « 1= » pour tous les ex aequo de la 1re place (comme dans la liste).
   const numero = r => !r.feasible ? "" : r.paquet && r.paquet.length > 1 && r.paquet[0].rank === 1 ? "1=" : r.rank <= 3 ? r.rank : "";
   function dotIcon(c, label, extra) {
     const big = label !== "";
-    const sz = extra === "explore" ? 22 : big ? 28 : 18;
+    const sz = extra ? 22 : big ? 28 : 18;
     return L.divIcon({
       className: extra ? `dot ${extra}` : "dot", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
       html: `<span style="background:${c};width:${sz}px;height:${sz}px">${label}</span>`
@@ -883,12 +886,26 @@
       const idx = [];
       D.times.forEach((t, i) => { const mid = t.getTime() + 30 * 60000; if (mid >= start.getTime() && t.getTime() < end.getTime()) idx.push(i); });
       if (!idx.length) { const k = D.times.findIndex(t => t >= start); if (k >= 0) idx.push(k); }
+      // Heures interdites (champ « interdit », 24 déc. 2026) : retirées de la fenêtre. Toutes interdites = poste non proposé.
+      let regle = null, minutesRetirees = 0, interdit = false;
+      if (spot.interdit && idx.length) {
+        const permis = idx.filter(i => {
+          const g = interditA(spot, D.times[i]); if (!g) return true;
+          regle = regle || g;
+          minutesRetirees += Math.max(0, Math.min(end, D.times[i].getTime() + 3600000) - Math.max(start, D.times[i])) / 60000;
+          return false;
+        });
+        interdit = !permis.length;
+        idx.splice(0, idx.length, ...permis);
+      }
       const hours = idx.map(i => ({ i, t: D.times[i], ...bestSpecies(spot, i) }));
       const scores = hours.map(h => h.score);
       const max = scores.length ? Math.max(...scores) : 0;
       const mean = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
       const best = hours.reduce((a, b) => (b.score > (a ? a.score : -1) ? b : a), null);
-      return { spot, drive, start, end, fishMin, feasible: fishMin >= 45 && hours.length > 0, hours, best, score: Math.round(0.6 * max + 0.4 * mean) };
+      const reste = fishMin - minutesRetirees;
+      return { spot, drive, start, end, fishMin: reste, feasible: reste >= 45 && hours.length > 0, hours, best, score: Math.round(0.6 * max + 0.4 * mean),
+        ...(regle ? { regle, interdit } : {}) }; // regle : une partie au moins de la fenêtre est interdite ; interdit : toute la fenêtre
     });
     res.sort((a, b) => (b.feasible - a.feasible) || (b.score - a.score));
     // Points à explorer hors classement : mis à la fin, sans rang (le rang et l'ordre des postes classés ne changent pas).
@@ -1044,10 +1061,16 @@
   // ni bande de couleurs (24 déc. 2026, audit action 4). Le calcul reste fait en interne, rien d'autre ne change.
   const sansNote = s => !!s.horsClassement;
   const HORS = `<span class="hors">hors classement</span>`;
+  const NOPE = `<span class="interdit">interdit</span>`;
+  // Étiquette d'un poste : interdit > hors classement > pastille de note.
+  const etiquette = r => r.interdit ? NOPE : sansNote(r.spot) ? HORS : pill(r.score, r.feasible);
 
   function renderReco() {
     const r = state.results[0];
-    if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
+    if (!r || !r.feasible || !classe(r.spot)) {
+      const nope = state.results.filter(x => x.interdit && classe(x.spot)).length;
+      $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>${nope ? `<p>${nope} poste(s) où la pêche est interdite à ces heures : change d'heure ou de jour.</p>` : ""}`; return;
+    }
     const b = r.best, sc = M.SCENARIOS[b.scenario];
     const past = departDate() < Date.now() - 30 * 60000;
     // Ex aequo avec le meilleur choix, puis les 2 postes qui suivent ce paquet.
@@ -1061,6 +1084,7 @@
       <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b></p>
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}${merDanger(r.spot, b.i)}
+      ${r.regle ? `<p class="warn-soft">Heures interdites retirées de ta fenêtre : ${esc(R.resume(r.regle))}.</p>` : ""}
       ${egaux.length ? `<p class="reco-egaux"><b>Ex aequo</b> (${EX_AEQUO} points d'écart ou moins, la note ne les départage pas) : ${egaux.slice(0, 4).map(x =>
         `<button type="button" class="link" data-open="${x.spot.id}">${esc(x.spot.name)}</button> (${x.score}, ${x.drive} min de route)`).join(" · ")}${egaux.length > 4 ? ` · et ${egaux.length - 4} autre(s), voir la liste` : ""}</p>` : ""}
       <p class="sub">Ensuite : ${second || "—"}</p>
@@ -1080,10 +1104,11 @@
 
   function renderList() {
     const item = r => `
-      <button class="spot" data-id="${r.spot.id}">
-        ${sansNote(r.spot) ? HORS : pill(r.score, r.feasible)}
+      <button class="spot${r.interdit ? " nope" : ""}" data-id="${r.spot.id}">
+        ${etiquette(r)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : "pas assez de temps sur place"}</small>
+        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : r.interdit ? "pêche interdite à ces heures" : "pas assez de temps sur place"}</small>
+        ${r.regle ? `<small class="regle">${esc(R.resume(r.regle))}${r.interdit ? "" : " : heures retirées"}</small>` : ""}
         ${sansNote(r.spot) ? "" : strip(r.spot)}</span>
       </button>`;
     const hors = state.results.filter(r => !classe(r.spot));
@@ -1106,6 +1131,8 @@
     let cells = "";
     D.times.forEach((t, i) => {
       if (t.getTime() < now - 3600000 || t.getTime() > now + 48 * 3600000) return;
+      const g = interditA(spot, t);
+      if (g) { cells += `<i class="nope" title="${dayName(t)} ${t.getHours()} h : interdit"></i>`; return; }
       const s = bestSpecies(spot, i).score;
       cells += `<i style="background:${pal[M.classOf(s)]}" title="${dayName(t)} ${t.getHours()} h : ${s}"></i>`;
     });
@@ -1149,9 +1176,9 @@
     const now = iNow >= 0 ? seaNow(s, iNow) : null;
     const mine = state.carnet.filter(e => e.spotId === id);
     $("#sheetBody").innerHTML = `
-      <h2>${esc(s.name)} ${nn ? HORS : pill(r.score, r.feasible)}</h2>
+      <h2>${esc(s.name)} ${etiquette(r)}</h2>
       <p class="sub">${esc(s.commune)} · ${r.drive} min de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
-      ${s.explore ? exploreBanner(s) : ""}
+      ${s.explore ? exploreBanner(s) : ""}${interditHtml(s, r)}
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
       ${pechableHtml(s, b ? b.t : new Date())}${waterHelp()}
@@ -1170,6 +1197,7 @@
       ${nn ? "" : `<h3>48 prochaines heures</h3>${strip(s)}`}
       <h3>Le poste</h3><p>${esc(s.structure)}</p><p class="warn-soft">${esc(s.attention)}</p>
       ${s.acces ? `<p><b>Accès :</b> ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p><b>Règles :</b> ${esc(s.reglement)}</p>` : ""}
+      ${R.valides(s).length ? "" : `<p class="sub">Interdictions par période : aucune enregistrée pour ce poste. Ça ne vaut pas autorisation : vérifie les arrêtés de la commune et du port.</p>`}
       <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
       ${s.autour && s.autour.length ? `<p><b>Autour (pêche de zone, points gris) :</b> ${s.autour.map(a => `${esc(a.name)} <span class="sub">(${esc(a.note)})</span>`).join(" · ")}</p>` : ""}
       <p class="sub">${s.webcams && s.webcams.length ? `Webcam (de jour, vue à vérifier) : ${s.webcams.map(w => `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(" · ")}` : "Pas de webcam trouvée près de ce poste."}</p>
@@ -1195,6 +1223,14 @@
       toast("Fais glisser le point à sa vraie place");
     };
     if (!surPlace) map.panTo([s.lat, s.lon]);
+  }
+  // Encart des interdictions enregistrées pour ce poste (toutes, même hors période : on prépare une sortie à l'avance).
+  function interditHtml(s, r) {
+    const l = R.valides(s); if (!l.length) return "";
+    return `<div class="interdit-encart"><b>${r.interdit ? "Pêche interdite pendant ta fenêtre" : r.regle ? "Une partie de ta fenêtre est interdite" : "Interdictions à connaître"}</b><ul>${l.map(g => {
+      const u = R.lien(g);
+      return `<li>${esc(R.resume(g))}.<br><small>Source : ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(g.source)} · texte lu le ${esc(R.jour(g.verifie))}</small></li>`;
+    }).join("")}</ul><small>D'autres règles peuvent exister : vérifie les arrêtés de la commune et du port.</small></div>`;
   }
   // Données arrivées pendant qu'une fiche est ouverte (24 déc. 2026) : on la récrit sur place, sans la fermer ni bouger le défilement.
   // Relevé « Je suis sur place » en cours de saisie : on n'y touche pas, une ligne prévient.
@@ -1228,11 +1264,13 @@
     const D = state.data, day = new Date(); day.setDate(day.getDate() + dayOff);
     const key = localKey(day), now = Date.now();
     const drive = state.drive && state.drive.mins[spot.id] != null ? state.drive.mins[spot.id] : 60;
-    const hrs = [];
+    const hrs = []; let nope = null;
     D.times.forEach((t, i) => {
       if (localKey(t) !== key || t.getHours() < 4 || t.getHours() > 22 || t.getTime() < now - 3600000) return;
+      const g = interditA(spot, t); if (g) { nope = nope || g; return; }
       hrs.push({ i, t, ...bestSpecies(spot, i) });
     });
+    if (!hrs.length && nope) { $("#dayBox").innerHTML = `<p class="warn">Pêche interdite ce jour-là : ${esc(R.resume(nope))}.</p>`; return; }
     if (!hrs.length) { $("#dayBox").innerHTML = `<p class="sub">Pas de prévision pour ce jour.</p>`; return; }
     const max = Math.max(...hrs.map(h => h.score));
     const thr = Math.max(max - 8, 35);
@@ -1243,7 +1281,7 @@
     });
     wins.forEach(w => { w.peak = w.hours.reduce((a, b) => b.score > a.score ? b : a); });
     wins.sort((a, b) => b.peak.score - a.peak.score);
-    const far = dayOff >= 3 ? `<p class="warn-soft">Prévision à ${dayOff} jours : fiabilité moyenne, à revérifier la veille.</p>` : "";
+    const far = (nope ? `<p class="warn-soft">Heures interdites retirées : ${esc(R.resume(nope))}.</p>` : "") + (dayOff >= 3 ? `<p class="warn-soft">Prévision à ${dayOff} jours : fiabilité moyenne, à revérifier la veille.</p>` : "");
     $("#dayBox").innerHTML = far + wins.slice(0, 3).map((w, k) => {
       const a = w.hours[0].t, b = new Date(w.hours[w.hours.length - 1].t.getTime() + 3600000), p = w.peak;
       const c = conditions(spot, p.i), sc = M.SCENARIOS[p.scenario];
