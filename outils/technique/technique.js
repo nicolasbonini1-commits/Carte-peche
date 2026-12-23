@@ -47,15 +47,19 @@ Règles strictes :
 - Ne nomme aucune personne. Lieu : commune ou secteur seulement. Aucune coordonnée.
 - Français simple. Durées, tailles et poids tels que dits.`;
 
+// Contrôle ciblé (champ « question » de demande.json) : trancher un doute sans refaire toute la fiche. Compte comme une analyse.
+const REPONSE = { type: "OBJECT", properties: { reponses: { type: "ARRAY", items: { type: "OBJECT", properties: { numero: S, reponse: S, minutes: S, citation: S }, required: ["numero", "reponse", "minutes", "citation"] } } }, required: ["reponses"] };
+const QUESTION = q => `Regarde et écoute cette vidéo de pêche, puis réponds à chaque question numérotée. Rapporte seulement ce qui est dit, écrit ou vu ; sinon « non dit ». Donne les minutes (mm:ss) et les mots exacts du pêcheur (20 mots au plus) quand il parle. Ne nomme aucune personne.\n${q}`;
+
 async function g(chemin, corps, delai) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${chemin}`, { method: corps ? "POST" : "GET", headers: { "Content-Type": "application/json", "x-goog-api-key": GK }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(delai || 60000) });
   return { code: r.status, ok: r.ok, j: await r.json().catch(() => ({})) };
 }
-const MODELES = ["gemini-3.6-flash", "gemini-3.5-flash-lite"]; // ordre mesuré par le robot des lieux (LECONS, 3-18 déc.)
+const MODELES = JSON.parse(fs.readFileSync(`${__dirname}/demande.json`, "utf8")).modeles || ["gemini-3.6-flash", "gemini-3.5-flash-lite"]; // ordre mesuré par le robot des lieux (LECONS, 3-18 déc.)
 async function analyser(v, passage) {
   // Le son porte l'explication : images espacées pour tenir dans le quota (≤ 15 min : 1 image / 2 s ; au-delà : 1 / 5 s).
   const fps = (v.duree_s || 0) <= 900 ? 0.5 : 0.2;
-  const corps = { contents: [{ parts: [{ file_data: { file_uri: v.lien }, video_metadata: { fps } }, { text: CONSIGNE }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 32000, responseMimeType: "application/json", responseSchema: SCHEMA } };
+  const corps = { contents: [{ parts: [{ file_data: { file_uri: v.lien }, video_metadata: { fps } }, { text: v.question ? QUESTION(v.question) : CONSIGNE }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 32000, responseMimeType: "application/json", responseSchema: v.question ? REPONSE : SCHEMA } };
   let derniere = "";
   for (const m of MODELES) for (let essai = 1; essai <= 3; essai++) {
     const p = paris(); if (p.min >= 21 * 60 + 34 && p.min < 21 * 60 + 50) { console.log("pause : robot du soir"); await pause((21 * 60 + 50 - p.min) * 60000); }
@@ -81,7 +85,7 @@ async function analyser(v, passage) {
     const v = { ...infos[d.id], ...d }; if (!v.lien) { o.erreurs.push(`${d.id} : introuvable`); continue; }
     if ((compteur[p.jour] || 0) >= R.max_analyses_par_jour) { o.erreurs.push(`${d.id} passage ${passage} : plafond de ${R.max_analyses_par_jour} analyses du jour atteint`); continue; }
     compteur[p.jour] = (compteur[p.jour] || 0) + 1;
-    try { const a = await analyser(v, passage); o.analyses.push({ id: v.id, passage, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, description: (v.desc || "").slice(0, 1200), ...a }); console.log(v.id, passage, a.modele, a.jetons, "conseils", a.r.conseils.length); }
+    try { const a = await analyser(v, passage); o.analyses.push({ id: v.id, passage, genre: v.genre, chaine: v.chaine, titre: v.titre, publiee: v.date, duree_s: v.duree_s, lien: v.lien, description: (v.desc || "").slice(0, 1200), ...a }); console.log(v.id, passage, a.modele, a.jetons, a.r.conseils ? "conseils " + a.r.conseils.length : "réponses " + a.r.reponses.length); }
     catch (e) { o.erreurs.push(`${v.id} passage ${passage} : ${e.message}`); console.log("échec", v.id, passage, e.message); }
     fin(o);
   }

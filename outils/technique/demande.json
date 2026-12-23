@@ -1,34 +1,22 @@
 {
  "mode": "analyse",
  "passages": [
-  "A",
-  "B"
+  "C"
+ ],
+ "modeles": [
+  "gemini-3.6-flash"
  ],
  "videos": [
   {
    "id": "jz6sSloNrUk",
    "genre": "tuto",
-   "choix": "eau froide, souples ; magasin du Cap d'Agde"
-  },
-  {
-   "id": "KYvR0J4k_hA",
-   "genre": "tuto",
-   "choix": "leurres durs et souples du bord ; guide de pêche"
+   "choix": "second passage refait avec le modèle principal (B avait été fait par le modèle de secours)"
   },
   {
    "id": "nQsZs2Duv08",
    "genre": "tuto",
-   "choix": "leurres toute l'année pour le loup de Méditerranée ; liens vers une boutique"
-  },
-  {
-   "id": "v-2wBcyS1Bw",
-   "genre": "sortie",
-   "choix": "plage par coup de mer"
-  },
-  {
-   "id": "e2zwitS39ks",
-   "genre": "sortie",
-   "choix": "surface : Asturie et Patchinko, les S1 et S2 du guide"
+   "choix": "contrôle ciblé",
+   "question": "1. À quelles minutes le pêcheur est-il sur un bateau, un float tube ou un kayak ? À quelles minutes est-il à terre (rive, plage, digue, dans l'eau en waders) ?\n2. Les poissons montrés vers 19:24 et 19:50 sont-ils pris depuis la terre ou depuis une embarcation ? Qu'est-ce qui le montre ?\n3. Dit-il si ses conseils valent pour la pêche du bord, du bateau, ou les deux ?\n4. Quelles couleurs de leurre conseille-t-il, pour quel moment ou quelle eau, et quelle raison donne-t-il lui-même ?\n5. Que fait-il quand il n'a pas de touche : dans quel ordre change-t-il de taille, de couleur, de profondeur ou de poste, et au bout de combien de temps ?\n6. Montre-t-il ou cite-t-il un magasin, une marque ou un site où acheter ces leurres ?"
   }
  ]
 }
