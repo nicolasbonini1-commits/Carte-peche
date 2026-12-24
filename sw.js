@@ -18,7 +18,7 @@ const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/regles.js
 // Polices : gardées aussi, mais une police qui ne se télécharge pas ne doit pas empêcher l'installation (l'appli marche sans).
 const POLICES = ["ibm-plex-sans", "space-grotesk"].flatMap(p => [400, 600, 700].map(w => `vendor/polices/${p}-latin-${w}-normal.woff2`));
 const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com"];
-// addAll est tout ou rien : si un fichier de SHELL manque, l'ancien service worker et son cache restent en place.
+// addAll est tout ou rien : si un fichier de SHELL manque, l'ancien service worker reste en place.
 // cache: "reload" (24 déc. 2026) : GitHub Pages laisse le navigateur garder un fichier 10 min ; sans ça, le nouveau cache pouvait
 // recevoir l'ancienne page (qui demande Leaflet à unpkg) et l'appli n'aurait plus eu de carte sans réseau.
 const frais = u => new Request(u, { cache: "reload" });
@@ -70,6 +70,7 @@ self.addEventListener("fetch", e => {
   // remplace la copie pour la fois suivante.
   const net = fetch(e.request).then(r => { if (r.ok || r.type === "opaque") { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; });
   e.waitUntil(net.catch(() => { })); // appelé tout de suite (pas après un await), comme le veut le navigateur
+  // Fichier absent ou serveur en erreur (24 déc. 2026) : la copie gardée vaut mieux qu'une page d'erreur.
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => !hit ? net
-    : Promise.race([net.catch(() => hit), new Promise(r => setTimeout(() => r(hit), 5000))])));
+    : Promise.race([net.then(r => r.ok || r.type === "opaque" ? r : hit, () => hit), new Promise(r => setTimeout(() => r(hit), 5000))])));
 });

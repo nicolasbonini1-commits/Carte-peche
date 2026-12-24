@@ -16,8 +16,9 @@ concurrency: alertes-${{ github.ref_name }}
 jobs:
   alertes:
     runs-on: ubuntu-latest
-    # 20 min au plus (24 déc. 2026) : un passage bloqué retient tous les suivants (17 déc. : 3 h 54 sur l'étape météo ; 23 déc. : plus de 3 h).
-    # Pire cas où le calcul aboutit encore : météo principale muette 6 min 45 + Candhis muet 3 min 20 + houle prévue muette 6 min 45 ≈ 17 min.
+    # 20 min au plus (24 déc. 2026) : un passage bloqué retient tous les suivants (17 et 23 déc. : ≈ 4 h sur l'étape météo, finie juste
+    # après minuit UTC). Cause probable, pas prouvée : quota du jour d'Open-Meteo dépassé, réponse « réessaie dans N s » (Retry-After) que
+    # curl respecte à la lettre, malgré -m et --retry-delay. --retry-max-time (ci-dessous) l'arrête : plus d'essai après 5 min.
     timeout-minutes: 20
     env:
       TZ: Europe/Paris
@@ -35,12 +36,12 @@ jobs:
         run: |
           mkdir -p /tmp/m
           node notif/alertes.js urls | while read -r n u; do
-            curl -sS -m 90 --retry 3 --retry-delay 15 --retry-all-errors "$u" -o "/tmp/m/$n.json" || echo "échec $n"
+            curl -sS -m 90 --retry 3 --retry-delay 15 --retry-max-time 300 --retry-all-errors "$u" -o "/tmp/m/$n.json" || echo "échec $n"
           done
           ls -la /tmp/m
       - name: Houle mesurée (Candhis) et prévue au même endroit
         # Une panne de Candhis ne doit pas bloquer les alertes : les mesures précédentes sont alors gardées.
-        # Délai 60 → 20 s (24 déc. 2026, audit) : sur 125 passages (11-23 déc.), toute l'étape a pris 1 à 4 s quand Candhis répond (112 fois)
+        # Délai 60 → 20 s (24 déc. 2026, audit) : sur ≈ 130 passages (11-23 déc.), toute l'étape a pris 1 à 4 s quand Candhis répond
         # et 7 min 20 quand il est muet (13 fois) ; aucune réponse entre 4 et 60 s. Panne : 3 min 20 au plus au lieu de 7 min 20.
         env:
           K: ${{ secrets.CANDHIS_TOKEN }}
@@ -49,7 +50,7 @@ jobs:
           node notif/houle.js urls | while read -r n u; do
             case "$n" in
               candhis_*) [ -n "$K" ] && curl -sS -m 20 --retry 2 --retry-delay 20 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
-              *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
+              *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-max-time 300 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
             esac
           done
           node notif/houle.js /tmp/h /tmp/ancienne_houle.json > /tmp/houle.json || cp /tmp/ancienne_houle.json /tmp/houle.json
