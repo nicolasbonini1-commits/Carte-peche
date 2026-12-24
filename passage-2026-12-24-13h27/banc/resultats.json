@@ -1,0 +1,2098 @@
+{
+ "genere": "2026-12-24T12:30:09.235Z",
+ "parties": [
+  "egalite",
+  "regles",
+  "scenarios",
+  "nonregression",
+  "captures"
+ ],
+ "controles": [
+  {
+   "partie": "égalité",
+   "nom": "js/model.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "52c686e2bb9ca0c9"
+  },
+  {
+   "partie": "égalité",
+   "nom": "js/data.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "bb00725d304b31e0"
+  },
+  {
+   "partie": "égalité",
+   "nom": "js/spots.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "184e6e22dd253ebe"
+  },
+  {
+   "partie": "égalité",
+   "nom": "js/app.js différent de main (sinon on comparerait main à lui-même)",
+   "ok": true,
+   "detail": "main a06670920c41, branche c4151660137a"
+  },
+  {
+   "partie": "égalité",
+   "nom": "heure de l'enregistrement : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "10 h plus tard, carnet de 23 sorties : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "10 h plus tard, carnet de 23 sorties : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "carnet dont aucune sortie n'a de note gardée : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "routes : OSRM en panne (estimation à vol d'oiseau) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "routes : OSRM en panne (estimation à vol d'oiseau) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "météo de secours (modèle par défaut d'Open-Meteo) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 17 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "météo de secours (modèle par défaut d'Open-Meteo) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes gardé depuis 7 h, plus de réponse (vent de la zone) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes gardé depuis 7 h, plus de réponse (vent de la zone) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes gardé depuis 5 h, plus de réponse (encore utilisé) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes gardé depuis 5 h, plus de réponse (encore utilisé) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "3 postes déplacés à la main (latitude seule, longitude seule, les deux), vent gardé d'avant : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "3 postes déplacés à la main (latitude seule, longitude seule, les deux), vent gardé d'avant : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits gardés depuis 2 h, plus de réponse : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits gardés depuis 2 h, plus de réponse : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "une station ne donne que 5 mesures (ignorée) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "une station ne donne que 5 mesures (ignorée) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "crue du Rhône et du Vidourle fabriquée il y a 13 à 16 jours (mémoire des crues) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "prévisions gardées depuis 1 h (redemandées) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "prévisions gardées depuis 20 min (gardées) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 14 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "gros temps fabriqué (rafales de 75 km/h et houle de 3 m au moins) : 308 plans, 29232 notes et facteurs, 75 écrans et fiches, 16 demandes",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "gros temps fabriqué (rafales de 75 km/h et houle de 3 m au moins) : la situation voulue est bien là (lue dans main)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "égalité",
+   "nom": "mer en dernier (4 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits en dernier (11 s, après l'affichage) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits habituels lents (11 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes en dernier (6 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "routes en dernier (11 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "houle des bouées en dernier (9 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "météo en dernier (12 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "mer après débits et routes lents (13 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "le test sait échouer : coefficient « digue » du loup par mer calme changé de 0,01 → vu",
+   "ok": true,
+   "detail": {
+    "plans": 214,
+    "notes": 7,
+    "affichage": 14
+   }
+  },
+  {
+   "partie": "égalité",
+   "nom": "le test sait échouer : pondération 0,6 / 0,4 de la note de sortie changé de 0,01 → vu",
+   "ok": true,
+   "detail": {
+    "plans": 53,
+    "notes": 0,
+    "affichage": 9
+   }
+  },
+  {
+   "partie": "règles",
+   "nom": "période simple 15 juin → 15 septembre, bornes comprises",
+   "ok": true,
+   "detail": "7 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "période à cheval sur le Nouvel An 15 nov. → 15 févr.",
+   "ok": true,
+   "detail": "6 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "heures 9 h → 19 h : une heure touchée est interdite, 19 h permise",
+   "ok": true,
+   "detail": "6 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "heures 9 h 30 → 18 h 30 : 9 h et 18 h touchées",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "passage de minuit 22 h → 6 h, premier et dernier jour",
+   "ok": true,
+   "detail": "8 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "minuit ET Nouvel An",
+   "ok": true,
+   "detail": "5 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "date complète : une seule année",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "29 février",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "changement d'heure du 28 mars 2027 (2 h → 3 h)",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "changement d'heure du 31 oct. 2027 (3 h → 2 h)",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "jusqu'à 24:00",
+   "ok": true,
+   "detail": "3 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "règles incomplètes ou mal écrites : jamais appliquées (9 cas)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "règles",
+   "nom": "formes imprévues sans plantage (null, texte, nombre)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "règles",
+   "nom": "js/spots.js : aucune règle remplie (rien n'a été lu à sa source)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, 1re ouverture : la liste s'affiche en moins de 12 s",
+   "ok": true,
+   "detail": "branche 2.1 s ; main rien après 75 s"
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : bandeau provisoire qui parle de la mer et des bouées",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Prévision de mer en route : en attendant, houle mesurée aux bouées (Espiguette 0,7 m le jeu. 24 déc. à 11 h 30), supposée constante."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : « Meilleur choix » marqué provisoire",
+   "ok": true,
+   "detail": "MEILLEUR CHOIX (PROVISOIRE)"
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : la houle des bouées compte dans la note de chaque poste faisable",
+   "ok": true,
+   "detail": {
+    "sans": [],
+    "exemple": [
+     6,
+     4,
+     "mer peu agitée (~0,4 m au poste), d'après la bouée Espiguette (0,6 m mesurés au large) → 4/5, bonne pour le loup"
+    ]
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : l'appli dit que les coups de mer ne sont pas calculés",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, après l'abandon (60 s) : la liste reste et l'appli dit « pas reçue »",
+   "ok": true,
+   "detail": "60.3 s ; Classement provisoire : il peut encore changer. Prévision de mer pas reçue : en attendant, houle mesurée aux bouées (Espiguette 0,7 m le jeu. 24 déc. à 11 h 30), supposée constante. Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer revenue après la panne (essai automatique) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec (HTTP 500), 1re ouverture : liste + bandeau",
+   "ok": true,
+   "detail": "0.6 s ; Classement provisoire : il peut encore changer. Prévision de mer pas reçue : en attendant, houle mesurée aux bouées (Espiguette 0,7 m le jeu. 24 déc. à 11 h 30), supposée constante. Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec puis revenue : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer ET bouées muettes : liste quand même, houle dite inconnue",
+   "ok": true,
+   "detail": "2 s ; Classement provisoire : il peut encore changer. En route : houle des bouées. Prévision de mer en route, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer ET bouées muettes : avertissement de danger non évalué",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer et bouées muettes : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, prévision de mer gardée (5 h) : affichée et datée",
+   "ok": true,
+   "detail": "liste 0.6 s ; Classement provisoire : il peut encore changer. Prévision de mer en route : en attendant, celle reçue le jeu. 24 déc. à 13 h 27."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, prévision gardée : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (texte cassé) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (texte cassé) : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (sans mer) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (sans mer) : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (null) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (null) : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents (9 s) : bandeau provisoire présent, puis disparu quand ils arrivent",
+   "ok": true,
+   "detail": "présent à 2 s, parti à 9.5 s ; Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer)."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits muets : après l'abandon (15 s), le bandeau reste et nomme les fleuves",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit pas reçu : Rhône, Vidourle, Lez, Hérault, Orb (estimé d'après la pluie, moins sûr : une crue peut être mal vue). Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits muets : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débit habituel du Rhône manquant : dit dans le bandeau",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit habituel pas reçu : Rhône (impossible de dire si le fleuve est haut). Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débit habituel manquant : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : la liste s'affiche, l'écran répond",
+   "ok": true,
+   "detail": "1.9 s ; Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer), houle des bouées, vent au poste, temps de route. Prévision de mer en route, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué."
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : changer d'espèce recalcule",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucune météo (réseau coupé côté météo), rien de gardé : message clair, pas de liste vide trompeuse",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient.",
+    "reco": "Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »)."
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "météo revenue : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Jetées du chenal du Grau-du-Roi 72"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "météo muette : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "« Meilleur choix » visible sans défiler (412×915)",
+   "ok": true,
+   "detail": {
+    "main_px": 868,
+    "branche_px": 183,
+    "boutons_px": 640,
+    "barre_px": 858
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "ex aequo du 1er (3 points ou moins) signalés dans « Meilleur choix »",
+   "ok": true,
+   "detail": {
+    "tete": [
+     "6:72",
+     "1:71",
+     "7:71",
+     "11:71",
+     "5:70",
+     "8:70",
+     "9:70",
+     "16:70",
+     "2:69",
+     "12:69",
+     "13:69"
+    ],
+    "reco": "Ton heure de départ (06:00) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour. MEILLEUR CHOIX 72 Jetées du chenal du Grau-du-Roi Le Grau-du-Roi · 62 min de route · en pêche de 07 h 02 à 08 h 58 ⚠ Règles à lire avant d'y aller : … pas de pêche au plomb sauf sur les épis côté mer (interdite de 9 h à 20 h du 15 juin au 15 septembre) … leurre interdit dans le port, confirmé par Nico [N]… lire tout Meilleure heure : 08 h 00 (73/100, loup) · Calme, aube ou crépuscule"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "ex aequo visibles dans la liste",
+   "ok": true,
+   "detail": [
+    "Ex aequo : 11 postes de 72 à 69 (la note ne les départage pas) 72 Jetées du chen",
+    "Ex aequo : 5 postes de 59 à 56 (la note ne les départage pas) 59 Les Trois Digue"
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "points hors classement (18, 19, 20, 28, 29) sans note dans la liste",
+   "ok": true,
+   "detail": [
+    {
+     "id": 20,
+     "note": null,
+     "txt": "hors classement Ponant C – arrivée du Vidourle Le Grau-du-Roi · 61 min · 2 h de pêche"
+    },
+    {
+     "id": 28,
+     "note": null,
+     "txt": "hors classement Pointe Courte (canal de Sète, étang de Thau) Sète · 83 min · 1.2 h de pêch"
+    },
+    {
+     "id": 18,
+     "note": null,
+     "txt": "hors classement Ponant A – chenal, rive de la pinède Le Grau-du-Roi · 63 min · 1.9 h de pê"
+    },
+    {
+     "id": 19,
+     "note": null,
+     "txt": "hors classement Ponant B – pointe de la pinède Le Grau-du-Roi · 65 min · 1.8 h de pêche"
+    },
+    {
+     "id": 29,
+     "note": null,
+     "txt": "hors classement Embouchure du Grand Rhône – rive ouest (vidéo) Arles (Salin-de-Giraud) · 1"
+    }
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 18 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 19 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 20 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 28 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 29 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche d'un poste classé : la note est toujours là",
+   "ok": true,
+   "detail": [
+    "70",
+    "73"
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "carte : un marqueur par poste (29)",
+   "ok": true,
+   "detail": 29
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucune requête vers unpkg, Google ou un domaine inconnu",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucun fichier local manquant (404)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "polices : chargées depuis le dépôt, affichage non bloqué (font-display)",
+   "ok": true,
+   "detail": {
+    "jour": "\"IBM Plex Sans\", system-ui, sans-serif",
+    "chargees": [
+     "IBM Plex Sans 400",
+     "IBM Plex Sans 600",
+     "IBM Plex Sans 700"
+    ],
+    "swap": true
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "affichage : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "réglages changés par le formulaire (3 combinaisons) : même liste que main",
+   "ok": true,
+   "detail": "3/3"
+  },
+  {
+   "partie": "scénario",
+   "nom": "réglages : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "1er du classement (poste 6) interdit (15 déc. → 10 janv.) : plus conseillé, sans note, « interdit » écrit",
+   "ok": true,
+   "detail": {
+    "nouveau_1er": "Embouchure du Petit Rhône"
+   }
+  },
+  {
+   "partie": "interdit",
+   "nom": "les autres postes gardent exactement leur ordre et leur note",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "« Quand partir ? » ne propose pas le poste interdit",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "fiche : règle, période, source cliquable et date de lecture",
+   "ok": true,
+   "detail": "Jetées du chenal du Grau-du-Roi\ninterdit\n\nLe Grau-du-Roi · 62 min de route · grau / sortie d'étang\n\nPêche interdite pendant ta fenêtre\nEXEMPLE FABRIQUÉ, pas une vraie règle du 15 décembre au 10 janvier, chaque année, toute la journée.\nSource : https://exemple.test/arrete · texte lu le 24 décembre 2026\nD'autres règles peuvent exister : vérifie les arrêtés de la commune et du port.\n📍 Je suis sur place\n\nPêchable ?\noui\n(chenal du Grau-du-Roi, aujourd'hui)\n\nVidourle sous 4 fois la normale (2,0× sur "
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "fenêtre de 6 h à 14 h, interdit de 9 h à 19 h : seules les heures permises comptent, durée réduite",
+   "ok": true,
+   "detail": {
+    "h": [
+     7,
+     8
+    ],
+    "feasible": true,
+    "best": 8,
+    "fishMin": 118,
+    "drive": 62,
+    "attendu": 118
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "règle hors période : classement inchangé, règle rappelée dans la fiche",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "règle sans source ou illisible : ignorée, classement identique à main",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "texte d'une règle affiché tel quel, jamais exécuté",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "tous les postes interdits : aucun conseillé, l'appli dit pourquoi",
+   "ok": true,
+   "detail": "Pêche interdite à ces heures sur les 18 postes que tu as le temps de rejoindre : change d'heure ou de jour. Pour les autres postes, la route prend trop de temps."
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "un bouton → un fichier JSON lisible, avec toutes les sorties et les relevés, même sans réseau",
+   "ok": true,
+   "detail": {
+    "nom": "carnet-peche-2026-12-24.json",
+    "cles": [
+     "format",
+     "version",
+     "exporte",
+     "carnet",
+     "releves"
+    ]
+   }
+  },
+  {
+   "partie": "carnet",
+   "nom": "bouton assez grand pour le pouce (≥ 44 px)",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "l": 219
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "export : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "téléphone vidé avant l'import",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "import du fichier : mêmes sorties, mêmes relevés",
+   "ok": true,
+   "detail": {
+    "sorties": 23,
+    "releves": 1,
+    "message": "Import : 23 sortie(s) et 1 relevé(s) ajoutée(s)"
+   }
+  },
+  {
+   "partie": "carnet",
+   "nom": "import : mêmes facteurs « Carnet » qu'avant l'effacement (29 postes × 2)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "même fichier importé 2 fois : pas de doublon",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "après rechargement : toujours là",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "import : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (texte) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Texte illisible : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (nombre) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (null) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (objet vide) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (tableau de n'importe quoi) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Import : 0 sortie(s) ajoutée(s), 5 illisible(s) ignorée(s)"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (vide) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Texte illisible : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (autre JSON) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "ancien format (texte collé, « Copier le carnet ») : toujours accepté",
+   "ok": true,
+   "detail": "Import : 23 sortie(s) ajoutée(s)"
+  },
+  {
+   "partie": "scénario",
+   "nom": "fichiers illisibles : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "import piégé (HTML dans tous les champs) : rien d'exécuté ni d'injecté, l'appli marche encore",
+   "ok": true,
+   "detail": {
+    "pirate": null,
+    "img": 0,
+    "script": 0,
+    "n": 1,
+    "attr": 0,
+    "liste": 29
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "import piégé : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "import piégé : l'appli redémarre normalement",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "carnet vide : pas de plantage à l'export",
+   "ok": true,
+   "detail": "pas de fichier ; Carnet vide : rien à enregistrer"
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "service worker installé, cache carte-peche-v33",
+   "ok": true,
+   "detail": {
+    "caches": [
+     "carte-peche-v33",
+     "carte-peche-tuiles"
+    ],
+    "controle": true
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau, 1 min après : la liste s'affiche avec le même classement",
+   "ok": true,
+   "detail": "0.3 s ; bandeau : Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27. Nouvel essai automatique dès qu'il revient."
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau : l'appli le dit",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27. Nouvel essai automatique dès qu'il revient.",
+    "provisoire": null
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau : carte Leaflet, sa feuille de style et les polices sont là",
+   "ok": true,
+   "detail": {
+    "carte": true,
+    "zoom": true,
+    "police": 3
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "sans réseau : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau, 6 h après : liste affichée, bandeau daté, une seule explication à l'écran",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27.",
+    "provisoire": null
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "retour du réseau : bandeau parti et classement à jour, sans toucher",
+   "ok": true,
+   "detail": "3.0 s ; bandeau null ; provisoire null"
+  },
+  {
+   "partie": "scénario",
+   "nom": "retour du réseau : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version main → branche : nouveau cache, ancien effacé",
+   "ok": true,
+   "detail": {
+    "avant": [
+     "carte-peche-v32",
+     "carte-peche-tuiles",
+     "carte-peche-photos"
+    ],
+    "apres": [
+     "carte-peche-tuiles",
+     "carte-peche-photos",
+     "carte-peche-v33"
+    ]
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version : carnet gardé",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version puis sans réseau : l'appli s'ouvre avec la liste",
+   "ok": true,
+   "detail": {
+    "n": 29,
+    "bandeau": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27. Nouvel essai automatique dès qu'il revient."
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "montée de version : 0 erreur JS, demandes toutes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "retour de la branche à main : main relit les données gardées, même classement",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A1 météo gardée < 45 min + débits muets : liste en moins de 3 s",
+   "ok": true,
+   "detail": "1.8 s"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A1 météo gardée < 45 min + débits muets : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index lent (8 s) : jamais d'écran vide plus de 2,5 s",
+   "ok": true,
+   "detail": "au pire 34 ms ; message : Mise à jour de l'appli en cours, elle va se rouvrir toute seule…"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index lent (8 s) : pas de rechargement en boucle",
+   "ok": true,
+   "detail": "2 ouverture(s) de page"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index lent (8 s) : la liste finit par s'afficher",
+   "ok": true,
+   "detail": "liste 18.4 s ; Mise à jour de l'appli en cours, elle va se rouvrir toute seule…"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index lent (8 s) : 0 erreur JS",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index jamais reçu : jamais d'écran vide plus de 2,5 s",
+   "ok": true,
+   "detail": "au pire 32 ms ; message : Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index jamais reçu : pas de rechargement en boucle",
+   "ok": true,
+   "detail": "1 ouverture(s) de page"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : index jamais reçu : liste ou message clair avec quoi faire",
+   "ok": true,
+   "detail": "liste jamais ; Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : ancien index resservi par le serveur (cache) : jamais d'écran vide plus de 2,5 s",
+   "ok": true,
+   "detail": "au pire 27 ms ; message : Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : ancien index resservi par le serveur (cache) : pas de rechargement en boucle",
+   "ok": true,
+   "detail": "2 ouverture(s) de page"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : ancien index resservi par le serveur (cache) : liste ou message clair avec quoi faire",
+   "ok": true,
+   "detail": "liste jamais ; Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : nouvelle page jamais servie à l'ouverture : jamais d'écran vide plus de 2,5 s",
+   "ok": true,
+   "detail": "au pire 31 ms ; message : Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : nouvelle page jamais servie à l'ouverture : pas de rechargement en boucle",
+   "ok": true,
+   "detail": "2 ouverture(s) de page"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A2 ancienne page gardée + nouveau code (v32 → branche) : nouvelle page jamais servie à l'ouverture : liste ou message clair avec quoi faire",
+   "ok": true,
+   "detail": "liste jamais ; Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau. Recharger"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : réseau revenu avant la mer : la coupure est dite",
+   "ok": true,
+   "detail": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27. Nouvel essai automatique dès qu'il revient."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : réseau revenu avant la mer : « Pas de réseau » effacé une fois tout reçu",
+   "ok": true,
+   "detail": "bandeau null ; provisoire null"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : réseau revenu avant la mer : classement final de main",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : réseau revenu avant la mer : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : mer reçue pendant la coupure : la coupure est dite",
+   "ok": true,
+   "detail": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27. Nouvel essai automatique dès qu'il revient."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : mer reçue pendant la coupure : « Pas de réseau » effacé une fois tout reçu",
+   "ok": true,
+   "detail": "bandeau null ; provisoire null"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : mer reçue pendant la coupure : classement final de main",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "A3 coupure brève pendant que la mer tarde : mer reçue pendant la coupure : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B1 mer reçue mais vide (valeurs null) : mer toute vide : bandeau provisoire qui parle de la mer",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Prévision de mer pas reçue : en attendant, houle mesurée aux bouées (Espiguette 0,7 m le jeu. 24 déc. à 11 h 30), supposée constante. Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B1 mer reçue mais vide (valeurs null) : … et la houle des bouées compte en attendant",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B1 mer reçue mais vide (valeurs null) : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B1 mer reçue mais vide (valeurs null) : mer coupée au-delà de 30 h, sortie dans 3 jours : bandeau",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Houle inconnue à cette heure : la mer n'y est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué. Touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B1 mer reçue mais vide (valeurs null) : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : témoin, poste 5 : les notes sont bien dans le carnet et dans le ticket",
+   "ok": true,
+   "detail": "2026-12-24 13:00 · Digue de l'Espiguette (extérieur Port Camargue) bredouille · Vent 14 km/h NO, mer peu agitée qui retombe, jour · note prévue : loup 51, dorad"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 18 : pas de note dans le carnet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 18 : pas de note dans l'adresse du ticket",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 19 : pas de note dans le carnet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 19 : pas de note dans l'adresse du ticket",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 20 : pas de note dans le carnet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 20 : pas de note dans l'adresse du ticket",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 28 : pas de note dans le carnet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 28 : pas de note dans l'adresse du ticket",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 29 : pas de note dans le carnet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : poste 29 : pas de note dans l'adresse du ticket",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B2 points hors classement : aucune note dans le carnet ni dans le ticket : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B3 débits trop vieux : station du Rhône figée depuis 40 h : dite dans le bandeau",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit trop ancien, plus de 36 h : Rhône (estimé d'après la pluie, moins sûr : une crue peut être mal vue). Touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B3 débits trop vieux : … et pas comptée « 5/5 » en bas de page",
+   "ok": true,
+   "detail": "Météo du jeu. 24 déc. à 13 h 27 · Météo-France jusqu'au lun. 28 déc. 13 h, puis ECMWF · débits : 4/5 fleuves (trop ancien : Rhône) · routes : OSRM depuis Poulx"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B3 débits trop vieux : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B3 débits trop vieux : débits gardés depuis 72 h, plus de réponse : dits dans le bandeau",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit trop ancien, plus de 36 h : Rhône, Vidourle, Lez, Hérault, Orb (estimé d'après la pluie, moins sûr : une crue peut être mal vue). Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B3 débits trop vieux : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B4 débits en panne puis rétablis : panne dite",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit pas reçu : Rhône, Vidourle, Lez, Hérault, Orb (estimé d'après la pluie, moins sûr : une crue peut être mal vue). Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B4 débits en panne puis rétablis : débits revenus seuls, sans toucher",
+   "ok": true,
+   "detail": "6.9 s"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B4 débits en panne puis rétablis : classement final de main",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B4 débits en panne puis rétablis : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B5 mémoire du téléphone pleine : écriture impossible : l'appli le dit, pas de fausse confirmation",
+   "ok": true,
+   "detail": "Pas gardé : mémoire du téléphone pleine. Enregistre tout de suite le carnet dans un fichier (onglet Carnet). ; Mémoire du téléphone pleine : les derniers ajouts seront perdus à la fermeture. Enregistre le carnet dans un fichier maintenant.\nDernier fichier : jamais. 1 sortie(s) pas encore dans un fichier."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B5 mémoire du téléphone pleine : la sortie non gardée part quand même dans le fichier",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B5 mémoire du téléphone pleine : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B5 mémoire du téléphone pleine : mémoire vraiment remplie : la sortie est gardée quand même (prévisions effacées à sa place), et retrouvée après rechargement",
+   "ok": true,
+   "detail": "Sortie enregistrée ; 1 sortie(s)"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B5 mémoire du téléphone pleine : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B6 houle.json absent : dit dans la ligne du bas",
+   "ok": true,
+   "detail": "Météo du jeu. 24 déc. à 13 h 27 · Météo-France jusqu'au lun. 28 déc. 13 h, puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis Poulx · bouées pas reçues"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B6 houle.json absent : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : ancienne réponse arrivée après la nouvelle : temps de route du nouveau départ",
+   "ok": true,
+   "detail": {
+    "poste5": 41
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : … départ dit en bas de page, bandeau parti",
+   "ok": true,
+   "detail": ", puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis ma position ; null"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : nouvelle réponse lente : temps de route du nouveau départ",
+   "ok": true,
+   "detail": {
+    "poste5": 41
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : … départ dit en bas de page, bandeau parti",
+   "ok": true,
+   "detail": ", puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis ma position ; null"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : … pendant l'attente, le bandeau dit que les routes manquent",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. En route : temps de route."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : ancienne réponse arrivée pendant qu'on attend la nouvelle : temps de route du nouveau départ",
+   "ok": true,
+   "detail": {
+    "poste5": 41
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : … départ dit en bas de page, bandeau parti",
+   "ok": true,
+   "detail": ", puis ECMWF · débits : 5/5 fleuves · routes : OSRM depuis ma position ; null"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : … pendant l'attente, le bandeau dit que les routes manquent",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. En route : temps de route."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B7 départ changé pendant le calcul des routes : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B8 interdictions à la minute près (400 fenêtres au hasard) : minutes de pêche permises = compte fait minute par minute",
+   "ok": true,
+   "detail": "169 fenêtres touchées, 189 arrivées après la demie"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "B8 interdictions à la minute près (400 fenêtres au hasard) : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "TI tous les postes interdits : l'appli dit d'abord que c'est interdit, pas que la route est trop longue",
+   "ok": true,
+   "detail": "Pêche interdite à ces heures sur les 18 postes que tu as le temps de rejoindre : change d'heure ou de jour. Pour les autres postes, la route prend trop de temps."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "TI tous les postes interdits : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "F404 fichiers du site en erreur après une ouverture normale : 404 et 503 du serveur : la copie gardée sert (liste, carte, style)",
+   "ok": true,
+   "detail": "0.3 s"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "F404 fichiers du site en erreur après une ouverture normale : 0 erreur JS",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "non-régression",
+   "nom": "RR règles rappelées sous le « Meilleur choix » : Carnon (11) en tête : règle visible",
+   "ok": true,
+   "detail": {
+    "id": 11,
+    "premier": true,
+    "attendu": true,
+    "vu": true,
+    "texte": true
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "RR règles rappelées sous le « Meilleur choix » : 24 postes mis en tête un par un : règle présente quand la fiche en a une, absente sinon, texte entier",
+   "ok": true,
+   "detail": "16 avec règle"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "RR règles rappelées sous le « Meilleur choix » : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "R1 page rechargée pendant le téléchargement : rechargée après 120 ms : les 5 fleuves arrivent et le classement est celui de main",
+   "ok": true,
+   "detail": "0.7 s ; 5/5 fleuves ; Jetées du chenal du Grau-du-Roi"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "R1 page rechargée pendant le téléchargement : rechargée après 200 ms : les 5 fleuves arrivent et le classement est celui de main",
+   "ok": true,
+   "detail": "0.7 s ; 5/5 fleuves ; Jetées du chenal du Grau-du-Roi"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "R1 page rechargée pendant le téléchargement : rechargée après 280 ms : les 5 fleuves arrivent et le classement est celui de main",
+   "ok": true,
+   "detail": "0.7 s ; 5/5 fleuves ; Jetées du chenal du Grau-du-Roi"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "R1 page rechargée pendant le téléchargement : rechargée après 360 ms : les 5 fleuves arrivent et le classement est celui de main",
+   "ok": true,
+   "detail": "0.7 s ; 5/5 fleuves ; Jetées du chenal du Grau-du-Roi"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "R1 page rechargée pendant le téléchargement : rechargée après 700 ms : les 5 fleuves arrivent et le classement est celui de main",
+   "ok": true,
+   "detail": "0.3 s ; 5/5 fleuves ; Jetées du chenal du Grau-du-Roi"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "V1 vieille réponse arrivée après une plus récente : meteo_modeles : « Mettre à jour » prend la réponse récente, la vieille ne l'écrase pas à l'écran",
+   "ok": true,
+   "detail": "0.3 s"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "V1 vieille réponse arrivée après une plus récente : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "V1 vieille réponse arrivée après une plus récente : mer : « Mettre à jour » prend la réponse récente, la vieille ne l'écrase pas à l'écran",
+   "ok": true,
+   "detail": "0.5 s"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "V1 vieille réponse arrivée après une plus récente : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C1 sortie notée sans prévision de mer : mer arrivée : note et conditions recalculées, et rangées dans le téléphone",
+   "ok": true,
+   "detail": {
+    "f": 1,
+    "n": 5,
+    "c": [
+     [
+      "",
+      61,
+      0.6
+     ],
+     [
+      "",
+      61,
+      0.59
+     ],
+     [
+      "",
+      61,
+      0.58
+     ],
+     [
+      "",
+      61,
+      0.6
+     ],
+     [
+      "",
+      61,
+      0.69
+     ]
+    ],
+    "range": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "juste": [
+     61,
+     61,
+     61,
+     61,
+     61
+    ]
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C1 sortie notée sans prévision de mer : sortie trop ancienne pour être recalculée : sa fausse note ne compte pas",
+   "ok": true,
+   "detail": {
+    "note_fausse_marquee": 0.833333,
+    "sans_note": 0.833333,
+    "note_prise_au_serieux": 0.738636
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C2 appli restée ouverte 33 h : au retour : date des prévisions dite, « provisoire », et météo redemandée",
+   "ok": true,
+   "detail": {
+    "avant": 1,
+    "apres": 2,
+    "bandeau": "Prévisions reçues le jeu. 24 déc. à 13 h 27 : mise à jour en cours…",
+    "reco": "Ton heure de départ (06:00) est déjà passée aujourd'hui : to"
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C2 appli restée ouverte 33 h : puis le bandeau du haut part et la date est celle du moment",
+   "ok": true,
+   "detail": "Météo du ven. 25 déc. à 22 h 27 · Météo-France jusqu'au lun."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C2 appli restée ouverte 33 h : liste des jours refaite",
+   "ok": true,
+   "detail": "samedi 26 → dimanche 27"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C2 appli restée ouverte 33 h : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 3 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … Pêche depuis les plages du Grau-du-Roi interdite du 15 juin au 15 septembre de 9 h à 20 h (règle du poste 4, à confirmer ici)… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 6 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … pas de pêche au plomb sauf sur les épis côté mer (interdite de 9 h à 20 h du 15 juin au 15 septembre) … leurre interdit dans le port, confirmé par Nico [N]… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 9 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … Plages de La Grande-Motte : aucune restriction du 1er novembre au 30 avril… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 11 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … Pêche interdite depuis les ouvrages du port et de l'avant-port, digue comprise très probablement (règlement de police du port de Carnon, art. 33, avis du conseil portuaire de février 2026) [S]… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 12 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : Plage des Épis : restriction horaire en saison seulement. [S] Rester hors du port de plaisance."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 16 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … Zone du port de Frontignan interdite au public, pêche à la ligne interdite (règlement de la zone d'activités portuaires, port de Sète-Frontignan, 2023) [S]… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : poste 27 : la phrase qui interdit est visible sans rien ouvrir",
+   "ok": true,
+   "detail": "⚠ Règles à lire avant d'y aller : … pêche interdite depuis les jetées, enrochements et épis … plages de Sérignan : aucune restriction (réponse de la mairie, 18 juil. 2023) [S]… lire tout"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C3 extrait de la règle : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C4 règles signalées dans la liste et les ex aequo : 60 sorties : « ⚠ règles » là où la fiche en a, et nulle part ailleurs",
+   "ok": true,
+   "detail": "92 ex aequo signalés"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C4 règles signalées dans la liste et les ex aequo : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C6 Hub'Eau en panne et coups d'œil répétés : 8 retours en 16 min : 5 essais au plus, puis pause de 10 min",
+   "ok": true,
+   "detail": "4 essais"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C6 Hub'Eau en panne et coups d'œil répétés : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C7 bandeau du haut la nuit : contraste d'au moins 4,5 de jour et de nuit",
+   "ok": true,
+   "detail": [
+    7.6,
+    8.7
+   ]
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C7 bandeau du haut la nuit : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C8 prévisions gardées de 8 jours, sans réseau : l'appli dit que les prévisions sont trop anciennes",
+   "ok": true,
+   "detail": {
+    "reco": "Prévisions trop anciennes (reçues le jeu. 24 déc. à 13 h 27) : elles ne vont pas jusqu'à ton heure de départ. Il faut du réseau pour choisir.",
+    "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient. J'affiche les prévisions reçues le jeu. 24 déc. à 13 h 27."
+   }
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C8 prévisions gardées de 8 jours, sans réseau : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C9 mémoire pleine, carnet enregistré en fichier : « Dernier fichier » donne l'heure, pas « jamais »",
+   "ok": true,
+   "detail": "Dernier fichier : le jeu. 24 déc. à 13 h 27. Tout y est."
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C9 mémoire pleine, carnet enregistré en fichier : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C10 réseau coupé, météo de 2 h : « Meilleur choix (provisoire) » tout de suite",
+   "ok": true,
+   "detail": "Ton heure de départ (06:00) est déjà passée aujour"
+  },
+  {
+   "partie": "non-régression",
+   "nom": "C10 réseau coupé, météo de 2 h : 0 erreur JS, demandes conformes",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "captures",
+   "nom": "15 captures",
+   "ok": true,
+   "detail": [
+    "1_accueil_avant.png",
+    "1b_page_entiere_avant.png",
+    "2_liste_avant.png",
+    "3_liste_hors_classement_avant.png",
+    "4_fiche_hors_classement_avant.png",
+    "6_carnet_avant.png",
+    "7_debits_et_mer_en_attente_avant.png",
+    "1_accueil_apres.png",
+    "1b_page_entiere_apres.png",
+    "2_liste_apres.png",
+    "3_liste_hors_classement_apres.png",
+    "4_fiche_hors_classement_apres.png",
+    "5_fiche_regle_exemple_apres.png",
+    "6_carnet_apres.png",
+    "7_debits_et_mer_en_attente_apres.png"
+   ]
+  }
+ ],
+ "info": {
+  "voulus": [
+   [
+    "Meilleur choix",
+    ".reco-egaux",
+    "ligne « Ex aequo » (action 3), contrôlée à part contre les notes de main"
+   ],
+   [
+    "Meilleur choix",
+    ".reco-regle",
+    "rappel des règles déjà écrites dans la fiche"
+   ],
+   [
+    "Meilleur choix",
+    "Ensuite : …",
+    "les 2 postes qui suivent le paquet d'ex aequo, au lieu des 2e et 3e"
+   ],
+   [
+    "Meilleur choix",
+    "(provisoire)",
+    "étiquette tant qu'une donnée manque (action 1)"
+   ],
+   [
+    "Fiche",
+    "Interdictions par période… / L'appli ne tient pas compte…",
+    "ligne ajoutée (action 7)"
+   ],
+   [
+    "Fiche des points 18, 19, 20, 28, 29",
+    "notes, /100, x/5, bande de couleurs, tableau des facteurs, bandeau",
+    "plus de note (action 4)"
+   ],
+   [
+    "Liste",
+    "« ⚠ règles à lire dans la fiche »",
+    "rappel, contrôlé à part (scénario C4)"
+   ],
+   [
+    "Liste",
+    "titres « Ex aequo : … »",
+    "cadres (action 3), contrôlés à part contre les notes de main"
+   ],
+   [
+    "Liste, points 18, 19, 20, 28, 29",
+    "pastille, meilleure heure, bande",
+    "plus de note (action 4)"
+   ],
+   [
+    "Ligne du bas",
+    "« vent des zones (vent au poste pas reçu) », bouées pas reçues",
+    "dit ce qui manque (action 1)"
+   ],
+   [
+    "Carte",
+    "chiffre dans le marqueur, couleur du chiffre",
+    "ex aequo et contraste ; la couleur du point, elle, doit être la même"
+   ]
+  ],
+  "ecran_main": [
+   "Jetées du chenal du Grau-du-Roi 72",
+   "Embouchure du Petit Rhône 71",
+   "Digue et épis du Boucanet 71",
+   "Digues du port de Carnon 71",
+   "Digue de l'Espiguette (extérieur Port Camargue) 70",
+   "Passe du Ponant (grau des Abîmes) 70",
+   "Brise-lames à l'est du port et « digue cassée » 70",
+   "Digues et grau de Frontignan 70",
+   "Épis et brise-lames du village 69",
+   "Embouchure du Lez et plage des Épis 69",
+   "Grau du Prévost 69",
+   "Les Trois Digues 59",
+   "Corniche de Sète – digue du Lazaret 58",
+   "Les Aresquiers (fonds rocheux) 57",
+   "Épis de l'Espiguette est 56",
+   "Pointe et plage de l'Espiguette 56",
+   "Plage de Maguelone (Pilou) 32",
+   "Plages du Grand et du Petit Travers 23",
+   "La Tamarissière – jetée de l'Hérault —",
+   "Embouchure de l'Orb – rive gauche (Orpellières) —",
+   "Grau de Marseillan (Pisse-Saumes) —",
+   "Cap d'Agde – digue Richelieu, côté large —",
+   "Cap d'Agde – roches de la Grande Conque —",
+   "Pointe de Beauduc – grau de l'étang (vidéo) —"
+  ],
+  "notes_comparees": 409248,
+  "fiches_comparees": 798,
+  "fils": {
+   "mer muette, main": [
+    {
+     "t": 0.3,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo et de la mer…",
+     "note": null
+    },
+    {
+     "t": 60.3,
+     "n": 0,
+     "manque": null,
+     "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient.",
+     "reco": "Pas de données météo. L'appli réessaie s",
+     "note": null
+    }
+   ],
+   "mer muette, branche": [
+    {
+     "t": 0.3,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo…",
+     "note": null
+    },
+    {
+     "t": 2.1,
+     "n": 29,
+     "manque": "mer",
+     "bandeau": null,
+     "reco": "Jetées du chenal du Grau-du-Roi",
+     "note": "72"
+    }
+   ],
+   "mer muette, prévision de 5 h": [
+    {
+     "t": 0.6,
+     "n": 29,
+     "manque": null,
+     "bandeau": "Prévisions du jeu. 24 déc. à 13 h 27 : mise à jour en cours…",
+     "reco": "Jetées du chenal du Grau-du-Roi",
+     "note": "72"
+    },
+    {
+     "t": 2.3,
+     "n": 29,
+     "manque": "mer",
+     "bandeau": null,
+     "reco": "Jetées du chenal du Grau-du-Roi",
+     "note": "72"
+    }
+   ],
+   "débits lents": [
+    {
+     "t": 0.2,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo…",
+     "note": null
+    },
+    {
+     "t": 2,
+     "n": 29,
+     "manque": "debits",
+     "bandeau": null,
+     "reco": "Embouchure du Petit Rhône",
+     "note": "74"
+    },
+    {
+     "t": 9.5,
+     "n": 29,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Jetées du chenal du Grau-du-Roi",
+     "note": "72"
+    }
+   ]
+  },
+  "position_meilleur_choix": {
+   "main": {
+    "bloc": 745,
+    "nom": 868,
+    "boutons": 1127,
+    "nav": 858
+   },
+   "branche": {
+    "bloc": 79,
+    "nom": 183,
+    "boutons": 640,
+    "nav": 858
+   }
+  },
+  "liste": [
+   "72 Jetées du chenal du Grau-du-Roi Le Grau-du-Roi · 62 min · 1.9 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "71 Embouchure du Petit Rhône Saintes-Maries-de-la-Mer · 85 min · 1.2 h de pêche · meilleure heure 08 h 00",
+   "71 Digue et épis du Boucanet Le Grau-du-Roi · 62 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "71 Digues du port de Carnon Mauguio-Carnon · 65 min · 1.8 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "70 Digue de l'Espiguette (extérieur Port Camargue) Le Grau-du-Roi · 72 min · 1.6 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "70 Passe du Ponant (grau des Abîmes) La Grande-Motte · 63 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "70 Brise-lames à l'est du port et « digue cassée » La Grande-Motte · 62 min · 1.9 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "70 Digues et grau de Frontignan Frontignan · 83 min · 1.2 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "69 Épis et brise-lames du village Saintes-Maries-de-la-Mer · 82 min · 1.3 h de pêche · meilleure heure 08 h 00",
+   "69 Embouchure du Lez et plage des Épis Palavas-les-Flots · 70 min · 1.7 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "69 Grau du Prévost Palavas-les-Flots · 70 min · 1.7 h de pêche · meilleure heure 08 h 00",
+   "59 Les Trois Digues Sète (lido) · 95 min · 0.8 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "58 Corniche de Sète – digue du Lazaret Sète · 88 min · 1.1 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "57 Les Aresquiers (fonds rocheux) Vic-la-Gardiole / Frontignan · 81 min · 1.3 h de pêche · meilleure heure 08 h 00",
+   "56 Épis de l'Espiguette est Le Grau-du-Roi · 86 min · 1.1 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "56 Pointe et plage de l'Espiguette Le Grau-du-Roi · 72 min · 1.6 h de pêche · meilleure heure 08 h 00 ⚠ règles à lire dans la fiche",
+   "32 Plage de Maguelone (Pilou) Villeneuve-lès-Maguelone · 74 min · 1.5 h de pêche · meilleure heure 08 h 00",
+   "23 Plages du Grand et du Petit Travers La Grande-Motte / Carnon · 65 min · 1.8 h de pêche · meilleure heure 08 h 00",
+   "— La Tamarissière – jetée de l'Hérault Agde · 102 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "— Embouchure de l'Orb – rive gauche (Orpellières) Valras-Plage · 122 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "— Grau de Marseillan (Pisse-Saumes) Marseillan-Plage · 103 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "— Cap d'Agde – digue Richelieu, côté large Agde · 103 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "— Cap d'Agde – roches de la Grande Conque Agde · 102 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "— Pointe de Beauduc – grau de l'étang (vidéo) Arles (Salin-de-Giraud) · 233 min · pas assez de temps sur place ⚠ règles à lire dans la fiche",
+   "hors classement Ponant C – arrivée du Vidourle Le Grau-du-Roi · 61 min · 2 h de pêche",
+   "hors classement Pointe Courte (canal de Sète, étang de Thau) Sète · 83 min · 1.2 h de pêche",
+   "hors classement Ponant A – chenal, rive de la pinède Le Grau-du-Roi · 63 min · 1.9 h de pêche",
+   "hors classement Ponant B – pointe de la pinède Le Grau-du-Roi · 65 min · 1.8 h de pêche",
+   "hors classement Embouchure du Grand Rhône – rive ouest (vidéo) Arles (Salin-de-Giraud) · 174 min · pas assez de temps sur place"
+  ],
+  "export": {
+   "nom": "carnet-peche-2026-12-24.json",
+   "octets": 11082
+  },
+  "constats": {
+   "meteo_modeles : la vieille réponse remplace la récente dans la mémoire du téléphone": true,
+   "mer : la vieille réponse remplace la récente dans la mémoire du téléphone": true
+  }
+ },
+ "duree_s": 910
+}
