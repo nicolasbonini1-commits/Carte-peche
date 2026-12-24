@@ -25,10 +25,12 @@
       navigator.serviceWorker.addEventListener("controllerchange", relancer); // nouvelle version prête
       navigator.serviceWorker.register("sw.js").catch(() => { });
     }
-    for (let k = 0; k < 10 && !parti; k++) { // au plus ≈ 30 s
+    const dormir = ms => new Promise(r => setTimeout(r, ms)), fini = Date.now() + 30000; // au plus 30 s
+    const essai = async () => { while (!parti && Date.now() < fini) {
       try { const r = await fetch(location.href, { cache: "reload" }); if (r.ok && (await r.text()).includes('id="provisoire"')) return relancer(); } catch (e) { }
-      await new Promise(r => setTimeout(r, 3000));
-    }
+      await dormir(3000);
+    } };
+    await Promise.race([essai(), dormir(30000)]);
     if (!parti) fin();
   }
   const M = window.MODEL, R = window.REGLES;
@@ -44,6 +46,8 @@
     let ok = LS.set(k, v);
     for (const c of ["cp_meteo", "cp_vent", "cp_photos", "cp_data2", "cp_flow"]) { if (ok) break; try { localStorage.removeItem(c); } catch (e) { } ok = LS.set(k, v); }
     if (ok) pasGarde.delete(k); else pasGarde.add(k);
+    // La place est revenue : on range aussi l'autre liste restée en mémoire.
+    if (ok) [["cp_carnet", state.carnet], ["cp_releves", state.releves]].forEach(([c, l]) => { if (pasGarde.has(c) && LS.set(c, l)) pasGarde.delete(c); });
     return ok;
   }
   const PLEIN = "Pas gardé : mémoire du téléphone pleine. Enregistre tout de suite le carnet dans un fichier (onglet Carnet).";
@@ -292,7 +296,8 @@
         return ranger("meteo", n, () => { if (g) state.data = g.data; etat.mer = "echec"; });
       }
     }
-    if (actuel()) banner(deja && navigator.onLine === false ? `Pas de réseau. J'affiche la météo reçue ${quand(m.at)}. Nouvel essai automatique dès qu'il revient.` : "");
+    // Bandeau du haut changé seulement quand la nouvelle météo s'affiche (avant : 1,5 s sans rien dire sur les anciennes prévisions).
+    const bandeau = () => { if (actuel()) banner(deja && navigator.onLine === false ? `Pas de réseau. J'affiche la météo reçue ${quand(m.at)}. Nouvel essai automatique dès qu'il revient.` : ""); };
     meteoLa();
     let r = await Promise.race([sP, attendre(ATTENTE_AVANT_AFFICHAGE).then(() => null)]);
     if (!r || !r.s) {
@@ -300,6 +305,7 @@
       if (!deja) LS.set("cp_meteo", { at: m.at, f: m.f, multi: m.multi });
       const D = donneesProvisoires(m), tarde = !r;
       if (!tarde && actuel()) lastOk = false;
+      bandeau();
       ranger("meteo", n, () => { state.data = D; etat.mer = tarde ? "attente" : "echec"; });
       if (tarde) r = await sP;
     }
