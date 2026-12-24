@@ -48,6 +48,9 @@
   }
   const PLEIN = "Pas gardé : mémoire du téléphone pleine. Enregistre tout de suite le carnet dans un fichier (onglet Carnet).";
   const liste = k => { const l = LS.get(k, []); return Array.isArray(l) ? l.filter(x => x && typeof x === "object") : []; };
+  // Encre lisible sur une couleur de fond : noire ou blanche, celle qui contraste le plus (24 déc. 2026 : 2,4 au lieu de 4,5 sur le rouge foncé).
+  const encre = c => { const l = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.187 ? "#14161a" : "#ffffff"; };
   const PAL = {
     jour: ["#d6e2ea", "#f3d27e", "#eea13f", "#d9602a", "#9c2a1c"],
     nuit: ["#3a4c66", "#1f7a8c", "#35b7a0", "#f2d24b", "#ff7b3a"]
@@ -169,7 +172,7 @@
         markers[s.id] = { halo, dot };
       }
       markers[s.id].halo.setStyle({ fillColor: c });
-      markers[s.id].dot.setIcon(r.interdit ? dotIcon(c, "✕", "nope") : s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, numero(r)));
+      markers[s.id].dot.setIcon(r.interdit ? dotIcon(c, "✕", "nope") : s.explore ? dotIcon(c, s.lettre || numero(r) || "?", "explore") : dotIcon(c, numero(r)));
     });
   }
   // Numéro sur la carte : 1, 2, 3 ; « 1= » pour tous les ex aequo de la 1re place (comme dans la liste).
@@ -179,7 +182,7 @@
     const sz = extra ? 22 : big ? 28 : 18;
     return L.divIcon({
       className: extra ? `dot ${extra}` : "dot", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
-      html: `<span style="background:${c};width:${sz}px;height:${sz}px">${label}</span>`
+      html: `<span style="background:${c};${extra === "explore" ? "" : `color:${encre(c)};`}width:${sz}px;height:${sz}px">${label}</span>`
     });
   }
 
@@ -285,7 +288,7 @@
         // C'est aussi le cas d'un Wi-Fi connecté sans internet (le téléphone se croit alors en ligne).
         const noNet = pasDeReponse(e); // délai dépassé compris (22 nov. 2026)
         banner((noNet ? "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient." : `Météo indisponible (${e.message}).`) + when);
-        if (!g && !state.data) $("#reco").innerHTML = SANS_METEO;
+        if (g) meteoLa(); else if (!state.data) $("#reco").innerHTML = SANS_METEO;
         return ranger("meteo", n, () => { if (g) state.data = g.data; etat.mer = "echec"; });
       }
     }
@@ -385,7 +388,7 @@
     }));
     // Relu maintenant : un autre passage a pu ranger un fleuve entre-temps ; on garde toujours le plus récent.
     const rivers = {}, avant = debitsGardes();
-    Object.keys(window.RIVERS).forEach(k => { const l = [avant[k], recus[k]].filter(Boolean).sort((a, b) => b.at - a.at); if (l.length) rivers[k] = l[0]; });
+    Object.keys(window.RIVERS).forEach(k => { const l = [avant[k], (state.flows || {})[k], recus[k]].filter(Boolean).sort((a, b) => b.at - a.at); if (l.length) rivers[k] = l[0]; });
     withRefs(rivers);
     const l = Object.keys(window.RIVERS);
     if (Object.keys(recus).length) LS.set("cp_flow", { at: l.every(k => rivers[k]) ? Math.min(...l.map(k => rivers[k].at)) : 0, rivers });
@@ -531,11 +534,13 @@
     }));
     // Date de la liste : inchangée si on n'a fait que compléter une liste récente ; remise à maintenant si une liste
     // ancienne a été rafraîchie (au moins un fleuve a répondu).
+    refsMem = refs;
     if (got) LS.set("cp_qref", { at: fresh ? cached.at : Date.now(), refs });
     return refs;
   }
   // Débits habituels déjà rangés dans le téléphone (sans réseau) : pour les rattacher aux débits gardés en mémoire.
-  const storedRefs = () => { const c = LS.get("cp_qref", null); return (c && c.refs) || {}; };
+  let refsMem = {}; // copie en mémoire, si le téléphone n'a plus de place
+  const storedRefs = () => { const c = LS.get("cp_qref", null); return { ...refsMem, ...((c && c.refs) || {}) }; };
   // Débits gardés : on leur rattache les débits habituels du moment (avant le 25 nov., ceux du jour de la sauvegarde restaient figés).
   function withRefs(rivers) { const R = storedRefs(); Object.keys(rivers || {}).forEach(k => { rivers[k].ref = R[k] || null; }); return rivers || {}; }
   // Fleuves dont on a le débit du jour mais pas le débit habituel (affiché dans la ligne du bas, les fleuves et « Pêchable ? »).
@@ -963,25 +968,22 @@
       D.times.forEach((t, i) => { const mid = t.getTime() + 30 * 60000; if (mid >= start.getTime() && t.getTime() < end.getTime()) idx.push(i); });
       if (!idx.length) { const k = D.times.findIndex(t => t >= start); if (k >= 0) idx.push(k); }
       // Heures interdites (champ « interdit », 24 déc. 2026) : retirées de la fenêtre. Toutes interdites = poste non proposé.
-      let regle = null, minutesRetirees = 0, interdit = false;
-      if (spot.interdit && idx.length) {
-        const permis = idx.filter(i => {
-          const g = interditA(spot, D.times[i]); if (!g) return true;
-          regle = regle || g;
-          minutesRetirees += Math.max(0, Math.min(end, D.times[i].getTime() + 3600000) - Math.max(start, D.times[i])) / 60000;
-          return false;
-        });
-        interdit = !permis.length;
-        idx.splice(0, idx.length, ...permis);
+      // Minutes comptées sur la vraie fenêtre [arrivée, départ], pas sur les heures de la météo (arrivée après la demie, 24 déc. 2026).
+      let regle = null, retirees = 0, permises = idx.length;
+      if (spot.interdit) {
+        const x = R.fenetre(spot, start, end); regle = x.regle; retirees = x.minutes;
+        const permis = idx.filter(i => { const g = interditA(spot, D.times[i]); if (g) regle = regle || g; return !g; });
+        permises = permis.length; idx.splice(0, idx.length, ...permis);
       }
       const hours = idx.map(i => ({ i, t: D.times[i], ...bestSpecies(spot, i) }));
       const scores = hours.map(h => h.score);
       const max = scores.length ? Math.max(...scores) : 0;
       const mean = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
       const best = hours.reduce((a, b) => (b.score > (a ? a.score : -1) ? b : a), null);
-      const reste = fishMin - minutesRetirees;
-      return { spot, drive, start, end, fishMin: reste, feasible: reste >= 45 && hours.length > 0, hours, best, score: Math.round(0.6 * max + 0.4 * mean),
-        ...(regle ? { regle, interdit } : {}) }; // regle : une partie au moins de la fenêtre est interdite ; interdit : toute la fenêtre
+      const reste = fishMin - retirees, feasible = reste >= 45 && hours.length > 0;
+      // regle : une partie au moins de la fenêtre est interdite. interdit : c'est elle qui empêche d'y aller (« tout » = plus une heure permise).
+      return { spot, drive, start, end, fishMin: reste, feasible, hours, best, score: Math.round(0.6 * max + 0.4 * mean),
+        ...(regle ? { regle, interdit: !feasible && fishMin >= 45 ? (permises ? "partie" : "tout") : false } : {}) };
     });
     res.sort((a, b) => (b.feasible - a.feasible) || (b.score - a.score));
     // Points à explorer hors classement : mis à la fin, sans rang (le rang et l'ordre des postes classés ne changent pas).
@@ -1146,7 +1148,7 @@
   function pill(score, feasible) {
     const pal = PAL[theme()];
     const c = feasible ? pal[M.classOf(score)] : "#8a8f96";
-    return `<span class="pill" style="background:${c}">${feasible ? score : "—"}</span>`;
+    return `<span class="pill" style="background:${c};color:${encre(c)}">${feasible ? score : "—"}</span>`;
   }
 
   // Points hors classement (étang, embouchure pas calée) : le modèle n'est pas fait pour eux, donc aucune note affichée, ni pastille,
@@ -1157,11 +1159,24 @@
   // Étiquette d'un poste : interdit > hors classement > pastille de note.
   const etiquette = r => r.interdit ? NOPE : sansNote(r.spot) ? HORS : pill(r.score, r.feasible);
 
+  // Règles déjà écrites dans la fiche du poste (js/spots.js) : champ « reglement », et « attention » quand il parle d'interdiction
+  // ou de règlement (c'est là que se trouve celle de Carnon). Texte recopié tel quel.
+  const reglesTexte = s => [/interdi|règlement/i.test(s.attention || "") ? s.attention : "", s.reglement || ""].filter(Boolean).join(" ");
+  // « Meilleur choix » est la 1re chose lue : s'il y a des règles, on le voit tout de suite (24 déc. 2026). Le classement ne change pas.
+  function regleReco(s) {
+    const t = reglesTexte(s); if (!t) return "";
+    const titre = "⚠ Règles à lire avant d'y aller";
+    if (t.length <= 140) return `<div class="reco-regle"><b>${titre} :</b> ${esc(t)}</div>`;
+    const ouvert = document.querySelector(`#reco .reco-regle[open][data-regle="${s.id}"]`); // un redessin ne la referme pas
+    return `<details class="reco-regle" data-regle="${s.id}"${ouvert ? " open" : ""}><summary><b>${titre}</b><span> : ${esc(t.slice(0, 110).replace(/\s+\S*$/, ""))}… <u>lire tout</u></span></summary><p>${esc(t)}</p></details>`;
+  }
+
   function renderReco() {
     const r = state.results[0];
     if (!r || !r.feasible || !classe(r.spot)) {
       const nope = state.results.filter(x => x.interdit && classe(x.spot)).length;
-      $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>${nope ? `<p>${nope} poste(s) où la pêche est interdite à ces heures : change d'heure ou de jour.</p>` : ""}`; return;
+      $("#reco").innerHTML = nope ? `<p>Pêche interdite à ces heures sur ${nope > 1 ? `les ${nope} postes` : "le seul poste"} que tu as le temps de rejoindre : change d'heure ou de jour. Pour les autres postes, la route prend trop de temps.</p>`
+        : `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return;
     }
     const b = r.best, sc = M.SCENARIOS[b.scenario];
     const past = departDate() < Date.now() - 30 * 60000;
@@ -1173,6 +1188,7 @@
       <div class="reco-top"><span class="tag">Meilleur choix${state.provisoire ? " (provisoire)" : ""}</span>${pill(r.score, true)}</div>
       <h2>${esc(r.spot.name)}</h2>
       <p class="sub">${esc(r.spot.commune)} · ${r.drive} min de route · en pêche de ${hm(r.start)} à ${hm(r.end)}</p>
+      ${regleReco(r.spot)}
       <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b></p>
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}${merDanger(r.spot, b.i)}
@@ -1199,7 +1215,7 @@
       <button class="spot${r.interdit ? " nope" : ""}" data-id="${r.spot.id}">
         ${etiquette(r)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : r.interdit ? "pêche interdite à ces heures" : "pas assez de temps sur place"}</small>
+        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche${sansNote(r.spot) ? "" : ` · meilleure heure ${hm(r.best.t)}`}` : r.interdit ? (r.interdit === "tout" ? "pêche interdite à ces heures" : "pêche interdite une partie du temps, il en reste trop peu") : "pas assez de temps sur place"}</small>
         ${r.regle ? `<small class="regle">${esc(R.resume(r.regle))}${r.interdit ? "" : " : heures retirées"}</small>` : ""}
         ${sansNote(r.spot) ? "" : strip(r.spot)}</span>
       </button>`;
@@ -1289,7 +1305,8 @@
       ${nn ? "" : `<h3>48 prochaines heures</h3>${strip(s)}`}
       <h3>Le poste</h3><p>${esc(s.structure)}</p><p class="warn-soft">${esc(s.attention)}</p>
       ${s.acces ? `<p><b>Accès :</b> ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p><b>Règles :</b> ${esc(s.reglement)}</p>` : ""}
-      ${R.valides(s).length ? "" : `<p class="sub">Interdictions par période : aucune enregistrée pour ce poste. Ça ne vaut pas autorisation : vérifie les arrêtés de la commune et du port.</p>`}
+      ${R.valides(s).length ? "" : reglesTexte(s) ? `<p class="sub">L'appli ne tient pas compte toute seule des interdictions de ce poste (dates, heures) : lis les règles écrites dans cette fiche, et vérifie les arrêtés de la commune et du port.</p>`
+        : `<p class="sub">Interdictions par période : aucune enregistrée pour ce poste. Ça ne vaut pas autorisation : vérifie les arrêtés de la commune et du port.</p>`}
       <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
       ${s.autour && s.autour.length ? `<p><b>Autour (pêche de zone, points gris) :</b> ${s.autour.map(a => `${esc(a.name)} <span class="sub">(${esc(a.note)})</span>`).join(" · ")}</p>` : ""}
       <p class="sub">${s.webcams && s.webcams.length ? `Webcam (de jour, vue à vérifier) : ${s.webcams.map(w => `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(" · ")}` : "Pas de webcam trouvée près de ce poste."}</p>
@@ -1319,7 +1336,7 @@
   // Encart des interdictions enregistrées pour ce poste (toutes, même hors période : on prépare une sortie à l'avance).
   function interditHtml(s, r) {
     const l = R.valides(s); if (!l.length) return "";
-    return `<div class="interdit-encart"><b>${r.interdit ? "Pêche interdite pendant ta fenêtre" : r.regle ? "Une partie de ta fenêtre est interdite" : "Interdictions à connaître"}</b><ul>${l.map(g => {
+    return `<div class="interdit-encart"><b>${r.interdit === "tout" ? "Pêche interdite pendant ta fenêtre" : r.interdit ? "Pêche interdite une partie de ta fenêtre : il reste trop peu de temps" : r.regle ? "Une partie de ta fenêtre est interdite" : "Interdictions à connaître"}</b><ul>${l.map(g => {
       const u = R.lien(g);
       return `<li>${esc(R.resume(g))}.<br><small>Source : ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(g.source)} · texte lu le ${esc(R.jour(g.verifie))}</small></li>`;
     }).join("")}</ul><small>D'autres règles peuvent exister : vérifie les arrêtés de la commune et du port.</small></div>`;
@@ -1641,7 +1658,7 @@
     const n = ++passe;
     clearTimeout(retryT); retryT = null; clearTimeout(debitT); debitT = null;
     etat.debits = etat.houle = etat.vent = "attente"; etat.mer = "attente";
-    fetchPhotos(force); // photos satellite : jamais attendues (4 déc. 2026)
+    fetchPhotos(manuel); // photos satellite : jamais attendues (4 déc. 2026)
     // Vent au poste : jamais attendu (22 nov. 2026)
     fetchVent(manuel).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
     const debits = chargerDebits(manuel, n);

@@ -152,8 +152,14 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .facts.sansnote td:nth-child(2) { width: auto; font-weight: 400; }
 /* Interdictions par période (24 déc. 2026, js/regles.js) : poste grisé, étiquette, heures hachurées, encart avec la source. */
 .interdit { flex: none; padding: 5px 8px; border-radius: 8px; background: #8a8f96; color: #14161a; font-size: 12px; font-weight: 700; }
-.spot.nope { opacity: .75; } .spot .regle { color: var(--warn); }
+.spot.nope { background: var(--bg); border-style: dashed; } .spot.nope b { color: var(--sub); } .spot .regle { color: var(--warn); }
 .strip i.nope { background: repeating-linear-gradient(135deg, #8a8f96 0 2px, transparent 2px 4px); }
 .interdit-encart { border-left: 4px solid var(--warn); background: rgba(156, 42, 28, .10); padding: 8px 10px; border-radius: 8px; font-size: 13px; margin: 8px 0; }
 .interdit-encart ul { margin: 4px 0; padding-left: 18px; } .interdit-encart a { overflow-wrap: anywhere; }
 #importFile { margin-bottom: 8px; }
+/* Contrôle du 24 déc. 2026 : contrastes d'au moins 4,5, règles sous le « Meilleur choix ». */
+[data-theme="nuit"] .explore-titre { color: #c58fe0; }
+.leaflet-container .leaflet-control-attribution { background: #ffffff; }
+.reco-regle { margin: 6px 0; padding: 8px 10px; border-left: 4px solid var(--warn); border-radius: 8px; background: rgba(156, 42, 28, .10); font-size: 13px; line-height: 1.4; }
+.reco-regle summary { cursor: pointer; min-height: 24px; } .reco-regle[open] summary span { display: none; }
+.reco .reco-regle p { font-size: 13px; }
