@@ -22,7 +22,7 @@ En plus, trouvé en contrôlant : rappel « ⚠ règles à lire » avec le texte
 Code essayé : commit `02eda1b`. Tâche GitHub du 24 déc. 18 h 50, dans Chrome sans écran, taille téléphone.
 - **Banc rejoué : 337/337** ([détail](https://github.com/nicolasbonini1-commits/Carte-peche/blob/essais-audit-suite/passage-2026-12-24-18h50/banc/RESULTATS.md)). Une fois tout arrivé, `main` et la branche donnent le même résultat à réponses égales : ordre, notes, facteurs et textes, sur 14 situations fabriquées et 8 ordres d'arrivée. `js/model.js`, `js/data.js` et `js/spots.js` sont identiques à `main`.
 - **Vraies API : 12/12** ([détail](https://github.com/nicolasbonini1-commits/Carte-peche/blob/essais-audit-suite/passage-2026-12-24-18h50/vrai/RESULTATS.md)) : 3 tours, 308 plans et 29 232 notes comparés à chaque tour, 0 différence ; sans réseau : liste en 0,3 s ; réseau revenu : bandeau parti seul en 3,2 s.
-- **Attente** : liste en 1,9 s sur la branche, 2,9 à 5,7 s sur `main` à ce passage. Quand la mer d'Open-Meteo ne répond pas, `main` attend 40 à 100 s (vu à 14 h 13 et 14 h 41). Quand toute la météo est muette (délai dépassé à 30 s), la branche attend aussi : 43 à 101 s vus au premier démarrage, comme `main`.
+- **Attente** : liste en 1,9 s sur la branche, 2,9 à 5,7 s sur `main` à ce passage. Mer d'Open-Meteo seule muette : `main` n'a affiché la liste qu'après 43 à 103 s (0 h 35, 0 h 41, 14 h 41). À 14 h 41, sur les vraies API, la branche a affiché la liste sans la mer à 43 s et la mer est arrivée à 101 s ; ces 43 s viennent de la météo elle-même, muette au 1er essai. Toute la météo muette (délai dépassé à 30 s) : la branche attend comme `main` au tout premier démarrage.
 - **Le banc voit-il les erreurs ?** 81 erreurs glissées exprès une par une, 81 vues (local, 35 min).
 - **Carnet, deux fenêtres et mémoire pleine** : 40 000 suites d'actions au hasard, 0 sortie perdue, revenue ou en double (essai sur le code de rangement seul).
 - **Captures avant / après** : [dossier](https://github.com/nicolasbonini1-commits/Carte-peche/tree/essais-audit-suite/passage-2026-12-24-18h50/banc) (`1_accueil_avant.png`, `1_accueil_apres.png`…).
@@ -35,7 +35,7 @@ Six contrôleurs neufs, l'un après l'autre. Les défauts ont leur essai dans `n
 ## Pas testé
 - Le vrai A55 : appli installée, 4G faible, Android qui endort l'appli, vrai téléchargement du fichier du carnet.
 - La mise en ligne par GitHub Pages, et la tâche « alertes » modifiée (non lancée : elle n'a pas tourné sur la branche).
-- D'autres jours : réponses du 24 déc. seulement (7 passages entre 0 h 35 et 18 h 50). Été, crue et tempête seulement imités.
+- D'autres jours : réponses du 24 déc. seulement (8 passages entre 0 h 35 et 18 h 50). Été, crue et tempête seulement imités.
 - Que les notes sont justes : seulement qu'elles sont les mêmes que sur `main`.
 
 ## À décider par Nico
