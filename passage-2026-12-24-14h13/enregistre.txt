@@ -1,0 +1,17 @@
+OK    meteo_modeles 200 343 ms
+OK    meteo_defaut 200 57 ms
+OK    mer 200 455 ms
+OK    vent_postes 200 70 ms
+OK    routes 200 395 ms
+OK    houle 200 123 ms
+OK    photos 200 93 ms
+OK    debit_rhone 200 4497 ms
+OK    habituel_rhone 200 1728 ms
+OK    debit_vidourle 200 2680 ms
+OK    habituel_vidourle 200 146 ms
+OK    debit_lez 200 3999 ms
+OK    habituel_lez 200 179 ms
+OK    debit_herault 200 5624 ms
+OK    habituel_herault 200 241 ms
+OK    debit_orb 200 2484 ms
+OK    habituel_orb 200 150 ms
