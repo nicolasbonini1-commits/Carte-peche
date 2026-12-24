@@ -1,0 +1,1643 @@
+{
+ "genere": "2026-12-24T18:07:56.635Z",
+ "simule": false,
+ "controles": [
+  {
+   "partie": "vraies API",
+   "nom": "tour 1 : la branche affiche la liste, puis tout arrive et le bandeau provisoire part",
+   "ok": true,
+   "detail": "liste 1.9 s (main 5.7 s), complet 4.2 s (main 5.7 s)"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 1 : 0 erreur JS (main et branche)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 1 : à réponses et horloge égales, branche = main (308 plans, 29232 notes, écran)",
+   "ok": true,
+   "detail": "0 différence ; 1er : Embouchure du Petit Rhône 72"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 2 : la branche affiche la liste, puis tout arrive et le bandeau provisoire part",
+   "ok": true,
+   "detail": "liste 1.9 s (main 2.9 s), complet 3.5 s (main 2.9 s)"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 2 : 0 erreur JS (main et branche)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 2 : à réponses et horloge égales, branche = main (308 plans, 29232 notes, écran)",
+   "ok": true,
+   "detail": "0 différence ; 1er : Embouchure du Petit Rhône 72"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 3 : la branche affiche la liste, puis tout arrive et le bandeau provisoire part",
+   "ok": true,
+   "detail": "liste 1.9 s (main 3.7 s), complet 2.7 s (main 3.7 s)"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 3 : 0 erreur JS (main et branche)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "vraies API",
+   "nom": "tour 3 : à réponses et horloge égales, branche = main (308 plans, 29232 notes, écran)",
+   "ok": true,
+   "detail": "0 différence ; 1er : Embouchure du Petit Rhône 72"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "sans réseau : liste et bandeau",
+   "ok": true,
+   "detail": "0.3 s ; Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 19 h 09. Nouvel essai automatique dès qu'il revient."
+  },
+  {
+   "partie": "vraies API",
+   "nom": "retour du réseau : bandeau parti tout seul",
+   "ok": true,
+   "detail": "3.2 s"
+  },
+  {
+   "partie": "vraies API",
+   "nom": "sans réseau et retour : 0 erreur JS",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "ouvertures": [
+  {
+   "cle": "tour 1 main",
+   "heure": "2026-12-24T18:07:56.763Z",
+   "premier": "Embouchure du Petit Rhône 72",
+   "provisoire": null,
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 5.7,
+   "complet_s": 5.7,
+   "erreurs": []
+  },
+  {
+   "cle": "tour 1 branche",
+   "heure": "2026-12-24T18:08:03.421Z",
+   "premier": "Embouchure du Petit Rhône 75",
+   "provisoire": "Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer).",
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 1.9,
+   "complet_s": 4.2,
+   "erreurs": []
+  },
+  {
+   "cle": "tour 2 branche",
+   "heure": "2026-12-24T18:08:41.726Z",
+   "premier": "Embouchure du Petit Rhône 75",
+   "provisoire": "Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer).",
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 1.9,
+   "complet_s": 3.5,
+   "erreurs": []
+  },
+  {
+   "cle": "tour 2 main",
+   "heure": "2026-12-24T18:08:46.197Z",
+   "premier": "Embouchure du Petit Rhône 72",
+   "provisoire": null,
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 2.9,
+   "complet_s": 2.9,
+   "erreurs": []
+  },
+  {
+   "cle": "tour 3 main",
+   "heure": "2026-12-24T18:09:17.874Z",
+   "premier": "Embouchure du Petit Rhône 72",
+   "provisoire": null,
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 3.7,
+   "complet_s": 3.7,
+   "erreurs": []
+  },
+  {
+   "cle": "tour 3 branche",
+   "heure": "2026-12-24T18:09:22.508Z",
+   "premier": "Embouchure du Petit Rhône 75",
+   "provisoire": "Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer).",
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 1.9,
+   "complet_s": 2.7,
+   "erreurs": []
+  },
+  {
+   "cle": "service worker",
+   "heure": "2026-12-24T18:09:33.927Z",
+   "premier": "Embouchure du Petit Rhône 75",
+   "provisoire": "Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer).",
+   "final": "Embouchure du Petit Rhône 72",
+   "liste_s": 1.9,
+   "complet_s": 3.2,
+   "erreurs": []
+  }
+ ],
+ "requetes": [
+  {
+   "ouverture": "tour 1 main",
+   "service": "google",
+   "debut": "2026-12-24T18:07:56.786Z",
+   "ms": 56,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:07:56.786Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:07:56.786Z",
+   "ms": 85,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "google",
+   "debut": "2026-12-24T18:07:56.870Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "google",
+   "debut": "2026-12-24T18:07:56.927Z",
+   "ms": 21,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 100,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 117,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photos",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 130,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "houle",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 137,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.059Z",
+   "ms": 213,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.221Z",
+   "ms": 241,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "routes",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 556,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.411Z",
+   "ms": 198,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "mer",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 722,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.559Z",
+   "ms": 262,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.771Z",
+   "ms": 214,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:57.935Z",
+   "ms": 185,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.070Z",
+   "ms": 194,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.206Z",
+   "ms": 191,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.343Z",
+   "ms": 210,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.495Z",
+   "ms": 189,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.635Z",
+   "ms": 194,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:07:58.775Z",
+   "ms": 261,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 2692,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 2695,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 2705,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 2718,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:07:56.929Z",
+   "ms": 2725,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:07:59.655Z",
+   "ms": 2097,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:07:59.656Z",
+   "ms": 2136,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:07:59.655Z",
+   "ms": 2154,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:07:59.656Z",
+   "ms": 2309,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 main",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:07:59.656Z",
+   "ms": 2671,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "houle",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 22,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photos",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 24,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 74,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.536Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.549Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.558Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.568Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.577Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.589Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.599Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.610Z",
+   "ms": 67,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.627Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.640Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.651Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:03.663Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 513,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 514,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 524,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "routes",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 528,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 555,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 557,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "mer",
+   "debut": "2026-12-24T18:08:03.512Z",
+   "ms": 712,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:08:04.070Z",
+   "ms": 1893,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:08:04.070Z",
+   "ms": 2084,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:08:04.070Z",
+   "ms": 2142,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:08:04.070Z",
+   "ms": 2367,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 1 branche",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:08:04.070Z",
+   "ms": 3261,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "houle",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 21,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photos",
+   "debut": "2026-12-24T18:08:41.809Z",
+   "ms": 24,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.833Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.841Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 96,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:08:41.812Z",
+   "ms": 99,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.852Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.862Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.872Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.884Z",
+   "ms": 65,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.898Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.910Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.920Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.930Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.940Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:41.950Z",
+   "ms": 64,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "routes",
+   "debut": "2026-12-24T18:08:41.812Z",
+   "ms": 522,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "mer",
+   "debut": "2026-12-24T18:08:41.812Z",
+   "ms": 757,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 1017,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 1024,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 1027,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 1053,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:08:41.810Z",
+   "ms": 1055,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:08:42.866Z",
+   "ms": 1773,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:08:42.866Z",
+   "ms": 1811,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:08:42.866Z",
+   "ms": 1905,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:08:42.866Z",
+   "ms": 2107,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 branche",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:08:42.866Z",
+   "ms": 2229,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:08:46.209Z",
+   "ms": 51,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "google",
+   "debut": "2026-12-24T18:08:46.211Z",
+   "ms": 52,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:08:46.212Z",
+   "ms": 84,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "google",
+   "debut": "2026-12-24T18:08:46.275Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "google",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 13,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "houle",
+   "debut": "2026-12-24T18:08:46.333Z",
+   "ms": 26,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photos",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 27,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.359Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 93,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.368Z",
+   "ms": 66,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:08:46.333Z",
+   "ms": 101,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.377Z",
+   "ms": 64,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.387Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.396Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.405Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.415Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.428Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.441Z",
+   "ms": 57,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.448Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.458Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:08:46.468Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 509,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 511,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 547,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "routes",
+   "debut": "2026-12-24T18:08:46.333Z",
+   "ms": 557,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "mer",
+   "debut": "2026-12-24T18:08:46.333Z",
+   "ms": 708,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:08:46.333Z",
+   "ms": 734,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:08:46.332Z",
+   "ms": 929,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:08:47.262Z",
+   "ms": 1310,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:08:47.262Z",
+   "ms": 1339,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:08:47.262Z",
+   "ms": 1340,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:08:47.262Z",
+   "ms": 1352,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 2 main",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:08:47.262Z",
+   "ms": 1686,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:09:17.886Z",
+   "ms": 48,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "google",
+   "debut": "2026-12-24T18:09:17.886Z",
+   "ms": 50,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "unpkg",
+   "debut": "2026-12-24T18:09:17.886Z",
+   "ms": 64,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "google",
+   "debut": "2026-12-24T18:09:17.948Z",
+   "ms": 51,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "google",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 17,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photos",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 29,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "houle",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 27,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 81,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.014Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.024Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 101,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.033Z",
+   "ms": 65,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.042Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.052Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.062Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.075Z",
+   "ms": 58,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.083Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.098Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.107Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.118Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:18.129Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "routes",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 519,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 679,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 686,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 690,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 714,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "mer",
+   "debut": "2026-12-24T18:09:17.988Z",
+   "ms": 717,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:09:17.986Z",
+   "ms": 728,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:09:18.715Z",
+   "ms": 1427,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:09:18.715Z",
+   "ms": 2137,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:09:18.714Z",
+   "ms": 2492,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:09:18.715Z",
+   "ms": 2508,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 main",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:09:18.715Z",
+   "ms": 2703,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photos",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 18,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "houle",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 18,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.620Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 84,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 89,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.631Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.641Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.651Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.663Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.674Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.687Z",
+   "ms": 60,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.697Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.708Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.719Z",
+   "ms": 61,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.730Z",
+   "ms": 69,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:22.749Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 487,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 492,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 507,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 521,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 540,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "routes",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 556,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "mer",
+   "debut": "2026-12-24T18:09:22.602Z",
+   "ms": 712,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:09:23.144Z",
+   "ms": 1492,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:09:23.144Z",
+   "ms": 1567,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:09:23.144Z",
+   "ms": 1636,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:09:23.144Z",
+   "ms": 1714,
+   "code": 200
+  },
+  {
+   "ouverture": "tour 3 branche",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:09:23.143Z",
+   "ms": 1837,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "houle",
+   "debut": "2026-12-24T18:09:34.016Z",
+   "ms": 31,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photos",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 32,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "vent_postes",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 82,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:09:34.016Z",
+   "ms": 89,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.049Z",
+   "ms": 62,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.061Z",
+   "ms": 59,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.071Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.084Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.097Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.110Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.121Z",
+   "ms": 64,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.135Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.148Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.161Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.174Z",
+   "ms": 63,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "photo_image",
+   "debut": "2026-12-24T18:09:34.186Z",
+   "ms": 64,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "habituel_orb",
+   "debut": "2026-12-24T18:09:34.016Z",
+   "ms": 507,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "habituel_vidourle",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 514,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "habituel_lez",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 525,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "routes",
+   "debut": "2026-12-24T18:09:34.016Z",
+   "ms": 531,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "habituel_rhone",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 547,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "habituel_herault",
+   "debut": "2026-12-24T18:09:34.015Z",
+   "ms": 548,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "mer",
+   "debut": "2026-12-24T18:09:34.016Z",
+   "ms": 727,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "debit_lez",
+   "debut": "2026-12-24T18:09:34.564Z",
+   "ms": 1984,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "debit_orb",
+   "debut": "2026-12-24T18:09:34.564Z",
+   "ms": 1995,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "debit_rhone",
+   "debut": "2026-12-24T18:09:34.564Z",
+   "ms": 2002,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "debit_herault",
+   "debut": "2026-12-24T18:09:34.564Z",
+   "ms": 2196,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "debit_vidourle",
+   "debut": "2026-12-24T18:09:34.564Z",
+   "ms": 2351,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "meteo_modeles",
+   "debut": "2026-12-24T18:09:44.311Z",
+   "ms": 71,
+   "code": 200
+  },
+  {
+   "ouverture": "service worker",
+   "service": "mer",
+   "debut": "2026-12-24T18:09:44.310Z",
+   "ms": 188,
+   "code": 200
+  }
+ ]
+}
