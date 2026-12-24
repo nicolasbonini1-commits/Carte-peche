@@ -7,7 +7,7 @@ module.exports = async function ({ nav, MAIN, REP, OUT, ok }) {
   for (const [v, d] of [["avant", MAIN], ["apres", RACINE]]) {
     const srv = await serveur(d); srv.remplace["/js/app.js"] = instrumenter;
     const ouvrir = async (regles = {}, regle = false) => { srv.remplace["/js/spots.js"] = regle ? t => t + `\n;window.SPOTS.find(s => s.id === 10).interdit = [${JSON.stringify(EX)}];` : t => t;
-      const ctx = await nav.newContext({ ...TEL, deviceScaleFactor: 2, serviceWorkers: "block" }), net = new Reseau(REP, regles); await net.brancher(ctx); const page = await ctx.newPage(); await page.clock.setFixedTime(new Date(H));
+      const ctx = await nav.newContext({ ...TEL, deviceScaleFactor: 2, serviceWorkers: "block" }), net = new Reseau(REP, regles, { horloge: H }); await net.brancher(ctx); const page = await ctx.newPage(); await page.clock.setFixedTime(new Date(H));
       await page.addInitScript(([c, r]) => { localStorage.setItem("cp_plan", JSON.stringify({ day: 1, depart: "06:00", hours: 5, species: "loup", origin: "home" })); localStorage.setItem("cp_carnet", JSON.stringify(c)); localStorage.setItem("cp_releves", JSON.stringify(r)); }, [CARNET.slice(0, 3), RELEVES]);
       await page.goto(srv.url); await page.waitForSelector("#list .spot", { timeout: 70000 }); return { ctx, page }; };
     const photo = async (p, n, o) => { await dormir(400); const f = `${n}_${v}.png`; await p.screenshot({ path: path.join(OUT, f), ...o }); faits.push(f); };

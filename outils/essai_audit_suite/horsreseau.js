@@ -6,7 +6,7 @@ const swPret = page => page.evaluate(async () => { const r = await navigator.ser
 module.exports = async function ({ nav, MAIN, REP, ok, info, H, cas, js0, REF, ECRAN, VUE }) {
   const nouveau = async racine => {
     const srv = await serveur(racine); srv.remplace["/js/app.js"] = instrumenter;
-    const ctx = await nav.newContext({ ...TEL, serviceWorkers: "allow" }), net = new Reseau(REP); await net.brancher(ctx);
+    const ctx = await nav.newContext({ ...TEL, serviceWorkers: "allow" }), net = new Reseau(REP, {}, { horloge: H }); await net.brancher(ctx);
     const page = await ctx.newPage(), erreurs = [], rates = []; page.on("pageerror", e => erreurs.push(e.message));
     page.on("requestfailed", q => rates.push(q.url().slice(0, 120)));
     await page.clock.setFixedTime(new Date(H));
@@ -26,10 +26,10 @@ module.exports = async function ({ nav, MAIN, REP, ok, info, H, cas, js0, REF, E
     ok(P, "sans réseau : carte Leaflet, sa feuille de style et les polices sont là", vis.carte && vis.zoom && vis.police > 0, vis);
     js0(o, "sans réseau");
     // 6 h plus tard, toujours sans réseau : prévisions trop vieilles pour être « récentes », elles s'affichent quand même.
-    await o.page.clock.setFixedTime(new Date(H + 6 * 3600000)); await o.page.goto(o.srv.url, { waitUntil: "domcontentloaded" }); await dormir(4000); const v6 = await o.page.evaluate(VUE);
+    o.net.horloge = H + 6 * 3600000; await o.page.clock.setFixedTime(new Date(H + 6 * 3600000)); await o.page.goto(o.srv.url, { waitUntil: "domcontentloaded" }); await dormir(4000); const v6 = await o.page.evaluate(VUE);
     ok(P, "sans réseau, 6 h après : liste affichée, bandeau daté, une seule explication à l'écran", v6.n >= 16 && /reçues/.test(v6.bandeau || ""), { bandeau: v6.bandeau, provisoire: v6.prov });
     // Retour du réseau
-    await o.page.clock.setFixedTime(new Date(H)); await o.couper(false); const t1 = Date.now(); await o.page.evaluate(() => window.dispatchEvent(new Event("online")));
+    o.net.horloge = H; await o.page.clock.setFixedTime(new Date(H)); await o.couper(false); const t1 = Date.now(); await o.page.evaluate(() => window.dispatchEvent(new Event("online")));
     const parti = await o.page.waitForFunction(() => document.querySelector("#banner").hidden && document.querySelectorAll("#list .spot").length >= 16, null, { timeout: 45000 }).then(() => true).catch(() => false); const s1 = ((Date.now() - t1) / 1000).toFixed(1); await dormir(1500);
     const fin = await o.page.evaluate(ECRAN), vf = await o.page.evaluate(VUE);
     ok(P, "retour du réseau : bandeau parti et classement à jour, sans toucher", parti && JSON.stringify(fin.classes) === JSON.stringify(REF.classes), `${s1} s ; bandeau ${vf.bandeau} ; provisoire ${vf.prov}`);
