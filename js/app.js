@@ -44,20 +44,22 @@
   const pasGarde = new Set();
   // Appli ouverte à deux endroits (appli installée + onglet Chrome, 24 déc. 2026) : la liste du téléphone est relue juste avant chaque
   // changement. Avant, une fenêtre réécrivait tout avec SA copie, et effaçait sans le dire les sorties notées dans l'autre.
-  // attente[k] = ce que cette fenêtre a changé et pas encore pu écrire (mémoire pleine) : numéros ajoutés ou modifiés, et supprimés.
-  const attente = { cp_carnet: { plus: new Set(), moins: new Set() }, cp_releves: { plus: new Set(), moins: new Set() } };
+  // attente[k] = ce que cette fenêtre a changé et pas encore pu écrire (mémoire pleine) : numéros ajoutés (plus),
+  // supprimés (moins) ou modifiés (modif) : une ligne seulement modifiée ici mais supprimée dans l'autre fenêtre ne revient pas.
+  const neuve = () => ({ plus: new Set(), moins: new Set(), modif: new Set() }), attente = { cp_carnet: neuve(), cp_releves: neuve() };
   function relire(k, l) {
     let t = null; try { t = JSON.parse(localStorage.getItem(k)); } catch (e) { }
     if (!Array.isArray(t)) return l;
-    const { plus, moins } = attente[k], sain = t.filter(x => x && typeof x === "object");
+    const { plus, moins, modif } = attente[k], sain = t.filter(x => x && typeof x === "object");
     if (t.length && !sain.length) return l; // liste abîmée : on garde la copie de cette fenêtre
-    if (!plus.size && !moins.size) return sain;
-    return sain.filter(x => !plus.has(x.id) && !moins.has(x.id)).concat(l.filter(x => plus.has(x.id))).sort((a, b) => b.id - a.id);
+    if (!plus.size && !moins.size && !modif.size) return sain;
+    const la = new Set(sain.map(x => x.id)), ici = l.filter(x => plus.has(x.id) || (modif.has(x.id) && la.has(x.id))), pris = new Set(ici.map(x => x.id));
+    return sain.filter(x => !pris.has(x.id) && !moins.has(x.id)).concat(ici).sort((a, b) => b.id - a.id);
   }
-  // plus / moins : numéros des lignes ajoutées ou modifiées, et supprimées, par ce changement.
-  function garder(k, v, { plus = [], moins = [] } = {}) {
-    const A = attente[k], vide = c => { attente[c].plus.clear(); attente[c].moins.clear(); pasGarde.delete(c); };
-    plus.forEach(id => { A.plus.add(id); A.moins.delete(id); }); moins.forEach(id => { A.moins.add(id); A.plus.delete(id); });
+  // plus / moins / modif : numéros des lignes ajoutées, supprimées ou modifiées par ce changement.
+  function garder(k, v, { plus = [], moins = [], modif = [] } = {}) {
+    const A = attente[k], vide = c => { Object.values(attente[c]).forEach(s => s.clear()); pasGarde.delete(c); };
+    plus.forEach(id => { A.plus.add(id); A.moins.delete(id); }); moins.forEach(id => { A.moins.add(id); A.plus.delete(id); A.modif.delete(id); }); modif.forEach(id => { if (!A.plus.has(id)) A.modif.add(id); });
     let ok = LS.set(k, v);
     for (const c of ["cp_meteo", "cp_vent", "cp_photos", "cp_data2", "cp_flow"]) { if (ok) break; try { localStorage.removeItem(c); } catch (e) { } ok = LS.set(k, v); }
     if (ok) vide(k); else pasGarde.add(k);
@@ -267,9 +269,9 @@
   const getJson = async (url, ms) => { const { j } = await fetchT(url, ms); if (!Array.isArray(j)) throw new Error(j.reason || "réponse inattendue"); return j; };
   // Réponse reçue mais abîmée ou coupée (zone absente, sans heures…) = réponse ratée : secours, prévisions gardées et nouvel essai
   // (24 déc. 2026 : elle arrêtait tout, écran sur « Chargement… » sans message).
-  // Utile = dans chaque zone, du vent et de la pluie prévus à partir de maintenant et encore dans 24 h (pas de valeurs vides, ni d'heures passées).
+  // Utile = dans chaque zone, du vent (vitesse et direction) et de la pluie prévus dans les 3 h qui viennent, et encore au-delà de 24 h.
   const meteoUtile = f => lisible({ at: 0, f }) && f.length === window.DATA.ZL.length && f.every(z => { const t = z.hourly.time.map(x => Date.parse(x)), now = Date.now();
-    return ["wind_speed_10m", "precipitation"].every(v => { const l = window.DATA.mergeModels(z.hourly, v).val; return [now, now + 86400000].every(d => t.some((x, k) => x >= d && l[k] != null)); }); });
+    return ["wind_speed_10m", "wind_direction_10m", "precipitation"].every(v => { const l = window.DATA.mergeModels(z.hourly, v).val; return [[now - 3600000, now + 3 * 3600000], [now + 86400000, Infinity]].every(([a, b]) => t.some((x, k) => x >= a && x <= b && l[k] != null)); }); });
   const getMeteo = async (url, ms) => { const f = await getJson(url, ms); if (!meteoUtile(f)) throw new Error("réponse incomplète"); return f; };
   const SANS_METEO = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>";
   // n = numéro du passage (voir charger) ; manuel = bouton « Mettre à jour » (redemande tout).
@@ -771,14 +773,17 @@
     if (navigator.onLine === false) return toast("Pas de réseau : tes relevés restent sur le téléphone. Réessaie quand il revient.");
     const batch = [];
     for (const r of todo) { if (batch.length && issueFor(batch.concat(r)).length > MAX_URL) break; batch.push(r); }
-    const url = issueFor(batch);
+    const url = issueFor(batch), envoyee = new Map(batch.map(r => [r.id, JSON.stringify(pecheOf(r))])); // pêche écrite dans le ticket
     window.open(url, "_blank", "noopener");
     const rest = todo.length - batch.length;
     const c = $("#sendConfirm"); c.hidden = false;
     c.innerHTML = `<p>GitHub s'ouvre avec ${batch.length} relevé(s) déjà écrits : touche <b>« Submit new issue »</b>, puis reviens ici.${rest ? ` Il en restera ${rest} pour un 2e ticket.` : ""}</p>
       <div class="row"><button type="button" class="btn primary" id="sentYes">C'est envoyé</button><button type="button" class="btn" id="sentNo">Pas encore</button></div>`;
-    $("#sentYes").onclick = () => { const at = new Date().toISOString(), ids = new Set(batch.map(r => r.id)); state.releves = relire("cp_releves", state.releves); state.releves.forEach(r => { if (ids.has(r.id)) r.envoye = at; }); saveReleves({ plus: state.releves.filter(r => ids.has(r.id)).map(r => r.id) }); renderReleves(); toast("Relevés marqués comme envoyés"); };
-    $("#sentNo").onclick = () => { c.hidden = true; };
+    $("#sentYes").onclick = () => { const at = new Date().toISOString(), touches = []; state.releves = relire("cp_releves", state.releves); state.carnet = relire("cp_carnet", state.carnet);
+      // Sortie notée (dans l'autre fenêtre) après l'ouverture du ticket : la pêche n'y est pas, le relevé repartira avec elle.
+      state.releves.forEach(r => { if (!envoyee.has(r.id)) return; touches.push(r.id); if (JSON.stringify(pecheOf(r)) === envoyee.get(r.id)) r.envoye = at; else { r.envoye = null; r.complement = true; } });
+      saveReleves({ modif: touches }); renderReleves(); toast("Relevés marqués comme envoyés"); };
+    $("#sentNo").onclick = renderReleves; // liste à jour, confirmation fermée
   }
 
   // ---------- Temps de route (OSRM) ----------
@@ -1538,7 +1543,7 @@
       // Relevé déjà envoyé sans la pêche : il repartira au prochain envoi, avec les touches et prises (même heure = même relevé).
       state.releves = relire("cp_releves", state.releves);
       const relLinked = state.relLink && state.releves.find(r => r.id === state.relLink);
-      if (relLinked && relLinked.envoye) { relLinked.envoye = null; relLinked.complement = true; saveReleves({ plus: [relLinked.id] }); }
+      if (relLinked && relLinked.envoye) { relLinked.envoye = null; relLinked.complement = true; saveReleves({ modif: [relLinked.id] }); }
       state.relLink = null; $("#prefillNote").hidden = true;
       entry.snapshot = snapshot(entry);
       state.carnet = relire("cp_carnet", state.carnet); state.carnet.unshift(entry); const ok = garder("cp_carnet", state.carnet, { plus: [entry.id] });
@@ -1675,7 +1680,7 @@
       const neuf = snapshot(e);
       if (neuf && !neuf.merProvisoire && neuf.hsLocal != null) { e.snapshot = neuf; refaites.push(e.id); }
     });
-    if (refaites.length) { Object.keys(learnCache).forEach(k => delete learnCache[k]); garder("cp_carnet", state.carnet, { plus: refaites }); renderCarnet(); }
+    if (refaites.length) { Object.keys(learnCache).forEach(k => delete learnCache[k]); garder("cp_carnet", state.carnet, { modif: refaites }); renderCarnet(); }
   }
   function renderCarnet() {
     renderExport();
@@ -1749,13 +1754,13 @@
     ranger("meteo", n, () => { etat.mer = "echec"; });
   }
   function charger(force, manuel, doux) { // doux = contrôle des 5 min (tic) : les débits en panne gardent leur pause de 10 min
-    const n = ++passe;
+    const n = ++passe, debitsEnRoute = etat.debits === "attente";
     clearTimeout(retryT); retryT = null; clearTimeout(debitT); debitT = null;
     etat.debits = etat.houle = etat.vent = "attente"; etat.mer = "attente";
     fetchPhotos(manuel); // photos satellite : jamais attendues (4 déc. 2026)
     // Vent au poste : jamais attendu (22 nov. 2026)
     fetchVent(manuel).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
-    const debits = doux && Date.now() - debitRate < 600000 ? Promise.resolve(ranger("debits", n, () => { etat.debits = "ok"; })) : chargerDebits(manuel, n);
+    const debits = doux && !debitsEnRoute && Date.now() - debitRate < 600000 ? Promise.resolve(ranger("debits", n, () => { etat.debits = "ok"; })) : chargerDebits(manuel, n);
     fetchHoule(manuel).catch(() => null).then(h => ranger("houle", n, () => { if (h) state.houle = h; etat.houle = "ok"; }));
     // Routes : calculées une fois par départ ; redemandées si le service n'avait pas répondu (estimation).
     if (!state.drive || state.drive.src !== "OSRM" || !force) lancerRoutes(() => ranger("routes", n, () => { }));

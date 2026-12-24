@@ -59,7 +59,7 @@ const M = [
   { n: "débits manquants jamais redemandés", a: "if (debitN < RETRY_S.length && ", b: "if (false && ", nr: ["B4"] },
   { n: "« Pas de réseau » jamais effacé", a: "lastOk = navigator.onLine !== false; if (lastOk) banner(\"\");", b: "lastOk = true;", nr: ["A3"] },
   { n: "départ changé : ancienne réponse gardée", a: "if (state.origin !== o) return;", b: "", nr: ["B7"] },
-  { n: "mémoire pleine : non dit", a: "if (ok) pasGarde.delete(k); else pasGarde.add(k);", b: "ok = true;", nr: ["B5"] },
+  { n: "mémoire pleine : non dit", a: "if (ok) vide(k); else pasGarde.add(k);", b: "ok = true;", nr: ["B5"] },
   { n: "ticket : notes des points hors classement", a: "appli: sansNotes(r),", b: "", nr: ["B2"] },
   { n: "interdictions : minutes non retirées", a: "retirees = x.minutes;", b: "retirees = 0;", nr: ["B8"] },
   { n: "règles non rappelées sous le meilleur choix", a: "${regleReco(r.spot)}", b: "", nr: ["RR"] },
@@ -85,7 +85,10 @@ const M = [
   { n: "mémoire pleine : suppression oubliée", a: "moins.forEach(id => { A.moins.add(id);", b: "moins.forEach(id => {", nr: ["D6"] },
   { n: "« C'est envoyé » effacé par l'autre fenêtre", a: "if (!c || c.hidden) renderReleves();", b: "renderReleves();", nr: ["D7"] },
   { n: "météo sans valeurs prise pour bonne", a: "if (!meteoUtile(f)) throw", b: "if (!lisible({ at: 0, f })) throw", nr: ["D2"] },
-  { n: "écran allumé : débits en panne redemandés sans pause", a: "doux && Date.now() - debitRate < 600000 ?", b: "false ?", nr: ["D3"] },
+  { n: "écran allumé : débits en panne redemandés sans pause", a: "doux && !debitsEnRoute && Date.now() - debitRate < 600000 ?", b: "false ?", nr: ["D3"] },
+  { n: "relevé marqué envoyé alors que la pêche n'est pas partie", a: "if (JSON.stringify(pecheOf(r)) === envoyee.get(r.id)) r.envoye = at;", b: "if (true) r.envoye = at;", nr: ["D7"] },
+  { n: "mémoire pleine : note refaite ressuscite une sortie supprimée ailleurs", a: "(modif.has(x.id) && la.has(x.id))", b: "modif.has(x.id)", nr: ["D8"] },
+  { n: "météo vide pour aujourd'hui prise pour bonne", a: "[now - 3600000, now + 3 * 3600000]", b: "[now - 3600000, Infinity]", nr: ["D2"] },
   { n: "regles.js : passage de minuit oublié", f: "/js/regles.js", a: "fin < de ? fin + 1440 : fin", b: "fin", nr: ["B8"] },
 ];
 module.exports = async function mutations({ nav, MAIN, REP, OUT, ok, info }) {
