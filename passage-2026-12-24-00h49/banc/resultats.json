@@ -1,0 +1,1132 @@
+{
+ "genere": "2026-12-23T23:49:55.310Z",
+ "parties": [
+  "egalite",
+  "regles",
+  "scenarios",
+  "captures"
+ ],
+ "controles": [
+  {
+   "partie": "égalité",
+   "nom": "js/model.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "52c686e2bb9ca0c9"
+  },
+  {
+   "partie": "égalité",
+   "nom": "js/data.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "bb00725d304b31e0"
+  },
+  {
+   "partie": "égalité",
+   "nom": "js/spots.js identique à main (empreinte sha256)",
+   "ok": true,
+   "detail": "184e6e22dd253ebe"
+  },
+  {
+   "partie": "égalité",
+   "nom": "heure de l'enregistrement : 270 plans de sortie, 29232 notes avec tous leurs facteurs, écran",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "10 h plus tard, carnet de 10 sorties : 270 plans de sortie, 29232 notes avec tous leurs facteurs, écran",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "10 h plus tard, carnet de 10 sorties : le carnet d'essai agit vraiment (facteur ≠ 1, sortie écartée)",
+   "ok": true,
+   "detail": {
+    "facteur": 1.1587786259541986,
+    "sorties": 5,
+    "ecartees": 1
+   }
+  },
+  {
+   "partie": "égalité",
+   "nom": "heure de l'enregistrement, carnet : 270 plans de sortie, 29232 notes avec tous leurs facteurs, écran",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "heure de l'enregistrement, carnet : le carnet d'essai agit vraiment (facteur ≠ 1, sortie écartée)",
+   "ok": true,
+   "detail": {
+    "facteur": 1.1587786259541986,
+    "sorties": 5,
+    "ecartees": 1
+   }
+  },
+  {
+   "partie": "égalité",
+   "nom": "mer en dernier (4 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits en dernier (11 s, après l'affichage) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "débits habituels lents (11 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "vent des postes en dernier (6 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "routes en dernier (11 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "houle des bouées en dernier (9 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "météo en dernier (12 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "mer après débits et routes lents (13 s) : même résultat final que main",
+   "ok": true,
+   "detail": "0 différence"
+  },
+  {
+   "partie": "égalité",
+   "nom": "le test sait échouer : coefficient « digue » du loup par mer calme changé de 0,01 → vu",
+   "ok": true,
+   "detail": {
+    "plans": 176,
+    "notes": 7,
+    "ecran": [
+     "classes"
+    ]
+   }
+  },
+  {
+   "partie": "égalité",
+   "nom": "le test sait échouer : pondération 0,6 / 0,4 de la note de sortie changé de 0,01 → vu",
+   "ok": true,
+   "detail": {
+    "plans": 50,
+    "notes": 0,
+    "ecran": []
+   }
+  },
+  {
+   "partie": "règles",
+   "nom": "période simple 15 juin → 15 septembre, bornes comprises",
+   "ok": true,
+   "detail": "7 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "période à cheval sur le Nouvel An 15 nov. → 15 févr.",
+   "ok": true,
+   "detail": "6 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "heures 9 h → 19 h : une heure touchée est interdite, 19 h permise",
+   "ok": true,
+   "detail": "6 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "heures 9 h 30 → 18 h 30 : 9 h et 18 h touchées",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "passage de minuit 22 h → 6 h, premier et dernier jour",
+   "ok": true,
+   "detail": "8 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "minuit ET Nouvel An",
+   "ok": true,
+   "detail": "5 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "date complète : une seule année",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "29 février",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "changement d'heure du 28 mars 2027 (2 h → 3 h)",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "changement d'heure du 31 oct. 2027 (3 h → 2 h)",
+   "ok": true,
+   "detail": "4 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "jusqu'à 24:00",
+   "ok": true,
+   "detail": "3 instants"
+  },
+  {
+   "partie": "règles",
+   "nom": "règles incomplètes ou mal écrites : jamais appliquées (9 cas)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "règles",
+   "nom": "formes imprévues sans plantage (null, texte, nombre)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "règles",
+   "nom": "js/spots.js : aucune règle remplie (rien n'a été lu à sa source)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, 1re ouverture : la liste s'affiche en moins de 12 s",
+   "ok": true,
+   "detail": "branche 2 s ; main rien après 75 s"
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : bandeau provisoire qui parle de la mer et des bouées",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Prévision de mer en route : en attendant, houle mesurée aux bouées (Espiguette 1,1 m le mer. 23 déc. à 20 h 00), supposée constante."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : « Meilleur choix » marqué provisoire",
+   "ok": true,
+   "detail": "MEILLEUR CHOIX (PROVISOIRE)"
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : la houle des bouées compte dans la note de chaque poste faisable",
+   "ok": true,
+   "detail": {
+    "sans": [],
+    "exemple": [
+     15,
+     5,
+     "mer peu agitée (~0,4 m au poste) → 5/5, idéale pour le loup, houle de la bouée Espiguette (mesurée à 20 h 00) supposée constante : prévision pas encore reçue"
+    ]
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : l'appli dit que les coups de mer ne sont pas calculés",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, après l'abandon (60 s) : la liste reste et l'appli dit « pas reçue »",
+   "ok": true,
+   "detail": "60.2 s ; Classement provisoire : il peut encore changer. Prévision de mer pas reçue : en attendant, houle mesurée aux bouées (Espiguette 1,1 m le mer. 23 déc. à 20 h 00), supposée constante. Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer revenue après la panne (essai automatique) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec (HTTP 500), 1re ouverture : liste + bandeau",
+   "ok": true,
+   "detail": "0.4 s ; Classement provisoire : il peut encore changer. Prévision de mer pas reçue : en attendant, houle mesurée aux bouées (Espiguette 1,1 m le mer. 23 déc. à 20 h 00), supposée constante. Nouvel essai automatique, ou touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec puis revenue : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer en échec : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer ET bouées muettes : liste quand même, houle dite inconnue",
+   "ok": true,
+   "detail": "1.9 s ; Classement provisoire : il peut encore changer. En route : houle des bouées. Prévision de mer en route, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer ET bouées muettes : avertissement de danger non évalué",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer et bouées muettes : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, prévision de mer gardée (5 h) : affichée et datée",
+   "ok": true,
+   "detail": "liste 0.3 s ; Classement provisoire : il peut encore changer. Prévision de mer en route : en attendant, celle reçue le jeu. 24 déc. à 00 h 49."
+  },
+  {
+   "partie": "scénario",
+   "nom": "mer muette, prévision gardée : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (texte cassé) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (texte cassé) : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (sans mer) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (sans mer) : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (null) : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "données gardées abîmées (null) : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents (9 s) : bandeau provisoire présent, puis disparu quand ils arrivent",
+   "ok": true,
+   "detail": "présent à 1.9 s, parti à 9.3 s ; Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation : une crue peut tout changer)."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits lents : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits muets : après l'abandon (15 s), le bandeau reste et nomme les fleuves",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit pas reçu : Rhône, Vidourle, Lez, Hérault, Orb (la pluie sert d'estimation, une crue n'est pas comptée). Touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débits muets : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "débit habituel du Rhône manquant : dit dans le bandeau",
+   "ok": true,
+   "detail": "Classement provisoire : il peut encore changer. Débit habituel pas reçu : Rhône (une crue n'est pas comptée). Touche « Mettre à jour » pour réessayer."
+  },
+  {
+   "partie": "scénario",
+   "nom": "débit habituel manquant : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : la liste s'affiche, l'écran répond",
+   "ok": true,
+   "detail": "1.9 s ; Classement provisoire : il peut encore changer. En route : débits des fleuves (en attendant, la pluie sert d'estimation : une crue peut tout changer), houle des bouées, vent au poste, temps de route. Prévision de mer en route, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué."
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : changer d'espèce recalcule",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "tout muet sauf la météo : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucune météo (réseau coupé côté météo), rien de gardé : message clair, pas de liste vide trompeuse",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient.",
+    "reco": "Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »)."
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "météo revenue : à la fin, classement de main et bandeau provisoire parti",
+   "ok": true,
+   "detail": {
+    "bandeau": null,
+    "haut": null,
+    "premier": "Digues du port de Carnon 71"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "météo muette : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "« Meilleur choix » visible sans défiler (412×915)",
+   "ok": true,
+   "detail": {
+    "main_px": 817,
+    "branche_px": 132,
+    "boutons_px": 580,
+    "barre_px": 858
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "ex aequo du 1er (3 points ou moins) signalés dans « Meilleur choix »",
+   "ok": true,
+   "detail": {
+    "tete": [
+     "11:71",
+     "5:70",
+     "12:70",
+     "13:70",
+     "16:70",
+     "1:68"
+    ],
+    "reco": "MEILLEUR CHOIX 71 Digues du port de Carnon Mauguio-Carnon · 65 min de route · en pêche de 07 h 05 à 08 h 55 Meilleure heure : 08 h 00 (72/100, loup) · Calme, aube ou crépuscule Leurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,1 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S]. Ex aequo (3 points d'écart ou moins, la note ne les départage pas) : Digue de l'Espiguette (extérieur Por"
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "ex aequo visibles dans la liste",
+   "ok": true,
+   "detail": [
+    "Ex aequo : 6 postes de 71 à 68 (la note ne les départage pas) 71 Digues du port ",
+    "Ex aequo : 3 postes de 67 à 65 (la note ne les départage pas) 67 Jetées du chena",
+    "Ex aequo : 5 postes de 59 à 57 (la note ne les départage pas) 59 Les Trois Digue",
+    "Ex aequo : 2 postes de 37 à 36 (la note ne les départage pas) 37 Pointe et plage"
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "points hors classement (18, 19, 20, 28, 29) sans note dans la liste",
+   "ok": true,
+   "detail": [
+    {
+     "id": 20,
+     "note": null,
+     "txt": "hors classement Ponant C – arrivée du Vidourle Le Grau-du-Roi · 61 min · 2 h de pêche"
+    },
+    {
+     "id": 28,
+     "note": null,
+     "txt": "hors classement Pointe Courte (canal de Sète, étang de Thau) Sète · 83 min · 1.2 h de pêch"
+    },
+    {
+     "id": 18,
+     "note": null,
+     "txt": "hors classement Ponant A – chenal, rive de la pinède Le Grau-du-Roi · 63 min · 1.9 h de pê"
+    },
+    {
+     "id": 19,
+     "note": null,
+     "txt": "hors classement Ponant B – pointe de la pinède Le Grau-du-Roi · 65 min · 1.8 h de pêche"
+    },
+    {
+     "id": 29,
+     "note": null,
+     "txt": "hors classement Embouchure du Grand Rhône – rive ouest (vidéo) Arles (Salin-de-Giraud) · 1"
+    }
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 18 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 19 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 20 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 28 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche du poste 29 : aucune note affichée",
+   "ok": true,
+   "detail": {
+    "pills": [],
+    "sur100": []
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "fiche d'un poste classé : la note est toujours là",
+   "ok": true,
+   "detail": [
+    "70",
+    "73",
+    "73"
+   ]
+  },
+  {
+   "partie": "scénario",
+   "nom": "carte : un marqueur par poste (29)",
+   "ok": true,
+   "detail": 29
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucune requête vers unpkg, Google ou un domaine inconnu",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "aucun fichier local manquant (404)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "polices : chargées depuis le dépôt, affichage non bloqué (font-display)",
+   "ok": true,
+   "detail": {
+    "jour": "\"Space Grotesk\", system-ui, sans-serif",
+    "chargees": [
+     "IBM Plex Sans 400",
+     "IBM Plex Sans 600",
+     "IBM Plex Sans 700",
+     "Space Grotesk 400",
+     "Space Grotesk 600",
+     "Space Grotesk 700"
+    ],
+    "swap": true
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "affichage : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "réglages changés par le formulaire (3 combinaisons) : même liste que main",
+   "ok": true,
+   "detail": "3/3"
+  },
+  {
+   "partie": "scénario",
+   "nom": "réglages : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "1er du classement (poste 11) interdit (15 déc. → 10 janv.) : plus conseillé, sans note, « interdit » écrit",
+   "ok": true,
+   "detail": {
+    "nouveau_1er": "Digue de l'Espiguette (extérieur Port Camargue)"
+   }
+  },
+  {
+   "partie": "interdit",
+   "nom": "les autres postes gardent exactement leur ordre et leur note",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "« Quand partir ? » ne propose pas le poste interdit",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "fiche : règle, période, source cliquable et date de lecture",
+   "ok": true,
+   "detail": "Digues du port de Carnon\ninterdit\n\nMauguio-Carnon · 65 min de route · grau / sortie d'étang\n\nPêche interdite pendant ta fenêtre\nEXEMPLE FABRIQUÉ, pas une vraie règle du 15 décembre au 10 janvier, chaque année, toute la journée.\nSource : https://exemple.test/arrete · texte lu le 24 décembre 2026\nD'autres règles peuvent exister : vérifie les arrêtés de la commune et du port.\n📍 Je suis sur place\nQue veut dire chaque couleur d'eau ?\n\n📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers j"
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "fenêtre de 6 h à 14 h, interdit de 9 h à 19 h : seules les heures permises comptent, durée réduite",
+   "ok": true,
+   "detail": {
+    "h": [
+     7,
+     8
+    ],
+    "feasible": true,
+    "best": 8,
+    "fishMin": 115,
+    "drive": 65,
+    "attendu": 115
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "règle hors période : classement inchangé, règle rappelée dans la fiche",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "règle sans source ou illisible : ignorée, classement identique à main",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "texte d'une règle affiché tel quel, jamais exécuté",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "interdit",
+   "nom": "tous les postes interdits : aucun conseillé, l'appli dit pourquoi",
+   "ok": true,
+   "detail": "Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.\n\n24 poste(s) où la pêche est interdite à ces heures : change d'heure ou de jour."
+  },
+  {
+   "partie": "scénario",
+   "nom": "interdit : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "scénario",
+   "nom": "export",
+   "ok": false,
+   "detail": "plantage : page.waitForFunction: Timeout 40000ms exceeded.\n    at pret (/home/runner/work/Carte-peche/Carte-peche/outils/essai_audit_suite/egalite.js:49:14)\n    at ouvert (/home/runner/work/Carte-peche/Carte-peche/outils/essai_audit_suite/carnet.js:6:277)\n    at async /home/runner/work/Carte-peche/Carte-peche/outils/essai_audit_suite/carnet.js:13:15\n    at async cas (/home/runner/work/Carte-peche/Carte-peche"
+  },
+  {
+   "partie": "carnet",
+   "nom": "import du fichier exporté",
+   "ok": false,
+   "detail": "pas de fichier exporté"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (texte) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Texte illisible : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (nombre) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (null) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (objet vide) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (tableau de n'importe quoi) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Import : 0 sortie(s) ajoutée(s), 5 illisible(s) ignorée(s)"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (vide) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Texte illisible : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "fichier illisible (autre JSON) : refusé, carnet intact",
+   "ok": true,
+   "detail": "Ce n'est pas un carnet de pêche : rien n'a été changé"
+  },
+  {
+   "partie": "carnet",
+   "nom": "ancien format (texte collé, « Copier le carnet ») : toujours accepté",
+   "ok": true,
+   "detail": "Import : 10 sortie(s) ajoutée(s)"
+  },
+  {
+   "partie": "scénario",
+   "nom": "fichiers illisibles : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "import piégé (HTML dans tous les champs) : rien d'exécuté ni d'injecté, l'appli marche encore",
+   "ok": true,
+   "detail": {
+    "pirate": null,
+    "img": 0,
+    "script": 0,
+    "n": 0,
+    "attr": 0,
+    "liste": 29
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "import piégé : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "import piégé : l'appli redémarre normalement",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "carnet",
+   "nom": "carnet vide : pas de plantage à l'export",
+   "ok": true,
+   "detail": "pas de fichier ; Carnet vide : rien à enregistrer"
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "service worker installé, cache carte-peche-v33",
+   "ok": true,
+   "detail": {
+    "caches": [
+     "carte-peche-v33",
+     "carte-peche-tuiles"
+    ],
+    "controle": true
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau, 1 min après : la liste s'affiche avec le même classement",
+   "ok": true,
+   "detail": "0.2 s ; bandeau : Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 00 h 49. Nouvel essai automatique dès qu'il revient."
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau : l'appli le dit",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 00 h 49. Nouvel essai automatique dès qu'il revient.",
+    "provisoire": null
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau : carte Leaflet, sa feuille de style et les polices sont là",
+   "ok": true,
+   "detail": {
+    "carte": true,
+    "zoom": true,
+    "police": 6
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "sans réseau : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "sans réseau, 6 h après : liste affichée, bandeau daté, une seule explication à l'écran",
+   "ok": true,
+   "detail": {
+    "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient. J'affiche les prévisions reçues le jeu. 24 déc. à 00 h 49.",
+    "provisoire": null
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "retour du réseau : bandeau parti et classement à jour, sans toucher",
+   "ok": true,
+   "detail": "3.0 s ; bandeau null ; provisoire null"
+  },
+  {
+   "partie": "scénario",
+   "nom": "retour du réseau : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version main → branche : nouveau cache, ancien effacé",
+   "ok": true,
+   "detail": {
+    "avant": [
+     "carte-peche-v32",
+     "carte-peche-tuiles",
+     "carte-peche-photos"
+    ],
+    "apres": [
+     "carte-peche-tuiles",
+     "carte-peche-photos",
+     "carte-peche-v33"
+    ]
+   }
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version : carnet gardé",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "montée de version puis sans réseau : l'appli s'ouvre avec la liste",
+   "ok": true,
+   "detail": {
+    "n": 29,
+    "bandeau": "Pas de réseau. J'affiche les prévisions reçues le jeu. 24 déc. à 00 h 49. Nouvel essai automatique dès qu'il revient."
+   }
+  },
+  {
+   "partie": "scénario",
+   "nom": "montée de version : 0 erreur JS",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "hors réseau",
+   "nom": "retour de la branche à main : main relit les données gardées, même classement",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "partie": "captures",
+   "nom": "15 captures",
+   "ok": true,
+   "detail": [
+    "1_accueil_avant.png",
+    "1b_page_entiere_avant.png",
+    "2_liste_avant.png",
+    "3_liste_hors_classement_avant.png",
+    "4_fiche_hors_classement_avant.png",
+    "6_carnet_avant.png",
+    "7_debits_et_mer_en_attente_avant.png",
+    "1_accueil_apres.png",
+    "1b_page_entiere_apres.png",
+    "2_liste_apres.png",
+    "3_liste_hors_classement_apres.png",
+    "4_fiche_hors_classement_apres.png",
+    "5_fiche_regle_exemple_apres.png",
+    "6_carnet_apres.png",
+    "7_debits_et_mer_en_attente_apres.png"
+   ]
+  }
+ ],
+ "info": {
+  "ecran_main": [
+   "Digues du port de Carnon 71",
+   "Digue de l'Espiguette (extérieur Port Camargue) 70",
+   "Embouchure du Lez et plage des Épis 70",
+   "Grau du Prévost 70",
+   "Digues et grau de Frontignan 70",
+   "Embouchure du Petit Rhône 68",
+   "Jetées du chenal du Grau-du-Roi 67",
+   "Passe du Ponant (grau des Abîmes) 67",
+   "Digue et épis du Boucanet 65",
+   "Les Trois Digues 59",
+   "Brise-lames à l'est du port et « digue cassée » 58",
+   "Les Aresquiers (fonds rocheux) 58",
+   "Corniche de Sète – digue du Lazaret 58",
+   "Épis et brise-lames du village 57",
+   "Pointe et plage de l'Espiguette 37",
+   "Épis de l'Espiguette est 36",
+   "Plage de Maguelone (Pilou) 33",
+   "Plages du Grand et du Petit Travers 23",
+   "Embouchure de l'Orb – rive gauche (Orpellières) —",
+   "La Tamarissière – jetée de l'Hérault —",
+   "Grau de Marseillan (Pisse-Saumes) —",
+   "Cap d'Agde – digue Richelieu, côté large —",
+   "Cap d'Agde – roches de la Grande Conque —",
+   "Pointe de Beauduc – grau de l'étang (vidéo) —"
+  ],
+  "notes_comparees": 87696,
+  "fils": {
+   "mer muette, main": [
+    {
+     "t": 0.2,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo et de la mer…",
+     "note": null
+    },
+    {
+     "t": 60.2,
+     "n": 0,
+     "manque": null,
+     "bandeau": "Pas de réseau (ou réseau trop faible). Nouvel essai automatique dès qu'il revient.",
+     "reco": "Pas de données météo. L'appli réessaie s",
+     "note": null
+    }
+   ],
+   "mer muette, branche": [
+    {
+     "t": 0.3,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo…",
+     "note": null
+    },
+    {
+     "t": 2,
+     "n": 29,
+     "manque": "mer",
+     "bandeau": null,
+     "reco": "Les Aresquiers (fonds rocheux)",
+     "note": "78"
+    }
+   ],
+   "mer muette, prévision de 5 h": [
+    {
+     "t": 0.3,
+     "n": 29,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Digues du port de Carnon",
+     "note": "71"
+    },
+    {
+     "t": 2,
+     "n": 29,
+     "manque": "mer",
+     "bandeau": null,
+     "reco": "Digues du port de Carnon",
+     "note": "71"
+    }
+   ],
+   "débits lents": [
+    {
+     "t": 0.2,
+     "n": 0,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Chargement de la météo…",
+     "note": null
+    },
+    {
+     "t": 1.9,
+     "n": 29,
+     "manque": "debits",
+     "bandeau": null,
+     "reco": "Embouchure du Petit Rhône",
+     "note": "71"
+    },
+    {
+     "t": 9.3,
+     "n": 29,
+     "manque": null,
+     "bandeau": null,
+     "reco": "Digues du port de Carnon",
+     "note": "71"
+    }
+   ]
+  },
+  "position_meilleur_choix": {
+   "main": {
+    "bloc": 764,
+    "nom": 817,
+    "boutons": 1109,
+    "nav": 858
+   },
+   "branche": {
+    "bloc": 79,
+    "nom": 132,
+    "boutons": 580,
+    "nav": 858
+   }
+  },
+  "liste": [
+   "71 Digues du port de Carnon Mauguio-Carnon · 65 min · 1.8 h de pêche · meilleure heure 08 h 00",
+   "70 Digue de l'Espiguette (extérieur Port Camargue) Le Grau-du-Roi · 72 min · 1.6 h de pêche · meilleure heure 08 h 00",
+   "70 Embouchure du Lez et plage des Épis Palavas-les-Flots · 70 min · 1.7 h de pêche · meilleure heure 08 h 00",
+   "70 Grau du Prévost Palavas-les-Flots · 70 min · 1.7 h de pêche · meilleure heure 08 h 00",
+   "70 Digues et grau de Frontignan Frontignan · 83 min · 1.2 h de pêche · meilleure heure 08 h 00",
+   "68 Embouchure du Petit Rhône Saintes-Maries-de-la-Mer · 85 min · 1.2 h de pêche · meilleure heure 08 h 00",
+   "67 Jetées du chenal du Grau-du-Roi Le Grau-du-Roi · 62 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "67 Passe du Ponant (grau des Abîmes) La Grande-Motte · 63 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "65 Digue et épis du Boucanet Le Grau-du-Roi · 62 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "59 Les Trois Digues Sète (lido) · 95 min · 0.8 h de pêche · meilleure heure 08 h 00",
+   "58 Brise-lames à l'est du port et « digue cassée » La Grande-Motte · 62 min · 1.9 h de pêche · meilleure heure 08 h 00",
+   "58 Les Aresquiers (fonds rocheux) Vic-la-Gardiole / Frontignan · 81 min · 1.3 h de pêche · meilleure heure 08 h 00",
+   "58 Corniche de Sète – digue du Lazaret Sète · 88 min · 1.1 h de pêche · meilleure heure 08 h 00",
+   "57 Épis et brise-lames du village Saintes-Maries-de-la-Mer · 82 min · 1.3 h de pêche · meilleure heure 08 h 00",
+   "37 Pointe et plage de l'Espiguette Le Grau-du-Roi · 72 min · 1.6 h de pêche · meilleure heure 08 h 00",
+   "36 Épis de l'Espiguette est Le Grau-du-Roi · 86 min · 1.1 h de pêche · meilleure heure 08 h 00",
+   "33 Plage de Maguelone (Pilou) Villeneuve-lès-Maguelone · 74 min · 1.5 h de pêche · meilleure heure 08 h 00",
+   "23 Plages du Grand et du Petit Travers La Grande-Motte / Carnon · 65 min · 1.8 h de pêche · meilleure heure 08 h 00",
+   "— Embouchure de l'Orb – rive gauche (Orpellières) Valras-Plage · 122 min · pas assez de temps sur place",
+   "— La Tamarissière – jetée de l'Hérault Agde · 102 min · pas assez de temps sur place",
+   "— Grau de Marseillan (Pisse-Saumes) Marseillan-Plage · 103 min · pas assez de temps sur place",
+   "— Cap d'Agde – digue Richelieu, côté large Agde · 103 min · pas assez de temps sur place",
+   "— Cap d'Agde – roches de la Grande Conque Agde · 102 min · pas assez de temps sur place",
+   "— Pointe de Beauduc – grau de l'étang (vidéo) Arles (Salin-de-Giraud) · 233 min · pas assez de temps sur place",
+   "hors classement Ponant C – arrivée du Vidourle Le Grau-du-Roi · 61 min · 2 h de pêche",
+   "hors classement Pointe Courte (canal de Sète, étang de Thau) Sète · 83 min · 1.2 h de pêche",
+   "hors classement Ponant A – chenal, rive de la pinède Le Grau-du-Roi · 63 min · 1.9 h de pêche",
+   "hors classement Ponant B – pointe de la pinède Le Grau-du-Roi · 65 min · 1.8 h de pêche",
+   "hors classement Embouchure du Grand Rhône – rive ouest (vidéo) Arles (Salin-de-Giraud) · 174 min · pas assez de temps sur place"
+  ]
+ }
+}
