@@ -311,7 +311,9 @@
     }
     if (r.s) {
       const raw = { at: m.at, f: m.f, s: r.s, multi: m.multi };
-      if (LS.set("cp_data2", raw)) oublier("cp_meteo");
+      // Une vieille réponse arrivée après une plus récente ne la remplace pas dans le téléphone non plus.
+      const deja2 = LS.get("cp_data2", null);
+      if (!(deja2 && deja2.at > raw.at && merUtile(deja2.s)) && LS.set("cp_data2", raw)) oublier("cp_meteo");
       // La mer vient d'arriver : le réseau marche, on enlève « Pas de réseau » (coupure brève pendant la requête), sauf si le
       // téléphone se dit encore hors ligne.
       if (actuel()) { lastOk = navigator.onLine !== false; if (lastOk) banner(""); }
