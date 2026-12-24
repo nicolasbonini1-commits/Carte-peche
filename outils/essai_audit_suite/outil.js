@@ -8,11 +8,14 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 // Serveur local ; srv.racine peut être changé en route (montée de version), srv.remplace[chemin] = fonction(texte) → texte.
 function serveur(racine) {
   return new Promise(res => {
-    const srv = { racine, remplace: {}, demandes: [] };
-    const s = http.createServer((q, r) => {
+    // retard[chemin] = ms avant de répondre, ou fonction(demande) → ms ; code[chemin] = erreur HTTP renvoyée à la place du fichier.
+    const srv = { racine, remplace: {}, demandes: [], retard: {}, code: {} };
+    const s = http.createServer(async (q, r) => {
       let p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
       const f = path.join(srv.racine, p);
       srv.demandes.push(p);
+      const ms = typeof srv.retard[p] === "function" ? srv.retard[p](q) : srv.retard[p]; if (ms) await new Promise(z => setTimeout(z, ms));
+      if (srv.code[p]) { r.writeHead(srv.code[p]); return r.end("erreur simulée"); }
       if (!f.startsWith(srv.racine) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
       let b = fs.readFileSync(f);
       if (srv.remplace[p]) b = Buffer.from(srv.remplace[p](b.toString("utf8")));
@@ -41,30 +44,48 @@ function service(u) {
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaGj4DwAEhAGAh0hu1gAAAABJRU5ErkJggg==", "base64");
 const npmLeaflet = f => { for (const d of [process.env.LEAFLET, ...(process.env.NODE_PATH || "").split(":").map(p => p && path.join(p, "leaflet"))]) { if (d && fs.existsSync(path.join(d, "dist", f))) return path.join(d, "dist", f); } throw new Error("Leaflet npm introuvable (LEAFLET ou NODE_PATH)"); };
 
-// Faux réseau d'un contexte. regles[service ou préfixe] : "ok" (défaut), "muet" (ni oui ni non), "echec" (HTTP 500), "coupe" (aucune réponse), nombre = retard en ms.
+// Adresse sans ce qui dépend de l'heure : la date de début des débits (16 jours avant maintenant), contrôlée à part.
+const sansDate = u => { const x = new URL(u); x.searchParams.delete("date_debut_obs"); return x.toString(); };
+// Faux réseau d'un contexte. regles[service ou préfixe] : "ok" (défaut), "muet" (ni oui ni non), "echec" (HTTP 500), "coupe" (aucune
+// réponse), nombre = retard en ms, ou fonction(n° d'appel, adresse) → l'une de ces valeurs, ou { attendre: ms, modif: texte → texte }.
+// CONTRÔLE DES DEMANDES : chaque adresse rejouée doit être celle qui a été enregistrée (postes, modèles, stations, séries, jours) et la
+// date de début des débits doit être « 16 jours avant l'horloge de la page ». Sinon : HTTP 400, et l'écart est gardé dans « differentes ».
+// libre = [services] dont l'adresse a le droit de changer dans ce scénario (poste déplacé, autre départ).
 class Reseau {
-  constructor(rep, regles = {}) { this.rep = rep; this.regles = regles; this.journal = []; this.t0 = Date.now(); this.modif = {}; }
-  regle(s) { const r = this.regles; return this.toutCoupe ? "coupe" : r[s] ?? r[s.split("_")[0]] ?? r["*"] ?? "ok"; }
+  constructor(rep, regles = {}, { horloge = null, libre = [] } = {}) {
+    this.rep = rep; this.regles = regles; this.journal = []; this.t0 = Date.now(); this.modif = {}; this.horloge = horloge; this.libre = libre; this.differentes = []; this.appels = {};
+    const f = path.join(rep, "index.json"); this.attendues = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).reponses : null;
+  }
+  regle(s, u) { const r = this.regles, v = this.toutCoupe ? "coupe" : r[s] ?? r[s.split("_")[0]] ?? r["*"] ?? "ok"; const n = this.appels[s] = (this.appels[s] || 0) + 1; return typeof v === "function" ? v(n, u) : v; }
+  controler(s, u) { // null si l'adresse est la bonne
+    if (this.libre.includes(s) || !this.attendues || !this.attendues[s]) return null;
+    if (sansDate(u) !== sansDate(this.attendues[s].url)) return `${s} : adresse différente de celle enregistrée`;
+    const d = new URL(u).searchParams.get("date_debut_obs");
+    if (d && this.horloge != null && Math.abs(Date.parse(d + "Z") - (this.horloge - 16 * 86400000)) > 120000) return `${s} : date de début ${d}, attendu 16 jours avant ${new Date(this.horloge).toISOString()}`;
+    return null;
+  }
   async brancher(ctx) {
     await ctx.route(u => !["localhost", "127.0.0.1"].includes(u.hostname) && /^https?:$/.test(u.protocol), async route => {
-      const u = route.request().url(), s = service(u), e = { s, u: u.slice(0, 160), t: Date.now() - this.t0 }; this.journal.push(e);
+      const u = route.request().url(), s = service(u), e = { s, u, t: Date.now() - this.t0 }; this.journal.push(e);
       const fin = async f => { e.fin = Date.now() - this.t0; try { await f(); } catch (x) { } };
       if (s === "google") return fin(() => route.fulfill({ status: 200, contentType: "text/css", body: "" }));
       if (s === "unpkg") { if (this.toutCoupe) return fin(() => route.abort("internetdisconnected")); const f = npmLeaflet(u.split("/dist/")[1]); return fin(() => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: TYPES[path.extname(f)], body: fs.readFileSync(f) })); }
       if (s === "tuile" || s === "photo_image" || s === "autre") return fin(() => this.toutCoupe ? route.abort("internetdisconnected") : route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "image/png", body: PNG }));
-      let r = this.regle(s); e.regle = r;
+      const faux = this.controler(s, u);
+      if (faux) { this.differentes.push(faux + " : " + u.slice(0, 200)); e.regle = "refusée"; return fin(() => route.fulfill({ status: 400, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: '{"error":true,"reason":"demande différente de celle enregistrée"}' })); }
+      let r = this.regle(s, u), modif = null; if (r && typeof r === "object") { modif = r.modif; r = r.attendre || "ok"; } e.regle = r;
       if (r === "muet") return; // jamais de réponse
       if (typeof r === "number") await new Promise(z => setTimeout(z, r));
       if (r === "coupe") return fin(() => route.abort("internetdisconnected"));
       if (r === "echec") return fin(() => route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: '{"error":true,"reason":"panne simulée"}' }));
-      let b = fs.readFileSync(path.join(this.rep, s + ".json"), "utf8"); if (this.modif[s]) b = this.modif[s](b);
+      let b = fs.readFileSync(path.join(this.rep, s + ".json"), "utf8"); if (this.modif[s]) b = this.modif[s](b); if (modif) b = modif(b);
       return fin(() => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: b }));
     });
   }
 }
 
 // Accès aux fonctions internes d'app.js, ajouté juste avant start() dans les DEUX versions, au moment de l'essai seulement.
-const NOMS = ["state", "conditions", "planFor", "scoreAt", "SPOTS", "departDate", "computePlan", "render", "learnFor", "LS", "openSpot", "showView"];
+const NOMS = ["markers", "state", "conditions", "planFor", "scoreAt", "SPOTS", "departDate", "computePlan", "render", "learnFor", "LS", "openSpot", "showView"];
 const instrumenter = t => {
   const n = t.replace(/\n  start\(\);\n\}\)\(\);\s*$/, `\n  window.__T = {}; ${NOMS.map(x => `try { window.__T.${x} = ${x}; } catch (e) { }`).join(" ")}\n  start();\n})();\n`);
   if (n === t) throw new Error("fin d'app.js inattendue : instrumentation impossible");
@@ -73,4 +94,4 @@ const instrumenter = t => {
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const TEL = { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, locale: "fr-FR", timezoneId: "Europe/Paris" };
 const dormir = ms => new Promise(r => setTimeout(r, ms));
-module.exports = { RACINE, serveur, Reseau, service, instrumenter, sha, TEL, chromium, dormir, fs, path };
+module.exports = { sansDate, RACINE, serveur, Reseau, service, instrumenter, sha, TEL, chromium, dormir, fs, path };

@@ -3,7 +3,7 @@ const { dormir, fs, path } = require("./outil.js");
 const { pret, CARNET, RELEVES } = require("./egalite.js");
 const P = "carnet";
 module.exports = async function ({ ok, page, cas, js0, SB, OUT, info }) {
-  const ouvert = async (carnet) => { const o = await page(SB); if (carnet) { await o.page.evaluate(([c, r]) => { localStorage.setItem("cp_carnet", JSON.stringify(c)); localStorage.setItem("cp_releves", JSON.stringify(r)); }, [CARNET, RELEVES]); await o.page.reload(); } await pret(o.page); await dormir(400); await o.page.click('nav [data-view="carnet"]'); return o; };
+  const ouvert = async (carnet) => { const o = await page(SB); await pret(o.page); /* tout reçu avant de recharger : le rechargement en plein téléchargement est essayé à part (nonregression.js, R1) */ if (carnet) { await o.page.evaluate(([c, r]) => { localStorage.setItem("cp_carnet", JSON.stringify(c)); localStorage.setItem("cp_releves", JSON.stringify(r)); }, [CARNET, RELEVES]); await o.page.reload(); } await pret(o.page); await dormir(400); await o.page.click('nav [data-view="carnet"]'); return o; };
   const garde = o => o.page.evaluate(() => ({ c: JSON.parse(localStorage.getItem("cp_carnet") || "[]"), r: JSON.parse(localStorage.getItem("cp_releves") || "[]") }));
   const facteurs = o => o.page.evaluate(() => { const T = window.__T; return T.SPOTS.map(s => [T.learnFor(s, "loup").factor, T.learnFor(s, "dorade").factor]); });
   const toast = o => o.page.evaluate(() => document.querySelector("#toast").innerText);

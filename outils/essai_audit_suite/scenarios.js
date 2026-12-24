@@ -30,7 +30,7 @@ module.exports = async function scenarios({ nav, MAIN, REP, OUT, ok, info }) {
   const om = await page(SM); await pret(om.page); await dormir(800); const REF = await om.page.evaluate(ECRAN);
   const finalOk = async (o, nom) => { await pret(o.page, 90000).catch(() => { }); await dormir(1500); const e = await o.page.evaluate(ECRAN), v = await o.page.evaluate(VUE);
     ok(P, `${nom} : à la fin, classement de main et bandeau provisoire parti`, JSON.stringify(e.classes) === JSON.stringify(REF.classes) && !v.prov, { bandeau: v.prov, haut: v.bandeau, premier: e.classes[0] && e.classes[0].nom + " " + e.classes[0].note }); };
-  const js0 = (o, nom) => ok(P, `${nom} : 0 erreur JS`, !o.erreurs.length, o.erreurs.length ? o.erreurs : null);
+  const js0 = (o, nom) => { const d = o.net && o.net.differentes || []; ok(P, `${nom} : 0 erreur JS, demandes toutes conformes`, !o.erreurs.length && !d.length, o.erreurs.length || d.length ? [...o.erreurs, ...d] : null); };
 
   // --- Mer d'Open-Meteo muette, toute première ouverture (rien de gardé), main et branche en même temps
   await cas("mer muette, 1re ouverture", async () => {
@@ -61,7 +61,7 @@ module.exports = async function scenarios({ nav, MAIN, REP, OUT, ok, info }) {
   });
   await cas("mer muette, prévision gardée", async () => {
     const o = await page(SB); await pret(o.page); await dormir(500); const st = await o.ctx.storageState(); await o.ctx.close();
-    const ctx = await nav.newContext({ ...TEL, serviceWorkers: "block", storageState: st }), net = new Reseau(REP, { mer: "muet" }); await net.brancher(ctx);
+    const ctx = await nav.newContext({ ...TEL, serviceWorkers: "block", storageState: st }), net = new Reseau(REP, { mer: "muet" }, { horloge: H + 5 * 3600000 }); await net.brancher(ctx);
     const pg = await ctx.newPage(), err = []; pg.on("pageerror", e => err.push(e.message)); await pg.clock.setFixedTime(new Date(H + 5 * 3600000));
     const t = t0(); await pg.goto(SB.url); const r = await suivre(pg, t, { liste: listeOk, prov: v => v.prov && /mer/.test(v.manque) && !v.bandeau }, 14000); info.fils["mer muette, prévision de 5 h"] = r.fil;
     ok(P, "mer muette, prévision de mer gardée (5 h) : affichée et datée", r.vus.prov && /reçue/.test(r.vus.prov.v.prov), `liste ${s1(r.vus.liste)} ; ${r.vus.prov && r.vus.prov.v.prov}`);

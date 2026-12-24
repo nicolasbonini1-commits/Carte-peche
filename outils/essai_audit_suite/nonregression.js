@@ -1,0 +1,163 @@
+// Non-régression : un scénario par défaut trouvé par les contrôles du 24 déc. 2026. Chacun échoue sur la version 17202f5 (sauf mention).
+// Chaque scénario renvoie [[nom, vrai/faux, détail], …] et peut être lancé seul (mutations.js s'en sert).
+const { RACINE, serveur, Reseau, instrumenter, TEL, dormir, fs, path } = require("./outil.js");
+const eg = require("./egalite.js");
+const P = "non-régression", HEURE = 3600000;
+const VUE = () => { const $ = s => document.querySelector(s), vis = e => !!e && !e.hidden && e.getClientRects().length > 0, pr = $("#provisoire"), t = e => e ? e.innerText.replace(/\s+/g, " ").trim() : null;
+  return { n: document.querySelectorAll("#list .spot").length, prov: vis(pr) ? t(pr) : null, manque: vis(pr) ? pr.dataset.manque || "" : "", bandeau: vis($("#banner")) ? t($("#banner")) : null, reco: t($("#reco")), nom: t($("#reco h2")), bas: t($("#fresh")), maj: vis($("#majAppli")) ? t($("#majAppli")) : null }; };
+const classes = page => page.evaluate(eg.ECRAN).then(e => JSON.stringify(e.classes));
+const attendre = async (f, ms, pas = 200) => { const t = Date.now(); for (;;) { const v = await f().catch(() => null); if (v) return (Date.now() - t) / 1000 || 0.001; if (Date.now() - t > ms) return null; await dormir(pas); } };
+const vue = o => o.page.evaluate(VUE);
+const s = x => x == null ? "jamais" : x.toFixed(1) + " s";
+
+// x = { nav, MAIN, REP, H, srv (serveur de la branche, app.js instrumenté), nouveauSrv(racine), REF (liste finale de main) }
+const page = (x, opt = {}) => eg.ouvrir(x.nav, x.srv, x.REP, x.H, opt);
+const avec = async (x, opt, f) => { const o = await page(x, opt); try { const l = await f(o); const d = o.net.differentes; l.push(["0 erreur JS, demandes conformes", !o.erreurs.length && !d.length, o.erreurs.length || d.length ? [...o.erreurs, ...d] : null]); return l; } finally { await o.ctx.close(); } };
+const avecSW = async (x, srv, f) => {
+  const ctx = await x.nav.newContext({ ...TEL, serviceWorkers: "allow" }), net = new Reseau(x.REP, {}, { horloge: x.H }); await net.brancher(ctx);
+  const p = await ctx.newPage(), erreurs = [], o = { ctx, net, page: p, erreurs, navs: 0 }; p.on("pageerror", e => erreurs.push(e.message)); p.on("framenavigated", fr => { if (fr === p.mainFrame()) o.navs++; });
+  await p.clock.setFixedTime(new Date(x.H)); try { return await f(o); } finally { await ctx.close(); await srv.fermer(); }
+};
+const swPret = p => attendre(() => p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === "activated" && !r.installing && navigator.serviceWorker.controller); }), 15000);
+
+const NR = {
+  A1: { nom: "météo gardée < 45 min + débits muets", f: x => avec(x, { memoire: { cp_data2: eg.fabrique(x.REP, x.H).previsions(1 / 3) }, regles: { debit: "muet", habituel: "muet" } }, async o => {
+    const t = await attendre(async () => (await vue(o)).n >= 16, 20000, 60); return [["liste en moins de 3 s", t != null && t < 3, s(t)]]; }) },
+
+  A2: { nom: "ancienne page gardée + nouveau code (v32 → branche)", f: async x => {
+    const out = [];
+    for (const [nom, regler, but] of [["index lent (8 s)", S => { S.retard["/index.html"] = 8000; }, "liste"], ["index jamais reçu", S => { S.retard["/index.html"] = 600000; }, "message"], ["ancien index resservi par le serveur (cache)", S => { const vieux = fs.readFileSync(path.join(x.MAIN, "index.html"), "utf8"); S.remplace["/index.html"] = () => vieux; }, "message"],
+      // La nouvelle page existe, mais l'ouverture reçoit toujours l'ancienne (nouveau service worker impossible à installer) : le piège à boucle.
+      ["nouvelle page jamais servie à l'ouverture", S => { S.retard["/index.html"] = q => q.headers["sec-fetch-mode"] === "navigate" ? 9000 : 0; S.code["/js/regles.js"] = 404; }, "message"]]) {
+      const S = await x.nouveauSrv(x.MAIN);
+      out.push(...await avecSW(x, S, async o => {
+        await o.page.goto(S.url); await o.page.waitForSelector("#list .spot"); await swPret(o.page);
+        S.racine = RACINE; regler(S); o.navs = 0; o.erreurs.length = 0;
+        await o.page.goto(S.url, { waitUntil: "commit", timeout: 30000 }); const t0 = Date.now(); let vide = 0, pire = 0, msg = null, liste = null, avant = Date.now();
+        while (Date.now() - t0 < 50000) { const v = await vue(o).catch(() => null), n = Date.now();
+          if (v && !v.n && !v.maj && !(v.reco || "").length) { vide += n - avant; pire = Math.max(pire, vide); } else if (v) vide = 0; avant = n;
+          if (v && v.maj) msg = v.maj; if (v && v.n >= 16) { liste = (n - t0) / 1000; if (but === "liste" || n - t0 > 12000) break; } if (but === "message" && msg && /rouvre|recharge/i.test(msg) && n - t0 > 40000) break; await dormir(200); }
+        const r = [[`${nom} : jamais d'écran vide plus de 2,5 s`, pire < 2500, `au pire ${pire} ms ; message : ${msg}`], [`${nom} : pas de rechargement en boucle`, o.navs <= 3, `${o.navs} ouverture(s) de page`],
+          [`${nom} : ${but === "liste" ? "la liste finit par s'afficher" : "liste ou message clair avec quoi faire"}`, but === "liste" ? liste != null : liste != null || /rouvre|recharge/i.test(msg || ""), `liste ${s(liste)} ; ${msg}`]];
+        if (but === "liste") r.push([`${nom} : 0 erreur JS`, !o.erreurs.length, o.erreurs]);
+        return r; }));
+    }
+    return out; } },
+
+  A3: { nom: "coupure brève pendant que la mer tarde", f: async x => {
+    const out = []; // la mer arrive à 6 s : après le retour du réseau (1er cas), ou PENDANT la coupure (2e cas, celui du défaut)
+    for (const [nom, retour] of [["réseau revenu avant la mer", 2700], ["mer reçue pendant la coupure", 7500]]) out.push(...(await avec(x, { regles: { mer: 6000 } }, async o => {
+      const t0 = Date.now(), reseau = oui => o.page.evaluate(oui => { Object.defineProperty(navigator, "onLine", { get: () => oui, configurable: true }); window.dispatchEvent(new Event(oui ? "online" : "offline")); }, oui);
+      await dormir(2200); await reseau(false); await dormir(400); const v1 = await vue(o); await dormir(Math.max(0, retour - (Date.now() - t0))); await reseau(true);
+      // Le retour du réseau relance une mise à jour 3 s après (voulu) : on juge quand plus rien n'est en vol depuis 2 s.
+      for (let k = 0, calme = 0; k < 120 && calme < 10; k++) { calme = o.net.journal.some(e => !["tuile", "photo_image"].includes(e.s) && e.fin == null) || Date.now() - t0 < retour + 3800 ? 0 : calme + 1; await dormir(200); }
+      const v = await vue(o); return [["la coupure est dite", /pas de réseau/i.test(v1.bandeau || ""), v1.bandeau], ["« Pas de réseau » effacé une fois tout reçu", !v.bandeau && !v.prov, `bandeau ${v.bandeau} ; provisoire ${v.prov}`], ["classement final de main", await classes(o.page) === x.REF, null]]; })).map(([n, b, d]) => [`${nom} : ${n}`, b, d]));
+    return out; } },
+
+  B1: { nom: "mer reçue mais vide (valeurs null)", f: async x => {
+    const F = eg.fabrique(x.REP, x.H), vide = depuis => F.json(l => { l.forEach(z => { z.hourly.wave_height = z.hourly.wave_height.map((v, k) => Date.parse(z.hourly.time[k]) >= depuis ? null : v); }); });
+    const a = await avec(x, { modif: { mer: vide(0) } }, async o => { await o.page.waitForSelector("#list .spot"); await dormir(3500); const v = await vue(o); return [["mer toute vide : bandeau provisoire qui parle de la mer", /mer/.test(v.manque), v.prov], ["… et la houle des bouées compte en attendant", /bouées/.test(v.prov || "") && await o.page.evaluate(() => { const T = window.__T; return T.planFor(T.departDate()).filter(r => r.feasible).every(r => r.best.factors.find(z => z.k === "Mer").note != null); }), null]]; });
+    const b = await avec(x, { modif: { mer: vide(x.H + 30 * HEURE) } }, async o => { await o.page.waitForSelector("#list .spot"); await dormir(3000); await o.page.selectOption("#pDay", "3"); await dormir(500); const v = await vue(o); return [["mer coupée au-delà de 30 h, sortie dans 3 jours : bandeau", /mer/.test(v.manque) && /houle/i.test(v.prov), v.prov]]; });
+    return [...a, ...b]; } },
+
+  B2: { nom: "points hors classement : aucune note dans le carnet ni dans le ticket", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); await dormir(500); const r = [];
+    await o.page.evaluate(() => { window.__urls = []; window.open = u => { window.__urls.push(u); return null; }; });
+    for (const id of [5, 18, 19, 20, 28, 29]) {
+      await o.page.evaluate(async id => { const $ = q => document.querySelector(q); window.__T.showView("carnet"); $("#fSpot").value = String(id); $("#carnetForm").requestSubmit(); }, id); await dormir(150);
+      const carnet = await o.page.evaluate(() => document.querySelector("#carnetList .entry").innerText.replace(/\s+/g, " "));
+      await o.page.evaluate(() => window.__T.showView("sortie")); await o.page.evaluate(id => window.__T.openSpot(id), id);
+      const url = await o.page.evaluate(() => { const $ = q => document.querySelector(q); $("#hereBtn").click(); $('[data-rel="eau"][data-val="claire"]').click(); $("#relSave").click(); $("#sheetClose").click(); window.__T.showView("carnet"); $("#sendBtn").click(); const y = document.querySelector("#sentYes"); if (y) y.click(); return window.__urls[window.__urls.length - 1]; });
+      const corps = new URL(url).searchParams.get("body") || "", noteCarnet = /note prévue|loup \d+|\/100/.test(carnet), noteTicket = /note_loup|note_dorade|"note/.test(corps);
+      if (id === 5) r.push(["témoin, poste 5 : les notes sont bien dans le carnet et dans le ticket", noteCarnet && noteTicket, carnet.slice(0, 160)]);
+      else r.push([`poste ${id} : pas de note dans le carnet`, !noteCarnet, noteCarnet ? carnet : null], [`poste ${id} : pas de note dans l'adresse du ticket`, corps.includes(`"poste":${id}`) && !noteTicket, noteTicket ? corps.slice(-600) : null]);
+    }
+    return r; }) },
+
+  B3: { nom: "débits trop vieux", f: async x => {
+    const F = eg.fabrique(x.REP, x.H);
+    const a = await avec(x, { modif: { debit_rhone: F.decaler(40) } }, async o => { await o.page.waitForSelector("#list .spot"); await dormir(3500); const v = await vue(o); return [["station du Rhône figée depuis 40 h : dite dans le bandeau", /debit/.test(v.manque) && /Rhône/.test(v.prov), v.prov], ["… et pas comptée « 5/5 » en bas de page", !/5\/5 fleuves/.test(v.bas), v.bas]]; });
+    const b = await avec(x, { memoire: { cp_flow: F.debits(72) }, regles: { debit: "coupe" } }, async o => { await o.page.waitForSelector("#list .spot"); await dormir(3500); const v = await vue(o); return [["débits gardés depuis 72 h, plus de réponse : dits dans le bandeau", /debit/.test(v.manque) && /Rhône/.test(v.prov), v.prov]]; });
+    return [...a, ...b]; } },
+
+  B4: { nom: "débits en panne puis rétablis", f: x => avec(x, { regles: { debit: "echec" } }, async o => {
+    await o.page.waitForSelector("#list .spot"); await dormir(3000); const v0 = await vue(o); o.net.regles.debit = "ok"; const t = await attendre(async () => !(await vue(o)).prov, 45000); await dormir(500);
+    return [["panne dite", /debit/.test(v0.manque), v0.prov], ["débits revenus seuls, sans toucher", t != null, s(t)], ["classement final de main", await classes(o.page) === x.REF, null]]; }) },
+
+  B5: { nom: "mémoire du téléphone pleine", f: async x => {
+    const noter = o => o.page.evaluate(() => { window.__T.showView("carnet"); document.querySelector("#carnetForm").requestSubmit(); return document.querySelector("#toast").innerText; });
+    const a = await avec(x, {}, async o => { await eg.pret(o.page); await o.page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("plein", "QuotaExceededError"); }; }); const m = await noter(o), i = await o.page.evaluate(() => document.querySelector("#exportInfo").innerText);
+      const [d] = await Promise.all([o.page.waitForEvent("download", { timeout: 8000 }).catch(() => null), o.page.click("#exportFileBtn")]), j = d ? JSON.parse(fs.readFileSync(await d.path(), "utf8")) : null;
+      return [["écriture impossible : l'appli le dit, pas de fausse confirmation", /pas gardé|pleine/i.test(m) && !/^Sortie enregistrée/.test(m), `${m} ; ${i}`], ["la sortie non gardée part quand même dans le fichier", !!j && j.carnet.length === 1, null]]; });
+    const b = await avec(x, {}, async o => { await eg.pret(o.page); await dormir(500);
+      const plein = await o.page.evaluate(() => { let n = 1 << 20, l = "", k = 0; while (n >= 1) { try { localStorage.setItem("bourrage" + k, "x".repeat(n)); k++; } catch (e) { n = Math.floor(n / 2); } } try { localStorage.setItem("essai", "xxxxxxxxxx"); return false; } catch (e) { return true; } });
+      const m = await noter(o); await dormir(300); await o.page.reload(); await o.page.waitForFunction(() => window.__T); const n = await o.page.evaluate(() => JSON.parse(localStorage.getItem("cp_carnet") || "[]").length);
+      return [["mémoire vraiment remplie : la sortie est gardée quand même (prévisions effacées à sa place), et retrouvée après rechargement", plein && n === 1, `${m} ; ${n} sortie(s)`]]; });
+    return [...a, ...b]; } },
+
+  B6: { nom: "houle.json absent", f: x => avec(x, { regles: { houle: "echec" } }, async o => { await o.page.waitForSelector("#list .spot"); await dormir(3000); const v = await vue(o); return [["dit dans la ligne du bas", /bouée/i.test(v.bas), v.bas]]; }) },
+
+  B7: { nom: "départ changé pendant le calcul des routes", f: async x => {
+    const ROUTES = JSON.parse(fs.readFileSync(path.join(x.REP, "routes.json"), "utf8")), moitie = t => { const j = JSON.parse(t); j.durations[0] = j.durations[0].map(v => v / 2); return JSON.stringify(j); };
+    const poulx = u => u.includes(`/driving/${global.window.HOME.lon},${global.window.HOME.lat};`);
+    const jouer = (lent) => avec(x, { libre: ["routes"], regles: { routes: (n, u) => poulx(u) ? (lent === "ancien" ? 5000 : lent === "croise" ? 2600 : "ok") : { attendre: lent === "ancien" ? 300 : lent === "croise" ? 6000 : 2500, modif: moitie } } }, async o => {
+      await o.ctx.grantPermissions(["geolocation"]); await o.ctx.setGeolocation({ latitude: 43.6, longitude: 3.9 }); await o.page.waitForSelector("#list .spot", { timeout: 20000 });
+      await o.page.click("#gpsBtn"); await dormir(700); if (lent === "croise") await dormir(2500); const pendant = await vue(o); await dormir(6500); const r = await o.page.evaluate(() => { const T = window.__T; return { mins: T.state.drive.mins, src: T.state.drive.src, garde: JSON.parse(localStorage.getItem("cp_drive")).mins }; }), v = await vue(o);
+      const ap = z => z.marche_min ?? 10, att = global.window.SPOTS.every((z, k) => r.mins[z.id] === Math.round(ROUTES.durations[0][k + 1] / 2 / 60) + ap(z));
+      const l = [[`${{ ancien: "ancienne réponse arrivée après la nouvelle", nouveau: "nouvelle réponse lente", croise: "ancienne réponse arrivée pendant qu'on attend la nouvelle" }[lent]} : temps de route du nouveau départ`, att && JSON.stringify(r.mins) === JSON.stringify(r.garde), { poste5: r.mins[5] }], ["… départ dit en bas de page, bandeau parti", /ma position/.test(v.bas) && !v.prov, `${v.bas.slice(-70)} ; ${v.prov}`]];
+      if (lent !== "ancien") l.push(["… pendant l'attente, le bandeau dit que les routes manquent", /routes/.test(pendant.manque), pendant.prov]); return l; });
+    return [...await jouer("ancien"), ...await jouer("nouveau"), ...await jouer("croise")]; } },
+
+  B8: { nom: "interdictions à la minute près (400 fenêtres au hasard)", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); const r = await o.page.evaluate(() => {
+      const T = window.__T, P = T.state.plan, sp = T.SPOTS.find(z => z.id === 5), route = T.state.drive, faux = []; let g = 12345; const al = n => (g = (g * 1103515245 + 12345) % 2147483648) % n, p2 = v => String(v).padStart(2, "0"); let touchees = 0, demies = 0;
+      for (let k = 0; k < 400; k++) {
+        const de = al(96) * 15, dur = (1 + al(60)) * 15, a = (de + dur) % 1440; if (de === a) continue; const h = m => `${p2(Math.floor(m / 60))}:${p2(m % 60)}`;
+        sp.interdit = [{ du: "12-01", au: "01-31", de: h(de), a: h(a), quoi: "EXEMPLE FABRIQUÉ", source: "https://exemple.test", verifie: "2026-12-24" }];
+        const m = 20 + al(90); T.state.drive = { ...route, mins: { ...route.mins, 5: m } }; Object.assign(P, { species: "loup", day: 1 + al(4), depart: h(al(96) * 15), hours: 3 + al(12) / 2 });
+        const x = T.planFor(T.departDate()).find(z => z.spot.id === 5), fin = x.start.getTime() + (P.hours * 60 - 2 * m) * 60000; if (fin <= x.start.getTime()) continue; let permis = 0, total = 0;
+        for (let t = x.start.getTime(); t < fin; t += 60000) { const d = new Date(t), q = d.getHours() * 60 + d.getMinutes(), non = de < a ? q >= de && q < a : q >= de || q < a; total++; if (!non) permis++; }
+        if (permis < total) touchees++; if (x.start.getMinutes() > 30) demies++;
+        if (Math.abs(x.fishMin - permis) > 0.01 || (x.feasible && permis < 45)) faux.push({ depart: P.depart, h: P.hours, route: m, de: h(de), a: h(a), appli: x.fishMin, vrai: permis });
+      }
+      delete sp.interdit; T.state.drive = route; return { faux, touchees, demies }; });
+    return [["minutes de pêche permises = compte fait minute par minute", !r.faux.length && r.touchees > 100 && r.demies > 50, r.faux.length ? { faux: r.faux.length, exemple: r.faux[0] } : `${r.touchees} fenêtres touchées, ${r.demies} arrivées après la demie`]]; }) },
+
+  TI: { nom: "tous les postes interdits", f: async x => {
+    const S = await x.nouveauSrv(RACINE); S.remplace["/js/spots.js"] = t => t + `\n;window.SPOTS.forEach(s => { s.interdit = [{ du: "01-01", au: "12-31", quoi: "EXEMPLE FABRIQUÉ", source: "https://exemple.test", verifie: "2026-12-24" }]; });\n`;
+    try { return await avec({ ...x, srv: S }, {}, async o => { await eg.pret(o.page); await dormir(500); const v = await vue(o); return [["l'appli dit d'abord que c'est interdit, pas que la route est trop longue", /^(Pêche|Tous?).*interdit/i.test(v.reco || ""), v.reco]]; }); } finally { await S.fermer(); } } },
+
+  F404: { nom: "fichiers du site en erreur après une ouverture normale", f: async x => {
+    const S = await x.nouveauSrv(RACINE); return avecSW(x, S, async o => { await o.page.goto(S.url); await eg.pret(o.page); await swPret(o.page); await dormir(1500);
+      Object.assign(S.code, { "/js/app.js": 404, "/index.html": 503, "/css/style.css": 500, "/vendor/leaflet/leaflet.js": 404 }); o.erreurs.length = 0; await o.page.goto(S.url, { waitUntil: "domcontentloaded" }); const t = await attendre(async () => (await vue(o)).n >= 16, 12000);
+      return [["404 et 503 du serveur : la copie gardée sert (liste, carte, style)", t != null && await o.page.evaluate(() => !!document.querySelector("#map.leaflet-container") && getComputedStyle(document.querySelector("nav.bottom")).position === "fixed"), s(t)], ["0 erreur JS", !o.erreurs.length, o.erreurs]]; }); } },
+
+  RR: { nom: "règles rappelées sous le « Meilleur choix »", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); await dormir(500); const r = await o.page.evaluate(() => { const T = window.__T, out = [], n = t => t.replace(/\s+/g, " "); T.SPOTS.filter(z => !z.horsClassement).forEach(z => { const route = T.state.drive; T.state.drive = { ...route, mins: Object.fromEntries(T.SPOTS.map(y => [y.id, y.id === z.id ? 30 : 900])) }; T.render(); const e = document.querySelector("#reco .reco-regle"), h = document.querySelector("#reco h2");
+      const a = z.reglement || (/interdi|règlement/i.test(z.attention || "") ? z.attention : ""); out.push({ id: z.id, premier: h && n(h.innerText) === n(z.name), attendu: !!a, vu: !!e, texte: !e || !a || n(e.textContent).includes(n(a)) }); T.state.drive = route; }); T.render(); return out; });
+    const carnon = r.find(z => z.id === 11), faux = r.filter(z => !z.premier || z.attendu !== z.vu || !z.texte); return [["Carnon (11) en tête : règle visible", !!carnon && carnon.vu && carnon.attendu, carnon], [`${r.length} postes mis en tête un par un : règle présente quand la fiche en a une, absente sinon, texte entier`, !faux.length, faux.length ? faux : `${r.filter(z => z.vu).length} avec règle`]]; }) },
+
+  R1: { nom: "page rechargée pendant le téléchargement", f: async x => {
+    const out = []; for (const ms of [120, 200, 280, 360, 700]) { const o = await page(x, { regles: { debit_rhone: 300, debit_vidourle: 100, habituel: 50, mer: 400 } }); try { await dormir(ms); await o.page.reload(); const t = await attendre(async () => { const v = await vue(o); return v.n >= 16 && !v.prov && !v.bandeau; }, 12000);
+      await dormir(400); const f = await o.page.evaluate(() => Object.values(window.__T.state.flows || {}).filter(z => z.ref).length), bon = await classes(o.page) === x.REF; out.push([`rechargée après ${ms} ms : les 5 fleuves arrivent et le classement est celui de main`, t != null && f === 5 && bon && !o.erreurs.length, `${s(t)} ; ${f}/5 fleuves ; ${(await vue(o)).nom}`]); } finally { await o.ctx.close(); } } return out; } },
+
+  V1: { nom: "vieille réponse arrivée après une plus récente", f: async x => {
+    const F = eg.fabrique(x.REP, x.H), autre = { meteo_modeles: F.fois(/wind_speed/, 3), mer: F.fois(/wave_height/, 5) }, out = [], pic = (l, re) => Math.max(...l.flatMap(z => Object.entries(z.hourly).filter(([k]) => re.test(k)).flatMap(([, t]) => t.map(v => v ?? 0)))), pics = [pic(F.lire("meteo_modeles"), /wind_speed/), pic(F.lire("mer"), /wave_height/)];
+    for (const qui of ["meteo_modeles", "mer"]) out.push(...await avec(x, { regles: { [qui]: n => n === 1 ? { attendre: 6000, modif: autre[qui] } : "ok" } }, async o => {
+      await dormir(1500); await o.page.click("#refreshBtn"); const t = await attendre(async () => { const v = await vue(o); return v.n >= 16 && !v.prov; }, 4000); await dormir(6500);
+      return [[`${qui} : « Mettre à jour » prend la réponse récente, la vieille ne l'écrase pas à l'écran`, t != null && await classes(o.page) === x.REF, s(t)], /* constat seulement (main fait pareil) : */ ...(x.constats ? (x.constats[`${qui} : la vieille réponse remplace la récente dans la mémoire du téléphone`] = !(await o.page.evaluate(([v, m]) => { const c = JSON.parse(localStorage.getItem("cp_data2")), pic = (l, re) => Math.max(...l.flatMap(z => Object.entries(z.hourly).filter(([k]) => re.test(k)).flatMap(([, t]) => t.map(x => x ?? 0)))); return Math.abs(pic(c.f, /wind_speed/) - v) < 0.01 && Math.abs(pic(c.s, /wave_height/) - m) < 0.01; }, pics)), []) : [])]; })); return out; } },
+};
+
+async function lancer(cle, x) { try { return (await NR[cle].f(x)).map(([n, b, d]) => [`${cle} ${NR[cle].nom} : ${n}`, !!b, d]); } catch (e) { return [[`${cle} ${NR[cle].nom} : sans plantage`, false, e.stack.slice(0, 350)]]; } }
+async function contexte({ nav, MAIN, REP, REF: dejaRef, mut = {} }) { // mut : { fichier: texte → texte }, appliqué à la branche seulement (mutations.js)
+  const nouveauSrv = async racine => { const S = await serveur(racine), m = f => t => S.racine === RACINE && mut[f] ? mut[f](t) : t; Object.keys(mut).forEach(f => { S.remplace[f] = m(f); }); S.remplace["/js/app.js"] = t => instrumenter(m("/js/app.js")(t)); return S; };
+  if (dejaRef) return { nav, MAIN, REP, H: eg.heureRep(REP), REF: dejaRef, nouveauSrv, srv: await nouveauSrv(RACINE) };
+  const H = eg.heureRep(REP), SM = await nouveauSrv(MAIN), m = await eg.ouvrir(nav, SM, REP, H); await eg.pret(m.page); await dormir(800); const REF = await classes(m.page); await m.ctx.close(); await SM.fermer();
+  return { nav, MAIN, REP, H, REF, nouveauSrv, srv: await nouveauSrv(RACINE) };
+}
+module.exports = async function nonregression({ nav, MAIN, REP, ok, info }) {
+  const x = await contexte({ nav, MAIN, REP }); info.constats = x.constats = {}; const seuls = (process.env.SEUL || "").split(",").filter(Boolean);
+  for (const cle of Object.keys(NR)) if (!seuls.length || seuls.includes(cle)) for (const [n, b, d] of await lancer(cle, x)) ok(P, n, b, d);
+  await x.srv.fermer();
+};
+Object.assign(module.exports, { NR, lancer, contexte });
