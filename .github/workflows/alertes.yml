@@ -49,7 +49,7 @@ jobs:
           mkdir -p /tmp/h
           node notif/houle.js urls | while read -r n u; do
             case "$n" in
-              candhis_*) [ -n "$K" ] && curl -sS -m 20 --retry 2 --retry-delay 20 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
+              candhis_*) [ -n "$K" ] && curl -sS -m 20 --retry 2 --retry-delay 20 --retry-max-time 100 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
               *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-max-time 300 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
             esac
           done

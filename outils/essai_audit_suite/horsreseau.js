@@ -47,7 +47,7 @@ module.exports = async function ({ nav, MAIN, REP, ok, info, H, cas, js0, REF, E
     ok(P, "montée de version puis sans réseau : l'appli s'ouvre avec la liste", v.n >= 16 && await o.page.evaluate(() => !!document.querySelector("#map.leaflet-container")), { n: v.n, bandeau: v.bandeau });
     js0(o, "montée de version"); await o.fermer();
   });
-  await cas("retour en arrière", async () => { // si Nico revient à main après l'essai, les données gardées par la branche doivent rester lisibles
+  await cas("retour en arrière", async () => { // si on revient à main après l'essai, les données gardées par la branche doivent rester lisibles
     const o = await nouveau(RACINE); await o.page.goto(o.srv.url); await pret(o.page); await swPret(o.page); o.srv.racine = MAIN;
     await o.page.goto(o.srv.url, { waitUntil: "domcontentloaded" }); await pret(o.page); const e = await o.page.evaluate(ECRAN);
     ok(P, "retour de la branche à main : main relit les données gardées, même classement", JSON.stringify(e.classes) === JSON.stringify(REF.classes) && !o.erreurs.length, o.erreurs.length ? o.erreurs : null); await o.fermer();

@@ -200,6 +200,53 @@ const NR = {
   C10: { nom: "réseau coupé, météo de 2 h", f: x => avec(x, {}, async o => {
     await eg.pret(o.page); await dormir(500); await o.page.clock.setFixedTime(new Date(x.H + 2 * HEURE)); await o.ctx.setOffline(true); await dormir(300); const v = await vue(o);
     return [["« Meilleur choix (provisoire) » tout de suite", /\(provisoire\)/i.test(v.reco || "") && /Pas de réseau/.test(v.bandeau || ""), (v.reco || "").slice(0, 50)]]; }) },
+
+  // --- 4e contrôle (24 déc. 2026, après-midi) : chaque scénario échoue sur f95ebc9
+  D1: { nom: "appli ouverte à deux endroits", f: async x => {
+    const noter = (p, n) => p.evaluate(n => { document.querySelector("#fNotes").value = n; document.querySelector("#carnetForm").requestSubmit(); }, n), range = p => p.evaluate(() => JSON.parse(localStorage.getItem("cp_carnet") || "[]").map(e => e.notes).sort().join(",")), out = [];
+    // endormie : la fenêtre A ne reçoit pas le signal « storage » (appli gelée par Android) ; seule la relecture avant d'écrire la protège.
+    for (const endormie of [true, false]) out.push(...(await avec(x, { regles: { mer: "echec" }, avant: endormie ? () => { if (!sessionStorage.getItem("B")) window.addEventListener("storage", e => e.stopImmediatePropagation(), true); } : null }, async o => {
+      const A = o.page; await attendre(async () => (await vue(o)).n >= 16, 9000); await noter(A, "S1"); await dormir(300);
+      o.net.regles = {}; const B = await o.ctx.newPage(); await B.clock.setFixedTime(new Date(x.H + 60000)); await B.goto(x.srv.url); await eg.pret(B); await noter(B, "S2"); await dormir(20); await B.clock.setFixedTime(new Date(x.H + 120000)); await noter(B, "S3"); await dormir(300);
+      const vuA = await A.evaluate(() => window.__T.state.carnet.length);
+      const t = await attendre(async () => { const v = await vue(o); return !v.prov && !v.bandeau; }, 16000); await dormir(500); const l1 = await range(B), prov = await A.evaluate(() => JSON.parse(localStorage.getItem("cp_carnet")).filter(e => e.snapshot && e.snapshot.merProvisoire).length);
+      const del = p => p.evaluate(() => { const b = [...document.querySelectorAll("#carnetList .entry")].find(e => /S1/.test(e.textContent)); b.querySelector("[data-del]").click(); });
+      await B.evaluate(() => { const T = window.__T; T.showView("carnet"); }); const a = async (p, min, f) => { await p.clock.setFixedTime(new Date(x.H + min * 60000)); await f(p); await dormir(250); };
+      await a(B, 3, p => noter(p, "S5")); await a(A, 4, p => noter(p, "S4")); await a(B, 5, p => noter(p, "S6")); await a(A, 6, del); const l2 = await range(A);
+      // Relevés « Je suis sur place » : même règle.
+      const relever = p => p.evaluate(() => { window.__T.openSpot(5); document.querySelector("#hereBtn").click(); document.querySelector('#releveBox [data-rel="eau"]').click(); document.querySelector("#relSave").click(); }), nr = p => p.evaluate(() => JSON.parse(localStorage.getItem("cp_releves") || "[]").length);
+      await a(A, 7, relever); await a(B, 8, relever); await a(A, 9, relever); await a(B, 10, relever); const r4 = await nr(A); await a(A, 11, p => p.evaluate(() => document.querySelector("#relUndo").click())); const r3 = await nr(A);
+      return [["mer revenue dans la 1re fenêtre : les sorties notées dans la 2e restent, note recalculée", t != null && l1 === "S1,S2,S3" && prov === 0, { l1, prov }], ["ajout puis suppression dans la 1re : rien d'autre ne bouge", l2 === "S2,S3,S4,S5,S6", l2], ["relevés notés tour à tour dans les deux, puis un annulé : aucun perdu", r4 === 4 && r3 === 3, { r4, r3 }], ...(endormie ? [] : [["la 1re montre aussi les sorties de la 2e", vuA === 3, vuA]])]; })).map(([n, b, d]) => [`${endormie ? "1re fenêtre endormie" : "deux fenêtres actives"} : ${n}`, b, d]));
+    return out; } },
+
+  D2: { nom: "réponse d'Open-Meteo reçue mais abîmée", f: async x => {
+    const J = f => t => { const j = JSON.parse(t); return JSON.stringify(f(j) || j); }, sansH = k => J(j => { delete j[k].hourly; }), out = [];
+    const cas = { "mer, une zone sans heures": { mer: sansH(2) }, "mer, une zone vide": { mer: J(j => { j[1] = null; }) }, "mer, 2 zones sur 5": { mer: J(j => j.slice(0, 2)) }, "météo, une zone sans heures": { meteo_modeles: sansH(3), meteo_defaut: sansH(3) }, "météo, liste vide": { meteo_modeles: () => "[]", meteo_defaut: () => "[]" }, "météo, sans lever du soleil": { meteo_modeles: J(j => { j.forEach(z => delete z.daily); }), meteo_defaut: J(j => { j.forEach(z => delete z.daily); }) } };
+    for (const [nom, modif] of Object.entries(cas)) out.push(...(await avec(x, { modif }, async o => {
+      await dormir(3000); const v = await vue(o), dit = nom.startsWith("mer") ? v.n >= 16 && /mer pas reçue/.test(v.prov || "") : /météo/i.test(v.bandeau || "") && !/Chargement/.test(v.reco || "");
+      o.net.modif = {}; const t = await attendre(async () => { const w = await vue(o); return w.n >= 16 && !w.prov && !w.bandeau; }, 14000); const egal = t != null && await classes(o.page) === x.REF;
+      await o.page.reload(); const t2 = await attendre(async () => (await vue(o)).n >= 16, 5000);
+      return [["c'est dit", dit, { n: v.n, prov: v.prov, bandeau: v.bandeau, reco: (v.reco || "").slice(0, 50) }], ["service réparé : tout revient seul, classement de main", egal, s(t)], ["rechargée : liste là", t2 != null, s(t2)]]; })).map(([n, b, d]) => [`${nom} : ${n}`, b, d]));
+    return out; } },
+
+  D3: { nom: "écran resté allumé après 3 essais ratés", f: async x => {
+    // Délais raccourcis pour l'essai : essais à 0,3 s au lieu de 10, 30 et 60 s ; contrôle toutes les 1,5 s au lieu de 5 min.
+    const S = await x.nouveauSrv(RACINE), f = S.remplace["/js/app.js"]; let faits = 0; const change = (t, a, b) => { if (t.split(a).length === 2) faits++; return t.replace(a, b); };
+    S.remplace["/js/app.js"] = t => change(change(f(t), "RETRY_S = [10, 30, 60]", "RETRY_S = [0.3, 0.3, 0.3]"), "const TIC = 5 * 60 * 1000", "const TIC = 1500"); const y = { ...x, srv: S };
+    const a = await avec(y, {}, async o => {
+      await eg.pret(o.page); await dormir(500); o.net.toutCoupe = true; await o.page.click("#refreshBtn"); await dormir(6000); const v = await vue(o), n0 = o.net.journal.length;
+      o.net.toutCoupe = false; const t = await attendre(async () => !(await vue(o)).bandeau, 6000); return [["Wi-Fi sans internet dit", /Pas de réseau/.test(v.bandeau || ""), v.bandeau], ["internet revenu, sans rien toucher : bandeau parti", t != null, { t: s(t), demandes: o.net.journal.length - n0 }]]; });
+    const b = await avec(y, { regles: { debit_orb: "echec" }, libre: ["debit_rhone", "debit_orb", "debit_lez", "debit_vidourle", "debit_herault"] }, async o => {
+      const n = () => o.net.journal.filter(e => e.s === "debit_orb").length; await attendre(async () => (await vue(o)).n >= 16, 9000); await dormir(6000); const n1 = n(); await dormir(4000); const n2 = n(), v = await vue(o);
+      await o.page.clock.setFixedTime(new Date(x.H + 11 * 60000)); o.net.regles = {}; const t = await attendre(async () => !(await vue(o)).prov, 6000);
+      return [["un fleuve en panne : 4 essais, puis plus rien pendant 10 min", n1 === 4 && n2 === n1, { n1, n2 }], ["… le bandeau ne promet plus que ça va changer", /il manque une donnée/.test(v.prov || "") && !/peut encore changer/.test(v.prov || ""), v.prov], ["… 10 min plus tard le fleuve répond : bandeau parti seul", t != null, s(t)]]; });
+    await S.fermer(); return [["délais bien raccourcis pour l'essai", faits >= 2, faits], ...a, ...b]; } },
+
+  D4: { nom: "fichier des bouées avec une entrée vide", f: x => avec(x, { modif: { houle: t => { const j = JSON.parse(t); j.bouees.unshift(null); j.bouees[1].mesures.unshift(null); return JSON.stringify(j); } } }, async o => {
+    await eg.pret(o.page); await dormir(700); return [["liste et classement de main", await classes(o.page) === x.REF, null]]; }) },
+
+  D5: { nom: "tâche alertes", f: async () => { const l = fs.readFileSync(path.join(RACINE, ".github/workflows/alertes.yml"), "utf8").split("\n").filter(z => /^\s*[^#]*curl .*--retry /.test(z));
+    return [["chaque téléchargement réessayé a une durée totale limitée", l.length === 3 && l.every(z => /--retry-max-time \d+/.test(z)), `${l.length} lignes`]]; } },
 };
 
 async function lancer(cle, x) { try { return (await NR[cle].f(x)).map(([n, b, d]) => [`${cle} ${NR[cle].nom} : ${n}`, !!b, d]); } catch (e) { return [[`${cle} ${NR[cle].nom} : sans plantage`, false, e.stack.slice(0, 350)]]; } }

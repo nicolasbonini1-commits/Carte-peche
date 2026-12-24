@@ -73,6 +73,15 @@ const M = [
   { n: "ex aequo : règles non signalées", a: '${aRegles(x.spot) ? ", ⚠ règles à lire" : ""}', b: "", nr: ["C4"] },
   { n: "débits : pas de pause après 3 essais ratés", a: "if (Date.now() - debitRate > pause) debitN = 0;", b: "debitN = 0;", nr: ["C6"] },
   { n: "prévisions trop anciennes : non dit", a: "if (tropVieilles()) {", b: "if (false) {", nr: ["C8"] },
+  { n: "deux fenêtres : carnet réécrit sans relire (note recalculée)", a: 'let n = 0; state.carnet = relire("cp_carnet", state.carnet);', b: "let n = 0;", nr: ["D1"] },
+  { n: "deux fenêtres : carnet réécrit sans relire (sortie notée)", a: 'state.carnet = relire("cp_carnet", state.carnet); state.carnet.unshift(entry);', b: "state.carnet.unshift(entry);", nr: ["D1"] },
+  { n: "deux fenêtres : carnet réécrit sans relire (suppression)", a: 'state.carnet = relire("cp_carnet", state.carnet).filter(', b: "state.carnet = state.carnet.filter(", nr: ["D1"] },
+  { n: "deux fenêtres : relevés réécrits sans relire", a: 'state.releves = relire("cp_releves", state.releves); state.releves.unshift(rel);', b: "state.releves.unshift(rel);", nr: ["D1"] },
+  { n: "deux fenêtres : l'autre fenêtre n'est pas prévenue", a: 'if (!["cp_carnet", "cp_releves", "cp_export"].includes(e.key)) return;', b: "return;", nr: ["D1"] },
+  { n: "mer abîmée prise pour bonne", a: "s.length === window.DATA.ZS.length && merUtile(s) ? { s } :", b: "s ? { s } :", nr: ["D2"] },
+  { n: "écran allumé : plus d'essai après 3 ratés", a: "if (retryT == null) refresh(false); return;", b: "return;", nr: ["D3"] },
+  { n: "fleuve en panne : jamais redemandé écran allumé", a: "|| refMissing().length)) relancerDebits();", b: "|| refMissing().length)) {}", nr: ["D3"] },
+  { n: "bouée vide : non filtrée", a: "bouees: objets(d.bouees).map(b =>", b: "bouees: d.bouees.map(b =>", nr: ["D4"] },
   { n: "regles.js : passage de minuit oublié", f: "/js/regles.js", a: "fin < de ? fin + 1440 : fin", b: "fin", nr: ["B8"] },
 ];
 module.exports = async function mutations({ nav, MAIN, REP, OUT, ok, info }) {
