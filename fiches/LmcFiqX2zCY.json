@@ -1,0 +1,111 @@
+{
+ "id": "LmcFiqX2zCY",
+ "genre": "sortie",
+ "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+ "titre": "Pêche Hivernale du loup aux leurres à l'embouchure du Rhône",
+ "publiee": "2024-01-11",
+ "duree_s": 580,
+ "lien": "https://www.youtube.com/watch?v=LmcFiqX2zCY",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37363,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "1er janvier",
+      "minute": "00:59",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eaux très sales pour le Rhône",
+      "minute": "02:11",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "beaucoup d'algues",
+      "minute": "04:02",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:34",
+      "sujet": "profondeur",
+      "dans_quelles_conditions": "eaux peu profondes",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist 105",
+      "taille": "10.5 cm",
+      "poids": "non dit",
+      "coloris": "bleu",
+      "animation": "non dit",
+      "profondeur": "peu profonde",
+      "conseil": "Utiliser l'Artist 105 pour pêcher dans les eaux peu profondes.",
+      "pourquoi": "C'est un super leurre conçu pour évoluer dans peu d'eau.",
+      "citation": "super leurre pour pêcher dans les eaux peu profondes",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:03",
+      "sujet": "animation",
+      "dans_quelles_conditions": "derrière les rouleaux",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist 105",
+      "taille": "10.5 cm",
+      "poids": "non dit",
+      "coloris": "bleu",
+      "animation": "récupération linéaire avec quelques petits twitchs",
+      "profondeur": "non dit",
+      "conseil": "Lancer derrière les rouleaux et ramener en linéaire en ajoutant de petits twitchs de temps en temps.",
+      "pourquoi": "non dit",
+      "citation": "j'envoie derrière le rouleau et je ramène en linéaire de temps en temps je fais un petit twitch",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:49",
+      "sujet": "animation",
+      "dans_quelles_conditions": "en surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "sardine",
+      "animation": "linéaire simple",
+      "profondeur": "surface",
+      "conseil": "Ramener simplement ce leurre de surface en linéaire sans animer en walking the dog.",
+      "pourquoi": "La queue du leurre crée seule du clapotis, du bruit et beaucoup de bulles.",
+      "citation": "on le ramène en linéaire pas besoin de faire de walking the dog il fait énormément de bulles",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "07:06",
+      "quoi": "aucune touche",
+      "leurre": "Artist 105",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "09:32",
+      "quoi": "fin de session sans poisson",
+      "leurre": "non dit",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Session de pêche au leurre du bord le 1er janvier au niveau de l'embouchure du Rhône. Le pêcheur teste d'abord un poisson nageur Artist 105 ramené en linéaire avec twitchs dans les vagues, mais la présence d'algues et la turbidité compliquent la pêche. Il passe ensuite à un leurre de surface à hélice coloris sardine ramené en linéaire simple. La sortie se termine sans aucune prise."
+   }
+  }
+ }
+}

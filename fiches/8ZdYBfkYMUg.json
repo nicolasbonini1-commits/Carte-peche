@@ -1,0 +1,166 @@
+{
+ "id": "8ZdYBfkYMUg",
+ "genre": "tuto",
+ "chaine": "Paradis du pecheur cap d'agde",
+ "titre": "3 couleurs pour pêcher une cru",
+ "publiee": "2022-03-17",
+ "duree_s": 168,
+ "lien": "https://www.youtube.com/watch?v=8ZdYBfkYMUg",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 12981,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "magasin de pêche en arrière-plan",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "décru",
+      "minute": "00:16",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "très sale / chargée",
+      "minute": "00:25",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:29",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau très sale lors d'une décrue",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc ou tête rouge corps blanc (Marlboro)",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre blanc ou corps blanc avec tête rouge.",
+      "pourquoi": "Le blanc reste la couleur de prédilection lorsque l'eau est très sale.",
+      "citation": "le blanc ça reste la couleur de prédilection",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "00:54",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eaux très chargées et marron",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "très sombre / marron très noir",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser une couleur très sombre comme le marron noir.",
+      "pourquoi": "Les couleurs très sombres contrastent très bien dans les eaux chargées et marron.",
+      "citation": "les couleurs très sombres contrastent merveilleusement bien avec les eaux chargées",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:30",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau sale et poissons pas sur de grosses vibrations",
+      "leurre_famille": "souple",
+      "leurre_modele": "virgule",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "vert fluo / pétant",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre souple vert fluo en forme de virgule.",
+      "pourquoi": "La virgule émet de petites vibrations douces imitant une petite anguille ou crevette.",
+      "citation": "le vert bien pétant bien fluo ça c'est super efficace",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Le pêcheur présente 3 coloris indispensables de leurres souples pour la pêche du loup/bar en eau sale ou lors d'une décrue : le blanc/tête rouge, le marron/noir très sombre pour le contraste, et le vert fluo en forme de virgule pour des vibrations légères."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 13010,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "tuto",
+    "interet_commercial": "Magasin de pêche",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "très sale et chargée avec du courant",
+      "minute": "00:24",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:28",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau très sale",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "tête rouge et corps blanc ou tout blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre blanc ou tête rouge corps blanc",
+      "pourquoi": "Le blanc reste la couleur de prédilection lorsque l'eau est très sale et la combinaison tête rouge est très efficace",
+      "citation": "quand l'eau est sale le blanc ça reste la couleur de prédilection",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "00:53",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eaux chargées et marron",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "très sombre / marron très noir",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre aux couleurs très sombres",
+      "pourquoi": "Les teintes sombres contrastent très bien dans les eaux marron et rappellent les proies naturelles",
+      "citation": "les couleurs très sombres contrastent merveilleusement bien avec les eaux chargées",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:30",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau sale et poissons recherchant de faibles vibrations",
+      "leurre_famille": "souple",
+      "leurre_modele": "virgule",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "vert fluo",
+      "animation": "vibrations douces",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre type virgule de couleur vert fluo",
+      "pourquoi": "Le vert fluo est très visible et les légères vibrations de la virgule imitent une petite anguille ou une crevette",
+      "citation": "le vert bien pétant bien fluo ça c'est super efficace",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Dans ce tutoriel enregistré en magasin, le pêcheur explique comment choisir trois coloris stratégiques de leurres souples (blanc/tête rouge, marron très sombre, vert fluo) pour pêcher le loup (bar) lors des décrus ou lorsque l'eau est particulièrement sale."
+   }
+  }
+ }
+}

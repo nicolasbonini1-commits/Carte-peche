@@ -1,0 +1,136 @@
+{
+ "id": "pq5btP9N9Lg",
+ "genre": "sortie",
+ "chaine": "YAKUTSU FISHING",
+ "titre": "pêche du loup aux leurres en embouchure du bord en méditerranée",
+ "publiee": "2021-01-10",
+ "duree_s": 515,
+ "lien": "https://www.youtube.com/watch?v=pq5btP9N9Lg",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 31910,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Yakutsu (canne Yakutsu Amor Portada mise en avant)",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage et embouchure",
+      "minute": "00:10",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé et dégagé",
+      "minute": "00:38",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "01:41",
+      "quoi": "Loup (bar) capturé et relâché",
+      "leurre": "Poisson nageur (minnow)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:25",
+      "quoi": "Loup (bar) capturé et relâché",
+      "leurre": "Poisson nageur (minnow)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:07",
+      "quoi": "Loup (bar) capturé et relâché",
+      "leurre": "Poisson nageur (minnow)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:40",
+      "quoi": "Petit loup (bar) capturé et relâché",
+      "leurre": "Poisson nageur (minnow)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:44",
+      "quoi": "Loup (bar) capturé et relâché depuis les rochers",
+      "leurre": "Poisson nageur (minnow)",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) au leurre nageur depuis la plage et des digues rocheuses, marquée par plusieurs prises réussies et relâchées à l'eau."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 32120,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Yakutsu",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage et embouchure",
+      "minute": "00:10",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé avec quelques nuages",
+      "minute": "00:38",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue et enrochements",
+      "minute": "07:15",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "01:42",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:26",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:40",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:44",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre depuis la plage, les embouchures et les rochers en Méditerranée. Le pêcheur enchaîne les captures au poisson nageur et remet les poissons à l'eau."
+   }
+  }
+ }
+}
