@@ -21,6 +21,7 @@ const VOULUS = [
   ["Meilleur choix", "(provisoire)", "étiquette tant qu'une donnée manque (action 1)"],
   ["Fiche", "Interdictions par période… / L'appli ne tient pas compte…", "ligne ajoutée (action 7)"],
   ["Fiche des points 18, 19, 20, 28, 29", "notes, /100, x/5, bande de couleurs, tableau des facteurs, bandeau", "plus de note (action 4)"],
+  ["Liste", "« ⚠ règles à lire dans la fiche »", "rappel, contrôlé à part (scénario C4)"],
   ["Liste", "titres « Ex aequo : … »", "cadres (action 3), contrôlés à part contre les notes de main"],
   ["Liste, points 18, 19, 20, 28, 29", "pastille, meilleure heure, bande", "plus de note (action 4)"],
   ["Ligne du bas", "« vent des zones (vent au poste pas reçu) », bouées pas reçues", "dit ce qui manque (action 1)"],
@@ -69,7 +70,8 @@ const ECRAN = () => {
 const LECTURE = async () => {
   const T = window.__T, P = T.state.plan, garde = { ...P }, jour0 = T.state.dayView;
   const HORS = window.SPOTS.filter(s => s.horsClassement).map(s => s.id), n = t => t.replace(/\s+/g, " ").trim();
-  const bloc = e => [n(e.textContent), ...[...e.querySelectorAll("a"), ...(e.matches("a") ? [e] : [])].map(a => a.getAttribute("href")), ...[...e.querySelectorAll(".strip i"), ...(e.matches(".strip") ? e.children : [])].map(i => i.title)].join(" ¦ ");
+  const sansRappel = e => { if (!e.querySelector(".regles-a-lire")) return e.textContent; const c = e.cloneNode(true); c.querySelectorAll(".regles-a-lire").forEach(z => z.remove()); return c.textContent; };
+  const bloc = e => [n(sansRappel(e)), ...[...e.querySelectorAll("a"), ...(e.matches("a") ? [e] : [])].map(a => a.getAttribute("href")), ...[...e.querySelectorAll(".strip i"), ...(e.matches(".strip") ? e.children : [])].map(i => i.title)].join(" ¦ ");
   const out = {};
   const reco = () => [...document.querySelector("#reco").children].filter(e => !e.matches(".reco-egaux, .reco-regle") && !/^Ensuite :/.test(n(e.textContent))).map(e => bloc(e).replace("Meilleur choix (provisoire)", "Meilleur choix"));
   const LIGNE = /^(Interdictions par période : aucune enregistrée|L'appli ne tient pas compte toute seule des interdictions)/;
@@ -170,7 +172,9 @@ function fabrique(rep, H) {
   const debits = age => { const rivers = {}; for (const k in RV) rivers[k] = { name: RV[k].name, ref: null, pts: lire("debit_" + k).data.map(o => [Date.parse(o.date_obs) - age * HEURE, o.resultat_obs == null ? null : o.resultat_obs / RV[k].div]).filter(p => isFinite(p[0]) && p[1] != null).sort((a, b) => a[0] - b[0]) }; return { at: H - age * HEURE, rivers }; };
   const decaler = h => json(j => { j.data.forEach(o => { o.date_obs = new Date(Date.parse(o.date_obs) - h * HEURE).toISOString().slice(0, 19) + "Z"; }); });
   const fois = (re, x) => json(l => { l.forEach(z => { for (const k in z.hourly) if (re.test(k)) z.hourly[k] = z.hourly[k].map(v => v == null ? v : +(v * x).toFixed(2)); }); });
-  const grosTemps = { meteo_modeles: fois(/gusts/, 5), vent_postes: fois(/gusts/, 5), mer: fois(/wave_height/, 6), houle: json(j => { j.bouees.forEach(b => { b.mesures.forEach(m => { if (m.h != null) m.h *= 3; }); b.prevu.forEach(m => { if (m.h != null) m.h *= 3; }); }); }) };
+  // Gros temps : valeurs minimales, pas des multiples (le 24 déc. à 3 h 26, mer trop calme : × 6 ne suffisait pas à déclencher le danger).
+  const plancher = (re, x, mini) => json(l => { l.forEach(z => { for (const k in z.hourly) if (re.test(k)) z.hourly[k] = z.hourly[k].map((v, i) => v == null ? v : +Math.max(v * x, mini + (i % 24) / 24).toFixed(2)); }); });
+  const grosTemps = { meteo_modeles: plancher(/gusts/, 5, 75), vent_postes: plancher(/gusts/, 5, 75), mer: plancher(/wave_height/, 6, 3), houle: json(j => { j.bouees.forEach(b => { b.mesures.forEach(m => { if (m.h != null) m.h *= 3; }); b.prevu.forEach(m => { if (m.h != null) m.h *= 3; }); }); }) };
   const cinqPoints = json(j => { j.data = j.data.slice().sort((a, b) => Date.parse(b.date_obs) - Date.parse(a.date_obs)).slice(0, 5); });
   const deplacer = o => Object.fromEntries(Object.entries(o).map(([id, [a, b]]) => { const s = SP.find(z => z.id === +id); return [id, [+(s.lat + a).toFixed(5), +(s.lon + b).toFixed(5)]]; }));
   const crue = (de, a, x) => json(j => { j.data.forEach(o => { const age = (H - Date.parse(o.date_obs)) / 86400000; if (age >= de && age <= a && o.resultat_obs != null) o.resultat_obs *= x; }); });
@@ -192,7 +196,7 @@ const CAS = {
   crueAncienne: { nom: "crue du Rhône et du Vidourle fabriquée il y a 13 à 16 jours (mémoire des crues)", o: f => ({ modif: { debit_rhone: f.crue(13, 16, 200), debit_vidourle: f.crue(13, 16, 200) } }) },
   previsions1h: { nom: "prévisions gardées depuis 1 h (redemandées)", o: f => ({ memoire: { cp_data2: f.previsions(1) } }) },
   previsions20min: { nom: "prévisions gardées depuis 20 min (gardées)", o: f => ({ memoire: { cp_data2: f.previsions(1 / 3) } }) },
-  grosTemps: { nom: "gros temps fabriqué (rafales × 5, houle × 6)", o: f => ({ modif: f.grosTemps }) },
+  grosTemps: { nom: "gros temps fabriqué (rafales de 75 km/h et houle de 3 m au moins)", o: f => ({ modif: f.grosTemps }) },
 };
 const DESORDRE = [["mer en dernier (4 s)", { mer: 4000 }], ["débits en dernier (11 s, après l'affichage)", { debit: 11000 }], ["débits habituels lents (11 s)", { habituel: 11000 }], ["vent des postes en dernier (6 s)", { vent_postes: 6000 }],
   ["routes en dernier (11 s)", { routes: 11000 }], ["houle des bouées en dernier (9 s)", { houle: 9000 }], ["météo en dernier (12 s)", { meteo_modeles: 12000 }], ["mer après débits et routes lents (13 s)", { mer: 13000, debit: 10000, routes: 9000 }]];

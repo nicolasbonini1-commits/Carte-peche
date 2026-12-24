@@ -163,3 +163,5 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .reco-regle { margin: 6px 0; padding: 8px 10px; border-left: 4px solid var(--warn); border-radius: 8px; background: rgba(156, 42, 28, .10); font-size: 13px; line-height: 1.4; }
 .reco-regle summary { cursor: pointer; min-height: 24px; } .reco-regle[open] summary span { display: none; }
 .reco .reco-regle p { font-size: 13px; }
+[data-theme="nuit"] .banner { color: #14161a; } /* blanc sur saumon : illisible la nuit (contraste 2,1 → 8 environ) */
+.spot .regles-a-lire { color: var(--warn); }

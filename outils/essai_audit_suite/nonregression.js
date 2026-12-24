@@ -134,7 +134,7 @@ const NR = {
 
   RR: { nom: "règles rappelées sous le « Meilleur choix »", f: x => avec(x, {}, async o => {
     await eg.pret(o.page); await dormir(500); const r = await o.page.evaluate(() => { const T = window.__T, out = [], n = t => t.replace(/\s+/g, " "); T.SPOTS.filter(z => !z.horsClassement).forEach(z => { const route = T.state.drive; T.state.drive = { ...route, mins: Object.fromEntries(T.SPOTS.map(y => [y.id, y.id === z.id ? 30 : 900])) }; T.render(); const e = document.querySelector("#reco .reco-regle"), h = document.querySelector("#reco h2");
-      const a = z.reglement || (/interdi|règlement/i.test(z.attention || "") ? z.attention : ""); out.push({ id: z.id, premier: h && n(h.innerText) === n(z.name), attendu: !!a, vu: !!e, texte: !e || !a || n(e.textContent).includes(n(a)) }); T.state.drive = route; }); T.render(); return out; });
+      const a = z.reglement || (/interdi|règlement|restriction/i.test(z.attention || "") ? z.attention : ""); out.push({ id: z.id, premier: h && n(h.innerText) === n(z.name), attendu: !!a, vu: !!e, texte: !e || !a || n(e.textContent).includes(n(a)) }); T.state.drive = route; }); T.render(); return out; });
     const carnon = r.find(z => z.id === 11), faux = r.filter(z => !z.premier || z.attendu !== z.vu || !z.texte); return [["Carnon (11) en tête : règle visible", !!carnon && carnon.vu && carnon.attendu, carnon], [`${r.length} postes mis en tête un par un : règle présente quand la fiche en a une, absente sinon, texte entier`, !faux.length, faux.length ? faux : `${r.filter(z => z.vu).length} avec règle`]]; }) },
 
   R1: { nom: "page rechargée pendant le téléchargement", f: async x => {
@@ -146,6 +146,60 @@ const NR = {
     for (const qui of ["meteo_modeles", "mer"]) out.push(...await avec(x, { regles: { [qui]: n => n === 1 ? { attendre: 6000, modif: autre[qui] } : "ok" } }, async o => {
       await dormir(1500); await o.page.click("#refreshBtn"); const t = await attendre(async () => { const v = await vue(o); return v.n >= 16 && !v.prov; }, 4000); await dormir(6500);
       return [[`${qui} : « Mettre à jour » prend la réponse récente, la vieille ne l'écrase pas à l'écran`, t != null && await classes(o.page) === x.REF, s(t)], /* constat seulement (main fait pareil) : */ ...(x.constats ? (x.constats[`${qui} : la vieille réponse remplace la récente dans la mémoire du téléphone`] = !(await o.page.evaluate(([v, m]) => { const c = JSON.parse(localStorage.getItem("cp_data2")), pic = (l, re) => Math.max(...l.flatMap(z => Object.entries(z.hourly).filter(([k]) => re.test(k)).flatMap(([, t]) => t.map(x => x ?? 0)))); return Math.abs(pic(c.f, /wind_speed/) - v) < 0.01 && Math.abs(pic(c.s, /wave_height/) - m) < 0.01; }, pics)), []) : [])]; })); return out; } },
+
+  // --- 3e contrôle (24 déc. 2026, matin) : chaque scénario échoue sur c709cf0
+  C1: { nom: "sortie notée sans prévision de mer", f: async x => {
+    const j = h => new Date(x.H - h * HEURE), p2 = v => String(v).padStart(2, "0"), snap = (v, prov) => ({ wind: 10, windDir: 0, gust: 15, hsLocal: null, sea: "?", light: "jour", scoreLoup: v, scoreDorade: v, merProvisoire: prov });
+    const sortie = (k, d, sn) => ({ id: +d + k, date: `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, start: `${p2(d.getHours())}:00`, dur: 2, spotId: 5, species: "loup", nLoup: k === 0 ? 1 : 0, nDorade: 0, lure: "", notes: "", snapshot: sn });
+    const lire = o => o.page.evaluate(() => { const T = window.__T, L = T.learnFor(T.SPOTS.find(z => z.id === 5), "loup", 0.5); return { f: +L.factor.toFixed(6), n: L.n, c: T.state.carnet.map(e => e.snapshot && [e.snapshot.merProvisoire || "", e.snapshot.scoreLoup, e.snapshot.hsLocal]), range: (JSON.parse(localStorage.getItem("cp_carnet")) || []).map(e => e.snapshot && e.snapshot.merProvisoire || ""),
+      juste: T.state.carnet.map(e => { const t = new Date(`${e.date}T${e.start}`), i = T.state.data.times.findIndex(z => Math.abs(z - t) < 1800001); return i < 0 ? null : window.MODEL.score(T.SPOTS.find(z => z.id === 5), "loup", T.conditions(T.SPOTS.find(z => z.id === 5), i)).score; }) }; });
+    const essai = c => avec(x, { carnet: c, releves: [] }, async o => { await eg.pret(o.page); await dormir(700); return [await lire(o)]; }).then(l => l[0]);
+    const recent = await essai([0, 1, 2, 3, 4].map(k => sortie(k, j(6 + k), snap(90, "mer inconnue"))));
+    const vieux = [0, 1, 2, 3, 4].map(k => sortie(k, j(24 * 60 + k), snap(90, "houle de la bouée"))), ailleurs = [0, 1, 2, 3, 4].map(k => ({ ...sortie(k, j(24 * 70 + k), snap(40)), spotId: 15, nLoup: k < 3 ? 1 : 0 }));
+    const a = await essai([...vieux, ...ailleurs]), b = await essai([...vieux.map(e => ({ ...e, snapshot: null })), ...ailleurs]), c = await essai([...vieux.map(e => ({ ...e, snapshot: { ...e.snapshot, merProvisoire: undefined } })), ...ailleurs]);
+    return [["mer arrivée : note et conditions recalculées, et rangées dans le téléphone", recent.c.every((z, k) => z[0] === "" && z[1] === recent.juste[k] && z[2] != null) && recent.range.every(z => z === ""), recent],
+      ["sortie trop ancienne pour être recalculée : sa fausse note ne compte pas", a.f === b.f && a.f !== c.f, { note_fausse_marquee: a.f, sans_note: b.f, note_prise_au_serieux: c.f }]]; } },
+
+  C2: { nom: "appli restée ouverte 33 h", f: x => avec(x, { libre: ["debit_rhone", "debit_orb", "debit_lez", "debit_vidourle", "debit_herault"] }, async o => {
+    await eg.pret(o.page); await dormir(500); const demandes = () => o.net.journal.filter(e => e.s === "meteo_modeles").length, n0 = demandes(), jour0 = await o.page.evaluate(() => document.querySelector("#goDay").options[2].text);
+    o.net.regles = { meteo_modeles: 2500 }; await o.page.clock.setFixedTime(new Date(x.H + 33 * HEURE)); await o.page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await dormir(400); const v = await vue(o); await dormir(4500); const w = await vue(o), jour1 = await o.page.evaluate(() => document.querySelector("#goDay").options[2].text);
+    return [["au retour : date des prévisions dite, « provisoire », et météo redemandée", demandes() === n0 + 1 && /Prévisions reçues/.test(v.bandeau || "") && /\(provisoire\)/i.test(v.reco || ""), { avant: n0, apres: demandes(), bandeau: v.bandeau, reco: (v.reco || "").slice(0, 60) }],
+      ["puis le bandeau du haut part et la date est celle du moment", !w.bandeau && w.bas !== v.bas, w.bas.slice(0, 60)], ["liste des jours refaite", jour0 !== jour1, `${jour0} → ${jour1}`]]; }) },
+
+  C3: { nom: "extrait de la règle", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); await dormir(500); const r = await o.page.evaluate(() => { const T = window.__T, route = T.state.drive, out = {}; for (const id of [3, 6, 9, 11, 12, 16, 27]) { T.state.drive = { ...route, mins: Object.fromEntries(T.SPOTS.map(y => [y.id, y.id === id ? 30 : 900])) }; T.render(); const e = document.querySelector("#reco .reco-regle"), z = e && (e.querySelector("summary") || e); out[id] = z ? z.innerText.replace(/\s+/g, " ") : null; } T.state.drive = route; T.render(); return out; });
+    const veut = { 3: /interdite du 15 juin au 15 septembre/, 6: /leurre interdit dans le port/, 9: /aucune restriction du 1er novembre au 30 avril/, 11: /Pêche interdite depuis les ouvrages du port/, 12: /restriction horaire en saison/, 16: /pêche à la ligne interdite/, 27: /interdite depuis les jetées, enrochements et épis/ };
+    return Object.entries(veut).map(([id, re]) => [`poste ${id} : la phrase qui interdit est visible sans rien ouvrir`, re.test(r[id] || ""), r[id]]); }) },
+
+  C4: { nom: "règles signalées dans la liste et les ex aequo", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); await dormir(500); const r = await o.page.evaluate(() => { const T = window.__T, P = T.state.plan, regle = z => !z.horsClassement && !!(z.reglement || /interdi|règlement|restriction/i.test(z.attention || "")), par = Object.fromEntries(T.SPOTS.map(z => [z.id, z])), faux = [], garde = { ...P }; let vus = 0;
+      for (const species of ["loup", "dorade", "les deux"]) for (const day of [0, 1, 2, 3, 4]) for (const depart of ["05:00", "08:00", "13:00", "17:00"]) { Object.assign(P, { species, day, depart, hours: 6 }); T.render();
+        document.querySelectorAll("#list .spot").forEach(e => { if (!!e.querySelector(".regles-a-lire") !== regle(par[+e.dataset.id])) faux.push([+e.dataset.id, "liste"]); });
+        document.querySelectorAll("#reco .reco-egaux [data-open]").forEach(e => { const t = e.nextSibling.textContent; if (/⚠ règles/.test(t) !== regle(par[+e.dataset.open])) faux.push([+e.dataset.open, t]); else if (/⚠/.test(t)) vus++; }); }
+      Object.assign(P, garde); T.render(); return { faux, vus }; });
+    return [["60 sorties : « ⚠ règles » là où la fiche en a, et nulle part ailleurs", !r.faux.length && r.vus > 0, r.faux.length ? r.faux.slice(0, 5) : `${r.vus} ex aequo signalés`]]; }) },
+
+  C6: { nom: "Hub'Eau en panne et coups d'œil répétés", f: x => avec(x, { regles: { debit: "echec", habituel: "echec" }, libre: ["debit_rhone", "debit_orb", "debit_lez", "debit_vidourle", "debit_herault"] }, async o => {
+    await attendre(async () => (await vue(o)).n >= 16, 9000); await dormir(500);
+    for (let k = 1; k <= 8; k++) { await o.page.clock.setFixedTime(new Date(x.H + k * 2 * 60000)); await o.page.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await dormir(3400); }
+    const n = o.net.journal.filter(e => e.s === "habituel_rhone").length; return [["8 retours en 16 min : 5 essais au plus, puis pause de 10 min", n >= 2 && n <= 5, `${n} essais`]]; }) },
+
+  C7: { nom: "bandeau du haut la nuit", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); const c = await o.page.evaluate(() => { const b = document.querySelector("#banner"); b.hidden = false; b.textContent = "x"; const lum = t => { const [r, g, v] = t.match(/[\d.]+/g).map(Number).map(z => { z /= 255; return z <= 0.03928 ? z / 12.92 : ((z + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * v; };
+      return ["jour", "nuit"].map(t => { document.documentElement.dataset.theme = t; const k = getComputedStyle(b), a = lum(k.color), d = lum(k.backgroundColor); return +((Math.max(a, d) + 0.05) / (Math.min(a, d) + 0.05)).toFixed(2); }); });
+    return [["contraste d'au moins 4,5 de jour et de nuit", c.every(v => v >= 4.5), c]]; }) },
+
+  C8: { nom: "prévisions gardées de 8 jours, sans réseau", f: x => { const H = x.H + 8 * 24 * HEURE; return avec({ ...x, H }, { regles: { "*": "coupe" }, memoire: { cp_data2: { ...eg.fabrique(x.REP, x.H).previsions(0) } } }, async o => {
+    await dormir(3500); const v = await vue(o); return [["l'appli dit que les prévisions sont trop anciennes", /trop ancienne/.test(v.reco || "") && /Pas de réseau/.test(v.bandeau || ""), { reco: v.reco, bandeau: v.bandeau }]]; }); } },
+
+  C9: { nom: "mémoire pleine, carnet enregistré en fichier", f: x => avec(x, { carnet: true, avant: () => { const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === "cp_export") throw new DOMException("plein", "QuotaExceededError"); return f.call(this, k, v); }; } }, async o => {
+    await eg.pret(o.page); await o.page.evaluate(() => window.__T.showView("carnet")); await o.page.click("#exportFileBtn"); await dormir(300); const t = await o.page.evaluate(() => document.querySelector("#exportInfo").innerText);
+    return [["« Dernier fichier » donne l'heure, pas « jamais »", !/jamais/.test(t) && /Tout y est/.test(t), t]]; }) },
+
+  C10: { nom: "réseau coupé, météo de 2 h", f: x => avec(x, {}, async o => {
+    await eg.pret(o.page); await dormir(500); await o.page.clock.setFixedTime(new Date(x.H + 2 * HEURE)); await o.ctx.setOffline(true); await dormir(300); const v = await vue(o);
+    return [["« Meilleur choix (provisoire) » tout de suite", /\(provisoire\)/i.test(v.reco || "") && /Pas de réseau/.test(v.bandeau || ""), (v.reco || "").slice(0, 50)]]; }) },
 };
 
 async function lancer(cle, x) { try { return (await NR[cle].f(x)).map(([n, b, d]) => [`${cle} ${NR[cle].nom} : ${n}`, !!b, d]); } catch (e) { return [[`${cle} ${NR[cle].nom} : sans plantage`, false, e.stack.slice(0, 350)]]; } }

@@ -66,6 +66,13 @@ const M = [
   { n: "mise à jour incomplète : recharge en boucle", a: "deja = !!sessionStorage.getItem(TEMOIN);", b: "deja = false;", nr: ["A2"] },
   { n: "bouées pas reçues : non dit", a: "houleRatee = true;", b: "", nr: ["B6"] },
   { n: "sw.js : page d'erreur servie au lieu de la copie", f: "/sw.js", a: 'r.ok || r.type === "opaque" ? r : hit, () => hit', b: "r, () => hit", nr: ["F404"] },
+  { n: "carnet : fausse note (mer absente) prise au sérieux", a: "const v = s && !fausse(e) ?", b: "const v = s ?", nr: ["C1"] },
+  { n: "carnet : note jamais recalculée quand la mer arrive", a: "renduT = null; rattraperNotes();", b: "renduT = null;", nr: ["C1"] },
+  { n: "appli restée ouverte : météo jamais redemandée", a: "else if (rafraichirSiVieille()) return;", b: "", nr: ["C2"] },
+  { n: "extrait de la règle : début du texte", a: "const mots = /interdi|", b: "const mots = /zzz|", nr: ["C3"] },
+  { n: "ex aequo : règles non signalées", a: '${aRegles(x.spot) ? ", ⚠ règles à lire" : ""}', b: "", nr: ["C4"] },
+  { n: "débits : pas de pause après 3 essais ratés", a: "if (Date.now() - debitRate > pause) debitN = 0;", b: "debitN = 0;", nr: ["C6"] },
+  { n: "prévisions trop anciennes : non dit", a: "if (tropVieilles()) {", b: "if (false) {", nr: ["C8"] },
   { n: "regles.js : passage de minuit oublié", f: "/js/regles.js", a: "fin < de ? fin + 1440 : fin", b: "fin", nr: ["B8"] },
 ];
 module.exports = async function mutations({ nav, MAIN, REP, OUT, ok, info }) {
