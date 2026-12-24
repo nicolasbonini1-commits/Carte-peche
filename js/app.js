@@ -1,11 +1,53 @@
 // Carte de pêche loup & dorade — application
 (function () {
+  // Juste après une mise à jour, avec un réseau lent, le téléphone peut ouvrir l'ANCIENNE page gardée avec ce NOUVEAU code
+  // (contrôle du 24 déc. 2026 : écran vide). On attend que la nouvelle page soit là, on recharge UNE fois (témoin sessionStorage) ;
+  // sinon un message clair, jamais d'écran vide ni de rechargement en boucle.
+  const incomplet = () => !window.REGLES || !window.MODEL || !window.DATA || !window.SPOTS || !window.L
+    || ["#provisoire", "#reco", "#exportFileBtn", "#exportInfo", "#importFile"].some(q => !document.querySelector(q));
+  const TEMOIN = "cp_recharge";
+  if (incomplet()) { reparer(); return; }
+  try { sessionStorage.removeItem(TEMOIN); } catch (e) { }
+  async function reparer() {
+    const dire = (txt, bouton) => {
+      let el = document.querySelector("#majAppli");
+      if (!el) { el = document.createElement("div"); el.id = "majAppli"; el.className = "card"; (document.querySelector("main") || document.body).prepend(el); }
+      el.innerHTML = `<p><b>${txt}</b></p>${bouton ? `<button type="button" class="btn primary">Recharger</button>` : ""}`;
+      if (bouton) el.querySelector("button").onclick = () => location.reload();
+    };
+    const fin = () => dire("Mise à jour de l'appli incomplète : ferme-la et rouvre-la avec du réseau.", true);
+    let deja = true;
+    try { deja = !!sessionStorage.getItem(TEMOIN); if (!deja) sessionStorage.setItem(TEMOIN, "1"); } catch (e) { }
+    if (deja || navigator.onLine === false) { try { if (!deja) sessionStorage.removeItem(TEMOIN); } catch (e) { } return fin(); }
+    dire("Mise à jour de l'appli en cours, elle va se rouvrir toute seule…");
+    let parti = false; const relancer = () => { if (!parti) { parti = true; location.reload(); } };
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("controllerchange", relancer); // nouvelle version prête
+      navigator.serviceWorker.register("sw.js").catch(() => { });
+    }
+    for (let k = 0; k < 10 && !parti; k++) { // au plus ≈ 30 s
+      try { const r = await fetch(location.href, { cache: "reload" }); if (r.ok && (await r.text()).includes('id="provisoire"')) return relancer(); } catch (e) { }
+      await new Promise(r => setTimeout(r, 3000));
+    }
+    if (!parti) fin();
+  }
   const M = window.MODEL, R = window.REGLES;
   const $ = s => document.querySelector(s);
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } // faux = pas gardé (mémoire pleine)
   };
+  // Carnet et relevés d'abord (24 déc. 2026) : si la mémoire est pleine, on efface les prévisions gardées (elles se retéléchargent),
+  // une par une, jusqu'à ce que ça passe. pasGarde = ce qui n'a pas pu être écrit : reste en mémoire, donc enregistrable en fichier.
+  const pasGarde = new Set();
+  function garder(k, v) {
+    let ok = LS.set(k, v);
+    for (const c of ["cp_meteo", "cp_vent", "cp_photos", "cp_data2", "cp_flow"]) { if (ok) break; try { localStorage.removeItem(c); } catch (e) { } ok = LS.set(k, v); }
+    if (ok) pasGarde.delete(k); else pasGarde.add(k);
+    return ok;
+  }
+  const PLEIN = "Pas gardé : mémoire du téléphone pleine. Enregistre tout de suite le carnet dans un fichier (onglet Carnet).";
+  const liste = k => { const l = LS.get(k, []); return Array.isArray(l) ? l.filter(x => x && typeof x === "object") : []; };
   const PAL = {
     jour: ["#d6e2ea", "#f3d27e", "#eea13f", "#d9602a", "#9c2a1c"],
     nuit: ["#3a4c66", "#1f7a8c", "#35b7a0", "#f2d24b", "#ff7b3a"]
@@ -31,7 +73,7 @@
     plan: Object.assign({ day: 0, depart: "06:00", hours: 4, species: "loup", origin: "home" }, LS.get("cp_plan", {})),
     themeMode: LS.get("cp_theme", "auto"),
     origin: LS.get("cp_origin", window.HOME),
-    carnet: LS.get("cp_carnet", []),
+    carnet: liste("cp_carnet"),
     results: [],
     selected: null
   };
@@ -182,8 +224,12 @@
   const oublier = k => { try { localStorage.removeItem(k); } catch (e) { } };
   // Météo sans mer neuve : on prend la mer de la dernière prévision complète (moins de 4 jours), sinon une mer vide
   // (la bouée prend alors la main, voir offshoreSeries). D.mer dit laquelle ; absent = mer du jour, rien de provisoire.
+  // Mer utile = au moins une houle prévue à partir de maintenant. Une réponse reçue mais vide compte comme un échec (24 déc. 2026).
+  const merUtile = s => Array.isArray(s) && s.some(z => { const h = z && z.hourly, t0 = Date.now() - 3600000;
+    return !!(h && Array.isArray(h.time) && Array.isArray(h.wave_height)) && h.time.some((t, k) => h.wave_height[k] != null && Date.parse(t) >= t0); });
+  const lisible = c => !!(c && isFinite(c.at) && Array.isArray(c.f) && c.f.length > 1 && c.f.every(z => z && z.hourly && Array.isArray(z.hourly.time)) && c.f[1].daily);
   function donneesProvisoires(m) {
-    const c = LS.get("cp_data2", null), garde = !!(c && Array.isArray(c.s) && Date.now() - c.at < MER_GARDEE_MAX);
+    const c = LS.get("cp_data2", null), garde = !!(c && Date.now() - c.at < MER_GARDEE_MAX && merUtile(c.s));
     const s = garde ? c.s : window.DATA.ZS.map(() => ({ hourly: { time: [] } }));
     const D = parseData({ at: m.at, f: m.f, multi: m.multi, s });
     D.mer = garde ? { mode: "gardee", at: c.at } : { mode: "vide", at: null };
@@ -191,9 +237,9 @@
   }
   // Dernières prévisions gardées : les plus récentes des deux clés. null si rien.
   function donneesGardees() {
-    const c = LS.get("cp_data2", null), m = LS.get("cp_meteo", null);
-    try { if (m && Array.isArray(m.f) && (!c || m.at > c.at)) return { at: m.at, data: donneesProvisoires(m) }; } catch (e) { }
-    return c ? { at: c.at, data: parseData(c) } : null;
+    const c0 = LS.get("cp_data2", null), c = lisible(c0) ? c0 : null, m = LS.get("cp_meteo", null);
+    try { if (lisible(m) && (!c || m.at > c.at)) return { at: m.at, data: donneesProvisoires(m) }; } catch (e) { oublier("cp_meteo"); }
+    try { return c ? { at: c.at, data: merUtile(c.s) ? parseData(c) : donneesProvisoires(c) } : null; } catch (e) { return null; }
   }
   const quand = at => `le ${dayName(new Date(at))} à ${hm(new Date(at))}`;
   const getJson = async (url, ms) => { const { j } = await fetchT(url, ms); if (!Array.isArray(j)) throw new Error(j.reason || "réponse inattendue"); return j; };
@@ -201,9 +247,10 @@
   // n = numéro du passage (voir charger) ; manuel = bouton « Mettre à jour » (redemande tout).
   async function chargerMeteoMer(force, manuel, n) {
     const actuel = () => n === passe; // un passage plus récent est parti : on ne touche plus ni au bandeau ni à lastOk
-    const cached = LS.get("cp_data2", null), seule = LS.get("cp_meteo", null);
-    const seuleNeuve = seule && Array.isArray(seule.f) && Date.now() - seule.at < NEUF ? seule : null;
-    if (!force && !seuleNeuve && cached && Date.now() - cached.at < NEUF) {
+    const neuve = c => lisible(c) && Date.now() - c.at < NEUF, cached = LS.get("cp_data2", null), seule = LS.get("cp_meteo", null);
+    // Météo neuve sans mer : cp_meteo, ou cp_data2 rangé avec une mer vide.
+    const seuleNeuve = neuve(seule) ? seule : neuve(cached) && !merUtile(cached.s) ? cached : null;
+    if (!force && !seuleNeuve && neuve(cached)) {
       // Prévisions récentes (moins de 45 min) : pas de téléchargement. Correction du 20 nov. 2026 (défaut vu sur l'A55) :
       // si le téléphone se sait hors ligne, on le dit quand même, et lastOk = false pour que le retour du réseau relance la mise à jour.
       if (actuel()) {
@@ -211,10 +258,11 @@
         if (!lastOk) banner(`Pas de réseau. J'affiche les prévisions reçues ${quand(cached.at)}. Nouvel essai automatique dès qu'il revient.`);
       }
       const data = parseData(cached);
+      meteoLa(); // Hub'Eau ou les routes peuvent tarder : la liste s'affiche dans 1,5 s au plus (défaut du 24 déc. : ≈ 35 s)
       return ranger("meteo", n, () => { state.data = data; etat.mer = "ok"; });
     }
     const U = window.DATA.urls(window.WX_POINTS), base = U.forecast;
-    const sP = getJson(U.marine, DELAI.mer).then(s => ({ s }), e => ({ e })); // l'échec de la mer n'arrête rien
+    const sP = getJson(U.marine, DELAI.mer).then(s => merUtile(s) ? { s } : { e: new Error("mer vide") }, e => ({ e })); // l'échec de la mer n'arrête rien
     // Météo reçue il y a moins de 45 min et mer manquante : on ne redemande que la mer (sauf bouton « Mettre à jour »).
     let m = manuel ? null : seuleNeuve;
     const deja = !!m;
@@ -246,7 +294,7 @@
     let r = await Promise.race([sP, attendre(ATTENTE_AVANT_AFFICHAGE).then(() => null)]);
     if (!r || !r.s) {
       // La mer tarde (r null) ou a échoué : on affiche sans elle.
-      if (!deja) LS.set("cp_meteo", m);
+      if (!deja) LS.set("cp_meteo", { at: m.at, f: m.f, multi: m.multi });
       const D = donneesProvisoires(m), tarde = !r;
       if (!tarde && actuel()) lastOk = false;
       ranger("meteo", n, () => { state.data = D; etat.mer = tarde ? "attente" : "echec"; });
@@ -254,8 +302,10 @@
     }
     if (r.s) {
       const raw = { at: m.at, f: m.f, s: r.s, multi: m.multi };
-      LS.set("cp_data2", raw); oublier("cp_meteo");
-      if (actuel()) lastOk = true;
+      if (LS.set("cp_data2", raw)) oublier("cp_meteo");
+      // La mer vient d'arriver : le réseau marche, on enlève « Pas de réseau » (coupure brève pendant la requête), sauf si le
+      // téléphone se dit encore hors ligne.
+      if (actuel()) { lastOk = navigator.onLine !== false; if (lastOk) banner(""); }
       const data = parseData(raw);
       return ranger("meteo", n, () => { state.data = data; etat.mer = "ok"; });
     }
@@ -302,32 +352,50 @@
 
   // ---------- Débits des fleuves (Hub'Eau, données Vigicrues) ----------
   // Une station par fleuve (window.RIVERS). Débit horaire des 7 derniers jours. Gardé 30 min sur le téléphone.
-  // debitsGardes : heure des débits gardés, quand aucune station n'a répondu et que l'appli montre les derniers reçus (sinon null).
-  let debitsGardes = null;
+  // 24 déc. 2026 (contrôle) : chaque fleuve a sa propre heure de réception (at). Un fleuve qui ne répond pas garde sa dernière valeur et
+  // est redemandé au chargement suivant (avant : liste incomplète resservie 30 min, ex. page rechargée pendant le téléchargement,
+  // et mauvais 1er pendant 30 min). cp_flow garde le format d'avant { at, rivers } ; at = 0 si un fleuve manque : l'ancienne version
+  // de l'appli redemande alors tout.
+  const DEBIT_NEUF = 30 * 60 * 1000;
+  function debitsGardes() {
+    const c = LS.get("cp_flow", null), out = {};
+    Object.keys(window.RIVERS).forEach(k => {
+      const r = c && c.rivers && c.rivers[k];
+      if (r && Array.isArray(r.pts) && r.pts.length >= 6 && r.pts.every(p => Array.isArray(p) && isFinite(p[0]) && isFinite(p[1])))
+        out[k] = { name: window.RIVERS[k].name, pts: r.pts, ref: null, at: isFinite(r.at) ? r.at : +c.at || 0 };
+    });
+    return withRefs(out);
+  }
+  const debitsVieux = l => Object.keys(window.RIVERS).filter(k => !l[k] || !(Date.now() - l[k].at < DEBIT_NEUF)); // à redemander
+  const sansHabituel = () => { const R = storedRefs(); return Object.keys(window.RIVERS).some(k => !R[k]); };
   async function fetchFlows(force) {
-    const cached = LS.get("cp_flow", null);
-    if (!force && cached && Date.now() - cached.at < 30 * 60 * 1000) { debitsGardes = null; return withRefs(cached.rivers); }
+    const g = debitsGardes(), ask = force ? Object.keys(window.RIVERS) : debitsVieux(g);
+    if (!ask.length && !sansHabituel()) return g;
     const since = new Date(Date.now() - 16 * 86400000).toISOString().slice(0, 19); // 16 j : mémoire des crues (couleur de l'eau)
-    const refs = await fetchFlowRefs();
-    const rivers = {};
-    await Promise.all(Object.entries(window.RIVERS).map(async ([key, rv]) => {
+    await fetchFlowRefs();
+    const recus = {};
+    await Promise.all(ask.map(async key => {
+      const rv = window.RIVERS[key];
       try {
         const url = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${rv.station}&grandeur_hydro=Q&timestep=60&date_debut_obs=${since}&size=500&fields=date_obs,resultat_obs`;
         const { j } = await fetchT(url, DELAI.debits);
         const pts = (j.data || []).map(o => [Date.parse(o.date_obs), o.resultat_obs == null ? null : o.resultat_obs / rv.div]).filter(p => isFinite(p[0]) && p[1] != null).sort((a, b) => a[0] - b[0]);
-        if (pts.length >= 6) rivers[key] = { name: rv.name, pts, ref: refs[key] || null };
-      } catch (e) { /* station muette : on se rabat sur la pluie */ }
+        if (pts.length >= 6) recus[key] = { name: rv.name, pts, ref: null, at: Date.now() };
+      } catch (e) { /* station muette : dernière valeur gardée, sinon la pluie */ }
     }));
-    // Sans réseau (aucune station n'a répondu) : on garde les derniers débits reçus au lieu de les effacer.
-    if (!Object.keys(rivers).length && cached) { debitsGardes = cached.at; return withRefs(cached.rivers); }
-    debitsGardes = null;
-    LS.set("cp_flow", { at: Date.now(), rivers });
+    // Relu maintenant : un autre passage a pu ranger un fleuve entre-temps ; on garde toujours le plus récent.
+    const rivers = {}, avant = debitsGardes();
+    Object.keys(window.RIVERS).forEach(k => { const l = [avant[k], recus[k]].filter(Boolean).sort((a, b) => b.at - a.at); if (l.length) rivers[k] = l[0]; });
+    withRefs(rivers);
+    const l = Object.keys(window.RIVERS);
+    if (Object.keys(recus).length) LS.set("cp_flow", { at: l.every(k => rivers[k]) ? Math.min(...l.map(k => rivers[k].at)) : 0, rivers });
     return rivers;
   }
   // ---------- Houle mesurée (bouées Candhis d'Espiguette et de Sète) ----------
   // Rangée toutes les 3 h environ par la tâche GitHub « alertes » dans la branche « donnees » (la clé Candhis ne peut pas être
   // dans l'appli, qui est publique). Gardée sur le téléphone : sans réseau, on affiche la dernière reçue avec son heure.
   const HOULE_URL = "https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/donnees/houle.json";
+  let houleRatee = false; // dernier relevé des bouées pas reçu : dit en bas de page
   async function fetchHoule(force) {
     const cached = LS.get("cp_houle", null);
     if (!force && cached && Date.now() - cached.at < 20 * 60 * 1000) return cached.d;
@@ -336,8 +404,9 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       if (!d || !Array.isArray(d.bouees)) throw new Error("réponse inattendue");
       LS.set("cp_houle", { at: Date.now(), d });
+      houleRatee = false;
       return d;
-    } catch (e) { return cached ? cached.d : null; }
+    } catch (e) { houleRatee = true; return cached && cached.d && Array.isArray(cached.d.bouees) ? cached.d : null; }
   }
   // ---------- Photos satellite des postes (demande de Nico, 4 déc. 2026) ----------
   // Rangées chaque jour par la tâche GitHub « photos » dans la branche « photos » : au plus 2 photos Sentinel-2 par poste,
@@ -541,8 +610,8 @@
     mer: { label: "Mer", opts: ["calme", "agitée", "forte"] },
     pechable: { label: "Pêchable", opts: ["oui", "non"] }
   };
-  state.releves = LS.get("cp_releves", []);
-  const saveReleves = () => LS.set("cp_releves", state.releves);
+  state.releves = liste("cp_releves");
+  const saveReleves = () => garder("cp_releves", state.releves);
   // Bouée la plus proche : Espiguette pour les postes à l'est de 3,95° E (1 à 11), Sète pour les autres (même règle que la note houle d'essai).
   function lastWave(spot) {
     const H = state.houle; if (!H || !H.bouees) return null;
@@ -587,8 +656,9 @@
       const now = new Date();
       const rel = { v: 1, id: now.getTime(), t: now.toISOString(), poste: spot.id, nom: spot.name,
         vu: { eau: pick.eau || null, mer: pick.mer || null, pechable: pick.pechable || null }, appli: estimates(spot, now), envoye: null };
-      state.releves.unshift(rel); saveReleves();
-      box.innerHTML = `<p><b>Relevé enregistré à ${hm(now)}</b> sur ce téléphone.</p>
+      state.releves.unshift(rel); const ok = saveReleves();
+      if (!ok) toast(PLEIN, 10000);
+      box.innerHTML = `<p>${ok ? `<b>Relevé enregistré à ${hm(now)}</b> sur ce téléphone.` : `<b class="warn">${PLEIN}</b>`}</p>
         <div class="row"><button type="button" class="btn primary" id="relLog">Noter ma sortie ici</button><button type="button" class="link" id="relUndo">Annuler ce relevé</button></div>`;
       $("#relLog").onclick = () => { closeSheet(); prefillCarnet(rel); };
       $("#relUndo").onclick = () => { state.releves = state.releves.filter(x => x.id !== rel.id); saveReleves(); box.hidden = true; renderReleves(); toast("Relevé annulé"); };
@@ -634,11 +704,16 @@
     const pc = pe ? ` — pêche : ${pe.loups} loup(s), ${pe.dorades} dorade(s), ${pe.touches == null ? "touches pas comptées" : pe.touches + " touche(s)"} en ${f(pe.duree_h)} h` : " — pêche : pas encore notée";
     return `- ${dayName(t)} ${hm(t)} · ${r.nom} (${r.poste}) — vu : ${vu} — appli : ${ap || "pas de données"}${pc}`;
   }
+  // Point hors classement : ses notes n'ont pas de sens, elles restent dans le téléphone et ne partent pas dans le ticket (24 déc. 2026).
+  function sansNotes(r) {
+    const s = SPOTS.find(x => x.id === r.poste); if (!s || !sansNote(s) || !r.appli) return r.appli;
+    const { note_loup, note_dorade, ...a } = r.appli; return a;
+  }
   function issueFor(list) {
     const d = new Date(list[0].t); // list : du plus ancien au plus récent
     const title = `Relevés sur place : ${dayName(d)}${list.length > 1 ? ` (${list.length})` : ""}`;
     const body = `Relevés « Je suis sur place » envoyés depuis l'appli (${list.length}).\n\n${list.map(releveLine).join("\n")}\n\n` +
-      "<details><summary>Données (pour Claude)</summary>\n\n```json\n" + JSON.stringify(list.map(({ envoye, nom, ...r }) => ({ ...r, peche: pecheOf(r) }))) + "\n```\n</details>\n";
+      "<details><summary>Données (pour Claude)</summary>\n\n```json\n" + JSON.stringify(list.map(({ envoye, nom, ...r }) => ({ ...r, appli: sansNotes(r), peche: pecheOf(r) }))) + "\n```\n</details>\n";
     return `${ISSUE_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   }
   function renderReleves() {
@@ -959,9 +1034,9 @@
     renderList();
     renderConditions();
     $("#legend").innerHTML = PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<small class="sub">&nbsp;faible → forte</small>`;
-    const D = state.data;
+    const D = state.data, dt = etatDebits();
     const mfUntil = D.multi && D.mfEnd > 0 ? ` · Météo-France jusqu'au ${dayName(D.times[D.mfEnd])} ${D.times[D.mfEnd].getHours()} h, puis ECMWF` : D.multi ? "" : " · modèle par défaut d'Open-Meteo (Météo-France indisponible)";
-    $("#fresh").textContent = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${Object.keys(state.flows || {}).length}/${Object.keys(window.RIVERS).length} fleuves${refMissing().length ? ` (débit habituel manquant : ${refMissing().map(k => window.RIVERS[k].name.split(" ")[0]).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}${ventPoste(SPOTS[0]) ? "" : " · vent des zones (vent au poste pas reçu)"}`;
+    $("#fresh").textContent = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${dt.utile.length}/${Object.keys(window.RIVERS).length} fleuves${dt.vieux.length ? ` (trop ancien : ${dt.vieux.map(nomFleuve).join(", ")})` : ""}${dt.sansRef.length ? ` (débit habituel manquant : ${dt.sansRef.map(nomFleuve).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}${ventPoste(SPOTS[0]) ? "" : " · vent des zones (vent au poste pas reçu)"}${houleRatee ? ` · bouées pas reçues${state.houle ? ` (relevé gardé ${quand(state.houle.genere)})` : ""}` : ""}`;
     remettre();
   }
   // Un redessin change la hauteur des blocs du haut : sans repère, la liste (ou le réglage qu'on touche) sauterait sous le doigt.
@@ -983,19 +1058,26 @@
   const etat = { mer: "", debits: "", houle: "", vent: "", routes: "" };
   let miseAJour = false; // vrai tant qu'on montre les prévisions gardées, en attendant la nouvelle météo (bandeau du haut)
   const nomFleuve = k => window.RIVERS[k].name.split(" ")[0];
+  // Fleuves : absents (rien), vieux (dernière mesure de plus de 36 h : flowAt ne s'en sert plus), sansRef (débit habituel manquant),
+  // gardes (pas mis à jour depuis plus de 3 h [P], valeur encore utilisable).
+  function etatDebits() {
+    const F = state.flows || {}, now = new Date(), l = Object.keys(window.RIVERS), utile = l.filter(k => F[k] && flowAt(k, now));
+    return { absents: l.filter(k => !F[k]), vieux: l.filter(k => F[k] && !flowAt(k, now)), utile, sansRef: utile.filter(k => !F[k].ref), gardes: utile.filter(k => Date.now() - F[k].at > 3 * 3600000) };
+  }
   function manques() {
     const D = state.data, out = []; if (!D) return out;
     // Bandeau du haut déjà affiché (pas de réseau, ou mise à jour en cours) : on ne répète pas « en route ».
     const muet = navigator.onLine === false || miseAJour || !$("#banner").hidden;
-    const F = state.flows || {}, absents = Object.keys(window.RIVERS).filter(k => !F[k]), sansRef = refMissing();
+    const d = etatDebits(), noms = l => l.map(nomFleuve).join(", ");
     const attente = etat.debits === "attente" && !muet;
-    if (attente) out.push({ k: "debits", attente, txt: "débits des fleuves" + (absents.length === Object.keys(window.RIVERS).length ? " (en attendant, la pluie sert d'estimation : une crue peut tout changer)" : " (en attendant, les derniers reçus)") });
+    if (attente) out.push({ k: "debits", attente, txt: "débits des fleuves" + (d.absents.length + d.vieux.length ? " (en attendant, la pluie sert d'estimation, moins sûre : une crue peut tout changer)" : " (en attendant, les derniers reçus)") });
     else {
       const l = [];
-      if (absents.length) l.push(`débit pas reçu : ${absents.map(nomFleuve).join(", ")} (la pluie sert d'estimation, une crue n'est pas comptée)`);
-      if (sansRef.length) l.push(`débit habituel pas reçu : ${sansRef.map(nomFleuve).join(", ")} (une crue n'est pas comptée)`);
-      if (debitsGardes && !muet) l.push(`débits pas reçus : j'utilise ceux gardés ${quand(debitsGardes)}`);
-      if (l.length) out.push({ k: "debits", attente: false, txt: l.join(" ; ") });
+      if (d.absents.length) l.push(`débit pas reçu : ${noms(d.absents)} (estimé d'après la pluie, moins sûr : une crue peut être mal vue)`);
+      if (d.vieux.length) l.push(`débit trop ancien, plus de 36 h : ${noms(d.vieux)} (estimé d'après la pluie, moins sûr : une crue peut être mal vue)`);
+      if (d.sansRef.length) l.push(`débit habituel pas reçu : ${noms(d.sansRef)} (impossible de dire si le fleuve est haut)`);
+      if (d.gardes.length && !muet) l.push(`débit pas mis à jour : ${noms(d.gardes)} (valeur reçue ${quand(Math.min(...d.gardes.map(k => state.flows[k].at)))})`);
+      if (l.length) out.push({ k: "debits", debits: true, attente: false, txt: l.join(" ; ") });
     }
     const mode = merMode();
     if (mode !== "ok") {
@@ -1005,6 +1087,11 @@
         ? `${b}, houle inconnue : la mer n'est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué`
         : mode === "gardee" ? `${b} : en attendant, celle reçue ${quand(D.mer.at)}`
         : `${b} : en attendant, houle mesurée aux bouées (${g.b.nom} ${g.m.h.toFixed(1).replace(".", ",")} m ${quand(g.t)}), supposée constante` });
+    }
+    // Mer reçue, mais sans houle à l'heure conseillée (série coupée ou trou) : le classement reste celui du modèle, et on le dit.
+    else {
+      const l = state.results.filter(r => r.feasible && classe(r.spot) && r.best), sans = l.filter(r => conditions(r.spot, r.best.i).hsLocal == null);
+      if (sans.length) out.push({ k: "mer", mer: true, attente: false, txt: `houle inconnue à cette heure ${sans.length === l.length ? "" : `pour ${sans.length} poste(s) (${sans.slice(0, 3).map(r => r.spot.name).join(", ")}${sans.length > 3 ? "…" : ""}) `}: la mer n'y est pas comptée, la note est trop haute et le danger de la mer n'est pas évalué` });
     }
     if (!muet) {
       if (etat.houle === "attente") out.push({ k: "houle", attente: true, txt: "houle des bouées" });
@@ -1016,14 +1103,15 @@
   function renderProvisoire() {
     const el = $("#provisoire"), l = manques();
     el.hidden = !l.length; el.dataset.manque = l.map(x => x.k).join(",");
-    state.provisoire = !!l.length || miseAJour;
+    // Prévisions de plus de 45 min montrées après une mise à jour ratée (pas de réseau) : le classement reste à confirmer.
+    state.provisoire = !!l.length || miseAJour || (!lastOk && Date.now() - state.data.fetchedAt > NEUF);
     if (!l.length) { el.innerHTML = ""; return; }
     const route = l.filter(x => x.attente && !x.mer), reste = l.filter(x => !x.attente || x.mer), rate = l.some(x => !x.attente);
-    const auto = retryT != null || navigator.onLine === false; // un nouvel essai est-il vraiment prévu ?
+    const horsLigne = navigator.onLine === false; // un nouvel essai est-il vraiment prévu ?
     el.innerHTML = `<b>Classement provisoire :</b> il peut encore changer.<ul>`
       + (route.length ? `<li>En route : ${esc(route.map(x => x.txt).join(", "))}.</li>` : "")
       + reste.map(x => `<li>${esc(x.txt[0].toUpperCase() + x.txt.slice(1))}.</li>`).join("") + "</ul>"
-      + (rate ? `<small>${auto && l.some(x => x.mer && !x.attente) ? "Nouvel essai automatique, ou touche" : "Touche"} « Mettre à jour » pour réessayer.</small>` : "");
+      + (rate ? `<small>${horsLigne || l.some(x => !x.attente && (x.mer && merMode() !== "ok" ? retryT : x.debits && debitT) != null) ? "Nouvel essai automatique, ou touche" : "Touche"} « Mettre à jour » pour réessayer.</small>` : "");
   }
 
   // ---------- Alertes des 3 prochains jours ----------
@@ -1042,10 +1130,13 @@
     const cls = ["a-ok", "a-info", "a-warn", "a-danger"];
     const mode = merMode(); // mer pas encore reçue : les coups de mer ne sont pas calculés, ou le sont sur l'ancienne prévision
     const sansMer = mode === "bouee" || mode === "inconnue";
+    // Mer reçue mais trouée dans les 72 h : le calcul des coups de mer (M.alerts) lit 0 m dans les trous.
+    const D = state.data, i0 = D.times.findIndex(t => t >= now), trou = sansMer ? -1 : D.times.findIndex((t, i) => i >= i0 && i <= i0 + 72 && ["W", "C", "E"].some(z => D.S[z] && D.S[z].hs[i] == null));
     $("#alerts").innerHTML = `<h3 class="nomt">Les 3 prochains jours</h3>` +
-      (sansMer ? `<div class="alert a-info" id="alertesSansMer"><b>Coups de mer pas encore calculés</b><br><small>La prévision de mer n'est pas reçue : méfie-toi, il peut y en avoir un.</small></div>` : "") +
+      (sansMer ? `<div class="alert a-info" id="alertesSansMer"><b>Coups de mer pas encore calculés</b><br><small>La prévision de mer n'est pas reçue : méfie-toi, il peut y en avoir un.</small></div>`
+        : trou >= 0 ? `<div class="alert a-info" id="alertesSansMer"><b>Coups de mer : prévision incomplète</b><br><small>La houle manque à partir du ${dayName(D.times[trou])} à ${hm(D.times[trou])} : un coup de mer peut ne pas être annoncé.</small></div>` : "") +
       (list.length ? list.map(a => `<div class="alert ${cls[a.level]}"><b>${icon[a.kind] || ""} ${esc(a.title)}</b><br><small>${esc(a.text)}</small></div>`).join("")
-        : `<p class="sub">Rien de marquant : ${sansMer ? "ni vent fort" : "ni coup de mer, ni vent fort"}, ni fortes pluies prévus.</p>`) +
+        : `<p class="sub">Rien de marquant : ${sansMer || trou >= 0 ? "ni vent fort" : "ni coup de mer, ni vent fort"}, ni fortes pluies prévus.</p>`) +
       (mode === "gardee" ? `<p class="sub">Coups de mer calculés avec la prévision de mer reçue ${quand(state.data.mer.at)}.</p>` : "") +
       `<details><summary>Fleuves maintenant</summary><ul class="rivers">${rivers}</ul>
        <p class="sub"><a href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues</a> · <a href="https://www.meteolanguedoc.com/" target="_blank" rel="noopener">Météo Languedoc</a> (prévisionnistes, à lire en complément)</p></details>`;
@@ -1168,7 +1259,7 @@
     state.selected = id;
     const nn = sansNote(s);
     // Sans note : on garde ce que l'appli sait (vent, lumière, eau…), sans les pourcentages ni les « x/5 ».
-    const facts = nn ? (b ? b.factors.filter(f => f.k !== "Poste" && f.k !== "Saison" && f.k !== "Carnet").map(f => `<tr><th>${f.k}</th><td>${esc(f.why.replace(/ → \d\/5.*$/, "").replace(/ · facteur adouci.*$/, ""))}</td></tr>`).join("") : "")
+    const facts = nn ? (b ? b.factors.filter(f => f.k !== "Poste" && f.k !== "Saison" && f.k !== "Carnet").map(f => `<tr><th>${f.k}</th><td>${esc(f.why.replace(/ → \d\/5.*$/, "").replace(/ · facteur adouci.*$/, "").replace(/, comptée 100 %, la note est donc trop haute/, ""))}</td></tr>`).join("") : "")
       : b ? b.factors.map(f => `<tr><th>${f.k}</th><td>${Math.round(f.v * 100)} %${f.note != null ? `<br><b>${f.note}/5</b>` : ""}</td><td>${esc(f.why)}</td></tr>`).join("") : "";
     const sc = b ? M.SCENARIOS[b.scenario] : null;
     const seaF = b ? b.factors.find(f => f.k === "Mer") : null;
@@ -1362,8 +1453,8 @@
       if (relLinked && relLinked.envoye) { relLinked.envoye = null; relLinked.complement = true; saveReleves(); }
       state.relLink = null; $("#prefillNote").hidden = true;
       entry.snapshot = snapshot(entry);
-      state.carnet.unshift(entry); LS.set("cp_carnet", state.carnet);
-      e.target.reset(); bindCarnetDefaults(); renderCarnet(); renderReleves(); render(); toast("Sortie enregistrée");
+      state.carnet.unshift(entry); const ok = garder("cp_carnet", state.carnet);
+      e.target.reset(); bindCarnetDefaults(); renderCarnet(); renderReleves(); render(); ok ? toast("Sortie enregistrée") : toast(PLEIN, 10000);
     });
     $("#exportBtn").onclick = async () => {
       const txt = JSON.stringify(state.carnet);
@@ -1396,17 +1487,21 @@
     renderExport(); toast("Carnet enregistré dans les téléchargements");
   }
   function renderExport() {
-    const x = LS.get("cp_export", null), a = new Set(x && x.carnet), b = new Set(x && x.releves);
+    const x0 = LS.get("cp_export", null), x = x0 && isFinite(x0.at) ? x0 : null, l = v => new Set(Array.isArray(v) ? v : []);
+    const a = l(x && x.carnet), b = l(x && x.releves);
     const n = state.carnet.filter(e => !a.has(e.id)).length, r = state.releves.filter(e => !b.has(e.id)).length;
     const reste = [n ? `${n} sortie(s)` : "", r ? `${r} relevé(s)` : ""].filter(Boolean).join(" et ");
-    $("#exportInfo").innerHTML = `Dernier fichier : ${x ? esc(quand(x.at)) : "jamais"}. ${reste ? `<b>${reste} pas encore dans un fichier.</b>` : state.carnet.length || state.releves.length ? "Tout y est." : "Carnet vide."}`;
+    $("#exportInfo").innerHTML = (pasGarde.size ? `<b class="warn">Mémoire du téléphone pleine : les derniers ajouts seront perdus à la fermeture. Enregistre le carnet dans un fichier maintenant.</b><br>` : "") + `Dernier fichier : ${x ? esc(quand(x.at)) : "jamais"}. ${reste ? `<b>${reste} pas encore dans un fichier.</b>` : state.carnet.length || state.releves.length ? "Tout y est." : "Carnet vide."}`;
   }
   // Import : fichier ou texte collé, nouveau format ou ancien (tableau de « Copier le carnet »). Rien n'est effacé ni remplacé :
   // on ajoute seulement ce qui manque. Chaque valeur est contrôlée (un fichier abîmé ou piégé ne doit rien casser ni afficher de code).
   const nb = (v, min = 0, max = 1e6) => { const x = typeof v === "string" && v.trim() === "" ? NaN : Number(v); return v != null && typeof v !== "boolean" && isFinite(x) && x >= min && x <= max ? x : null; };
   const txt = (v, max = 2000) => typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v) : "";
   const parmi = (v, l) => l.includes(v) ? v : null;
-  const numId = v => nb(v, 1, 9e15);
+  const entier = (v, max) => { const x = nb(v, 1, max); return x != null && Number.isInteger(x) ? x : null; }, numId = v => entier(v, 9e15);
+  // Vraie date (pas de 31 février) et vraie heure.
+  const vraiJour = v => { const m = /^(20\d{2})-(\d{2})-(\d{2})$/.exec(v); if (!m) return false; const d = new Date(+m[1], m[2] - 1, +m[3]); return d.getMonth() === m[2] - 1 && d.getDate() === +m[3]; };
+  const vraieHeure = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
   // Objet simple (nombres, textes courts, oui/non, listes) : le reste est jeté.
   function propre(v, prof = 4) {
     if (v === null || typeof v === "boolean") return v;
@@ -1426,16 +1521,16 @@
   }
   function sortiePropre(e) {
     if (!e || typeof e !== "object") return null;
-    const id = numId(e.id), spotId = nb(e.spotId, 1, 1e4), species = parmi(e.species, ["loup", "dorade", "les deux"]);
-    if (!id || !spotId || !species || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !/^\d{2}:\d{2}$/.test(e.start)) return null;
-    return { ...propre(e, 1), id, spotId, date: e.date, start: e.start, dur: nb(e.dur, 0, 48) ?? 0, species,
-      nLoup: nb(e.nLoup) ?? 0, nDorade: nb(e.nDorade) ?? 0, maxSize: nb(e.maxSize) || null, lure: txt(e.lure), notes: txt(e.notes),
+    const id = numId(e.id), spotId = entier(e.spotId, 1e4), species = parmi(e.species, ["loup", "dorade", "les deux"]);
+    if (!id || !spotId || !species || !vraiJour(e.date) || !vraieHeure(e.start)) return null;
+    return { ...propre(e, 1), id, spotId, date: e.date, start: e.start, dur: nb(e.dur, 0, 1000) ?? 0, species,
+      nLoup: nb(e.nLoup) ?? 0, nDorade: nb(e.nDorade) ?? 0, maxSize: nb(e.maxSize) || null, lure: txt(e.lure), notes: txt(e.notes, 20000),
       bites: nb(e.bites), nets: parmi(e.nets, ["aucun", "loin", "pres"]), trawlers: parmi(e.trawlers, ["0", "1", "2+"]),
       water: txt(e.water, 40) || null, releveId: numId(e.releveId), snapshot: snapPropre(e.snapshot) };
   }
   function relevePropre(r) {
     if (!r || typeof r !== "object") return null;
-    const id = numId(r.id), poste = nb(r.poste, 1, 1e4), vu = r.vu && typeof r.vu === "object" ? r.vu : {};
+    const id = numId(r.id), poste = entier(r.poste, 1e4), vu = r.vu && typeof r.vu === "object" ? r.vu : {};
     if (!id || !poste || typeof r.t !== "string" || !isFinite(Date.parse(r.t))) return null;
     return { ...propre(r), id, poste, t: r.t, nom: txt(r.nom, 200), appli: r.appli && typeof r.appli === "object" && !Array.isArray(r.appli) ? propre(r.appli) : null,
       vu: { eau: parmi(vu.eau, REL.eau.opts), mer: parmi(vu.mer, REL.mer.opts), pechable: parmi(vu.pechable, REL.pechable.opts) },
@@ -1453,10 +1548,11 @@
       return plus;
     };
     const s2 = ajouter(sorties, state.carnet, sortiePropre), r2 = ajouter(rels, state.releves, relevePropre);
-    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); LS.set("cp_carnet", state.carnet); }
+    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); garder("cp_carnet", state.carnet); }
     if (r2.length) { state.releves = state.releves.concat(r2).sort((a, b) => b.id - a.id); saveReleves(); }
     renderCarnet(); renderReleves(); render();
     $("#importBox").value = "";
+    if (pasGarde.size) return toast(PLEIN, 10000);
     toast(`Import : ${s2.length} sortie(s)${r2.length ? ` et ${r2.length} relevé(s)` : ""} ajoutée(s)${doublons ? `, ${doublons} déjà là` : ""}${refus ? `, ${refus} illisible(s) ignorée(s)` : ""}`);
   }
   function bindCarnetDefaults() { const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`; }
@@ -1490,12 +1586,12 @@
         <small>${res}${e.bites != null ? ` · ${esc(e.bites)} touche(s)` : ""} · ${esc(e.lure || "")}</small>
         ${e.water ? `<small>Eau vue : ${esc(e.water)}${e.snapshot && e.snapshot.waterPred ? ` (estimée : ${esc(e.snapshot.waterPred)}, ${esc(String(e.snapshot.turb).replace(".", ","))} FNU)` : ""}</small>` : ""}
         ${e.nets || e.trawlers ? `<small>Filets : ${{ aucun: "aucun", loin: "au large", pres: "près du bord" }[e.nets] || "pas regardé"} · chalutiers : ${e.trawlers == null ? "pas regardé" : e.trawlers === "0" ? "aucun" : esc(e.trawlers)}</small>` : ""}
-        ${sn ? `<small>Vent ${esc(sn.wind)} km/h ${M.compass(+sn.windDir || 0)}, mer ${esc(sn.sea)}${sn.falling ? " qui retombe" : ""}, ${esc(sn.light)} · note prévue : loup ${esc(sn.scoreLoup)}, dorade ${esc(sn.scoreDorade)}${sn.merProvisoire ? ` (${esc(sn.merProvisoire)} : note provisoire)` : ""}</small>` : ""}
+        ${sn ? `<small>Vent ${esc(sn.wind)} km/h ${M.compass(+sn.windDir || 0)}, mer ${esc(sn.sea)}${sn.falling ? " qui retombe" : ""}, ${esc(sn.light)}${sansNote(s) ? " · hors classement, sans note" : ` · note prévue : loup ${esc(sn.scoreLoup)}, dorade ${esc(sn.scoreDorade)}${sn.merProvisoire ? ` (${esc(sn.merProvisoire)} : note provisoire)` : ""}`}</small>` : ""}
         ${e.notes ? `<small>${esc(e.notes)}</small>` : ""}
         <button class="link" data-del="${esc(e.id)}">Supprimer</button></div>`;
     }).join("");
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-      state.carnet = state.carnet.filter(e => e.id !== +b.dataset.del); LS.set("cp_carnet", state.carnet); renderCarnet(); render();
+      state.carnet = state.carnet.filter(e => e.id !== +b.dataset.del); garder("cp_carnet", state.carnet); renderCarnet(); render();
     });
   }
 
@@ -1508,7 +1604,7 @@
   }
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
   let toastT;
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3000); }
+  function toast(msg, ms = 3000) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
   // Bandeau collé sous l'en-tête (ajout du 20 nov. 2026) : visible même quand la page est descendue (vu dans l'essai : caché au-dessus).
   function banner(msg) { const b = $("#banner"); b.textContent = msg; b.hidden = !msg; if (msg) b.style.top = $("header.top").offsetHeight + "px"; }
 
@@ -1543,23 +1639,37 @@
   }
   function charger(force, manuel) {
     const n = ++passe;
-    clearTimeout(retryT); retryT = null;
+    clearTimeout(retryT); retryT = null; clearTimeout(debitT); debitT = null;
     etat.debits = etat.houle = etat.vent = "attente"; etat.mer = "attente";
     fetchPhotos(force); // photos satellite : jamais attendues (4 déc. 2026)
     // Vent au poste : jamais attendu (22 nov. 2026)
-    fetchVent(force).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
-    const debits = fetchFlows(force).catch(() => state.flows || {}).then(fl => ranger("debits", n, () => { state.flows = fl; etat.debits = "ok"; }));
-    fetchHoule(force).catch(() => null).then(h => ranger("houle", n, () => { if (h) state.houle = h; etat.houle = "ok"; }));
+    fetchVent(manuel).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
+    const debits = chargerDebits(manuel, n);
+    fetchHoule(manuel).catch(() => null).then(h => ranger("houle", n, () => { if (h) state.houle = h; etat.houle = "ok"; }));
     // Routes : calculées une fois par départ ; redemandées si le service n'avait pas répondu (estimation).
-    if (!state.drive || state.drive.src !== "OSRM" || !force) { etat.routes = "attente"; computeDrive().catch(() => { }).then(() => ranger("routes", n, () => { etat.routes = "ok"; })); }
+    if (!state.drive || state.drive.src !== "OSRM" || !force) lancerRoutes(() => ranger("routes", n, () => { }));
     return Promise.all([chargerMeteoMer(force, manuel, n), Promise.race([debits, attendre(8000)])]);
   }
-  // Départ ou position changés : nouveaux temps de route (les anciens restent en attendant : le bandeau le dit).
-  let routesN = 0;
-  function majRoutes() {
-    const n = ++routesN; etat.routes = "attente"; render();
-    computeDrive().catch(() => { }).then(() => { if (n === routesN) { etat.routes = "ok"; render(); } });
+  // Débits : ceux qui manquent sont redemandés seuls (sans relancer la météo) au bout de 10 s, 30 s puis 60 s, puis au retour sur
+  // l'appli ou du réseau (24 déc. 2026 ; avant, il fallait toucher « Mettre à jour »).
+  let debitT = null, debitN = 0;
+  function chargerDebits(force, n) {
+    return fetchFlows(force).catch(() => debitsGardes()).then(fl => ranger("debits", n, () => {
+      state.flows = fl; etat.debits = "ok";
+      clearTimeout(debitT); debitT = null;
+      if (!debitsVieux(fl).length && !refMissing().length) { debitN = 0; return; }
+      if (debitN < RETRY_S.length && navigator.onLine !== false) debitT = setTimeout(relancerDebits, RETRY_S[debitN++] * 1000);
+    }));
   }
+  function relancerDebits() { debitT = null; if (etat.debits === "attente") return; etat.debits = "attente"; if (state.data) renderProvisoire(); chargerDebits(false, passe); }
+  // Départ ou position changés : nouveaux temps de route (les anciens restent en attendant : le bandeau le dit).
+  // routesN : seul le dernier calcul lancé éteint « temps de route en route » (24 déc. 2026 : l'ancienne réponse l'éteignait).
+  let routesN = 0;
+  function lancerRoutes(apres) {
+    const n = ++routesN; etat.routes = "attente";
+    computeDrive().catch(() => { }).then(() => { if (n === routesN) { etat.routes = "ok"; apres(); } });
+  }
+  function majRoutes() { lancerRoutes(() => { render(); majFiche(); }); render(); }
   async function refresh(manual) {
     if (busy) { if (manual) toast("Mise à jour déjà en cours…"); return; }
     busy = true;
@@ -1572,12 +1682,17 @@
     } finally { busy = false; }
     programmer();
   }
-  const retryNow = () => { if (!lastOk) { retryN = 0; setTimeout(() => refresh(false), 3000); } }; // 3 s : laisser le réseau s'établir
+  const retryNow = () => { // 3 s : laisser le réseau s'établir
+    debitN = 0;
+    if (!lastOk) { retryN = 0; setTimeout(() => refresh(false), 3000); }
+    else if (etat.debits === "ok" && (debitsVieux(state.flows || {}).length || refMissing().length)) { clearTimeout(debitT); debitT = setTimeout(relancerDebits, 3000); }
+  };
   window.addEventListener("online", retryNow);
   // Réseau perdu pendant que l'appli est ouverte (ajout du 20 nov. 2026) : on le dit tout de suite, sans attendre un essai raté.
   window.addEventListener("offline", () => {
     lastOk = false;
     const at = state.data && state.data.fetchedAt;
+    clearTimeout(debitT); debitT = null;
     banner("Pas de réseau." + (at ? ` J'affiche les prévisions reçues le ${dayName(at)} à ${hm(at)}.` : "") + " Nouvel essai automatique dès qu'il revient.");
     if (state.data) renderProvisoire();
   });
@@ -1590,8 +1705,8 @@
     $("#reco").innerHTML = "<p>Chargement de la météo…</p>";
     setInterval(() => { applyTheme(); }, 5 * 60 * 1000);
     // En attendant les réponses : derniers débits et dernière houle gardés dans le téléphone.
-    const fl = LS.get("cp_flow", null), ho = LS.get("cp_houle", null);
-    state.flows = fl ? withRefs(fl.rivers) : {}; state.houle = ho ? ho.d : null;
+    const ho = LS.get("cp_houle", null);
+    state.flows = debitsGardes(); state.houle = ho && ho.d && Array.isArray(ho.d.bouees) ? ho.d : null;
     // Dernières prévisions gardées (plus de 45 min, moins de 4 jours) : affichées tout de suite, puis remplacées par les nouvelles
     // (22 nov. 2026 : sur la digue avec un réseau faible, l'appli restait sur « Chargement… » jusqu'à la réponse ou au délai).
     try {
