@@ -221,7 +221,9 @@ const NR = {
 
   D2: { nom: "réponse d'Open-Meteo reçue mais abîmée", f: async x => {
     const J = f => t => { const j = JSON.parse(t); return JSON.stringify(f(j) || j); }, sansH = k => J(j => { delete j[k].hourly; }), out = [];
-    const cas = { "mer, une zone sans heures": { mer: sansH(2) }, "mer, une zone vide": { mer: J(j => { j[1] = null; }) }, "mer, 2 zones sur 5": { mer: J(j => j.slice(0, 2)) }, "météo, une zone sans heures": { meteo_modeles: sansH(3), meteo_defaut: sansH(3) }, "météo, liste vide": { meteo_modeles: () => "[]", meteo_defaut: () => "[]" }, "météo, sans lever du soleil": { meteo_modeles: J(j => { j.forEach(z => delete z.daily); }), meteo_defaut: J(j => { j.forEach(z => delete z.daily); }) } };
+    const vides = J(j => { j.forEach(z => { for (const k in z.hourly) if (k !== "time") z.hourly[k] = z.hourly[k].map(() => null); }); }), sansT = J(j => { j.forEach(z => { z.hourly.time = []; }); });
+    const vieilles = J(j => { j.forEach(z => { z.hourly.time = z.hourly.time.map(t => { const d = new Date(Date.parse(t + "Z") - 10 * 24 * HEURE); return d.toISOString().slice(0, 16); }); }); });
+    const cas = { "mer, une zone sans heures": { mer: sansH(2) }, "mer, une zone vide": { mer: J(j => { j[1] = null; }) }, "mer, 2 zones sur 5": { mer: J(j => j.slice(0, 2)) }, "météo, une zone sans heures": { meteo_modeles: sansH(3), meteo_defaut: sansH(3) }, "météo, liste vide": { meteo_modeles: () => "[]", meteo_defaut: () => "[]" }, "météo, valeurs vides": { meteo_modeles: vides, meteo_defaut: vides }, "météo, heures d'il y a 10 jours": { meteo_modeles: vieilles, meteo_defaut: vieilles }, "météo, heures absentes": { meteo_modeles: sansT, meteo_defaut: sansT }, "météo, sans lever du soleil": { meteo_modeles: J(j => { j.forEach(z => delete z.daily); }), meteo_defaut: J(j => { j.forEach(z => delete z.daily); }) } };
     for (const [nom, modif] of Object.entries(cas)) out.push(...(await avec(x, { modif }, async o => {
       await dormir(3000); const v = await vue(o), dit = nom.startsWith("mer") ? v.n >= 16 && /mer pas reçue/.test(v.prov || "") : /météo/i.test(v.bandeau || "") && !/Chargement/.test(v.reco || "");
       o.net.modif = {}; const t = await attendre(async () => { const w = await vue(o); return w.n >= 16 && !w.prov && !w.bandeau; }, 14000); const egal = t != null && await classes(o.page) === x.REF;
@@ -240,10 +242,29 @@ const NR = {
       const n = () => o.net.journal.filter(e => e.s === "debit_orb").length; await attendre(async () => (await vue(o)).n >= 16, 9000); await dormir(6000); const n1 = n(); await dormir(4000); const n2 = n(), v = await vue(o);
       await o.page.clock.setFixedTime(new Date(x.H + 11 * 60000)); o.net.regles = {}; const t = await attendre(async () => !(await vue(o)).prov, 6000);
       return [["un fleuve en panne : 4 essais, puis plus rien pendant 10 min", n1 === 4 && n2 === n1, { n1, n2 }], ["… le bandeau ne promet plus que ça va changer", /il manque une donnée/.test(v.prov || "") && !/peut encore changer/.test(v.prov || ""), v.prov], ["… 10 min plus tard le fleuve répond : bandeau parti seul", t != null, s(t)]]; });
-    await S.fermer(); return [["délais bien raccourcis pour l'essai", faits >= 2, faits], ...a, ...b]; } },
+    const c = await avec(y, { regles: { debit: "echec", mer: "echec" } }, async o => {
+      const n = q => o.net.journal.filter(e => e.s === q).length; await attendre(async () => (await vue(o)).n >= 16, 9000); await dormir(7000); const d1 = n("debit_rhone"), m1 = n("mer"); await dormir(4500); const d2 = n("debit_rhone"), m2 = n("mer");
+      return [["mer et débits en panne ensemble : la mer est redemandée, les débits gardent leur pause", d2 === d1 && m2 > m1, { d1, d2, m1, m2 }]]; });
+    await S.fermer(); return [["délais bien raccourcis pour l'essai", faits >= 2, faits], ...a, ...b, ...c]; } },
 
-  D4: { nom: "fichier des bouées avec une entrée vide", f: x => avec(x, { modif: { houle: t => { const j = JSON.parse(t); j.bouees.unshift(null); j.bouees[1].mesures.unshift(null); return JSON.stringify(j); } } }, async o => {
+  D4: { nom: "fichier des bouées avec une entrée vide", f: x => avec(x, { modif: { houle: t => { const j = JSON.parse(t); j.bouees.unshift(null); j.bouees[1].mesures.unshift(null, { ...j.bouees[1].mesures[0], h: "1.2", hmax: "2" }); return JSON.stringify(j); } } }, async o => {
     await eg.pret(o.page); await dormir(700); return [["liste et classement de main", await classes(o.page) === x.REF, null]]; }) },
+
+  D6: { nom: "mémoire pleine : supprimer pour faire de la place", f: async x => {
+    const sortie = (id, n) => ({ id, spotId: 5, date: "2026-11-20", start: "08:00", dur: 2, species: "loup", nLoup: 0, nDorade: 0, lure: "", notes: n, snapshot: null });
+    return avec(x, { carnet: [sortie(3, "V3"), sortie(2, "V2"), sortie(1, "V1")], releves: [] }, async o => {
+      const A = o.page; await eg.pret(A); await A.evaluate(() => { const f = Storage.prototype.setItem; window.plein = true; Storage.prototype.setItem = function (k, v) { if (window.plein && k === "cp_carnet" && v.length > (localStorage.getItem(k) || "").length) throw new DOMException("plein", "QuotaExceededError"); return f.call(this, k, v); }; });
+      const noter = n => A.evaluate(n => { document.querySelector("#fNotes").value = n; document.querySelector("#carnetForm").requestSubmit(); }, n), sup = n => A.evaluate(n => { const e = [...document.querySelectorAll("#carnetList .entry")].find(e => e.textContent.includes(n)); e.querySelector("[data-del]").click(); }, n);
+      const ecran = () => A.evaluate(() => window.__T.state.carnet.map(e => e.notes.slice(0, 5)).join(",")), tel = () => A.evaluate(() => JSON.parse(localStorage.getItem("cp_carnet")).map(e => e.notes.slice(0, 5)).join(","));
+      await noter("NEUVE" + "z".repeat(2000)); const e0 = await ecran(), t0 = await tel(); await sup("V1"); const e1 = await ecran(); await sup("V2"); const e2 = await ecran(); await A.evaluate(() => { window.plein = false; }); await A.clock.setFixedTime(new Date(x.H + 60000)); await noter("APRES"); const e3 = await ecran(), t3 = await tel();
+      return [["la sortie pas gardée reste à l'écran", e0 === "NEUVE,V3,V2,V1" && t0 === "V3,V2,V1", { e0, t0 }], ["2 suppressions : aucune ne revient", e1 === "NEUVE,V3,V2" && e2 === "NEUVE,V3", { e1, e2 }], ["la place revient : tout est rangé, rien ne revient", e3 === "APRES,NEUVE,V3" && t3 === e3, { e3, t3 }]]; }); } },
+
+  D7: { nom: "« C'est envoyé » et 2e fenêtre", f: x => {
+    return avec(x, { avant: () => { window.open = () => null; if (!localStorage.getItem("cp_releves")) localStorage.setItem("cp_releves", JSON.stringify([1766000000000, 1765000000000].map(id => ({ v: 1, id, t: new Date(id).toISOString(), poste: 5, nom: "P5", vu: { eau: null, mer: null, pechable: "oui" }, appli: {}, envoye: null })))); } }, async o => {
+      await eg.pret(o.page); const B = await o.ctx.newPage(); await B.clock.setFixedTime(new Date(x.H)); await B.goto(x.srv.url); await eg.pret(B); await o.page.evaluate(() => { window.__T.showView("carnet"); document.querySelector("#sendBtn").click(); });
+      await B.evaluate(() => { document.querySelector("#fNotes").value = "B1"; document.querySelector("#carnetForm").requestSubmit(); }); await dormir(500); const la = await o.page.evaluate(() => !document.querySelector("#sendConfirm").hidden && !!document.querySelector("#sentYes"));
+      await o.page.evaluate(() => document.querySelector("#sentYes").click()); await dormir(200); const r = await o.page.evaluate(() => [JSON.parse(localStorage.getItem("cp_releves")).filter(z => !z.envoye).length, JSON.parse(localStorage.getItem("cp_carnet")).length]);
+      return [["le bouton reste, les relevés sont marqués envoyés, la sortie de l'autre fenêtre reste", la && r[0] === 0 && r[1] === 1, { la, r }]]; }); } },
 
   D5: { nom: "tâche alertes", f: async () => { const l = fs.readFileSync(path.join(RACINE, ".github/workflows/alertes.yml"), "utf8").split("\n").filter(z => /^\s*[^#]*curl .*--retry /.test(z));
     return [["chaque téléchargement réessayé a une durée totale limitée", l.length === 3 && l.every(z => /--retry-max-time \d+/.test(z)), `${l.length} lignes`]]; } },

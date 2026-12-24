@@ -42,23 +42,28 @@
   // Carnet et relevés d'abord (24 déc. 2026) : si la mémoire est pleine, on efface les prévisions gardées (elles se retéléchargent),
   // une par une, jusqu'à ce que ça passe. pasGarde = ce qui n'a pas pu être écrit : reste en mémoire, donc enregistrable en fichier.
   const pasGarde = new Set();
-  function garder(k, v) {
-    let ok = LS.set(k, v);
-    for (const c of ["cp_meteo", "cp_vent", "cp_photos", "cp_data2", "cp_flow"]) { if (ok) break; try { localStorage.removeItem(c); } catch (e) { } ok = LS.set(k, v); }
-    if (ok) pasGarde.delete(k); else pasGarde.add(k);
-    // La place est revenue : on range aussi l'autre liste restée en mémoire.
-    if (ok) [["cp_carnet", state.carnet], ["cp_releves", state.releves]].forEach(([c, l]) => { if (pasGarde.has(c) && LS.set(c, relire(c, l))) pasGarde.delete(c); });
-    return ok;
-  }
   // Appli ouverte à deux endroits (appli installée + onglet Chrome, 24 déc. 2026) : la liste du téléphone est relue juste avant chaque
   // changement. Avant, une fenêtre réécrivait tout avec SA copie, et effaçait sans le dire les sorties notées dans l'autre.
-  // l = copie de cette fenêtre : gardée si rien n'est lisible, et ajoutée si elle n'avait pas pu être écrite (mémoire pleine).
+  // attente[k] = ce que cette fenêtre a changé et pas encore pu écrire (mémoire pleine) : numéros ajoutés ou modifiés, et supprimés.
+  const attente = { cp_carnet: { plus: new Set(), moins: new Set() }, cp_releves: { plus: new Set(), moins: new Set() } };
   function relire(k, l) {
     let t = null; try { t = JSON.parse(localStorage.getItem(k)); } catch (e) { }
     if (!Array.isArray(t)) return l;
-    t = t.filter(x => x && typeof x === "object");
-    if (!pasGarde.has(k)) return t;
-    const ici = new Set(l.map(x => x.id)); return t.filter(x => !ici.has(x.id)).concat(l).sort((a, b) => b.id - a.id);
+    const { plus, moins } = attente[k], sain = t.filter(x => x && typeof x === "object");
+    if (t.length && !sain.length) return l; // liste abîmée : on garde la copie de cette fenêtre
+    if (!plus.size && !moins.size) return sain;
+    return sain.filter(x => !plus.has(x.id) && !moins.has(x.id)).concat(l.filter(x => plus.has(x.id))).sort((a, b) => b.id - a.id);
+  }
+  // plus / moins : numéros des lignes ajoutées ou modifiées, et supprimées, par ce changement.
+  function garder(k, v, { plus = [], moins = [] } = {}) {
+    const A = attente[k], vide = c => { attente[c].plus.clear(); attente[c].moins.clear(); pasGarde.delete(c); };
+    plus.forEach(id => { A.plus.add(id); A.moins.delete(id); }); moins.forEach(id => { A.moins.add(id); A.plus.delete(id); });
+    let ok = LS.set(k, v);
+    for (const c of ["cp_meteo", "cp_vent", "cp_photos", "cp_data2", "cp_flow"]) { if (ok) break; try { localStorage.removeItem(c); } catch (e) { } ok = LS.set(k, v); }
+    if (ok) vide(k); else pasGarde.add(k);
+    // La place est revenue : on range aussi l'autre liste restée en mémoire.
+    if (ok) [["cp_carnet", state.carnet], ["cp_releves", state.releves]].forEach(([c, l]) => { if (!pasGarde.has(c)) return; const n = relire(c, l); if (LS.set(c, n)) { state[c === "cp_carnet" ? "carnet" : "releves"] = n; vide(c); } });
+    return ok;
   }
   const PLEIN = "Pas gardé : mémoire du téléphone pleine. Enregistre tout de suite le carnet dans un fichier (onglet Carnet).";
   const liste = k => { const l = LS.get(k, []); return Array.isArray(l) ? l.filter(x => x && typeof x === "object") : []; };
@@ -244,7 +249,7 @@
   // Mer utile = au moins une houle prévue à partir de maintenant. Une réponse reçue mais vide compte comme un échec (24 déc. 2026).
   const merUtile = s => Array.isArray(s) && s.every(z => z && z.hourly && Array.isArray(z.hourly.time)) && s.some(z => { const h = z && z.hourly, t0 = Date.now() - 3600000;
     return !!(h && Array.isArray(h.time) && Array.isArray(h.wave_height)) && h.time.some((t, k) => h.wave_height[k] != null && Date.parse(t) >= t0); });
-  const lisible = c => !!(c && isFinite(c.at) && Array.isArray(c.f) && c.f.length > 1 && c.f.every(z => z && z.hourly && Array.isArray(z.hourly.time)) && c.f[1].daily);
+  const lisible = c => !!(c && isFinite(c.at) && Array.isArray(c.f) && c.f.length > 1 && c.f.every(z => z && z.hourly && Array.isArray(z.hourly.time) && z.hourly.time.length) && c.f[1].daily);
   function donneesProvisoires(m) {
     const c = LS.get("cp_data2", null), garde = !!(c && Date.now() - c.at < MER_GARDEE_MAX && merUtile(c.s));
     const s = garde ? c.s : window.DATA.ZS.map(() => ({ hourly: { time: [] } }));
@@ -262,7 +267,10 @@
   const getJson = async (url, ms) => { const { j } = await fetchT(url, ms); if (!Array.isArray(j)) throw new Error(j.reason || "réponse inattendue"); return j; };
   // Réponse reçue mais abîmée ou coupée (zone absente, sans heures…) = réponse ratée : secours, prévisions gardées et nouvel essai
   // (24 déc. 2026 : elle arrêtait tout, écran sur « Chargement… » sans message).
-  const getMeteo = async (url, ms) => { const f = await getJson(url, ms); if (f.length !== window.DATA.ZL.length || !lisible({ at: 0, f })) throw new Error("réponse incomplète"); return f; };
+  // Utile = dans chaque zone, du vent et de la pluie prévus à partir de maintenant et encore dans 24 h (pas de valeurs vides, ni d'heures passées).
+  const meteoUtile = f => lisible({ at: 0, f }) && f.length === window.DATA.ZL.length && f.every(z => { const t = z.hourly.time.map(x => Date.parse(x)), now = Date.now();
+    return ["wind_speed_10m", "precipitation"].every(v => { const l = window.DATA.mergeModels(z.hourly, v).val; return [now, now + 86400000].every(d => t.some((x, k) => x >= d && l[k] != null)); }); });
+  const getMeteo = async (url, ms) => { const f = await getJson(url, ms); if (!meteoUtile(f)) throw new Error("réponse incomplète"); return f; };
   const SANS_METEO = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>";
   // n = numéro du passage (voir charger) ; manuel = bouton « Mettre à jour » (redemande tout).
   async function chargerMeteoMer(force, manuel, n) {
@@ -422,7 +430,8 @@
   let houleRatee = false; // dernier relevé des bouées pas reçu : dit en bas de page
   // Fichier des bouées : seules les entrées lisibles sont gardées (24 déc. 2026 : une seule entrée vide faisait disparaître la liste).
   const objets = l => Array.isArray(l) ? l.filter(x => x && typeof x === "object") : [];
-  const houleSaine = d => d && Array.isArray(d.bouees) ? { ...d, bouees: objets(d.bouees).map(b => ({ ...b, mesures: objets(b.mesures), prevu: objets(b.prevu) })) } : null;
+  const nombres = l => objets(l).map(m => { const o = { ...m }; ["h", "hmax", "per", "dir", "sst"].forEach(k => { if (k in o && typeof o[k] !== "number") o[k] = null; }); return o; });
+  const houleSaine = d => d && Array.isArray(d.bouees) ? { ...d, bouees: objets(d.bouees).map(b => ({ ...b, mesures: nombres(b.mesures), prevu: nombres(b.prevu) })) } : null;
   async function fetchHoule(force) {
     const cached = LS.get("cp_houle", null);
     if (!force && cached && Date.now() - cached.at < 20 * 60 * 1000) return houleSaine(cached.d);
@@ -640,7 +649,7 @@
     pechable: { label: "Pêchable", opts: ["oui", "non"] }
   };
   state.releves = liste("cp_releves");
-  const saveReleves = () => garder("cp_releves", state.releves);
+  const saveReleves = ch => garder("cp_releves", state.releves, ch);
   // Bouée la plus proche : Espiguette pour les postes à l'est de 3,95° E (1 à 11), Sète pour les autres (même règle que la note houle d'essai).
   function lastWave(spot) {
     const H = state.houle; if (!H || !H.bouees) return null;
@@ -685,12 +694,12 @@
       const now = new Date();
       const rel = { v: 1, id: now.getTime(), t: now.toISOString(), poste: spot.id, nom: spot.name,
         vu: { eau: pick.eau || null, mer: pick.mer || null, pechable: pick.pechable || null }, appli: estimates(spot, now), envoye: null };
-      state.releves = relire("cp_releves", state.releves); state.releves.unshift(rel); const ok = saveReleves();
+      state.releves = relire("cp_releves", state.releves); state.releves.unshift(rel); const ok = saveReleves({ plus: [rel.id] });
       if (!ok) toast(PLEIN, 10000);
       box.innerHTML = `<p>${ok ? `<b>Relevé enregistré à ${hm(now)}</b> sur ce téléphone.` : `<b class="warn">${PLEIN}</b>`}</p>
         <div class="row"><button type="button" class="btn primary" id="relLog">Noter ma sortie ici</button><button type="button" class="link" id="relUndo">Annuler ce relevé</button></div>`;
       $("#relLog").onclick = () => { closeSheet(); prefillCarnet(rel); };
-      $("#relUndo").onclick = () => { state.releves = relire("cp_releves", state.releves).filter(x => x.id !== rel.id); saveReleves(); box.hidden = true; renderReleves(); toast("Relevé annulé"); };
+      $("#relUndo").onclick = () => { state.releves = relire("cp_releves", state.releves).filter(x => x.id !== rel.id); saveReleves({ moins: [rel.id] }); box.hidden = true; renderReleves(); toast("Relevé annulé"); };
       renderReleves();
     };
   }
@@ -768,7 +777,7 @@
     const c = $("#sendConfirm"); c.hidden = false;
     c.innerHTML = `<p>GitHub s'ouvre avec ${batch.length} relevé(s) déjà écrits : touche <b>« Submit new issue »</b>, puis reviens ici.${rest ? ` Il en restera ${rest} pour un 2e ticket.` : ""}</p>
       <div class="row"><button type="button" class="btn primary" id="sentYes">C'est envoyé</button><button type="button" class="btn" id="sentNo">Pas encore</button></div>`;
-    $("#sentYes").onclick = () => { const at = new Date().toISOString(), ids = new Set(batch.map(r => r.id)); state.releves = relire("cp_releves", state.releves); state.releves.forEach(r => { if (ids.has(r.id)) r.envoye = at; }); saveReleves(); renderReleves(); toast("Relevés marqués comme envoyés"); };
+    $("#sentYes").onclick = () => { const at = new Date().toISOString(), ids = new Set(batch.map(r => r.id)); state.releves = relire("cp_releves", state.releves); state.releves.forEach(r => { if (ids.has(r.id)) r.envoye = at; }); saveReleves({ plus: state.releves.filter(r => ids.has(r.id)).map(r => r.id) }); renderReleves(); toast("Relevés marqués comme envoyés"); };
     $("#sentNo").onclick = () => { c.hidden = true; };
   }
 
@@ -1529,10 +1538,10 @@
       // Relevé déjà envoyé sans la pêche : il repartira au prochain envoi, avec les touches et prises (même heure = même relevé).
       state.releves = relire("cp_releves", state.releves);
       const relLinked = state.relLink && state.releves.find(r => r.id === state.relLink);
-      if (relLinked && relLinked.envoye) { relLinked.envoye = null; relLinked.complement = true; saveReleves(); }
+      if (relLinked && relLinked.envoye) { relLinked.envoye = null; relLinked.complement = true; saveReleves({ plus: [relLinked.id] }); }
       state.relLink = null; $("#prefillNote").hidden = true;
       entry.snapshot = snapshot(entry);
-      state.carnet = relire("cp_carnet", state.carnet); state.carnet.unshift(entry); const ok = garder("cp_carnet", state.carnet);
+      state.carnet = relire("cp_carnet", state.carnet); state.carnet.unshift(entry); const ok = garder("cp_carnet", state.carnet, { plus: [entry.id] });
       e.target.reset(); bindCarnetDefaults(); renderCarnet(); renderReleves(); render(); ok ? toast("Sortie enregistrée") : toast(PLEIN, 10000);
     });
     $("#exportBtn").onclick = async () => {
@@ -1630,8 +1639,8 @@
     };
     state.carnet = relire("cp_carnet", state.carnet); state.releves = relire("cp_releves", state.releves);
     const s2 = ajouter(sorties, state.carnet, sortiePropre), r2 = ajouter(rels, state.releves, relevePropre);
-    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); garder("cp_carnet", state.carnet); }
-    if (r2.length) { state.releves = state.releves.concat(r2).sort((a, b) => b.id - a.id); saveReleves(); }
+    if (s2.length) { state.carnet = state.carnet.concat(s2).sort((a, b) => b.id - a.id); garder("cp_carnet", state.carnet, { plus: s2.map(e => e.id) }); }
+    if (r2.length) { state.releves = state.releves.concat(r2).sort((a, b) => b.id - a.id); saveReleves({ plus: r2.map(e => e.id) }); }
     renderCarnet(); renderReleves(); render();
     $("#importBox").value = "";
     if (pasGarde.size) return toast(PLEIN, 10000);
@@ -1660,13 +1669,13 @@
   function rattraperNotes() {
     if (!state.data || state.data.mer || [etat.mer, etat.debits, etat.houle, etat.vent].includes("attente")) return;
     if (!state.carnet.some(e => e.snapshot && e.snapshot.merProvisoire)) return;
-    let n = 0; state.carnet = relire("cp_carnet", state.carnet);
+    const refaites = []; state.carnet = relire("cp_carnet", state.carnet);
     state.carnet.forEach(e => {
       if (!e.snapshot || !e.snapshot.merProvisoire || !SPOTS.some(x => x.id === e.spotId)) return;
       const neuf = snapshot(e);
-      if (neuf && !neuf.merProvisoire && neuf.hsLocal != null) { e.snapshot = neuf; n++; }
+      if (neuf && !neuf.merProvisoire && neuf.hsLocal != null) { e.snapshot = neuf; refaites.push(e.id); }
     });
-    if (n) { Object.keys(learnCache).forEach(k => delete learnCache[k]); garder("cp_carnet", state.carnet); renderCarnet(); }
+    if (refaites.length) { Object.keys(learnCache).forEach(k => delete learnCache[k]); garder("cp_carnet", state.carnet, { plus: refaites }); renderCarnet(); }
   }
   function renderCarnet() {
     renderExport();
@@ -1685,7 +1694,7 @@
         <button class="link" data-del="${esc(e.id)}">Supprimer</button></div>`;
     }).join("");
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-      state.carnet = relire("cp_carnet", state.carnet).filter(e => e.id !== +b.dataset.del); garder("cp_carnet", state.carnet); renderCarnet(); render();
+      state.carnet = relire("cp_carnet", state.carnet).filter(e => e.id !== +b.dataset.del); garder("cp_carnet", state.carnet, { moins: [+b.dataset.del] }); renderCarnet(); render();
     });
   }
 
@@ -1739,14 +1748,14 @@
     if (!state.data) $("#reco").innerHTML = SANS_METEO;
     ranger("meteo", n, () => { etat.mer = "echec"; });
   }
-  function charger(force, manuel) {
+  function charger(force, manuel, doux) { // doux = contrôle des 5 min (tic) : les débits en panne gardent leur pause de 10 min
     const n = ++passe;
     clearTimeout(retryT); retryT = null; clearTimeout(debitT); debitT = null;
     etat.debits = etat.houle = etat.vent = "attente"; etat.mer = "attente";
     fetchPhotos(manuel); // photos satellite : jamais attendues (4 déc. 2026)
     // Vent au poste : jamais attendu (22 nov. 2026)
     fetchVent(manuel).catch(() => { }).then(() => ranger("vent", n, () => { etat.vent = "ok"; }));
-    const debits = chargerDebits(manuel, n);
+    const debits = doux && Date.now() - debitRate < 600000 ? Promise.resolve(ranger("debits", n, () => { etat.debits = "ok"; })) : chargerDebits(manuel, n);
     fetchHoule(manuel).catch(() => null).then(h => ranger("houle", n, () => { if (h) state.houle = h; etat.houle = "ok"; }));
     // Routes : calculées une fois par départ ; redemandées si le service n'avait pas répondu (estimation).
     if (!state.drive || state.drive.src !== "OSRM" || !force) lancerRoutes(() => ranger("routes", n, () => { }));
@@ -1773,12 +1782,12 @@
     computeDrive().catch(() => { }).then(() => { if (n === routesN) { etat.routes = "ok"; apres(); } });
   }
   function majRoutes() { lancerRoutes(() => { render(); majFiche(); }); render(); }
-  async function refresh(manual) {
+  async function refresh(manual, doux) {
     if (busy) { if (manual) toast("Mise à jour déjà en cours…"); return; }
     busy = true;
     if (manual) toast("Mise à jour en cours…"); // réponse tout de suite au toucher (22 nov. 2026), la météo peut mettre du temps
     try {
-      await charger(true, manual);
+      await charger(true, manual, doux);
       const sansMer = !lastOk && state.data && state.data.mer && $("#banner").hidden;
       if (manual) toast(lastOk ? (etat.debits === "attente" ? "Météo à jour, débits en route" : "Météo et débits mis à jour") : sansMer ? "Météo à jour, mais la mer n'a pas répondu" : "Toujours pas de réseau : prévisions précédentes gardées");
       else if (lastOk) toast("Prévisions mises à jour");
@@ -1800,7 +1809,7 @@
   const TIC = 5 * 60 * 1000;
   function tic() {
     if (busy || navigator.onLine === false) return;
-    if (!lastOk) { if (retryT == null) refresh(false); return; }
+    if (!lastOk) { if (retryT == null) refresh(false, true); return; }
     if (rafraichirSiVieille()) return;
     if (etat.debits === "ok" && debitT == null && Date.now() - debitRate > 600000 && (debitsVieux(state.flows || {}).some(k => !(state.flows || {})[k] || !flowAt(k, new Date())) || refMissing().length)) relancerDebits();
   }
@@ -1825,7 +1834,9 @@
   window.addEventListener("storage", e => {
     if (!["cp_carnet", "cp_releves", "cp_export"].includes(e.key)) return;
     state.carnet = relire("cp_carnet", state.carnet); state.releves = relire("cp_releves", state.releves);
-    renderCarnet(); renderReleves(); if (state.data && pret) demanderRendu();
+    renderCarnet(); const c = $("#sendConfirm");
+    if (!c || c.hidden) renderReleves(); // « C'est envoyé » affiché : on ne l'enlève pas (sinon les relevés repartiraient une 2e fois)
+    if (state.data && pret) demanderRendu();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") retryNow(600000); });
 
