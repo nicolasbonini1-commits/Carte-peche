@@ -32,6 +32,11 @@ Six contrôleurs neufs, l'un après l'autre. Les défauts ont leur essai dans `n
 - Les plus graves : écran vide si les débits sont muets ; ancienne page + nouveau code après la mise à jour ; sorties du carnet effacées quand l'appli est ouverte à deux endroits ; suppression annulée quand la mémoire est pleine ; écran bloqué sur une réponse abîmée.
 - Laissés tels quels : deux enregistrements à moins de 10 ms d'écart dans deux fenêtres, un seul est gardé (8 fois sur 12 à 2 ms, 0 sur 48 à 10 ms et plus) ; une zone de mer sans aucune hauteur de vague est dite mais pas redemandée seule.
 
+## Relecture à l'aveugle du 25 déc. 2026 (N3)
+Un relecteur neuf, sans ce compte rendu : aucun défaut grave. Banc relancé en entier après les corrections : **341/341**.
+- Corrigé (essais E1 et E2) : la mise à jour de l'appli n'efface plus les mémoires hors réseau des autres applis de la même adresse (repas, Bourse Lab), défaut déjà sur `main` ; appli laissée ouverte la nuit = la fiche de sortie prend la date et l'heure du moment, défaut déjà sur `main`.
+- Laissé : à 320 px l'onglet Carnet déborde de 16 px (19 sur `main`, rien à 360 px) ; une note de plus de 20 000 caractères est coupée à l'import.
+
 ## Pas testé
 - Le vrai A55 : appli installée, 4G faible, Android qui endort l'appli, vrai téléchargement du fichier du carnet.
 - La mise en ligne par GitHub Pages, et la tâche « alertes » modifiée (non lancée : elle n'a pas tourné sur la branche).

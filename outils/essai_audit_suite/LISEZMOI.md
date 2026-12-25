@@ -6,7 +6,7 @@ Compare la branche à `main` dans Chrome sans écran, taille téléphone (412 ×
 |---|---|
 | `enregistre.js` | télécharge les vraies réponses (météo, mer, vent, débits, routes, bouées, photos) avec heure, code et durée |
 | `banc.js` | lance `egalite`, `regles`, `scenarios` (réseau, affichage, `interdit.js`, `carnet.js`, `horsreseau.js`), `nonregression` et `captures` |
-| `nonregression.js` | un scénario par défaut trouvé par les contrôles (A1 à D8) ; `SEUL=A3,B7` pour en choisir |
+| `nonregression.js` | un scénario par défaut trouvé par les contrôles (A1 à E2) ; `SEUL=A3,B7` pour en choisir |
 | `mutations.js` | abîme l'appli à un endroit à la fois et vérifie que le banc le voit ; à part, 15 à 20 min, jamais dans `tout` ; `SEUL="mot"` pour choisir |
 | `vrai.js` | 3 tours sur les vraies API, main et branche en alternance, puis sans réseau et retour |
 | `outil.js` | serveur local, faux réseau ; refuse toute demande différente de celle enregistrée |

@@ -29,7 +29,9 @@ self.addEventListener("install", e => e.waitUntil(caches.open(CACHE)
   ])))
   .then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
-  .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TILES && k !== PHOTOS).map(k => caches.delete(k))))
+  // Seulement nos anciennes mémoires : les autres applis partagent la même adresse github.io (25 déc. 2026 ; avant, chaque mise à jour
+  // d'« Où pêcher » effaçait celles de l'appli repas et de Bourse Lab, qui ne s'ouvraient plus sans réseau).
+  .then(ks => Promise.all(ks.filter(k => k.startsWith("carte-peche-") && k !== CACHE && k !== TILES && k !== PHOTOS).map(k => caches.delete(k))))
   // Entrées qui ne servent plus : tuiles CARTO (fond de nuit abandonné le 18 nov. 2026, « API KEY REQUIRED ») et polices Google (24 déc. 2026).
   .then(() => caches.open(TILES)).then(c => c.keys().then(ks => Promise.all(ks
     .filter(k => /(^|\.)(cartocdn\.com|googleapis\.com|gstatic\.com|unpkg\.com)$/.test(new URL(k.url).hostname)).map(k => c.delete(k)))))

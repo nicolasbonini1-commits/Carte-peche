@@ -1523,7 +1523,8 @@
   // ---------- Carnet ----------
   function bindCarnet() {
     $("#fSpot").innerHTML = SPOTS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-    const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`;
+    bindCarnetDefaults();
+    $("#carnetForm").addEventListener("input", () => { carnetCommence = true; });
     $("#carnetForm").addEventListener("submit", e => {
       e.preventDefault();
       const entry = {
@@ -1651,7 +1652,10 @@
     if (pasGarde.size) return toast(PLEIN, 10000);
     toast(`Import : ${s2.length} sortie(s)${r2.length ? ` et ${r2.length} relevé(s)` : ""} ajoutée(s)${doublons ? `, ${doublons} déjà là` : ""}${refus ? `, ${refus} illisible(s) ignorée(s)` : ""}`);
   }
-  function bindCarnetDefaults() { const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`; }
+  // Date et heure remises à maintenant quand on ouvre l'onglet, tant que rien n'est écrit dans la fiche (25 déc. 2026 : appli laissée
+  // ouverte la nuit, la sortie du matin était notée à la veille au soir, avec les conditions de la veille).
+  let carnetCommence = false;
+  function bindCarnetDefaults() { carnetCommence = false; const d = new Date(); $("#fDate").value = localKey(d); $("#fStart").value = `${pad(d.getHours())}:00`; }
   function snapshot(e) {
     if (!state.data) return null;
     const t = new Date(`${e.date}T${e.start}`);
@@ -1708,6 +1712,7 @@
     document.querySelectorAll(".view").forEach(el => el.hidden = el.id !== v);
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
     if (v === "sortie") setTimeout(() => map.invalidateSize(), 50);
+    if (v === "carnet" && !carnetCommence && !state.relLink) bindCarnetDefaults();
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.view));

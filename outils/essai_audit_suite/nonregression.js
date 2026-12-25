@@ -284,6 +284,24 @@ const NR = {
       await A.evaluate(() => { const T = JSON.parse(localStorage.getItem("cp_carnet")).filter(e => e.id !== 1); window.plein = false; localStorage.setItem("cp_carnet", JSON.stringify(T)); document.querySelector("#fNotes").value = "APRES"; document.querySelector("#carnetForm").requestSubmit(); }); await dormir(200); // effet d'une suppression dans l'autre fenêtre
       const l = await A.evaluate(() => JSON.parse(localStorage.getItem("cp_carnet")).map(e => e.notes).join(",")); return [["la sortie supprimée ailleurs ne revient pas", t != null && enAttente && l === "APRES,V2", { t: s(t), enAttente, l }]]; }); } },
 
+  // Relecture à l'aveugle du 25 déc. 2026 (N3)
+  E1: { nom: "mise à jour depuis main : mémoires des autres applis de la même adresse", f: async x => {
+    const S = await x.nouveauSrv(x.MAIN);
+    return avecSW(x, S, async o => {
+      await o.page.goto(S.url); await o.page.waitForSelector("#list .spot"); await swPret(o.page);
+      await o.page.evaluate(() => Promise.all(["repas-v7", "bourse-lab-v3"].map(k => caches.open(k).then(c => c.put("/temoin", new Response("ok"))))));
+      S.racine = RACINE; await o.page.goto(S.url); const cles = () => o.page.evaluate(() => caches.keys());
+      const t = await attendre(async () => { const k = await cles(); return k.includes("carte-peche-v33") && !k.includes("carte-peche-v32"); }, 25000); const k = await cles();
+      return [["l'ancienne mémoire d'« Où pêcher » part, celles des autres restent", t != null && k.includes("repas-v7") && k.includes("bourse-lab-v3"), k.join()]]; }); } },
+
+  E2: { nom: "appli laissée ouverte la nuit : date de la fiche de sortie", f: x => avec(x, {}, async o => {
+    const p = o.page; await attendre(async () => (await vue(o)).n >= 16, 20000);
+    const lire = () => p.evaluate(() => { const d = new Date(), z = n => String(n).padStart(2, "0"); return [document.querySelector("#fDate").value, document.querySelector("#fStart").value, `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, `${z(d.getHours())}:00`]; });
+    const aller = v => p.evaluate(v => document.querySelector(`nav button[data-view=${v}]`).click(), v);
+    await p.clock.setFixedTime(new Date(x.H + 14 * HEURE)); await aller("carnet"); const a = await lire();
+    await p.fill("#fNotes", "commencé"); await aller("sortie"); await p.clock.setFixedTime(new Date(x.H + 17 * HEURE)); await aller("carnet"); const b = await lire();
+    return [["fiche vide : date et heure de maintenant", a[0] === a[2] && a[1] === a[3], a.join()], ["fiche commencée : rien n'est changé", b[0] === a[0] && b[1] === a[1] && b[3] !== a[3], b.join()]]; }) },
+
   D5: { nom: "tâche alertes", f: async () => { const l = fs.readFileSync(path.join(RACINE, ".github/workflows/alertes.yml"), "utf8").split("\n").filter(z => /^\s*[^#]*curl .*--retry /.test(z));
     return [["chaque téléchargement réessayé a une durée totale limitée", l.length === 3 && l.every(z => /--retry-max-time \d+/.test(z)), `${l.length} lignes`]]; } },
 };
