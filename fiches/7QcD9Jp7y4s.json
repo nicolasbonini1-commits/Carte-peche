@@ -1,0 +1,233 @@
+{
+ "id": "7QcD9Jp7y4s",
+ "genre": "sortie",
+ "chaine": "La_luna",
+ "titre": "BARLOUP.FR - Pêche aux leurres sur l'embouchure du Rhône en Camargue !",
+ "publiee": "2025-09-12",
+ "duree_s": 1795,
+ "lien": "https://www.youtube.com/watch?v=7QcD9Jp7y4s",
+ "sites_description": [
+  "barloup.fr",
+  "fishing-therapy.fr"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 71253,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Site barloup.fr et promotion de l'association Fishing Therapy en fin de vidéo",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "début septembre (fin d'été / début d'automne)",
+      "minute": "00:18",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "coucher de soleil",
+      "minute": "01:30",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "vent",
+      "valeur": "le vent se lève un peu",
+      "minute": "09:51",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:56",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "présence de chasses sur de très petites proies",
+      "leurre_famille": "teaser",
+      "leurre_modele": "raglou",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Ajouter un petit raglou en teaser devant le leurre principal",
+      "pourquoi": "les loups chassaient de toutes petites proies",
+      "citation": "quand j'ai vu la toute petite chasse devant moi je suis vite allé mettre un tout petit raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:30",
+      "sujet": "vitesse",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramener plus lentement",
+      "profondeur": "non dit",
+      "conseil": "Ralentir la vitesse de récupération lors de l'animation",
+      "pourquoi": "non dit",
+      "citation": "J'ai un peu changé mon animation en ramenant un peu plus lentement",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:10",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "poisson nageur minnow (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:05",
+      "quoi": "capture d'un deuxième petit loup",
+      "leurre": "poisson nageur minnow (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:15",
+      "quoi": "capture d'un troisième petit loup",
+      "leurre": "poisson nageur minnow (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:19",
+      "quoi": "attaque manquée / loupé",
+      "leurre": "poisson nageur minnow",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord en Camargue au début du mois de septembre lors du coucher de soleil. Le pêcheur capture trois petits loups au poisson nageur et conseille l'ajout d'un teaser raglou en cas de chasses sur de petites proies. La vidéo se conclut par une présentation de l'association Fishing Therapy."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 72485,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Site barloup.fr et association Fishing Therapy présentés dans la vidéo.",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "début septembre",
+      "minute": "00:18",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "lever du soleil",
+      "minute": "01:30",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "vent",
+      "valeur": "le vent se lève un peu",
+      "minute": "09:51",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:56",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "quand les loups chassent sur de très petites proies",
+      "leurre_famille": "teaser",
+      "leurre_modele": "raglou",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Ajouter un petit raglou en teaser en amont du leurre principal.",
+      "pourquoi": "Pour imiter la taille des petites proies observées en chasse.",
+      "citation": "j'ai vu la toute petite chasse devant moi, je suis vite allé mettre un tout petit ragloup",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:31",
+      "sujet": "animation",
+      "dans_quelles_conditions": "activité des petits poissons",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramener plus lentement",
+      "profondeur": "non dit",
+      "conseil": "Ralentir l'animation en ramenant le leurre plus lentement.",
+      "pourquoi": "non dit",
+      "citation": "j'ai un peu changé mon animation en ramenant un peu plus lentement",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "25:31",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "activité aperçue sur une zone",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Repasser plusieurs fois sur la zone concernée et insister.",
+      "pourquoi": "non dit",
+      "citation": "repasser un coup, bien balayer la zone, insister",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:10",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "poisson nageur (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:05",
+      "quoi": "capture d'un second loup (bar)",
+      "leurre": "poisson nageur (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:10",
+      "quoi": "capture d'un troisième loup (bar)",
+      "leurre": "poisson nageur (leurre principal)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:18",
+      "quoi": "touche manquée",
+      "leurre": "poisson nageur",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre du bord en Camargue début septembre au lever du soleil. Le pêcheur monte un teaser raglou sur sa ligne et capture trois petits loups au poisson nageur principal en adaptant son animation."
+   }
+  }
+ }
+}

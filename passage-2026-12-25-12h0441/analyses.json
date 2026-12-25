@@ -1,0 +1,26 @@
+{
+ "le": "2026-12-25T11:01:15.684Z",
+ "analyses": [
+  {
+   "id": "o3griasr7t8",
+   "passage": "A",
+   "jetons": 69126
+  },
+  {
+   "id": "o3griasr7t8",
+   "passage": "B",
+   "jetons": 69298
+  },
+  {
+   "id": "7QcD9Jp7y4s",
+   "passage": "A",
+   "jetons": 71253
+  },
+  {
+   "id": "7QcD9Jp7y4s",
+   "passage": "B",
+   "jetons": 72485
+  }
+ ],
+ "erreurs": []
+}

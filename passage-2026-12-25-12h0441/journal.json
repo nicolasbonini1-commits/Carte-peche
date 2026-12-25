@@ -1,0 +1,124 @@
+[
+ {
+  "api": "videos",
+  "essai": 1,
+  "code": 200,
+  "nb": 33
+ },
+ {
+  "le": "2026-12-25T11:01:26.016Z",
+  "video": "o3griasr7t8",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-25T11:01:54.495Z",
+  "video": "o3griasr7t8",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-25T11:02:50.364Z",
+  "video": "o3griasr7t8",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 3,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 69126,
+  "entree": 66392,
+  "sortie": 1089,
+  "reflexion": 1645,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 65897
+   }
+  ]
+ },
+ {
+  "le": "2026-12-25T11:03:17.444Z",
+  "video": "o3griasr7t8",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 69298,
+  "entree": 66392,
+  "sortie": 1150,
+  "reflexion": 1756,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 65897
+   }
+  ]
+ },
+ {
+  "le": "2026-12-25T11:04:02.144Z",
+  "video": "7QcD9Jp7y4s",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 71253,
+  "entree": 69045,
+  "sortie": 1071,
+  "reflexion": 1137,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 68550
+   }
+  ]
+ },
+ {
+  "le": "2026-12-25T11:04:41.624Z",
+  "video": "7QcD9Jp7y4s",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 72485,
+  "entree": 69045,
+  "sortie": 1220,
+  "reflexion": 2220,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 68550
+   }
+  ]
+ }
+]

@@ -1,0 +1,220 @@
+{
+ "id": "o3griasr7t8",
+ "genre": "sortie",
+ "chaine": "Fada2pêche ",
+ "titre": "PECHE DU LOUP/BAR EN BORD DE MER AU LEURRE",
+ "publiee": "2025-02-14",
+ "duree_s": 1725,
+ "lien": "https://www.youtube.com/watch?v=o3griasr7t8",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 69126,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Préda'pêche St Victoret",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "au lever du jour / 7h30 du matin",
+      "minute": "00:15",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "pas de vent",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "13 février",
+      "minute": "01:50",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "température de l'eau",
+      "valeur": "froide",
+      "minute": "02:44",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "10:12",
+      "sujet": "animation",
+      "dans_quelles_conditions": "eau froide",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Chihuahua",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "très lente / walking the dog au ralentis",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre très lentement en faisant du walking the dog",
+      "pourquoi": "Les poissons sont lents en début de saison avec l'eau froide",
+      "citation": "dans le blanc et animation très très lente vraiment regarde je mouline quasiment pas",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:37",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche sur secteur rocheux ou après un combat",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Contrôler l'état du bas de ligne après un poisson et refaire un nœud Palomar sur l'agrafe",
+      "pourquoi": "Éviter de casser sur le poisson suivant à cause d'un fil éffiloché ou frotté contre les roches",
+      "citation": "toujours contrôler l'état de son fil et ne pas hésiter à refaire un nœud",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:36",
+      "quoi": "touche et décroché d'un poisson",
+      "leurre": "Chihuahua",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:52",
+      "quoi": "capture d'un loup de 3,610 kg (75 cm)",
+      "leurre": "Chihuahua",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:20",
+      "quoi": "touche et décroché d'un poisson",
+      "leurre": "Chihuahua",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "23:49",
+      "quoi": "capture d'un loup maillé",
+      "leurre": "Artist",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface en wading au lever du jour le 13 février. Malgré une eau froide et des a priori négatifs en début de sortie, le pêcheur enregistre plusieurs attaques sur un leurre de surface (Chihuahua) animé très lentement, ce qui lui permet de capturer un magnifique loup de 3,610 kg."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 69298,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Préda'pêche St Victoret",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "7h30 du matin / levé du jour",
+      "minute": "01:46",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "13 février 2025",
+      "minute": "01:48",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "pas de vent",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "température de l'eau",
+      "valeur": "eau froide",
+      "minute": "02:44",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "rochers et structures en bord de mer",
+      "minute": "03:35",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "10:11",
+      "sujet": "animation",
+      "dans_quelles_conditions": "eau froide / poissons peu actifs en surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "Chihuahua",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "très très lente / walking the dog au ralenti",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre de surface très lentement en moulinant à peine quand les poissons sont lents",
+      "pourquoi": "Les poissons sont lents à cause de l'eau froide",
+      "citation": "animation très très lente... je moulinai quasiment pas",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:35",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche sur secteur rocheux ou après un combat avec un poisson",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Toujours contrôler l'état de son bas de ligne et refaire le nœud d'agrafe au moindre frottement",
+      "pourquoi": "Éviter de casser sur un poisson à cause de la flemme de refaire un nœud",
+      "citation": "toujours contrôler l'état de son fil et ne pas hésiter à refaire un nœud",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:36",
+      "quoi": "décroché d'un poisson",
+      "leurre": "Chihuahua",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:52",
+      "quoi": "capture d'un gros loup (3,610 kg pour environ 75 cm)",
+      "leurre": "Chihuahua",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:20",
+      "quoi": "décroché d'un poisson",
+      "leurre": "Chihuahua",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "24:10",
+      "quoi": "capture d'un loup par le coéquipier",
+      "leurre": "Artist",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup en wading tôt le matin au mois de février. Malgré des doutes sur l'efficacité de la pêche en surface dans une eau froide, le pêcheur capture un très beau loup de 3,610 kg au leurre Chihuahua en animant extrêmement lentement. Son coéquipier sort également un loup au leurre Artist."
+   }
+  }
+ }
+}
