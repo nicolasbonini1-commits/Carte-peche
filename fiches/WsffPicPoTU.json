@@ -1,0 +1,284 @@
+{
+ "id": "WsffPicPoTU",
+ "genre": "sortie",
+ "chaine": "GUIDE DE PECHE Méditerranée Fishing",
+ "titre": "Mini Reportage sur la pêche du loup aux leurres à l'embouchure du Rhône",
+ "publiee": "2024-11-03",
+ "duree_s": 1939,
+ "lien": "https://www.youtube.com/watch?v=WsffPicPoTU",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 77742,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Mise en avant des leurres souples artisanaux de la marque Gautier (fabrication française), ainsi que de matériel Daiwa, Storm et Artist.",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "dégagé et ensoleillé",
+      "minute": "00:05",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "très sale / chargée",
+      "minute": "00:55",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Embouchure du Rhône",
+      "minute": "08:28",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "plein après-midi",
+      "minute": "32:11",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "05:48",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "eau très sale et fortes eaux",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "10g",
+      "coloris": "non dit",
+      "animation": "gratter le fond",
+      "profondeur": "au fond / tombant",
+      "conseil": "Gratter le fond avec un leurre souple le long du tombant.",
+      "pourquoi": "non dit",
+      "citation": "Là on gratte... tu le sens bien tu passes bien.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:33",
+      "sujet": "mer ou vent",
+      "dans_quelles_conditions": "pêche en embouchure",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Privilégier la marée haute ou la marée descendante pour pêcher l'embouchure.",
+      "pourquoi": "L'eau de mer rentre à la marée haute en apportant des bancs de poissons, tandis qu'à la descendante les poissons redescendent du fleuve.",
+      "citation": "L'eau de mer qui va rentrer à l'intérieur... et tu peux avoir des bancs de poissons qui rentrent",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:17",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "courant et fond encombré",
+      "leurre_famille": "souple",
+      "leurre_modele": "Gautier",
+      "taille": "non dit",
+      "poids": "10g",
+      "coloris": "jaune et blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre souple très fin monté en texan.",
+      "pourquoi": "La finesse du leurre permet une nage autonome et fluide tout en fendant bien l'eau et en réduisant les risques d'accrochage.",
+      "citation": "comme il est très fin il nage tout seul",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:12",
+      "sujet": "animation",
+      "dans_quelles_conditions": "tête plombée en montage texan dans la cassure",
+      "leurre_famille": "souple",
+      "leurre_modele": "Gautier",
+      "taille": "non dit",
+      "poids": "10g",
+      "coloris": "jaune et blanc",
+      "animation": "laisser tomber la tête plombée sur le fond, faire tressauter, puis ramener en linéaire",
+      "profondeur": "au fond puis cassure",
+      "conseil": "Faire gratter la tête plombée au fond puis ramener progressivement en linéaire.",
+      "pourquoi": "Le choc et le grattage sur le fond attirent la curiosité du loup qui vient attaquer le leurre.",
+      "citation": "quand on gratte c'est à ce moment-là que le poisson vient voir ce qui se passe",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "18:49",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "pêche dans une veine de courant fort",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "10g",
+      "coloris": "jaune",
+      "animation": "laisser dériver le leurre jusqu'au fond",
+      "profondeur": "au fond",
+      "conseil": "Lancer en amont plus loin que la veine de courant pour que le leurre touche le fond au bon endroit.",
+      "pourquoi": "Si l'on lance directement au milieu du courant, le leurre arrive en bout de course avant d'avoir pu atteindre le fond.",
+      "citation": "J'ai volontairement lancé plus loin que la veine... le temps que ça descende",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "25:11",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "fort courant et eaux encombrées/sales",
+      "leurre_famille": "souple",
+      "leurre_modele": "Gautier",
+      "taille": "11 cm",
+      "poids": "20g",
+      "coloris": "blanc dos bleu",
+      "animation": "animations petites et tirées, laisser le leurre planer au-dessus du fond",
+      "profondeur": "juste au-dessus du fond",
+      "conseil": "Monter un leurre souple en drop-shot avec un plomb en bas de 20g.",
+      "pourquoi": "Le plomb gratte le substrat pour attirer les poissons tandis que le leurre reste au-dessus des obstacles et travaille librement dans le courant.",
+      "citation": "le plomb continue à gratter donc ça attire les poissons et au-dessus vous avez votre leurre",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "32:06",
+      "sujet": "moment",
+      "dans_quelles_conditions": "pêche sur les plages d'embouchure",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Prospection des plages de bordure à privilégier au lever ou au coucher du soleil.",
+      "pourquoi": "En plein après-midi, les poissons sont peu actifs et très peu réceptifs aux leurres.",
+      "citation": "mieux les faire tôt le matin ou tard le soir... en plein après-midi les poissons ils sont pas très réceptifs",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "18:00",
+      "quoi": "Capture d'un bar (loup) de 43-44 cm",
+      "leurre": "Leurre souple jaune Daiwa sur tête plombée",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) du bord à l'embouchure du Rhône. Dans une eau très teintée et avec un fort courant, les pêcheurs utilisent des leurres souples montés en texan ou en drop-shot pour gratter le fond sans s'accrocher, ce qui permet la capture d'un beau loup."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 77220,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Mise en avant explicite des leurres souples artisanaux Gautier (fabriqués dans le sud de la France), ainsi que de leurres Storm, Duo et Daiwa.",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau très sale et teintée",
+      "minute": "01:03",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "tombant et bordure du fleuve",
+      "minute": "05:28",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "embouchure du Rhône",
+      "minute": "08:28",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:15",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "souple",
+      "leurre_modele": "Storm",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "vert",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Le coloris vert sur les leurres Storm fonctionne très bien.",
+      "pourquoi": "non dit",
+      "citation": "le vert il marche très très bien",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:22",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "eau sale et fond encombré",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "10g",
+      "coloris": "non dit",
+      "animation": "gratter le fond",
+      "profondeur": "fond",
+      "conseil": "Utiliser un leurre souple armé d'un hameçon texan et d'une tête plombée de 10 g pour gratter le fond.",
+      "pourquoi": "Le montage texan évite d'accrocher les algues et débris ramenés par le courant.",
+      "citation": "avec hameçon texan tête plombée de 10 g",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:34",
+      "sujet": "moment",
+      "dans_quelles_conditions": "pêche en embouchure",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Privilégier les moments de marée montante (ou descendante) à l'embouchure d'un fleuve.",
+      "pourquoi": "L'eau de mer qui rentre apporte des bancs de poissons prédateurs.",
+      "citation": "l'eau de mer qui va rentrer à l'intérieur",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "25:10",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "zone avec fort courant",
+      "leurre_famille": "souple",
+      "leurre_modele": "Gautier",
+      "taille": "11 cm",
+      "poids": "20g",
+      "coloris": "blanc et bleu",
+      "animation": "petits sauts en sautillant",
+      "profondeur": "au-dessus du fond",
+      "conseil": "Utiliser un montage drop-shot avec un plomb de 20 g en bas et le leurre souple au-dessus.",
+      "pourquoi": "Le plomb gratte le fond et attire l'attention tandis que le leurre nager librement au-dessus du sol sans s'accrocher.",
+      "citation": "j'ai mis un petit plomb de 20 g et je pêche en drop shot",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "18:00",
+      "quoi": "Prise d'un loup (bar) de 43-44 cm",
+      "leurre": "Leurre souple jaune Daiwa sur tête plombée",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) du bord à l'embouchure du Rhône. Le pêcheur explique comment faire face aux eaux sales et chargées en débris en utilisant des leurres souples montés en hameçon texan ou en drop-shot pour gratter les tombants sans s'accrocher. Son coéquipier capture un joli loup d'environ 44 cm grâce à une animation lente en grattant le fond."
+   }
+  }
+ }
+}

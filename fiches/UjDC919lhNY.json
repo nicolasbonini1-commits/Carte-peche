@@ -1,0 +1,270 @@
+{
+ "id": "UjDC919lhNY",
+ "genre": "sortie",
+ "chaine": "La_luna",
+ "titre": "BARLOUP.FR - Je cherche le Loup en surface de nuit !",
+ "publiee": "2025-07-16",
+ "duree_s": 870,
+ "lien": "https://www.youtube.com/watch?v=UjDC919lhNY",
+ "sites_description": [
+  "barloup.fr"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 55475,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Promotion du site barloup.fr et des cannes Tenryu Rod Bar",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Le Grau-du-Roi",
+      "minute": "00:32",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:35",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "vent modéré / ça souffle un peu",
+      "minute": "01:15",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue rocheuse",
+      "minute": "01:00",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:28",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "vent et besoin de lancer loin",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser un Asturie 110 par temps venteux.",
+      "pourquoi": "Il se lance très loin sans difficulté même face au vent.",
+      "citation": "l'Asturie se lance très très loin sans difficulté",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:34",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche au leurre de surface",
+      "leurre_famille": "teaser",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Placer un teaser (petite plume) 50 cm au-dessus du leurre principal.",
+      "pourquoi": "non dit",
+      "citation": "un petit teaser petite plume 50 cm au-dessus",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:14",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup du bord ou en bateau",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Choisir une canne de 2m40 pour un usage polyvalent bord/bateau ou 2m70 pour du pur bord.",
+      "pourquoi": "La 2m40 est le meilleur compromis si l'on pêche aussi en bateau, alors que la 2m70 est idéale exclusivement du bord.",
+      "citation": "c'est idéal du bord et comme je suis amené aussi des fois à aller en bateau",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:22",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "utilisation de leurres coûteux",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un bas de ligne en fluorocarbone d'un mètre maximum.",
+      "pourquoi": "Pour empêcher le nœud de raccord d'entrer dans les anneaux et éviter les casses au lancer.",
+      "citation": "pour faire en sorte que le nœud ne passe jamais dans l'anneau",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:36",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au leurre de surface de nuit",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie 110",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "ramener gentiment pas trop vite avec des petites pauses",
+      "profondeur": "surface",
+      "conseil": "Ramener lentement le leurre en intercalant de petites pauses.",
+      "pourquoi": "Le loup attaque principalement au moment du redémarrage qui suit la pause.",
+      "citation": "souvent ça prend ça tape au redémarrage de la pause",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:14",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche de nuit au leurre de surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie 110",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "pauses de 2 à 5 secondes",
+      "profondeur": "surface",
+      "conseil": "Faire des pauses de 2 à 5 secondes pendant la récupération.",
+      "pourquoi": "C'est un moment privilégié pour déclencher les attaques.",
+      "citation": "pauses plus ou moins longues 2 3 5 secondes et on repart",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "12:47",
+      "quoi": "Aucun poisson capturé (session bredouille)",
+      "leurre": "Asturie 110 blanc",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Session de pêche du loup au leurre de surface réalisée de nuit depuis une digue au Grau-du-Roi. Bien qu'aucun poisson n'ait été capturé, le pêcheur explique la démarche d'insister au leurre de surface, montre son montage (Asturie 110 blanc avec teaser) et donne des conseils sur le choix de la canne, la longueur du bas de ligne et les pauses à la récupération."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 54180,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Mise en avant et promotion du site barloup.fr et des cannes Tenryu Rod Bar.",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Le Grau-du-Roi",
+      "minute": "00:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit (minuit)",
+      "minute": "00:35",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "ça souffle un peu",
+      "minute": "01:15",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:45",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "quand ça souffle / par temps venté",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser l'Asturie 110 par temps venté",
+      "pourquoi": "Il se lance très très loin sans difficulté malgré le vent",
+      "citation": "l'Asturie se lance très très loin sans difficulté",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:25",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche uniquement du bord",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Conseille la canne Tenryu Rod Bar en 2m70 au lieu de 2m40",
+      "pourquoi": "La 2m70 est plus adaptée si l'on pêche exclusivement du bord",
+      "citation": "si vous vous pêchez uniquement du bord il existe la même en 2m70",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:23",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche au leurre du bord",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un bas de ligne en fluorocarbone de 1 mètre environ",
+      "pourquoi": "Pour éviter que le nœud de raccord passe dans les anneaux et réduire les risques de casse",
+      "citation": "faire en sorte que le nœud ne passe jamais dans l'anneau",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:36",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au leurre de surface de nuit",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "ramener gentiment pas trop vite avec des pauses de 2 à 5 secondes",
+      "profondeur": "surface",
+      "conseil": "Ramener doucement avec des pauses marquées",
+      "pourquoi": "L'attaque survient fréquemment au moment de redémarrer après la pause",
+      "citation": "souvent ça prend ça tape au redémarrage de la pause",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "12:47",
+      "quoi": "Aucune prise ni touche",
+      "leurre": "Asturie 110",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Session de pêche de nuit au leurre du bord au Grau-du-Roi en Méditerranée. Le pêcheur présente son matériel (canne Tenryu Rod Bar 240, leurre de surface Asturie 110 blanc surmonté d'un teaser plume) et partage plusieurs conseils techniques concernant les lancers par vent, le choix de la longueur de canne, le bas de ligne et l'animation avec des pauses. La sortie s'achève sans aucune prise."
+   }
+  }
+ }
+}

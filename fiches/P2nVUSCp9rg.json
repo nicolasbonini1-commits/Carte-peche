@@ -1,0 +1,127 @@
+{
+ "id": "P2nVUSCp9rg",
+ "genre": "sortie",
+ "chaine": "Aubibou Fishing",
+ "titre": "Pêche du loup au leurre du bord en Méditerranée",
+ "publiee": "2026-10-29",
+ "duree_s": 424,
+ "lien": "https://www.youtube.com/watch?v=P2nVUSCp9rg",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 28499,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "mélange",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "digue rocheuse et bord de plage",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée avec vagues et écume puis calme",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "dégagé à partiellement nuageux",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "lever du soleil, journée et couchant",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:47",
+      "sujet": "profondeur",
+      "dans_quelles_conditions": "en bord de plage",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "20 cm",
+      "conseil": "pêcher le bar dans très peu d'eau au bord",
+      "pourquoi": "non dit",
+      "citation": "petit bar de 39 dans 20 cm de fond",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:51",
+      "quoi": "prise d'un bar (loup)",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:47",
+      "quoi": "prise d'un bar de 39 cm",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:22",
+      "quoi": "prise d'un bar",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:52",
+      "quoi": "prise d'un bar",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:28",
+      "quoi": "prise d'un petit bar",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:54",
+      "quoi": "prise d'un petit bar",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:59",
+      "quoi": "prise d'un bar",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:43",
+      "quoi": "prise d'un petit bar",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:26",
+      "quoi": "prise d'un bar",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du bar (loup) du bord le long de digues rocheuses et de plages sauvages en Méditerranée. Les pêcheurs enchaînent plusieurs captures de bars au leurre souple dans différentes conditions de mer et de luminosité."
+   }
+  }
+ }
+}

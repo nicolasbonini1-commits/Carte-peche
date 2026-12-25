@@ -1,0 +1,184 @@
+{
+ "id": "ngazKM8zF5s",
+ "genre": "sortie",
+ "chaine": "Stephane Maquinay",
+ "titre": "Pêche du loup (bar) aux leurres sur une plage sauvage de Méditerranée.",
+ "publiee": "2025-12-09",
+ "duree_s": 672,
+ "lien": "https://www.youtube.com/watch?v=ngazKM8zF5s",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 41992,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "vent",
+      "valeur": "60 km/h",
+      "minute": "01:36",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "un peu marron sur 200 à 250 mètres",
+      "minute": "01:44",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "grande plage de sable",
+      "minute": "00:50",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:00",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "eau légèrement teintée/marron",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher dans l'eau légèrement teintée car les prédateurs y chassent plus facilement sans être vus",
+      "pourquoi": "L'eau légèrement marron permet au loup de venir chasser sans être vu par ses proies",
+      "citation": "ça permet même au loup de venir chasser sans être vu",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:00",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "jerkbait",
+      "leurre_modele": "MaxRap",
+      "taille": "17 cm",
+      "poids": "non dit",
+      "coloris": "dos noir",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre repeint au dos noir",
+      "pourquoi": "Le dos noir imite bien la robe d'un mulet",
+      "citation": "j'aime bien avoir le dos noir ça fait bien mulet",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:12",
+      "quoi": "Loup d'environ 1,5 kg à 2 kg capturé et remis à l'eau",
+      "leurre": "MaxRap 17 cm dos noir",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:07",
+      "quoi": "Loup d'environ 38 à 40 cm capturé et remis à l'eau",
+      "leurre": "MaxRap 17 cm dos noir",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup du bord sur une grande plage de sable en Méditerranée. Malgré un vent violent à 60 km/h et une eau légèrement teintée, le pêcheur réalise des lancers lointains avec un jerkbait Rapala MaxRap 17 cm au dos noir customisé et capture deux beaux loups remis à l'eau."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 41911,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé avec nuages",
+      "minute": "00:00",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "vent",
+      "valeur": "60 km/h",
+      "minute": "01:36",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "un peu marron",
+      "minute": "01:44",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de sable",
+      "minute": "01:34",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:58",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "eau un peu marron",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Profiter de l'eau un peu marron pour pêcher le loup",
+      "pourquoi": "Cela permet au loup de chasser sans être vu",
+      "citation": "ça permet tout de même au loup de venir chasser sans être vu",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:00",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "MaxRap",
+      "taille": "17 cm",
+      "poids": "non dit",
+      "coloris": "dos noir",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Personaliser le leurre en repaignant le dos en noir",
+      "pourquoi": "Imite la couleur d'un muge",
+      "citation": "j'aime bien avoir le dos noir là ça fait bien muge",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:12",
+      "quoi": "capture d'un loup d'environ 1,5 kg à 2 kg",
+      "leurre": "MaxRap 17 cm dos noir",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:07",
+      "quoi": "capture d'un loup d'environ 38 à 40 cm",
+      "leurre": "MaxRap 17 cm dos noir",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup du bord sur une grande plage de sable par fort vent (60 km/h) et eau légèrement teintée. Le pêcheur teste un nouveau secteur et attrape deux loups au poisson nageur MaxRap 17 cm customisé dos noir avant de les remettre à l'eau."
+   }
+  }
+ }
+}

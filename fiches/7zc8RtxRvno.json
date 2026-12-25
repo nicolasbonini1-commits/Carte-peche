@@ -1,0 +1,210 @@
+{
+ "id": "7zc8RtxRvno",
+ "genre": "tuto",
+ "chaine": "Paradis du pecheur cap d'agde",
+ "titre": "3 Leurres de surface indispensable pour pêcher en mediterrannée #pêche #capdagde #pecheenmer",
+ "publiee": "2025-07-14",
+ "duree_s": 146,
+ "lien": "https://www.youtube.com/watch?v=7zc8RtxRvno",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 12274,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "présentation de produit",
+    "interet_commercial": "Magasin de pêche et marque TPP",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Cap d'Agde",
+      "minute": "00:04",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "été",
+      "minute": "01:15",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:06",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du bord avec du vent en Méditerranée",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "couleurs naturelles ou translucides",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Avoir l'Asturie dans sa boîte pour pêcher du bord même par vent fort.",
+      "pourquoi": "Il se lance très loin comme une fusée, est très discret et sans bille bruiteuse.",
+      "citation": "c'est déjà un leurre qui se lance sur la lune",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "00:32",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche dans les ports, bords de plage et le long des digues",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Duo Realis Pencil",
+      "taille": "85",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser le Duo Realis Pencil 85 pour des pêches de précision.",
+      "pourquoi": "Il est plus petit et plus discret tout en produisant une sonorité modérée pour faire réagir les poissons.",
+      "citation": "c'est un petit leurre mais qui fait vachement de bruit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:03",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en été en Méditerranée quand les prédateurs chassent les orphies",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Fatty Walker",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "flashy / rose",
+      "animation": "récupération rapide",
+      "profondeur": "surface",
+      "conseil": "Utiliser le Fatty Walker en bois de la marque TPP.",
+      "pourquoi": "C'est un leurre slim silencieux en bois qui imite une orphie pour déclencher les attaques des prédateurs axés sur les proies longues.",
+      "citation": "en été les poissons prédateurs adorent manger les orphies",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:50",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche aux leurres de surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog avec variations de vitesse et pauses",
+      "profondeur": "surface",
+      "conseil": "Animer en walking the dog (canne vers le bas et coups réguliers) tout en faisant varier le rythme (rapide, lent, pauses).",
+      "pourquoi": "Varier les animations est la clé du leurre de surface car l'humeur des poissons change constamment.",
+      "citation": "varier les animations vous verrez c'est ça la clé du leurre de surface",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Dans cette vidéo tournée en magasin de pêche, le vendeur présente un top 3 des leurres de surface recommandés pour la pêche au Cap d'Agde en Méditerranée (Asturie, Duo Realis Pencil 85 et Fatty Walker de chez TPP). Il explique l'intérêt de chaque leurre selon les postes et conditions, puis livre un conseil général sur l'importance de varier les animations et les rythmes en walking the dog."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 11934,
+   "r": {
+    "filme_depuis": "incertain",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "présentation de produit",
+    "interet_commercial": "Présentation des produits du magasin et de la marque TPP",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Cap d'Agde",
+      "minute": "00:03",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "un peu de vent",
+      "minute": "00:17",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "été",
+      "minute": "01:15",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:07",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "Pêche du bord en Méditerranée, même avec du vent",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "naturel / translucide",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Prendre l'Asturie dans sa boîte pour pêcher du bord.",
+      "pourquoi": "Il se lance très loin même par vent de face et c'est un leurre ultra discret sans billes très efficace en Méditerranée.",
+      "citation": "c'est déjà un leurre qui se lance sur la lune c'est une fusée",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "00:32",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "Pêche dans les ports, le long des digues ou sur les bords de plage",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Duo Realis Pencil",
+      "taille": "85",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser le Duo Realis Pencil 85 pour des pêches plus précises.",
+      "pourquoi": "Sa petite taille et sa sonorité modérée permettent de stimuler les poissons sans les effrayer dans les zones calmes.",
+      "citation": "c'est un petit leurre mais qui fait vachement de bruit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:03",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "En été en Méditerranée quand les prédateurs sont focalisés sur les orphies",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Fatty Walker TPP",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "flashy / rose",
+      "animation": "rapide",
+      "profondeur": "surface",
+      "conseil": "Utiliser le Fatty Walker en bois, long et silencieux.",
+      "pourquoi": "Il imite parfaitement l'orphie qui est une proie très recherchée en été par le loup, le tassergal et la liche.",
+      "citation": "les poissons prédateurs tels que le loup tassergal liche vois même le thon ils adorent manger les orphies",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "01:50",
+      "sujet": "animation",
+      "dans_quelles_conditions": "Pêche au leurre de surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog (vitesse variable, pauses, accélérations)",
+      "profondeur": "surface",
+      "conseil": "Varier le rythme et le type d'animation (vite, lent, pauses, accélérations).",
+      "pourquoi": "L'humeur des poissons change d'un jour à l'autre et la variation d'animation est la clé du succès au leurre de surface.",
+      "citation": "varier les animations vous verrez c'est ça la clé du leurre de surface",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Dans ce tutoriel enregistré en magasin, le vendeur présente son top 3 des leurres de surface pour la pêche du loup et autres carnassiers au Cap d'Agde : l'Asturie (pour les lancers longs et la discrétion), le Duo Realis Pencil 85 (pour les pêches précises de port/digue avec du bruit) et le Fatty Walker TPP (imitation d'orphie en bois pour l'été). Il conclut sur l'importance de varier les animations en walking the dog."
+   }
+  }
+ }
+}

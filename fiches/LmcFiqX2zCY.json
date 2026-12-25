@@ -106,6 +106,89 @@
     "bredouille": "oui",
     "resume": "Session de pêche au leurre du bord le 1er janvier au niveau de l'embouchure du Rhône. Le pêcheur teste d'abord un poisson nageur Artist 105 ramené en linéaire avec twitchs dans les vagues, mais la présence d'algues et la turbidité compliquent la pêche. Il passe ensuite à un leurre de surface à hélice coloris sardine ramené en linéaire simple. La sortie se termine sans aucune prise."
    }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37083,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Matériel Shimano et leurre Jackson Artist mis en avant",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "1er janvier",
+      "minute": "00:59",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "secteur du Rhône",
+      "minute": "02:10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau très sale avec algues",
+      "minute": "02:10",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage de sable avec rouleaux",
+      "minute": "00:46",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:03",
+      "sujet": "animation",
+      "dans_quelles_conditions": "derrière les rouleaux sur la plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Jackson Artist 105",
+      "taille": "10,5 cm",
+      "poids": "non dit",
+      "coloris": "bleu",
+      "animation": "lancer derrière les rouleaux, ramener en linéaire avec de temps en temps un petit twitch",
+      "profondeur": "non dit",
+      "conseil": "Ramener le leurre en linéaire en insérant quelques twitches réguliers.",
+      "pourquoi": "non dit",
+      "citation": "je ramène en linéaire, de temps en temps je fais un petit twitch",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:28",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "sardine",
+      "animation": "ramené en linéaire simple",
+      "profondeur": "surface",
+      "conseil": "Utiliser un leurre de surface muni d'une queue rotative et le ramener en linéaire sans faire de walking the dog.",
+      "pourquoi": "la queue rotative crée du bruit, du clapoti et des bulles pour attirer les prédateurs",
+      "citation": "c'est un leurre de surface qui fait énormément de bruit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "07:05",
+      "quoi": "aucune touche",
+      "leurre": "Jackson Artist 105",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Session de pêche au leurre du bord sur une plage le 1er janvier. Le pêcheur teste d'abord un poisson nageur Jackson Artist 105 en linéaire avec des twitches, puis passe à un leurre de surface à hélice ramené en linéaire. Dans des eaux très chargées par le Rhône et remplies d'algues, il ne concrétise aucune touche et enregistre une sortie bredouille."
+   }
   }
  }
 }
