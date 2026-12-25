@@ -1,7 +1,7 @@
 {
  "_note": "Mode « technique » (23 déc. 2026) : loup AU LEURRE, DU BORD, en Méditerranée française. Séparé du robot des lieux (outils/robot) : aucun fichier, branche, tâche ou base Notion en commun. Mots comparés sans accents ni majuscules ; « * » = début de mot.",
- "max_analyses_par_jour": 12,
- "_note_max": "Demande de Nico : 12 vidéos par jour au plus. On compte les ANALYSES (une vidéo vue deux fois = 2), car c'est le quota Gemini gratuit partagé avec le robot du samedi qui limite.",
+ "max_analyses_par_jour": 16,
+ "_note_max": "16 analyses par jour au plus depuis le 25 déc. 2026 (accord de Nico ; 12 avant). Quota gratuit mesuré par des tiers : environ 20 demandes par jour, on garde une marge. On compte les ANALYSES (une vidéo vue deux fois = 2), car c'est le quota Gemini gratuit partagé avec le robot du samedi qui limite.",
  "depuis": "2018-01-01",
  "duree_min_s": 120,
  "duree_max_s": 3600,

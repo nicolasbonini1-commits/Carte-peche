@@ -1,7 +1,7 @@
 // Mode « technique » — Gemini regarde une vidéo depuis son lien public (jamais téléchargée) et en sort une fiche technique.
 // Lancé seulement par un commit sur demande.json dans la branche essai-technique. N'écrit RIEN dans Notion ni dans la branche « robot ».
 // Le titre et la description ne sont PAS donnés à Gemini : il ne rapporte que ce qu'il voit et entend ; la description sert ensuite à contrôler le leurre.
-// Deux passages indépendants : le second ne voit pas la réponse du premier. Garde-fous : rien le samedi, 12 analyses par jour au plus, pause autour du robot de 21 h 40.
+// Deux passages indépendants : le second ne voit pas la réponse du premier. Garde-fous : rien le samedi, 16 analyses par jour au plus, pause autour du robot de 21 h 40.
 const fs = require("fs");
 const OUT = "/tmp/sortie"; fs.mkdirSync(OUT, { recursive: true });
 const GK = process.env.GEMINI_API_KEY;

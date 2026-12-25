@@ -5,7 +5,7 @@ But : aider Nico (débutant au loup) à choisir leurre et animation selon les co
 
 ## Règles (Nico, 23 déc. 2026)
 - Séparé du robot des lieux : dossier `outils/technique/`, tâche `technique.yml`, résultats dans `essais-technique`. Robot du samedi et base « Points à explorer » non touchés.
-- API officielles et lien public, aucun téléchargement. 12 analyses par jour au plus, aucune le samedi.
+- API officielles et lien public, aucun téléchargement. 16 analyses par jour au plus (12 avant le 25 déc. 2026, accord de Nico), aucune le samedi.
 - Une vidéo = [V]. « Recoupé » = 2 chaînes indépendantes + 1 source écrite. Désaccords affichés, y compris avec le guide Notion, à revérifier lui aussi.
 - Info absente = « non dit ». Mois seulement s'il est dit ou montré.
 
@@ -43,7 +43,7 @@ Décompte : 3 / 5 au premier tour strict, 4 / 5 après le passage refait, 3 / 5 
 
 ## Session 2 (accord de Nico, 23 déc. 2026, 22 h 25 : ≈ 35 vidéos de plus, 6 par jour, sans celles qui mêlent appâts et leurres)
 - File : `outils/technique/file.json` (36 vidéos + 10 de réserve, cible 36 ; avec les 4 gardées de la session 1 = 40). KYvR0J4k_hA (appâts + leurres) ne compte plus.
-- Chaque jour sauf samedi, une tâche planifiée Claude lance `gh workflow run technique.yml --ref essai-technique`. 2 passages par vidéo, 12 analyses par jour au plus ; vidéo de bateau, d'appâts, de mouche ou d'Atlantique écartée après le passage A.
+- Chaque jour sauf samedi, une tâche planifiée Claude lance `gh workflow run technique.yml --ref essai-technique`. 2 passages par vidéo, 16 analyses par jour au plus (12 avant le 25 déc.) ; vidéo de bateau, d'appâts, de mouche ou d'Atlantique écartée après le passage A.
 - Heure : après 9 h, car le quota Gemini se remet à zéro à minuit heure du Pacifique.
 - Résultats : branche `essais-technique`, `suivi.json` (état), `fiches/<id>.json` (passages A et B), `compteur.json`. Fin prévue le 30 déc. si Gemini répond.
 - Ensuite : trier, recouper (2 chaînes indépendantes + 1 source écrite relue), revérifier le guide, ranger dans Notion (page Pêche) une base de fiches et une synthèse d'une page par condition. Session 3 après accord de Nico.
