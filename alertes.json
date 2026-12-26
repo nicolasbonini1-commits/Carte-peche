@@ -1,0 +1,17 @@
+{
+ "genere": "2026-12-26T20:05:16.393Z",
+ "modele": "Météo-France puis ECMWF",
+ "nouvelles": 0,
+ "message": "",
+ "alertes": [
+  {
+   "level": 1,
+   "kind": "vent",
+   "title": "Vent qui forcit",
+   "text": "ouest : de 12 à 33 km/h, dimanche 27, de 1 h à 7 h.",
+   "debut": "2026-12-27T01:00",
+   "notifier": false,
+   "nouvelle": false
+  }
+ ]
+}
