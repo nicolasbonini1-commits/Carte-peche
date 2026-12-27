@@ -46,6 +46,10 @@ function trier(v) {
   else if (!m.coeur.length && !m.elargi.length && !m.espece.length) ecartee = "ni lieu ni espèce dans le texte";
   if (!ecartee) {
     if (m.bateau_kayak.length && !duBord) doutes.push("bateau/kayak cité dans la description : " + m.bateau_kayak.join(", "));
+    // Nom de la chaîne (27 déc. 2026, accord de Nico) : « Carna Sup-Fishing » filme souvent en paddle sans le dire dans le titre
+    // (26 déc. : « Lagon salin (Thau) » retenue puis écartée par Gemini, « filmé depuis kayak ou paddle »). Doute (−2), pas exclusion.
+    const chaineBateau = trouve(norme(v.chaine), R.bateau_kayak);
+    if (chaineBateau.length && !duBord) doutes.push("chaîne de bateau/kayak/paddle : " + chaineBateau.join(", "));
     if (m.autres_exclusions.length) doutes.push("cité dans la description : " + m.autres_exclusions.join(", "));
     if (m.hors_zone.length) doutes.push("lieu hors zone cité dans la description : " + m.hors_zone.join(", "));
     score -= 2 * doutes.length;
