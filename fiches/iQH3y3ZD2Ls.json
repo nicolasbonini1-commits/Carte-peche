@@ -1,0 +1,170 @@
+{
+ "id": "iQH3y3ZD2Ls",
+ "genre": "sortie",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "Loup au leurre de surface au GRAU DU ROI",
+ "publiee": "2022-09-13",
+ "duree_s": 576,
+ "lien": "https://www.youtube.com/watch?v=iQH3y3ZD2Ls",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 36120,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Ghost Lure (leurre Seazig)",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "couleur de l'eau particulière",
+      "minute": "00:05",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "matinée",
+      "minute": "02:24",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau vraiment trouble",
+      "minute": "02:24",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:24",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "eau vraiment trouble avec très peu de visibilité",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Seazig",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Passer très proche des poissons pour qu'ils attaquent",
+      "pourquoi": "Eau vraiment trouble, donc très peu de visibilité",
+      "citation": "une matinée avec une eau vraiment trouble, donc très peu de visibilité, ou il faudra passer très proche des poissons pour qu'ils attaquent.",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:56",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:30",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:26",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:00",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "Seazig",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup aux leurres de surface (Seazig) depuis le bord en Méditerranée, dans un canal/embouchure par eau trouble. Le pêcheur réalise plusieurs prises de loups (bars) en animation de surface et remet ses poissons à l'eau."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 36122,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure (modèle Seazig)",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau trouble avec très peu de visibilité",
+      "minute": "02:24",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "matinée",
+      "minute": "02:24",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "canal / entrée de port bordé de digues rocheuses",
+      "minute": "00:16",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:24",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "eau vraiment trouble avec très peu de visibilité",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Seazig",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "passer très proche des poissons",
+      "profondeur": "surface",
+      "conseil": "Passer très proche des poissons pour déclencher l'attaque",
+      "pourquoi": "L'eau est vraiment trouble donc les poissons ont très peu de visibilité",
+      "citation": "non dit",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:56",
+      "quoi": "capture d'un loup (bar) relâché",
+      "leurre": "Ghost Lure Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:30",
+      "quoi": "capture d'un loup (bar) relâché",
+      "leurre": "Ghost Lure Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:25",
+      "quoi": "capture d'un loup (bar) relâché",
+      "leurre": "Ghost Lure Seazig",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:00",
+      "quoi": "capture d'un loup (bar) au tout début de session (relâché)",
+      "leurre": "Ghost Lure Seazig",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre de surface du bord dans un canal en Méditerranée. Dans une eau très trouble, le pêcheur enregistre quatre captures de loups (bars) en utilisant le stickbait Seazig de la marque Ghost Lure."
+   }
+  }
+ }
+}

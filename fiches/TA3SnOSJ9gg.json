@@ -1,0 +1,262 @@
+{
+ "id": "TA3SnOSJ9gg",
+ "genre": "sortie",
+ "chaine": "Bernard 84",
+ "titre": "PECHE AU LOUP AUX LEURRES / UNE  BELLE SORTIE",
+ "publiee": "2025-11-06",
+ "duree_s": 1655,
+ "lien": "https://www.youtube.com/watch?v=TA3SnOSJ9gg",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 67413,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Caperlan (leurre Saxton)",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage avec vagues et rouleaux",
+      "minute": "00:20",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "jolie avec des vagues",
+      "minute": "00:35",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "nuageux avec éclaircies",
+      "minute": "00:15",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "12:57",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du loup dans les vagues en plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Saxton",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Le leurre Saxton est l'élément clé pour réussir cette pêche",
+      "pourquoi": "il donne d'excellents résultats dans ces conditions",
+      "citation": "le Saxton les amis, le Saxton c'est la clé",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "26:48",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup en plage",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "11/100",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser de la tresse en 11/100",
+      "pourquoi": "non dit",
+      "citation": "la tresse je suis en 11/100 de la Caperlan",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:27",
+      "quoi": "capture d'un loup d'environ 1,4 à 1,5 kg",
+      "leurre": "Saxton",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:15",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:15",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:24",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:35",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "14:55",
+      "quoi": "capture d'un petit loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:20",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "23:20",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "25:52",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxton",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session très productive de pêche du loup aux leurres depuis la plage dans les vagues. Le pêcheur réalise de nombreuses captures avec le poisson nageur Caperlan Saxton."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 66398,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Leurre Saxon de Caperlan (Decathlon)",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:16",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "vagues et mouvement d'eau sur la plage",
+      "minute": "00:35",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "12:58",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du loup dans les vagues depuis la plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Saxon",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser le leurre Saxon pour cibler les loups dans les vagues",
+      "pourquoi": "C'est le leurre clé qui déclenche l'attaque des poissons pendant cette session",
+      "citation": "Le Saxton les amis, le Saxton c'est la clé",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "26:51",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup au leurre",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser une tresse en 10/100 (Caperlan)",
+      "pourquoi": "non dit",
+      "citation": "la tresse je suis en 10 centième de la Caperlan",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:27",
+      "quoi": "capture d'un loup d'environ 4,5 kg (avant le début de la vidéo)",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:15",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:15",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:25",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:35",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "14:15",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "15:10",
+      "quoi": "capture d'un petit loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "21:20",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "23:20",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "25:50",
+      "quoi": "capture d'un loup",
+      "leurre": "Saxon",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au loup aux leurres depuis une plage de Méditerranée dans le surf et les vagues. Le pêcheur enchaîne de nombreuses prises de loups au poisson nageur Saxon (Caperlan), tout en partageant ses impressions au fil des combats et son point de vue sur la conservation des poissons."
+   }
+  }
+ }
+}

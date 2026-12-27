@@ -1,0 +1,208 @@
+{
+ "id": "WdUdvEad9tY",
+ "genre": "sortie",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "Pêche du Loup en Buzzing et à vue ",
+ "publiee": "2026-04-09",
+ "duree_s": 645,
+ "lien": "https://www.youtube.com/watch?v=WdUdvEad9tY",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 39746,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Promotion de sa chaîne secondaire, de son site internet et de ses leurres souples artisanaux (Sea-Mot, Sea-eel).",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "01:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "Matin / lever du soleil",
+      "minute": "02:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "Eau teintée / peu claire par endroits",
+      "minute": "06:17",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:41",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "Faible profondeur (environ 60 cm)",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "buzzing",
+      "profondeur": "surface / faible profondeur",
+      "conseil": "Utiliser des leurres souples en buzzing ou des imitations de crabes et d'anguillons pour la pêche à vue en très faible profondeur.",
+      "pourquoi": "Déclencher les attaques de loups en zones peu profondes.",
+      "citation": "sorti pas mal de leurres souples pour pêcher sur 60 cm justement, principalement pour la pêche à vue",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:17",
+      "sujet": "couleur de l'eau",
+      "dans_quelles_conditions": "Eau dont la couleur empêche la visibilité",
+      "leurre_famille": "souple",
+      "leurre_modele": "Sea-Mot",
+      "taille": "4 pouces",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "buzzing",
+      "profondeur": "surface",
+      "conseil": "Passer au buzzing en attendant que le soleil permette de voir les poissons se coller au bord si l'eau est teintée.",
+      "pourquoi": "La couleur de l'eau ne permet pas la pêche à vue immédiate.",
+      "citation": "je pensais pêcher à vue mais la couleur de l'eau là ça le permet pas",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "02:09",
+      "quoi": "Touche manquée",
+      "leurre": "Leurre souple",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:40",
+      "quoi": "Loup d'environ 40 cm capturé",
+      "leurre": "Sea-Mot 4''",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:55",
+      "quoi": "Attaque manquée",
+      "leurre": "Sea-Mot 4''",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:22",
+      "quoi": "Petit loup capturé",
+      "leurre": "Sea-Mot 4''",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:02",
+      "quoi": "Loup de 50 cm capturé à vue",
+      "leurre": "Sea-eel",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup du bord en Camargue aux leurres souples. Le pêcheur prospecte en buzzing et à vue dans des canaux et étangs peu profonds, enregistrant plusieurs attaques et capturant trois loups dont un spécimen de 50 cm."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 40185,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lures (marque de leurres souples de l'auteur)",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "01:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé",
+      "minute": "02:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "mer",
+      "valeur": "eau calme / étang-canal",
+      "minute": "02:02",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:45",
+      "sujet": "animation",
+      "dans_quelles_conditions": "faible profondeur d'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "buzzing / pêche à vue",
+      "profondeur": "surface / faible profondeur",
+      "conseil": "Utiliser des leurres souples en buzzing ou pour la pêche à vue (crabes, imitations d'anguillons).",
+      "pourquoi": "Pour prospecter dans très peu d'eau et susciter des attaques visuelles.",
+      "citation": "principalement pour la pêche à vue et un petit peu donc du buzzing des crabes des imitations d'anguillons",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:17",
+      "sujet": "moment",
+      "dans_quelles_conditions": "eau teintée",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Attendre le soleil si l'eau est teintée avant d'insister sur la pêche à vue.",
+      "pourquoi": "La teinte de l'eau empêche de bien distinguer les poissons près des bords sans un bon éclairage solaire.",
+      "citation": "je pensais pêcher à vue mais la couleur de l'eau là ça le permet pas on va attendre qu'il y ait un peu de soleil",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:40",
+      "quoi": "Loup (bar) de 40 cm capturé en buzzing",
+      "leurre": "Sea-Mot 4 inch",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:55",
+      "quoi": "Touche manquée",
+      "leurre": "Sea-Mot 4 inch",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:25",
+      "quoi": "Petit loup capturé",
+      "leurre": "C-Eel / Sea-Vell",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:02",
+      "quoi": "Loup d'environ 50 cm capturé à vue sur la bordure",
+      "leurre": "C-Eel / Sea-Vell vert",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) du bord en Camargue aux leurres souples. Le pêcheur prospecte les bordures et petits canaux en buzzing et à vue avec les leurres Sea-Mot 4\" et C-Eel, capturant trois loups."
+   }
+  }
+ }
+}

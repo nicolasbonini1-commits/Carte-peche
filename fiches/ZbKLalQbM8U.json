@@ -1,0 +1,134 @@
+{
+ "id": "ZbKLalQbM8U",
+ "genre": "sortie",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "Vent = loups au leurre de surface",
+ "publiee": "2022-10-24",
+ "duree_s": 311,
+ "lien": "https://www.youtube.com/watch?v=ZbKLalQbM8U",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 20253,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "17:25",
+      "minute": "04:16",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:36",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Rester discret en s'approchant du bord",
+      "pourquoi": "Le poisson est très souvent localisé juste dans nos pieds",
+      "citation": "Il faut constamment penser à être discret, le poisson est très souvent dans nos pieds...",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:55",
+      "quoi": "Loup (bar) d'environ 55 cm capturé et relâché",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:54",
+      "quoi": "Loup (bar) capturé et relâché",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:53",
+      "quoi": "Poisson manqué près du bord",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface depuis le bord en Méditerranée. Le pêcheur capture deux loups avec un stickbait Ghost Lure et rappelle l'importance de rester discret en bordure d'eau."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 20487,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "17:25",
+      "minute": "04:16",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:36",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Rester discret au bord de l'eau",
+      "pourquoi": "Le poisson est très souvent près du bord dans nos pieds",
+      "citation": "Il faut constamment penser à être discret, le poisson est très souvent dans nos pieds...",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:55",
+      "quoi": "Capture d'un loup de 50 cm environ",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:04",
+      "quoi": "Capture d'un loup plus petit",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:52",
+      "quoi": "Poisson manqué dans les pieds",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface du bord en milieu lagunaire méditerranéen. Le pêcheur capture deux bar/loups avec un stickbait Ghost Lure et rappelle l'importance de la discrétion au bord du rivage."
+   }
+  }
+ }
+}

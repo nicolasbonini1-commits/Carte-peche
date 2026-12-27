@@ -1,0 +1,228 @@
+{
+ "id": "kIAhYtoFLbw",
+ "genre": "sortie",
+ "chaine": "Bernard 84",
+ "titre": "PECHE DU LOUP AUX LEURRES .... MER AGITEE",
+ "publiee": "2024-08-20",
+ "duree_s": 1070,
+ "lien": "https://www.youtube.com/watch?v=kIAhYtoFLbw",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 44258,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Caperlan / Decathlon (leurre Saxton et équipement)",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée avec de beaux rouleaux",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "petit vent d'igor (vent de nord-est)",
+      "minute": "00:18",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau un peu terne suite à un orage la veille",
+      "minute": "00:22",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "dégagé et ensoleillé",
+      "minute": "00:05",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "matinée (vers 10h)",
+      "minute": "15:53",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:02",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "pêche dans les vagues du bord",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Hisser la prise sur le sable de la plage plutôt que d'essayer de la sortir au bord de l'eau dans le courant",
+      "pourquoi": "Pour assurer la capture du premier poisson et ne pas risquer de le décrocher dans le bouillon",
+      "citation": "On va le hisser jusqu'à la plage parce qu'on va pas tenter le diable",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "17:16",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup au leurre dans la houle du bord",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Saxton Caperlan",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un poisson nageur Saxton de chez Caperlan (Decathlon)",
+      "pourquoi": "C'est un leurre efficace que les poissons attaquent bien dans ces conditions de mer agitée",
+      "citation": "Le leurre c'est le Saxton de chez Caperlan aussi",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:08",
+      "quoi": "prise d'une dorade harponnée par le dos",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:29",
+      "quoi": "prise d'un loup (bar) de taille portion",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:00",
+      "quoi": "prise d'un petit pageot / petite dorade accroché par l'œil",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:11",
+      "quoi": "prise d'une très petite sole piquée au leurre",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:41",
+      "quoi": "prise d'un petit loup (relâché)",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup aux leurres du bord sur une plage avec une mer agitée et une eau légèrement teintée après un orage. Le pêcheur réalise plusieurs prises au poisson nageur Saxton (Caperlan/Decathlon), dont un loup de taille portion, une belle dorade harponnée, un petit loup relâché ainsi que de petites prises occasionnelles (pageot, sole)."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 43939,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Matériel Caperlan / Decathlon (leurre Saxton)",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:05",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "agitée / belle mer",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "petit vent du nord",
+      "minute": "00:18",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau un peu terne après un orage",
+      "minute": "00:22",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "10h du matin / fin de matinée",
+      "minute": "15:53",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:23",
+      "sujet": "moment",
+      "dans_quelles_conditions": "après un orage quand l'eau est terne et agitée",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Venir pêcher au leurre après un orage sur une mer agitée",
+      "pourquoi": "L'eau terne et le mouvement des vagues créent de bonnes conditions pour tenter le loup au bord",
+      "citation": "c'était un peu l'occasion de venir gratter un peu",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:10",
+      "quoi": "Dorade (accrochée par le dos)",
+      "leurre": "poisson nageur Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:30",
+      "quoi": "Loup (bar) de portion",
+      "leurre": "Saxton Caperlan",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:11",
+      "quoi": "Petite dorade / pageot (accroché par l'œil)",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:11",
+      "quoi": "Petite sole",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "10:41",
+      "quoi": "Petit loup",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre depuis la plage dans une mer agitée après un orage. Le pêcheur prend un loup de taille portion qu'il conserve, une belle dorade accrochée par le dos, ainsi que plusieurs petits poissons (petits loups, petite dorade, petite sole) qu'il relâche, en utilisant le leurre Saxton de Caperlan."
+   }
+  }
+ }
+}

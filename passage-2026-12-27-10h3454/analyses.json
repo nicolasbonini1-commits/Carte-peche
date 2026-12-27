@@ -1,0 +1,70 @@
+{
+ "le": "2026-12-27T09:18:48.759Z",
+ "analyses": [
+  {
+   "id": "9Z_sC4Yablg",
+   "passage": "A",
+   "jetons": 22469
+  },
+  {
+   "id": "9Z_sC4Yablg",
+   "passage": "B",
+   "jetons": 22581
+  },
+  {
+   "id": "WdUdvEad9tY",
+   "passage": "A",
+   "jetons": 39746
+  },
+  {
+   "id": "WdUdvEad9tY",
+   "passage": "B",
+   "jetons": 40185
+  },
+  {
+   "id": "kIAhYtoFLbw",
+   "passage": "A",
+   "jetons": 44258
+  },
+  {
+   "id": "kIAhYtoFLbw",
+   "passage": "B",
+   "jetons": 43939
+  },
+  {
+   "id": "iQH3y3ZD2Ls",
+   "passage": "A",
+   "jetons": 36120
+  },
+  {
+   "id": "iQH3y3ZD2Ls",
+   "passage": "B",
+   "jetons": 36122
+  },
+  {
+   "id": "ZbKLalQbM8U",
+   "passage": "A",
+   "jetons": 20253
+  },
+  {
+   "id": "ZbKLalQbM8U",
+   "passage": "B",
+   "jetons": 20487
+  },
+  {
+   "id": "TA3SnOSJ9gg",
+   "passage": "A",
+   "jetons": 67413
+  },
+  {
+   "id": "TA3SnOSJ9gg",
+   "passage": "B",
+   "jetons": 66398
+  }
+ ],
+ "erreurs": [
+  "hqYzKAb-0P0 A : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "Tk1NrUigIWQ A : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "PmFZDofV0M4 A : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ ]
+}

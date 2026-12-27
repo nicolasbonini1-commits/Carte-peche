@@ -1,0 +1,160 @@
+{
+ "id": "9Z_sC4Yablg",
+ "genre": "sortie",
+ "chaine": "Royale Fishing",
+ "titre": "pêche loups leurre  de nuit dans les ports - méditerranée novembre 2018",
+ "publiee": "2018-12-05",
+ "duree_s": 357,
+ "lien": "https://www.youtube.com/watch?v=9Z_sC4Yablg",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 22469,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "port / ponton",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:42",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:32",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:34",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:22",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:26",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:15",
+      "quoi": "loup (bar) capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:33",
+      "quoi": "petit loup capturé",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Sortie de pêche nocturne aux leurres souples depuis un ponton de port, enchaînant plusieurs captures de loups (bars)."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 22581,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "port / ponton",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:42",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:31",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:34",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:20",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:16",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:09",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:31",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Pêche nocturne au leurre souple depuis les pontons d'un port, enchaînant plusieurs captures de petits loups (bars)."
+   }
+  }
+ }
+}
