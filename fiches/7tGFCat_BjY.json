@@ -1,0 +1,128 @@
+{
+ "id": "7tGFCat_BjY",
+ "genre": "sortie",
+ "chaine": "Bernard 84",
+ "titre": "PECHE DU LOUP EN PLAGE : MES NOUVEAUX LEURRES",
+ "publiee": "2023-08-09",
+ "duree_s": 727,
+ "lien": "https://www.youtube.com/watch?v=7tGFCat_BjY",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 44512,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "présentation de produit",
+    "interet_commercial": "Présentation de leurres de la marque Hunt House commandés sur AliExpress.",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:43",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du loup en plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre type poisson nageur Artist pour le loup en plage",
+      "pourquoi": "C'est un bon compromis au niveau du poids, de la taille et de la nage",
+      "citation": "l'artiste c'est un bon compromis de poisson nageur pour pêcher le loup en plage",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:58",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "toutes situations",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Hunt House",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "nacré",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Le coloris nacré est à privilégier pour sa polyvalence",
+      "pourquoi": "C'est un bon compromis pour toutes les situations",
+      "citation": "le nacré ça souvent c'est un bon compromis un peu pour toutes les situations",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Le pêcheur présente et déballe un lot de leurres poissons nageurs de la marque Hunt House reçus via AliExpress pour pêcher le loup en plage. Il les compare au leurre Artist (taille, bavette, détails, hameçons, coloris) et explique pourquoi il cherche des alternatives économiques."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 44786,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "présentation de produit",
+    "interet_commercial": "AliExpress / Hunt House",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:36",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du loup en plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre de type Artist pour la pêche du loup en plage.",
+      "pourquoi": "C'est un bon compromis de poisson nageur qui donne de bons résultats.",
+      "citation": "l'artiste c'est un bon compromis de poisson nageur pour pêcher le loup en plage",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:58",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "toutes les situations",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Hunt House",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "nacré",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre de coloris nacré.",
+      "pourquoi": "C'est un bon compromis adapté à toutes les situations.",
+      "citation": "le nacré ça souvent c'est un bon compromis un peu pour toutes les situations",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [],
+    "bredouille": "non dit",
+    "resume": "Présentation et déballage de leurres poissons nageurs de la marque Hunt House commandés sur AliExpress pour la pêche du loup en plage, comparés aux leurres de type Artist."
+   }
+  }
+ }
+}

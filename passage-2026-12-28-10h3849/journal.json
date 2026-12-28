@@ -1,0 +1,430 @@
+[
+ {
+  "api": "videos",
+  "essai": 1,
+  "code": 200,
+  "nb": 25
+ },
+ {
+  "le": "2026-12-28T09:19:08.789Z",
+  "video": "hqYzKAb-0P0",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:20:14.771Z",
+  "video": "hqYzKAb-0P0",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 40005,
+  "entree": 37142,
+  "sortie": 498,
+  "reflexion": 2365,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 36647
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:20:21.012Z",
+  "video": "hqYzKAb-0P0",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:21:05.496Z",
+  "video": "hqYzKAb-0P0",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 38783,
+  "entree": 37142,
+  "sortie": 391,
+  "reflexion": 1250,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 36647
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:22:16.367Z",
+  "video": "Tk1NrUigIWQ",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 38670,
+  "entree": 35830,
+  "sortie": 1215,
+  "reflexion": 1625,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 35335
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:24:14.642Z",
+  "video": "Tk1NrUigIWQ",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 38776,
+  "entree": 35830,
+  "sortie": 1130,
+  "reflexion": 1816,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 35335
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:24:58.276Z",
+  "video": "PmFZDofV0M4",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 59413,
+  "entree": 55265,
+  "sortie": 2159,
+  "reflexion": 1989,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 54770
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:25:38.902Z",
+  "video": "ivyYxg75idw",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 39044,
+  "entree": 35081,
+  "sortie": 1618,
+  "reflexion": 2345,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 34586
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:26:12.558Z",
+  "video": "ivyYxg75idw",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 38672,
+  "entree": 35081,
+  "sortie": 1631,
+  "reflexion": 1960,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 34586
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:27:14.230Z",
+  "video": "nuxT1x7Wd8U",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 36987,
+  "entree": 34950,
+  "sortie": 659,
+  "reflexion": 1378,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 34455
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:28:50.909Z",
+  "video": "nuxT1x7Wd8U",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 37171,
+  "entree": 34950,
+  "sortie": 666,
+  "reflexion": 1555,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 34455
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:28:58.462Z",
+  "video": "U_PWDFpHs_Q",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:29:29.040Z",
+  "video": "U_PWDFpHs_Q",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:29:56.496Z",
+  "video": "U_PWDFpHs_Q",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 3,
+  "fps": 0.2,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:30:52.226Z",
+  "video": "ISShAHD-XbY",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 18260,
+  "entree": 16879,
+  "sortie": 465,
+  "reflexion": 916,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 16384
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:31:14.005Z",
+  "video": "ISShAHD-XbY",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 18452,
+  "entree": 16879,
+  "sortie": 419,
+  "reflexion": 1154,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 16384
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:32:14.533Z",
+  "video": "7tGFCat_BjY",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 44512,
+  "entree": 42612,
+  "sortie": 664,
+  "reflexion": 1236,
+  "detail": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 42117
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:33:19.695Z",
+  "video": "7tGFCat_BjY",
+  "passage": "B",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 200,
+  "fin": "STOP",
+  "jetons": 44786,
+  "entree": 42612,
+  "sortie": 623,
+  "reflexion": 1551,
+  "detail": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 42117
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 495
+   }
+  ]
+ },
+ {
+  "le": "2026-12-28T09:33:29.718Z",
+  "video": "3ImhamyHwQI",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:33:54.812Z",
+  "video": "3ImhamyHwQI",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.5,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+ },
+ {
+  "le": "2026-12-28T09:34:59.935Z",
+  "video": "3ImhamyHwQI",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 3,
+  "fps": 0.5,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+ },
+ {
+  "le": "2026-12-28T09:36:13.908Z",
+  "video": "qF056CJ7GIY",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 1,
+  "fps": 0.5,
+  "code": 503,
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+ },
+ {
+  "le": "2026-12-28T09:36:38.997Z",
+  "video": "qF056CJ7GIY",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 2,
+  "fps": 0.5,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+ },
+ {
+  "le": "2026-12-28T09:37:44.133Z",
+  "video": "qF056CJ7GIY",
+  "passage": "A",
+  "modele": "gemini-3.6-flash",
+  "essai": 3,
+  "fps": 0.5,
+  "code": 429,
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+ }
+]

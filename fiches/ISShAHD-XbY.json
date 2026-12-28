@@ -1,0 +1,118 @@
+{
+ "id": "ISShAHD-XbY",
+ "genre": "sortie",
+ "chaine": "Royale Fishing",
+ "titre": "Pêche du loup au leurre de nuit dans les ports méditerranée mai 2018",
+ "publiee": "2018-05-09",
+ "duree_s": 283,
+ "lien": "https://www.youtube.com/watch?v=ISShAHD-XbY",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 18260,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "port / quai",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:54",
+      "quoi": "capture d'un loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:04",
+      "quoi": "capture d'un loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:24",
+      "quoi": "capture d'un petit loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:46",
+      "quoi": "capture d'un loup après plusieurs suivis",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche nocturne du bord dans un port où le pêcheur capture successivement plusieurs loups au leurre souple."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 18452,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "port",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:54",
+      "quoi": "capture d'un loup d'environ 1 kg",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:18",
+      "quoi": "capture d'un petit loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:45",
+      "quoi": "capture d'un loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre souple de nuit dans un port, illustrée par la capture de trois loups depuis le quai."
+   }
+  }
+ }
+}

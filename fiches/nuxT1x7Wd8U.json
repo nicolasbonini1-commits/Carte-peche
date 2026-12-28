@@ -1,0 +1,146 @@
+{
+ "id": "nuxT1x7Wd8U",
+ "genre": "sortie",
+ "chaine": "FISH & BEER LES PÊCHEURS FLOATEURS",
+ "titre": "Pêche du loup au leurre de surface (buzzing et stickbait)",
+ "publiee": "2020-03-26",
+ "duree_s": 595,
+ "lien": "https://www.youtube.com/watch?v=nuxT1x7Wd8U",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 36987,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "bord d'étang avec herbiers et algues",
+      "minute": "00:06",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "nuageux avec éclaircies",
+      "minute": "00:06",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:57",
+      "sujet": "vitesse",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramener très vite",
+      "profondeur": "surface",
+      "conseil": "Ramener le leurre très rapidement lors des lancers.",
+      "pourquoi": "Car il a réussi à faire ses poissons sur ce secteur en ramenant à fond.",
+      "citation": "Ramène-le vite... Moi les trois que j'ai faits ici à chaque fois je ramenais à fond.",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:11",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:18",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:25",
+      "quoi": "Capture d'un loup (bar) de 48 cm",
+      "leurre": "leurre souple orange",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) du bord en étang méditerranéen. Le pêcheur capture plusieurs beaux loups en surface au stickbait et au leurre souple en insistant sur une animation rapide."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37171,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "éclaircies et nuages",
+      "minute": "00:06",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "bordure d'étang avec herbier et algues",
+      "minute": "01:03",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:57",
+      "sujet": "vitesse",
+      "dans_quelles_conditions": "pêche du loup en étang sur ce secteur",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "ramener très vite",
+      "profondeur": "surface",
+      "conseil": "Ramener le leurre à grande vitesse dès le lancer",
+      "pourquoi": "C'est ce mode de récupération rapide qui déclenche l'attaque des loups sur ce poste",
+      "citation": "Ramène le vite... à chaque fois je ramenais à fond.",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:11",
+      "quoi": "capture d'un loup",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:18",
+      "quoi": "capture d'un loup",
+      "leurre": "leurre souple orange",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:24",
+      "quoi": "capture d'un loup",
+      "leurre": "leurre souple orange",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup depuis le bord dans un étang. Le pêcheur utilise principalement des stickbaits de surface et des leurres souples ramenés à grande vitesse pour déclencher de spectaculaires attaques en surface, débouchant sur plusieurs jolies captures relâchées."
+   }
+  }
+ }
+}

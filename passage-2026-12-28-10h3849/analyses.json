@@ -1,0 +1,70 @@
+{
+ "le": "2026-12-28T09:18:57.091Z",
+ "analyses": [
+  {
+   "id": "hqYzKAb-0P0",
+   "passage": "A",
+   "jetons": 40005
+  },
+  {
+   "id": "hqYzKAb-0P0",
+   "passage": "B",
+   "jetons": 38783
+  },
+  {
+   "id": "Tk1NrUigIWQ",
+   "passage": "A",
+   "jetons": 38670
+  },
+  {
+   "id": "Tk1NrUigIWQ",
+   "passage": "B",
+   "jetons": 38776
+  },
+  {
+   "id": "ivyYxg75idw",
+   "passage": "A",
+   "jetons": 39044
+  },
+  {
+   "id": "ivyYxg75idw",
+   "passage": "B",
+   "jetons": 38672
+  },
+  {
+   "id": "nuxT1x7Wd8U",
+   "passage": "A",
+   "jetons": 36987
+  },
+  {
+   "id": "nuxT1x7Wd8U",
+   "passage": "B",
+   "jetons": 37171
+  },
+  {
+   "id": "ISShAHD-XbY",
+   "passage": "A",
+   "jetons": 18260
+  },
+  {
+   "id": "ISShAHD-XbY",
+   "passage": "B",
+   "jetons": 18452
+  },
+  {
+   "id": "7tGFCat_BjY",
+   "passage": "A",
+   "jetons": 44512
+  },
+  {
+   "id": "7tGFCat_BjY",
+   "passage": "B",
+   "jetons": 44786
+  }
+ ],
+ "erreurs": [
+  "U_PWDFpHs_Q A : gemini-3.6-flash 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "3ImhamyHwQI A : gemini-3.6-flash 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+  "qF056CJ7GIY A : gemini-3.6-flash 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+ ]
+}

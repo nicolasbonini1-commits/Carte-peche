@@ -1,0 +1,228 @@
+{
+ "id": "Tk1NrUigIWQ",
+ "genre": "sortie",
+ "chaine": "Armand Fishing",
+ "titre": "Pêche du loup au leurre",
+ "publiee": "2023-02-10",
+ "duree_s": 925,
+ "lien": "https://www.youtube.com/watch?v=Tk1NrUigIWQ",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 38670,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "01:11",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "beaucoup de mistral, vent du nord assez fort",
+      "minute": "01:15",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "embouchure / pointe de sable",
+      "minute": "01:21",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "belle écume, la mer bouge bien",
+      "minute": "01:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "température de l'eau",
+      "valeur": "eau très froide",
+      "minute": "04:31",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:25",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche en surface au stickbait",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Z-Claw",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog",
+      "profondeur": "surface",
+      "conseil": "Ramener le leurre de surface en animation walking the dog.",
+      "pourquoi": "non dit",
+      "citation": "je le ramène en walking the dog là",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:10",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche dans le courant de l'embouchure",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Privilégier l'utilisation de leurres souples pour prospecter les zones de courant dans l'embouchure.",
+      "pourquoi": "non dit",
+      "citation": "j'aurais dû me munir des leurres souples... surtout pendant le Rhône là",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "09:03",
+      "sujet": "profondeur",
+      "dans_quelles_conditions": "pêche en leurre souple par vent et courant",
+      "leurre_famille": "souple",
+      "leurre_modele": "One Up",
+      "taille": "4 pouces",
+      "poids": "14g",
+      "coloris": "blanc",
+      "animation": "laisser couler jusqu'au fond",
+      "profondeur": "fond",
+      "conseil": "Laisser bien couler le leurre au maximum pour toucher le fond avant de racler.",
+      "pourquoi": "non dit",
+      "citation": "essayer de couler un maximum... jusqu'au fond",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "07:15",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "One Up 4 pouces blanc",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:13",
+      "quoi": "capture d'un joli loup (bar)",
+      "leurre": "One Up 4 pouces blanc",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Le pêcheur effectue une sortie du bord au leurre en Camargue (Méditerranée), près d'une embouchure par grand mistral et eau très froide. Après avoir essayé sans succès un leurre de surface (Z-Claw), il passe au leurre souple (One Up 4 pouces blanc monté sur tête plombée de 14g) et parvient à capturer deux loups (bars) en prospectant le fond dans les vagues et le courant."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 38776,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "01:11",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "Mistral / vent du nord assez fort",
+      "minute": "01:16",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "Embouchure / pointe de sable",
+      "minute": "01:21",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "Belle écume, eau qui bouge",
+      "minute": "01:31",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:54",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "surface",
+      "leurre_modele": "Z-Claw",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "walking the dog",
+      "profondeur": "surface",
+      "conseil": "Essayer un leurre de surface Z-Claw en walking the dog au bord",
+      "pourquoi": "non dit",
+      "citation": "on va essayer leurre de surface Z-Claw",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:07",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "mer agitée avec des vagues",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "sous la surface",
+      "conseil": "Préférer les leurres souples aux leurres de surface par mer agitée",
+      "pourquoi": "Le leurre de surface a du mal à nager correctement avec les vagues",
+      "citation": "avec les vagues il a du mal a nager comme il faut",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "09:04",
+      "sujet": "animation",
+      "dans_quelles_conditions": "présence de courant",
+      "leurre_famille": "souple",
+      "leurre_modele": "One Up",
+      "taille": "4 pouces",
+      "poids": "14g",
+      "coloris": "blanc",
+      "animation": "laisser couler au maximum",
+      "profondeur": "fond",
+      "conseil": "Laisser couler le leurre souple au maximum vers le fond et suivre le courant",
+      "pourquoi": "non dit",
+      "citation": "essayer de le laisser couler le maximum",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "08:10",
+      "quoi": "Capture d'un petit loup (bar)",
+      "leurre": "One Up 4 pouces blanc sur tête plombée 14g",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "11:05",
+      "quoi": "Capture d'un beau loup (bar)",
+      "leurre": "One Up 4 pouces blanc",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) du bord en Camargue sous un fort Mistral. Après un début infructueux au leurre de surface (Z-Claw) perturbé par la houle, le pêcheur passe au leurre souple (One Up 4 pouces blanc) en le laissant couler dans le courant, ce qui lui permet de capturer deux loups."
+   }
+  }
+ }
+}

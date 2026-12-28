@@ -1,0 +1,191 @@
+{
+ "id": "PmFZDofV0M4",
+ "genre": "sortie",
+ "chaine": "Ultimate Fishing",
+ "titre": "Pêche du LOUP en ÉTANG - Samir Kerdjou et Guillaume Baylac",
+ "publiee": "2026-01-14",
+ "duree_s": 1434,
+ "lien": "https://www.youtube.com/watch?v=PmFZDofV0M4",
+ "sites_description": [
+  "catalog.ultimate-fishing.net"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 59413,
+   "r": {
+    "filme_depuis": "bateau",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ultimate Fishing, Megabass, Tenryu",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "étang, herbiers peu profonds, eau claire",
+      "minute": "01:29",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "petit vent qui va bien",
+      "minute": "01:42",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Hérault / étangs méditerranéens",
+      "minute": "07:59",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:34",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "grands étangs avec herbiers",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "battre du terrain",
+      "profondeur": "surface",
+      "conseil": "Pêcher vent dans le dos pour prospecter rapidement et repérer les zones actives",
+      "pourquoi": "Les étangs sont vastes, il faut trouver où se situent les poissons avant de peigner minutieusement",
+      "citation": "En ayant le vent dans le dos pour battre du terrain",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:21",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "prospection à deux en surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Z-Claw / Frosty",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser deux leurres de surface aux sonorités et vibrations différentes",
+      "pourquoi": "Permet de proposer des stimulations variées pour déclencher les poissons",
+      "citation": "c'est deux leurres qui sont vraiment opposés donc ça permet de proposer des vibrations différentes",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:58",
+      "sujet": "animation",
+      "dans_quelles_conditions": "absence de touche en prospection de surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "varier la vitesse, les bruits et faire des pauses",
+      "profondeur": "surface",
+      "conseil": "Tester toutes les animations possibles avant de changer de leurre",
+      "pourquoi": "Parfois le problème provient du rythme d'animation et non du leurre lui-même",
+      "citation": "avant de changer de leurre je vais quand même prendre la peine de varier vraiment les animations",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:05",
+      "sujet": "animation",
+      "dans_quelles_conditions": "eau froide ou zones très encombrées d'herbiers",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "buzzing ou récupération lente sous l'eau sur montage texan",
+      "profondeur": "sous la surface",
+      "conseil": "Ralentir l'animation ou utiliser un leurre souple sous la surface monté en texan",
+      "pourquoi": "Évite d'accrocher les herbes et s'adapte à des poissons moins agressifs",
+      "citation": "pêcher plus lentement voir pêcher un petit peu sous l'eau avec des leurres souples",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "14:10",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche en étang au leurre",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "8 à 35 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser des cannes de puissance Medium à Medium Heavy (ex: 76M, 76MH, 79MH)",
+      "pourquoi": "Ces puissances couvrent l'intégralité de la plage de poids des leurres utilisés en étang",
+      "citation": "les cannes qui sont bien pour pêcher à l'étang c'est 76M... 79MH",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:13",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "pêche du loup en étang",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Z-Claw, Patchinko, Asturie",
+      "taille": "8 à 12 cm",
+      "poids": "non dit",
+      "coloris": "blanc, naturel, flashy",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Sélectionner des stickbaits entre 8 et 12 cm (modèles Z-Claw, Patchinko, Asturie 90/110/125)",
+      "pourquoi": "Ces trois références en quelques coloris clés suffisent pour faire face à toutes les situations en étang",
+      "citation": "quand tu as des leurres entre 8 et 12 cm max tu as vraiment le panel",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:36",
+      "quoi": "décroché loup",
+      "leurre": "stickbait blanc / matt white",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "06:10",
+      "quoi": "loup capturé",
+      "leurre": "stickbait / leurre de surface",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:14",
+      "quoi": "loup capturé",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:45",
+      "quoi": "loup capturé",
+      "leurre": "Frosty / stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "16:41",
+      "quoi": "doublé de loups capturés",
+      "leurre": "Z-Claw et Patchinko",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "18:57",
+      "quoi": "décroché gros loup",
+      "leurre": "stickbait",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "20:25",
+      "quoi": "loup capturé",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Sortie de pêche du loup en étang méditerranéen depuis une embarcation, axée sur la pêche au leurre de surface (stickbaits type Z-Claw, Patchinko, Asturie, Frosty). Les pêcheurs expliquent l'importance de prospecter rapidement vent dans le dos sur les grandes zones d'herbiers, de varier les rythmes d'animation, et de choisir le matériel approprié, enregistrant plusieurs beaux poissons et un doublé."
+   }
+  }
+ }
+}

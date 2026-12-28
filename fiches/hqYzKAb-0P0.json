@@ -1,0 +1,129 @@
+{
+ "id": "hqYzKAb-0P0",
+ "genre": "sortie",
+ "chaine": "Bernard 84",
+ "titre": "PECHE DU LOUP EN PLAGE AUX LEURRES    TROP DE VENT  / FIN MARS 2025",
+ "publiee": "2025-04-01",
+ "duree_s": 632,
+ "lien": "https://www.youtube.com/watch?v=hqYzKAb-0P0",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 40005,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "fin mars 2025",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "vent",
+      "valeur": "beaucoup de vent, rafales jusqu'à 120 km/h",
+      "minute": "00:23",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "démontée avec de grosses vagues et du courant",
+      "minute": "00:27",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "trouble et sale",
+      "minute": "01:49",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:01",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "mer démontée avec de grosses vagues et fort vent",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist 105",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser des cannes un peu raides avec des poissons nageurs denses",
+      "pourquoi": "Permet de réussir à pêcher et faire la différence malgré le fort vent et la houle",
+      "citation": "c'est des cannes un peu raides comme ça pour faire la différence",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "09:31",
+      "quoi": "décroché d'un loup de plus d'un kilo par son collègue",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Session de pêche du loup au leurre depuis une plage par fort vent et mer démontée fin mars 2025. En raison des conditions extrêmes, la sortie s'est soldée par un capot, avec seulement un loup décroché au bord."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 38783,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "Fin mars 2025",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "vent",
+      "valeur": "Trop de vent",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "mer",
+      "valeur": "Mer démontée avec de gros rouleaux",
+      "minute": "00:27",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "09:35",
+      "quoi": "Décroché d'un loup de plus d'un kilo",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "oui",
+    "resume": "Sortie de pêche du loup aux leurres depuis la plage par vent très fort et mer démontée fin mars 2025. Après avoir affronté de grosses vagues et le courant, les pêcheurs rentrent bredouilles malgré un loup décroché."
+   }
+  }
+ }
+}

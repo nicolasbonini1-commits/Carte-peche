@@ -1,0 +1,277 @@
+{
+ "id": "ivyYxg75idw",
+ "genre": "sortie",
+ "chaine": "Delalande® Pêche - Official Page",
+ "titre": "PÊCHE du LOUP (BAR) du BORD en MÉDITERRANÉE 🎣 aux LEURRES SOUPLES #136",
+ "publiee": "2019-12-11",
+ "duree_s": 597,
+ "lien": "https://www.youtube.com/watch?v=ivyYxg75idw",
+ "sites_description": [
+  "bit.ly",
+  "goo.gl"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 39044,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Leurres Delalande (sweat-shirt, casquette et leurres Zande Finesse de la marque)",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau très marron suite à de fortes pluies et une crue du fleuve",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "partie basse du fleuve / embouchure",
+      "minute": "00:23",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:39",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau très marron / teinté",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zande Finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre souple de coloris blanc.",
+      "pourquoi": "L'eau étant hyper marron, la couleur blanche offre une meilleure visibilité.",
+      "citation": "coloris blanc tout simplement parce que l'eau est hyper marron",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "fleuve avec fort courant",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zande Finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "Lasser descendre au fond puis effectuer deux petites animations",
+      "profondeur": "fond",
+      "conseil": "Lasser couler le leurre jusqu'au fond dans le courant et donner de légères animations.",
+      "pourquoi": "Les loups se tiennent au fond dans le jus du courant.",
+      "citation": "j'ai laissé descendre il a touché le fond j'ai fait 2 petites animations",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "03:00",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "eau trouble et zone encombrée",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zande Finesse",
+      "taille": "8 cm",
+      "poids": "2-3 g",
+      "coloris": "Mojito",
+      "animation": "twitches",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre souple sur une petite tête planante de 2 à 3 grammes.",
+      "pourquoi": "Permet au leurre d'écarteler et de partir dans tous les sens aux twitches.",
+      "citation": "pour qu'il parte un petit peu dans tous les sens au moment du twitch",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:33",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup au leurre",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher avec un bas de ligne en fluorocarbone de 10 lb.",
+      "pourquoi": "Offre un bon compromis entre robustesse face aux obstacles et discrétion envers le poisson.",
+      "citation": "il faut à la fois un petit peu de robustesse et aussi être discret",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:16",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "lancer sous les frondaisons / sous les arbres",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zande Finesse",
+      "taille": "8 cm",
+      "poids": "7 g",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser une tête plombée texane planante plus lourde (7g).",
+      "pourquoi": "Permet d'expédier et de mieux propulser le leurre sous les frondaisons où se trouvent les poissons.",
+      "citation": "pour pouvoir mieux le lancer sous les frondaisons",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "02:00",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "Zande Finesse blanc sur tête texane planante",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:47",
+      "quoi": "capture d'un beau loup (bar)",
+      "leurre": "Zande Finesse blanc",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:15",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "Zande Finesse blanc",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) au leurre souple depuis le bord d'un fleuve en crue aux eaux teintées. Les pêcheurs prodiguent leurs conseils sur les coloris adaptés (blanc), le choix et le poids des têtes plombées, la réalisation d'un nœud de raccord rapide fluorocarbone/tresse ainsi que la technique d'animation au fond dans les courants."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 38672,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Marque de leurres Delalande mise en avant (vêtements Pro Staff et leurres Zand Finesse)",
+    "conditions": [
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau très teintée et marron en raison de fortes pluies et d'une crue",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "partie basse d'un fleuve en crue / zone de barrage",
+      "minute": "00:23",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:40",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "eau très marron et teintée par la crue",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zand Finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre souple de coloris blanc.",
+      "pourquoi": "Le blanc ressort bien et offre un contraste efficace dans une eau très marron.",
+      "citation": "coloris blanc tout simplement parce que l'eau est hyper marron",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:15",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "zone encombrée avec beaucoup de branches",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zand Finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Monter le leurre souple sur un hameçon texan.",
+      "pourquoi": "Éviter d'accrocher le fond et les branches immergées.",
+      "citation": "en texan parce qu'il y a quand même pas mal de branches",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:30",
+      "sujet": "animation",
+      "dans_quelles_conditions": "fort courant où les poissons sont plaqués au fond dans le jus",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zand Finesse",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Laisser couler jusqu'au fond puis effectuer deux petites animations légères.",
+      "profondeur": "fond",
+      "conseil": "Laisser toucher le fond dans le courant et animer légèrement par petites secousses.",
+      "pourquoi": "Les poissons se tiennent au fond dans les veines de courant.",
+      "citation": "j'ai laissé descendre il a touché le fond j'ai fait deux petites animations",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "05:33",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche en milieu encombré exigeant discrétion et résistance",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zand Finesse",
+      "taille": "8 cm",
+      "poids": "2-3 g",
+      "coloris": "Mojito",
+      "animation": "twitches",
+      "profondeur": "non dit",
+      "conseil": "Pêcher avec un bas de ligne en fluorocarbone de 10 lb et réaliser un nœud de raccord rapide.",
+      "pourquoi": "Assurer un compromis idéal entre résistance aux obstacles et discrétion face aux poissons méfiants.",
+      "citation": "il faut à la fois un petit peu de robustesse et aussi être discret",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:17",
+      "sujet": "taille ou poids",
+      "dans_quelles_conditions": "lancer sous les frondaisons et les branches en bordure",
+      "leurre_famille": "souple",
+      "leurre_modele": "Zand Finesse",
+      "taille": "8 cm",
+      "poids": "7 g",
+      "coloris": "blanc",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser une tête plombée texane planante plus lourde (7 g).",
+      "pourquoi": "Permettre des lancers plus précis et lointains sous les frondaisons où se cachent les loups.",
+      "citation": "ça fait un petit peu lourd mais au moins je vais pouvoir mieux le lancer sous les frondaisons",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:55",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "Zand Finesse blanc en montage texan",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:48",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "Zand Finesse blanc",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:16",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "Zand Finesse blanc",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) au leurre souple depuis les berges d'un fleuve en crue aux eaux très teintées. Les deux pêcheurs utilisent le leurre Zand Finesse blanc monté en texan pour prospecter les zones encombrées et les veines de courant, enregistrant plusieurs prises."
+   }
+  }
+ }
+}
