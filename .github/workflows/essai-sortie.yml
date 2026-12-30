@@ -1,0 +1,36 @@
+# Plan de sortie loup (30 déc. 2026) : vraie appli + réponses brutes des API. N'écrit que dans essais-sortie/<passage>/.
+name: essai-sortie
+on:
+  push:
+    branches: [essai-sortie-3jan]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sortie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+      - name: Réponses brutes
+        run: |
+          node notif/alertes.js urls | while read n u; do curl -sS --retry 3 -m 90 -A "Carte-peche/1.0" "$u" -o /tmp/out/$n.json || true; done
+          U="https://api.open-meteo.com/v1/forecast?latitude=43.4466,43.5530,43.95,43.99&longitude=4.4017,4.0991,3.70,3.99&hourly=temperature_2m,apparent_temperature,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,weather_code&daily=precipitation_sum,sunrise,sunset&past_days=8&forecast_days=7&timezone=Europe%2FParis&models=meteofrance_seamless,ecmwf_ifs025"
+          curl -sS --retry 3 -m 90 "$U" -o /tmp/out/points.json || true
+          ls -la /tmp/out
+      - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_sortie/essai.js
+      - if: always()
+        run: |
+          cd /tmp && git clone -q --depth 1 -b essais-sortie "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" d && cd d
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "sortie $P" && git push -q origin essais-sortie
