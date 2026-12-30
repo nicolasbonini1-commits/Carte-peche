@@ -12,10 +12,10 @@ async function ouvrir(b, { date, api } = {}) {
   await p.setBypassServiceWorker(true); await p.setRequestInterception(true);
   p.on("request", async q => {
     let u = q.url(); if (!/open-meteo|hubeau/.test(u)) return q.continue();
-    if (date) u = u.replace("past_days=7", "past_days=14");
+    if (date) u = u.replace("past_days=7", "past_days=11");
     const k = cle(u);
     try {
-      if (!garde.has(k)) { const f = async () => { const r = await fetch(u, { signal: AbortSignal.timeout(80000) }); return { status: r.status, body: await r.text() }; }; garde.set(k, f().catch(e => ({ status: 599, body: String(e) }))); }
+      if (!garde.has(k)) { const f = async () => { const r = await fetch(u, { signal: AbortSignal.timeout(80000) }); return { status: r.status, body: await r.text() }; }; garde.set(k, (async () => { let e2; for (let n = 0; n < 4; n++) { try { const r = await f(); if (r.status < 500 && r.status !== 429) return r; e2 = r.status; } catch (e) { e2 = String(e) + " " + String(e.cause && e.cause.code); } await sleep(5000 * (n + 1)); } return { status: 599, body: String(e2) }; })()); }
       const r = await garde.get(k); if (r.status !== 200 && r.status !== 206) console.log("API", r.status, u.slice(0, 90), r.body.slice(0, 90));
       await q.respond({ status: r.status === 599 ? 503 : r.status, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: r.body });
     } catch (e) { try { await q.abort(); } catch (_) {} }
