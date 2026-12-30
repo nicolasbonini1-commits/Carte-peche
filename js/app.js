@@ -194,13 +194,23 @@
   const manque = (s, v) => { const f = (window.FONDS || {})[s.id], z = (window.ZONES || {})[s.id]; return v === "loup" ? (z && z.sans) || (f && f.sans) || "" : (f && f.sans) || ""; };
   function listePostes() { // tous les postes, et celui que la carte montre
     const el = $("#eauPoste"), note = $("#eauVide"); note.hidden = true; if (vueEau === "carte") return;
-    if (el.dataset.vue !== vueEau) { el.dataset.vue = vueEau; el.innerHTML = `<option value="">Choisir un poste…</option>` + window.SPOTS.map(s => `<option value="${s.id}">${s.id}. ${esc(s.name)}${montrable(s.id, vueEau) ? "" : " (pas de relevé)"}</option>`).join(""); }
+    if (el.dataset.vue !== vueEau) { el.dataset.vue = vueEau; el.innerHTML = `<option value="">Choisir un poste…</option>` + window.SPOTS.map(s => `<option value="${s.id}">${s.id}. ${esc(s.name)}${montrable(s.id, vueEau) ? "" : vueEau === "relief" && FONDS[s.id] && FONDS[s.id].suffixe ? ` (${FONDS[s.id].suffixe})` : " (pas de relevé)"}</option>`).join(""); }
     const c = map.getCenter(), vue = map.getBounds(), pres = map.getZoom() >= 13, d = s => map.distance(c, placeFonds(s)), vus = pres ? window.SPOTS.filter(s => vue.contains(placeFonds(s))).sort((a, b) => d(a) - d(b)) : [];
     const s = vus.find(x => x.id === posteVu && d(x) < 300) || vus[0]; el.value = s ? String(s.id) : "";
     const m = s && d(s) < 700 ? manque(s, vueEau) : "", txt = m ? `${s.name} : ${m}.` : vueEau === "loup" && pres && !Object.values(window.ZONES).some(z => z.f && vue.contains(z.pt)) ? "Pas de zone loup ici : elles sont calculées seulement autour des postes." : vueEau === "relief" && !pres ? "Zoome sur la côte, ou choisis un poste." : "";
     note.textContent = txt; note.hidden = !txt;
   }
   map.on("moveend", listePostes); map.on("zoomend", voirReperes);
+  // Sondes anciennes (js/sondes_data.js) : chiffres orange datés, vue Fonds, de près ; jamais deux chiffres l'un sur l'autre, les plus profondes d'abord
+  const sondes = L.layerGroup().addTo(map);
+  function voirSondes() {
+    sondes.clearLayers(); if (vueEau !== "relief" || map.getZoom() < 15) return; const b = map.getBounds().pad(0.1), mis = [];
+    (window.SONDES || []).forEach(g => [...g.pts].sort((a, c) => c[2] - a[2]).forEach(([la, lo, z]) => {
+      if (!b.contains([la, lo])) return; const p = map.latLngToContainerPoint([la, lo]); if (mis.some(q => Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 17)) return; mis.push(p); const t = z.toFixed(1).replace(".", ",");
+      L.marker([la, lo], { icon: L.divIcon({ className: "sonde", html: t, iconSize: [30, 17] }), keyboard: false, zIndexOffset: -500 }).bindPopup(`<b>${esc(g.nom)} : ${t} m</b><br><small>Sonde de ${g.an} (Shom), ± 30 cm à 1 m. Le fond a pu changer depuis.</small>`).addTo(sondes);
+    }));
+  }
+  map.on("moveend", voirSondes);
   document.querySelectorAll("[data-lum]").forEach(b => b.addEventListener("click", () => { loupLum = b.dataset.lum; dessinerLoup(); }));
   map.on("moveend", chargerRelief);
 
@@ -354,7 +364,7 @@
     document.querySelectorAll("[data-eau]").forEach(b => { const on = b.dataset.eau === vueEau; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     $("#reliefNote").hidden = vueEau !== "relief"; $("#loupNote").hidden = vueEau !== "loup"; $("#eauPosteBox").hidden = !enRelief();
     $("#profBtn").hidden = vueEau !== "carte"; $("#profBtn").classList.toggle("on", profLarge); $("#profBtn").setAttribute("aria-pressed", profLarge); $("#legend").hidden = vueEau !== "carte";
-    voirReperes(); listePostes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
+    voirReperes(); listePostes(); voirSondes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
     voirHalos();
     if (usePechePro && !map.hasLayer(pechePro)) pechePro.addTo(map);
     if (!usePechePro && map.hasLayer(pechePro)) map.removeLayer(pechePro);
@@ -369,7 +379,7 @@
     if (dragging) return;
     const { lat, lng } = e.latlng;
     const m = enRelief() ? RELIEF.fond(lat, lng) : null, z = m && vueEau === "loup" ? zoneProche(e.latlng) : null;
-    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ${m.plus ? "de plus de 12" : `≈ ${m.z.toFixed(1).replace(".", ",")}`} m<br><small>relevé laser du Shom, ${m.vol}, ± 30 à 50 cm</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}${courIci(e.latlng)}`).openOn(map); return; }
+    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ${m.plus ? "de plus de 12" : `≈ ${m.z.toFixed(1).replace(".", ",")}`} m<br><small>${m.source}</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}${courIci(e.latlng)}`).openOn(map); return; }
     const pop = L.popup().setLatLng(e.latlng).setContent("Profondeur…").openOn(map);
     try {
       const { j } = await fetchT(`https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lng.toFixed(5)}%20${lat.toFixed(5)})`, DELAI.profondeur);
@@ -1370,7 +1380,8 @@
   const vir = (v, n = 1) => v.toFixed(n).replace(".", ",");
   function fondsHtml(s) {
     const f = (window.FONDS || {})[s.id]; if (!f) return "";
-    if (f.sans) return `<h3>Fonds à portée de lancer</h3><p class="sub">Pas de relevé utilisable : ${esc(f.sans)}. Donc ni relief ni zone loup.</p>`;
+    const pl = (window.FONDS_PLUS || {})[s.id], plus = pl ? `<p class="sub fonds-plus">${esc(pl.txt)}</p>${pl.liens ? `<div class="row fonds-liens">${pl.liens.map(([t, u]) => `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}` : "";
+    if (f.sans) return `<h3>Fonds à portée de lancer</h3><p class="sub">Pas de détail à portée de lancer : ${esc(f.sans)}. Pas de zone loup non plus.</p>${plus}`;
     const plage = s.type.startsWith("plage"), D = [10, 20, 30, 45, 60];
     const ans = f.ans && f.ans.length === 2 ? "les relevés de 2009, 2011 et celui-ci" : f.ans ? `le relevé de ${f.ans[0]} et celui-ci` : "";
     const stable = f.ecart == null ? "" : f.ecart <= 0.5 ? `Fond stable : moins de 50 cm d'écart entre ${ans}.`
@@ -1384,6 +1395,7 @@
       ${f.stop ? `<p class="sub">Au-delà, un ouvrage ou le bord d'en face coupe le lancer.</p>` : ""}
       <p>${vise}</p><p class="sub">${plage ? "Plage : les barres de sable bougent à chaque coup de mer, ces chiffres donnent seulement l'allure. " : ""}${stable}</p>
       ${f.autour ? `<p class="sub">Autour, à 30 m du bord : ${f.autour.map(([n, z]) => `${esc(n)} ${z == null ? "?" : vir(z) + " m"}`).join(" · ")}</p>` : ""}
+      ${plus}
       <p class="sub">Relevé laser du Shom, ${f.vol}, ± 30 à 50 cm [M]. Un creux n'est pas une preuve de loup.</p>
       <div class="row"><button type="button" class="btn small" id="reliefBtn">Voir les fonds sur la carte</button></div>
       ${zonesHtml(s)}`;
