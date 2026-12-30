@@ -23,4 +23,4 @@ Gardés, 12 postes : 1, 5, 7, 8, 9, 11, 13, 16, 21, 23, 24, 27. Écartés : plag
 Ce contrôle dit que la carte est stable, **pas qu'elle est juste**.
 
 ## Comment la vérifier
-Le rouge couvre ≈ 14 % de la surface à portée. S'il contient vraiment 25 % des loups, il faudrait environ 77 touches localisées, lancers répartis partout, pour le montrer (test à 5 %, puissance 80 %). Hors de portée du carnet seul : à lire comme un ordre de lancers, pas comme une vérité.
+Le rouge couvre ≈ 14 % de la surface à portée. S'il contient vraiment 25 % des loups, il faudrait environ 80 touches localisées, lancers répartis partout, pour le montrer (test à 5 %, puissance 80 %). Hors de portée du carnet seul : à lire comme un ordre de lancers, pas comme une vérité.
