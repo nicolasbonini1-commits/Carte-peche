@@ -193,7 +193,7 @@
     }
     if (f.pt) L.circle(f.pt, { radius: PORTEE, color: "#d3222a", weight: 2, dashArray: "6 5", fill: false, interactive: false, className: "portee" }).addTo(reliefReperes);
     const z = aViser(s, f);
-    if (z) L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }) }).addTo(reliefReperes);
+    if (z) L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }), zIndexOffset: 2000 }).addTo(reliefReperes);
   }
   function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
   // Vue de la mer, un bouton pour chacune (demande de Nico, 30 déc. 2026) : « carte » (celle d'avant), « relief » (Fonds), « loup » (Zones loup).
@@ -207,7 +207,7 @@
   // De loin, les fonds et les zones ne se voient pas : le bouton va au poste ouvert en dernier, sinon au premier du classement qui en a.
   function allerVue(v) {
     if (v === "carte") { map.closePopup(); return choisirEau(v); }
-    const vue = map.getBounds(), dedans = map.getZoom() >= 14 && window.SPOTS.some(s => montrable(s.id, v) && vue.contains([s.lat, s.lon]));
+    const vue = map.getBounds(), dedans = map.getZoom() >= 16 && window.SPOTS.some(s => montrable(s.id, v) && vue.contains([s.lat, s.lon]));
     if (dedans) { map.closePopup(); return choisirEau(v); }
     const ordre = [state.selected, ...state.results.filter(r => r.feasible && !r.spot.horsClassement).map(r => r.spot.id), ...window.SPOTS.map(s => s.id)], id = ordre.find(i => i != null && montrable(i, v));
     if (id != null) voirRelief(window.SPOTS.find(s => s.id === +id), v, false); else choisirEau(v);
@@ -261,7 +261,8 @@
   });
 
   // Halos des postes (600 m) : retirés en vue « Relief » rapprochée, sinon ils teintent les couleurs de profondeur
-  function voirHalos() { const pres = map.getZoom() >= 13, l = vueEau === "loup"; $("#loupZoom").hidden = pres; l && pres ? loupPoints.addTo(map) : loupPoints.remove(); const op = enRelief() && map.getZoom() >= 13 ? 0 : 0.28; Object.values(markers).forEach(m => m.halo.setStyle({ fillOpacity: op })); }
+  function voirHalos() { const pres = map.getZoom() >= 13, l = vueEau === "loup"; $("#loupZoom").hidden = pres; l && pres ? loupPoints.addTo(map) : loupPoints.remove(); const op = enRelief() && map.getZoom() >= 13 ? 0 : 0.28; Object.values(markers).forEach(m => m.halo.setStyle({ fillOpacity: op }));
+    $("#map").classList.toggle("de-pres", enRelief() && map.getZoom() >= 15); } // de près, pastilles réduites : elles cachaient le creux et le rouge
   map.on("zoomend", voirHalos);
 
   const markers = {};
