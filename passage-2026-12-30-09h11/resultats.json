@@ -1,0 +1,2210 @@
+{
+ "genere": "2026-12-30T08:12:46.731Z",
+ "cas": [
+  {
+   "nom": "P0-liste",
+   "controles": [
+    {
+     "nom": "toutes les photos ont nuages_photo < 5 % et nuages_poste < 3 %",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "aucune photo de plus de 5 jours dans la liste",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "vue large : images de 5 jours au plus, moitié des postes visibles au moins",
+     "ok": true,
+     "detail": [
+      [
+       "2026-12-29",
+       "NOAA-21",
+       29
+      ],
+      [
+       "2026-12-26",
+       "NOAA-21",
+       29
+      ]
+     ]
+    },
+    {
+     "nom": "29 postes, chacun avec passages et passages prévus",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "un passage dit « photo » a bien sa photo",
+     "ok": true,
+     "detail": null
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+  },
+  {
+   "nom": "P1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+  },
+  {
+   "nom": "P1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+  },
+  {
+   "nom": "P1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+  },
+  {
+   "nom": "P1-comparaison",
+   "controles": [
+    {
+     "nom": "P1-branche-1 / P1-main-1 : même classement",
+     "ok": true,
+     "detail": [
+      "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29",
+      "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+     ]
+    },
+    {
+     "nom": "P1-main-2 / P1-branche-2 : même classement",
+     "ok": true,
+     "detail": [
+      "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29",
+      "11,12,13,16,1,6,8,15,2,9,5,7,22,21,14,3,4,10,26,27,23,24,25,17,20,28,18,19,29"
+     ]
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P2-fiches",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 1 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 1 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        68.44,
+        40.01
+       ],
+       [
+        68.44,
+        40.01
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 1 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        68.44,
+        40.01
+       ],
+       [
+        68.44,
+        40.01
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p1_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 2 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 2 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        69.46,
+        40.37
+       ],
+       [
+        69.46,
+        40.37
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 2 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        69.46,
+        40.37
+       ],
+       [
+        69.46,
+        40.37
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p2_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 3 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 3 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        55.14,
+        35.51
+       ],
+       [
+        55.14,
+        35.51
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 3 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        55.14,
+        35.51
+       ],
+       [
+        55.14,
+        35.51
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p3_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 4 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 4 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.63,
+        33.52
+       ],
+       [
+        53.63,
+        33.52
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 4 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.63,
+        33.52
+       ],
+       [
+        53.63,
+        33.52
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p4_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 5 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 2 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 5 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.37,
+        27.85
+       ],
+       [
+        52.37,
+        27.85
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 5 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.37,
+        27.85
+       ],
+       [
+        52.37,
+        27.85
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 2 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p5_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 6 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 6 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.27,
+        23.06
+       ],
+       [
+        53.27,
+        23.06
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 6 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.27,
+        23.06
+       ],
+       [
+        53.27,
+        23.06
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p6_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 7 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 7 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.71,
+        21.16
+       ],
+       [
+        52.71,
+        21.16
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 7 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.71,
+        21.16
+       ],
+       [
+        52.71,
+        21.16
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p7_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 8 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 8 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        51.38,
+        19.43
+       ],
+       [
+        51.38,
+        19.43
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 8 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        51.38,
+        19.43
+       ],
+       [
+        51.38,
+        19.43
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 9 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 9 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        50.75,
+        18.94
+       ],
+       [
+        50.75,
+        18.94
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 9 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        50.75,
+        18.94
+       ],
+       [
+        50.75,
+        18.94
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 10 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 10 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        46.57,
+        19.33
+       ],
+       [
+        46.57,
+        19.33
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 10 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        46.57,
+        19.33
+       ],
+       [
+        46.57,
+        19.33
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 11 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 11 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        44.41,
+        22.02
+       ],
+       [
+        44.41,
+        22.02
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 11 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        44.41,
+        22.02
+       ],
+       [
+        44.41,
+        22.02
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 12 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 12 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        41.97,
+        24.8
+       ],
+       [
+        41.97,
+        24.8
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 12 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        41.97,
+        24.8
+       ],
+       [
+        41.97,
+        24.8
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 13 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 13 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        40.87,
+        26.4
+       ],
+       [
+        40.87,
+        26.4
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 13 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        40.87,
+        26.4
+       ],
+       [
+        40.87,
+        26.4
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 14 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 14 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        39.06,
+        28.97
+       ],
+       [
+        39.06,
+        28.97
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 14 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        39.06,
+        28.97
+       ],
+       [
+        39.06,
+        28.97
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 15 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 15 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        35.75,
+        36.75
+       ],
+       [
+        35.75,
+        36.75
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 15 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        35.75,
+        36.75
+       ],
+       [
+        35.75,
+        36.75
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 16 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 16 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        33,
+        43.94
+       ],
+       [
+        33,
+        43.94
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 16 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        33,
+        43.94
+       ],
+       [
+        33,
+        43.94
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 17 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 1 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 17 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        79.58,
+        57.71
+       ],
+       [
+        79.58,
+        57.71
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 17 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        79.58,
+        57.71
+       ],
+       [
+        79.58,
+        57.71
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 1 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p17_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 18 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 18 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        51.68,
+        18.46
+       ],
+       [
+        51.68,
+        18.46
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 18 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        51.68,
+        18.46
+       ],
+       [
+        51.68,
+        18.46
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 19 : prochain passage dit, image coupée signalée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo · image coupée (39 % manquent) : bord de la bande vue par le satellite\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer "
+    },
+    {
+     "nom": "fiche 19 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.13,
+        17.51
+       ],
+       [
+        52.13,
+        17.51
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 19 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        52.13,
+        17.51
+       ],
+       [
+        52.13,
+        17.51
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo · image coupée (39 % manquent) : bord de la bande vue par le satellite\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p19_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 20 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain p"
+    },
+    {
+     "nom": "fiche 20 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.87,
+        17.93
+       ],
+       [
+        53.87,
+        17.93
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 20 : 1 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        53.87,
+        17.93
+       ],
+       [
+        53.87,
+        17.93
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p20_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "fiche 21 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 21 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        27.03,
+        51.71
+       ],
+       [
+        27.03,
+        51.71
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 21 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        27.03,
+        51.71
+       ],
+       [
+        27.03,
+        51.71
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 22 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 22 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        23.89,
+        56.7
+       ],
+       [
+        23.89,
+        56.7
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 22 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        23.89,
+        56.7
+       ],
+       [
+        23.89,
+        56.7
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 23 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 23 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        20.57,
+        66.41
+       ],
+       [
+        20.57,
+        66.41
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 23 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        20.57,
+        66.41
+       ],
+       [
+        20.57,
+        66.41
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 24 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 24 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        17.66,
+        75.72
+       ],
+       [
+        17.66,
+        75.72
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 24 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        17.66,
+        75.72
+       ],
+       [
+        17.66,
+        75.72
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 25 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 25 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        18.04,
+        75.01
+       ],
+       [
+        18.04,
+        75.01
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 25 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        18.04,
+        75.01
+       ],
+       [
+        18.04,
+        75.01
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 26 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 26 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        13.87,
+        73.91
+       ],
+       [
+        13.87,
+        73.91
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 26 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        13.87,
+        73.91
+       ],
+       [
+        13.87,
+        73.91
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 27 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 27 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        5.68,
+        80.87
+       ],
+       [
+        5.68,
+        80.87
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 27 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        5.68,
+        80.87
+       ],
+       [
+        5.68,
+        80.87
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 28 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte"
+    },
+    {
+     "nom": "fiche 28 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        28.02,
+        47.15
+       ],
+       [
+        28.02,
+        47.15
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 28 : 0 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        28.02,
+        47.15
+       ],
+       [
+        28.02,
+        47.15
+       ]
+      ],
+      "texte": "📷 Pas de photo satellite nette de ce poste ces 5 derniers jours : nuages (dim. 27 déc.) ; satellite passé à côté (mar. 29 déc.). Prochain passage prévu : ven. 1 janv. vers midi, photo le soir ou le lendemain si le ciel est dégagé.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": []
+     }
+    },
+    {
+     "nom": "fiche 29 : prochain passage dit, image coupée non citée",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc., dim. 27 déc.)\nmar. 29 déc. à 11 h 39 · hier · nuages : 1 % au poste, 0 % sur la photo\nAvant, pour comparer · dim. 27 déc. à 11 h 48 · il y a 3 j · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une ind"
+    },
+    {
+     "nom": "fiche 29 : vue large, récente + antérieure",
+     "ok": true,
+     "detail": {
+      "att": [
+       "large_2026-12-29_N21_75a423.jpg",
+       "large_2026-12-26_N21_09261c.jpg"
+      ],
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        93.63,
+        63.82
+       ],
+       [
+        93.63,
+        63.82
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "fiche 29 : 2 photo(s) attendue(s)",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        93.63,
+        63.82
+       ],
+       [
+        93.63,
+        63.82
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc., dim. 27 déc.)\nmar. 29 déc. à 11 h 39 · hier · nuages : 1 % au poste, 0 % sur la photo\nAvant, pour comparer · dim. 27 déc. à 11 h 48 · il y a 3 j · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p29_2026-12-29_1039.jpg",
+        "w": 900
+       },
+       {
+        "src": "p29_2026-12-27_1048.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P3-poste1",
+   "controles": [
+    {
+     "nom": "dates et nuages lisibles",
+     "ok": true,
+     "detail": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS."
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P5-ancienne-liste",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "message simple",
+     "ok": true,
+     "detail": "📷 Pas de photo satellite sans nuage de ce poste ces 5 derniers jours."
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "P4-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": "0.4 s"
+    },
+    {
+     "nom": "hors réseau : photos du poste 1 affichées",
+     "ok": true,
+     "detail": {
+      "box": true,
+      "larges": [
+       {
+        "src": "large_2026-12-29_N21_75a423.jpg",
+        "w": 1400
+       },
+       {
+        "src": "large_2026-12-26_N21_09261c.jpg",
+        "w": 1400
+       }
+      ],
+      "points": [
+       [
+        68.44,
+        40.01
+       ],
+       [
+        68.44,
+        40.01
+       ]
+      ],
+      "texte": "📷 Photos satellite (mar. 29 déc.)\nmar. 29 déc. à 11 h 38 · hier · nuages : 0 % au poste, 0 % sur la photo\n\nPoint rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, 5 jours au plus. Prochain passage prévu : jeu. 31 déc. vers midi, photo le soir ou le lendemain si le ciel est dégagé. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.\n\n🌍 Vue large de la côte (mar. 29 déc., sam. 26 déc.)\nLa plus récente · mar. 29 déc. (hier) · côte visible à ce poste\nAvant, pour comparer · sam. 26 déc. (il y a 4 j) · côte visible à ce poste\n\nRond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.",
+      "imgs": [
+       {
+        "src": "p1_2026-12-29_1038.jpg",
+        "w": 900
+       }
+      ]
+     }
+    },
+    {
+     "nom": "hors réseau : vue large affichée",
+     "ok": true,
+     "detail": [
+      {
+       "src": "large_2026-12-29_N21_75a423.jpg",
+       "w": 1400
+      },
+      {
+       "src": "large_2026-12-26_N21_09261c.jpg",
+       "w": 1400
+      }
+     ]
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": "3.4 s"
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "coupees": {
+  "19": [
+   [
+    "2026-12-29",
+    39
+   ]
+  ]
+ },
+ "photos_par_poste": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 1,
+  "7": 1,
+  "8": 0,
+  "9": 0,
+  "10": 0,
+  "11": 0,
+  "12": 0,
+  "13": 0,
+  "14": 0,
+  "15": 0,
+  "16": 0,
+  "17": 1,
+  "18": 0,
+  "19": 1,
+  "20": 1,
+  "21": 0,
+  "22": 0,
+  "23": 0,
+  "24": 0,
+  "25": 0,
+  "26": 0,
+  "27": 0,
+  "28": 0,
+  "29": 2
+ },
+ "poste_P3_P4": 1,
+ "bilan": "113/113"
+}
