@@ -22,12 +22,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # Version de comparaison : la v39 (commit 46ada1f)
+      # Version de comparaison : la v40 (commit d54069e)
       - run: |
           echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
-          git worktree add -q /tmp/main 46ada1f
+          git worktree add -q /tmp/main d54069e
           grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
-      - name: Alertes identiques à la v39 (mêmes réponses météo)
+      - name: Alertes identiques à la v40 (mêmes réponses météo)
         run: |
           mkdir -p /tmp/m; node notif/alertes.js urls | while read n u; do curl -sS --retry 3 --retry-max-time 240 -m 90 "$u" -o /tmp/m/$n.json || true; done
           node notif/alertes.js rien.json /tmp/m | grep -v genere > /tmp/a1.json; (cd /tmp/main && node notif/alertes.js rien.json /tmp/m | grep -v genere) > /tmp/a2.json

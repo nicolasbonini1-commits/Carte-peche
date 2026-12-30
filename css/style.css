@@ -170,3 +170,14 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .cour-leg .regle { display: inline-block; height: 7px; border: 1.5px solid currentColor; border-top: 0; }
 .cour-leg b { font-size: 17px; line-height: 1; } .c-mer { color: #0b2f66; } .c-fl { color: #b34700; } [data-theme="nuit"] .c-mer { color: #d5ebff; } [data-theme="nuit"] .c-fl { color: #ffb454; }
 #courChenaux:empty { display: none; }
+
+/* Feux (essai du 30 déc. 2026) : noir = pas la peine, rouge = interdit, orange = crue. Toujours avec un signe : le rouge foncé veut déjà dire « note très forte ». */
+.feux { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; }
+.feu { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 9px; color: #fff; border: 1px solid #fff; }
+.feu.noir, .feu-ligne.noir { background: #111; color: #fff; }
+.feu.rouge { background: #c4161c; } .feu.orange { background: #ffb347; color: #14161a; }
+.feu-ligne { padding: 7px 10px; border-radius: 8px; margin: 6px 0; font-size: 14px; }
+.feu-ligne.noir { border: 1px solid #fff; } .feu-ligne.rouge { background: #c4161c; color: #fff; } .feu-ligne.orange { background: #ffb347; color: #14161a; }
+.dot.f-noir::after, .dot.f-rouge::after, .dot.f-orange::after { position: absolute; top: -7px; right: -8px; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #fff; font: 700 10px/15px system-ui, sans-serif; text-align: center; color: #fff; }
+.dot.f-noir span { background: #111 !important; color: #fff; border-color: #fff; } .dot.f-noir::after { content: "✕"; background: #111; }
+.dot.f-rouge::after { content: "–"; background: #c4161c; } .dot.f-orange::after { content: "≈"; background: #ffb347; color: #14161a; }

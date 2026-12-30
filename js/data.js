@@ -24,9 +24,9 @@
     zl.forEach((z, i) => {
       const h = raw.f[i].hourly;
       const m = v => mergeModels(h, v);
-      const ws = m("wind_speed_10m"), wd = m("wind_direction_10m");
-      F[z] = { wind: ws.val, dir: wd.val, gust: m("wind_gusts_10m").val, cloud: m("cloud_cover").val, rain: m("precipitation").val };
-      if (ws.ec) alt[z] = { wind: ws.ec, dir: wd.ec };
+      const ws = m("wind_speed_10m"), wd = m("wind_direction_10m"), wg = m("wind_gusts_10m");
+      F[z] = { wind: ws.val, dir: wd.val, gust: wg.val, cloud: m("cloud_cover").val, rain: m("precipitation").val, temp: m("temperature_2m").val };
+      if (ws.ec) alt[z] = { wind: ws.ec, dir: wd.ec, gust: wg.ec };
       if (z === "C") { srcC = ws.src; if (ws.src) mfEnd = ws.src.lastIndexOf("MF"); }
     });
     // Avec deux modèles, Open-Meteo renomme aussi le lever et le coucher (sunrise_meteofrance_seamless…) : on prend le premier trouvé.
@@ -52,7 +52,7 @@
   function urls(P) {
     const forecast = "https://api.open-meteo.com/v1/forecast?latitude=" + ZL.map(z => P[z].land[0]).join(",") +
       "&longitude=" + ZL.map(z => P[z].land[1]).join(",") +
-      "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,precipitation" +
+      "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,precipitation,temperature_2m" +
       "&daily=sunrise,sunset&past_days=" + PAST_DAYS + "&forecast_days=7&timezone=Europe%2FParis&wind_speed_unit=kmh";
     const marine = "https://marine-api.open-meteo.com/v1/marine?latitude=" + ZS.map(z => P[z].sea[0]).join(",") +
       "&longitude=" + ZS.map(z => P[z].sea[1]).join(",") +

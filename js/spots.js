@@ -90,7 +90,7 @@ window.SPOTS = [
     zone: "C"
   },
   {
-    id: 6, name: "Jetées du chenal du Grau-du-Roi", commune: "Le Grau-du-Roi", pos: "feu vert de la jetée rive gauche du chenal (OpenStreetMap, balisage) [S] ; contrôlé sur photo aérienne le 21 nov.",
+    id: 6, interdit: "leurre interdit dans le périmètre du port (chenal, entre les môles)", name: "Jetées du chenal du Grau-du-Roi", commune: "Le Grau-du-Roi", pos: "feu vert de la jetée rive gauche du chenal (OpenStreetMap, balisage) [S] ; contrôlé sur photo aérienne le 21 nov.",
     lat: 43.53468, lon: 4.13225, type: "grau", seaward: 220, river: "vidourle", lit: true,
     // validé par Nico le 21 nov. 2026 (4 h) : autour = épis de la plage rive gauche (même rive). La jetée rive droite, à 67 m, est de l'autre côté du chenal
     // (≈ 4,8 km à pied par les ponts) : écartée. 2e épi : bout côté large pris sur la photo (la côte OSM y est ancienne, la plage a avancé).
@@ -160,7 +160,7 @@ window.SPOTS = [
     zone: "C"
   },
   {
-    id: 11, name: "Digues du port de Carnon", commune: "Mauguio-Carnon", pos: "feu rouge « Carnon » en tête de digue (OpenStreetMap, balisage) [S] ; contrôlé sur photo aérienne le 21 nov.",
+    id: 11, interdit: "pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie)", name: "Digues du port de Carnon", commune: "Mauguio-Carnon", pos: "feu rouge « Carnon » en tête de digue (OpenStreetMap, balisage) [S] ; contrôlé sur photo aérienne le 21 nov.",
     lat: 43.53989, lon: 3.97724, type: "grau", seaward: 160, river: false, lit: true,
     // validé par Nico le 21 nov. 2026 (4 h) : autour = épis de la plage ouest (même côté que la digue). Les brise-lames à l'est sont de l'autre côté
     // de l'entrée du port (pont à ≈ 800 m dans les terres) : écartés.
@@ -229,7 +229,7 @@ window.SPOTS = [
     zone: "W"
   },
   {
-    id: 16, name: "Digues et grau de Frontignan", commune: "Frontignan", pos: "feu rouge en tête de la digue ouest du port de Frontignan (OpenStreetMap, balisage ; Digue W Fl.R.4s, Figaro Nautisme) [S] ; contrôlé sur photo le 21 nov.",
+    id: 16, interdit: "zone du port interdite au public et pêche interdite ; on ne sait pas si la digue ouest est dedans", name: "Digues et grau de Frontignan", commune: "Frontignan", pos: "feu rouge en tête de la digue ouest du port de Frontignan (OpenStreetMap, balisage ; Digue W Fl.R.4s, Figaro Nautisme) [S] ; contrôlé sur photo le 21 nov.",
     lat: 43.43031, lon: 3.77745, type: "grau", seaward: 140, river: false, lit: true,
     // validé par Nico le 21 nov. 2026 (4 h) : autour = épis de la plage ouest (même côté). La digue est (feu vert) et la plage est sont de l'autre côté du chenal : écartées.
     autour: [
@@ -348,7 +348,7 @@ window.SPOTS = [
     zone: "S"
   },
   {
-    id: 23, explore: true, origine: "publie", name: "Grau de Marseillan (Pisse-Saumes)", commune: "Marseillan-Plage",
+    id: 23, interdit: "jetée du feu vert interdite au public, signalé sur place le 22 déc. 2026 (texte officiel non trouvé)", explore: true, origine: "publie", name: "Grau de Marseillan (Pisse-Saumes)", commune: "Marseillan-Plage",
     pos: "tête de la jetée nord-est, feu vert (OSM node 1424156772 et way 1516179158, photo aérienne du 17 juil. 2023) ; profondeur EMODnet ≈ 3,7 m à 200 m",
     lat: 43.31797, lon: 3.56004, type: "grau", seaward: 130, river: false, lit: true,
     autour: [{ name: "Pied de la jetée, plage Robinson", lat: 43.31943, lon: 3.55854, src: "OSM way 1516179158 [C]", note: "≈ 210 m par la jetée" },
@@ -387,13 +387,14 @@ window.SPOTS = [
       { name: "Épi suivant", lat: 43.28568, lon: 3.43925, src: "OSM way 361337884 [C]", note: "≈ 650 m" }
     ],
     structure: "Embouchure de l'Hérault. Jetées du Grau d'Agde et phare de la Tamarissière cités pour le loup et la dorade (pecheaucapdagde.com, cannes-peche, agde-croisiere-peche.com) [V].",
-    attention: "Eau chargée après une crue de l'Hérault : regarder la couleur de l'eau. Pierres disjointes sur la jetée (mairie d'Agde, nov. 2025). Dragage de sable au pied du phare en déc. 2026.",
+    attention: "Eau chargée après une crue de l'Hérault : regarder la couleur de l'eau. Pierres disjointes sur la jetée (mairie d'Agde, nov. 2025). Dragage de sable au pied du phare en déc. 2026, confirmé sur place le 22 déc. ; jetée ouverte ce jour-là.",
+    travaux: { vu: "2026-12-22", txt: "dragage au pied du phare, vu le 22 déc. 2026 : eau plus trouble que l'estimation, qui n'en tient pas compte" },
     acces: "On va en voiture jusqu'au parking près de la jetée, puis à pied jusqu'au phare (office de tourisme) [S]. La jetée d'en face (Grau d'Agde) demande un détour par Agde.",
     reglement: "Bande des 300 m balisée l'été : pas de pêche de 9 h 30 à 19 h 30 (arrêtés d'Agde 2021 et 2023) [S]. Aucun texte trouvé qui interdise la jetée : regarder les panneaux.",
     zone: "A"
   },
   {
-    id: 27, explore: true, origine: "publie", name: "Embouchure de l'Orb – rive gauche (Orpellières)", commune: "Valras-Plage",
+    id: 27, interdit: "pêche interdite depuis les jetées et épis (arrêté de 2018), horaires à vérifier en mairie", explore: true, origine: "publie", name: "Embouchure de l'Orb – rive gauche (Orpellières)", commune: "Valras-Plage",
     pos: "feu vert en tête de la digue de la rive gauche (OSM node 1420666440, photo aérienne du 27 août 2024) ; profondeur EMODnet ≈ 5 m à 300 m",
     lat: 43.24563, lon: 3.29945, type: "embouchure", seaward: 147, river: "orb", lit: false,
     parking: { lat: 43.25632, lon: 3.30381, src: "OSM way 644880385 « Parking des Tellines » (access=yes, fee=no) [C]" },

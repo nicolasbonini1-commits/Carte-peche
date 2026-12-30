@@ -414,12 +414,13 @@
         markers[s.id] = { halo, dot };
       }
       markers[s.id].halo.setStyle({ fillColor: c });
-      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore") : dotIcon(c, r.rank <= 3 && r.feasible ? r.rank : ""));
+      const fx = feuxDe(r)[0], cls = fx ? ` f-${fx.feu}` : "";
+      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore" + cls) : dotIcon(c, r.rank <= 3 && r.feasible ? r.rank : "", cls.trim()));
     });
   }
   function dotIcon(c, label, extra) {
     const big = label !== "";
-    const sz = extra === "explore" ? 22 : big ? 28 : 18;
+    const sz = /^explore/.test(extra || "") ? 22 : big ? 28 : 18;
     return L.divIcon({
       className: extra ? `dot ${extra}` : "dot", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
       html: `<span style="background:${c};width:${sz}px;height:${sz}px">${label}</span>`
@@ -1037,9 +1038,21 @@
       darkNight: moon.illum < 0.35 || cloud >= 70,
       wind, windDir, gust, windSrc: auPoste ? "poste" : "zone",
       onshore: M.onshore(spot, wind, windDir),
-      hsLocal, hsOff: w.hs, waveDir: w.dir, period: w.per, waveSrc: w.src, waveBuoy: w.buoy, waveRatio: w.ratio, waveAt: w.at, falling, rising, rain72, rain7, apiCoast, apiBasin, flow, sst, turb,
+      crue: Object.fromEntries(Object.keys(M.TURB.rivers).map(r => [r, crueRecente(r, t)])), gustMax: Math.max(gust, (D.alt && D.alt[z] && D.alt[z].gust && D.alt[z].gust[i]) || 0), temp: F.temp ? F.temp[i] ?? null : null, hsLocal, hsOff: w.hs, waveDir: w.dir, period: w.per, waveSrc: w.src, waveBuoy: w.buoy, waveRatio: w.ratio, waveAt: w.at, falling, rising, rain72, rain7, apiCoast, apiBasin, flow, sst, turb,
       future: D.times[i].getTime() > Date.now() + 3 * 3600000
     };
+  }
+
+  // Crue récente pour le feu orange : plus fort débit moyen journalier des 4 derniers jours connus, rapporté au débit habituel du mois.
+  const crueCache = {};
+  function crueRecente(key, t) {
+    const r = state.flows && state.flows[key]; if (!r || !r.ref) return null;
+    const ck = `${key}|${r.pts.length}|${r.pts[r.pts.length - 1][0]}|${localKey(t)}`; if (ck in crueCache) return crueCache[ck];
+    const days = {}; for (const [ms, q] of r.pts) { const k = localKey(new Date(ms)); (days[k] = days[k] || []).push(q); }
+    let max = 0;
+    for (let lag = 0; lag <= 4; lag++) { const d = new Date(t); d.setDate(d.getDate() - lag); const qs = days[localKey(d)], ref = r.ref[d.getMonth() + 1];
+      if (qs && qs.length >= 6 && ref && ref.q > 0) max = Math.max(max, qs.reduce((a, b) => a + b, 0) / qs.length / ref.q); }
+    return (crueCache[ck] = max);
   }
 
   // Facteur « Carnet » (nouvelle formule du 25 nov. 2026, voir M.learnCarnet) : calculé une fois par carnet et par espèce.
@@ -1085,6 +1098,19 @@
     const [h, m] = state.plan.depart.split(":").map(Number);
     d.setHours(h, m, 0, 0); return d;
   }
+  // ---------- Feux (essai du 30 déc. 2026) : voir M.feux ----------
+  const nomsFleuves = Object.fromEntries(Object.entries(window.RIVERS || {}).map(([k, v]) => [k, v.name.split(" ")[0]]));
+  const feuxHeures = (spot, idx) => M.feux(spot, idx.map(i => ({ ...conditions(spot, i), t: state.data.times[i] })), nomsFleuves);
+  const feuxDe = r => r.feux || (r.feux = r.hours.length ? feuxHeures(r.spot, r.hours.map(h => h.i)) : []);
+  const auNoir = r => feuxDe(r).some(f => f.feu === "noir");
+  const FEU_SIGNE = { noir: "✕", rouge: "⛔", orange: "≈" };
+  const feuxCourts = r => feuxDe(r).map(f => `<span class="feu ${f.feu}">${FEU_SIGNE[f.feu]} ${f.titre}</span>`).join("");
+  const feuxLongs = L => L.map(f => `<p class="feu-ligne ${f.feu}"><b>${FEU_SIGNE[f.feu]} ${f.titre} :</b> ${esc(f.txt)}.</p>`).join("");
+  function ressentiTxt(spot, i) {
+    const c = conditions(spot, i), v = M.ressenti(c.temp, c.wind);
+    return v == null ? "" : `ressenti ${Math.round(v)} °C`;
+  }
+
   function computePlan() {
     state.results = planFor(departDate());
   }
@@ -1190,17 +1216,23 @@
   }
 
   function renderReco() {
-    const r = state.results[0];
+    // Meilleur choix : le premier du classement qui n'est pas au noir. Le classement lui-même ne change pas.
+    const faisables = state.results.filter(x => x.feasible && classe(x.spot)), ecartes = [];
+    let r = state.results[0];
+    if (faisables.length) { r = faisables.find(x => !auNoir(x)); for (const x of faisables) { if (x === r) break; ecartes.push(x); } }
+    if (faisables.length && !r) { $("#reco").innerHTML = `<div class="reco-top"><span class="tag">Meilleur choix</span></div><h2>Reste à la maison</h2><p>Tous les postes sont au noir pour cette sortie.</p>${feuxLongs(feuxDe(faisables[0]).filter(f => f.feu === "noir"))}`; return; }
     if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
     const b = r.best, sc = M.SCENARIOS[b.scenario];
     const past = departDate() < Date.now() - 30 * 60000;
-    const second = state.results.slice(1, 3).filter(x => x.feasible && classe(x.spot)).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
+    const second = faisables.filter(x => x !== r && !auNoir(x)).slice(0, 2).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
     $("#reco").innerHTML = `
       ${past ? `<p class="warn-soft">Ton heure de départ (${state.plan.depart}) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.</p>` : ""}
       <div class="reco-top"><span class="tag">Meilleur choix</span>${pill(r.score, true)}</div>
       <h2>${esc(r.spot.name)}</h2>
       <p class="sub">${esc(r.spot.commune)} · ${r.drive} min de route · en pêche de ${hm(r.start)} à ${hm(r.end)}</p>
-      <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b></p>
+      ${feuxLongs(feuxDe(r))}
+      ${ecartes.length ? `<p class="sub">Écarté${ecartes.length > 1 ? "s" : ""}, au noir : ${ecartes.slice(0, 4).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ")}${ecartes.length > 4 ? ` et ${ecartes.length - 4} autres` : ""}</p>` : ""}
+      <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b>${ressentiTxt(r.spot, b.i) ? ` · ${ressentiTxt(r.spot, b.i)}` : ""}</p>
       ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}
       <p class="sub">Ensuite : ${second || "—"}</p>
@@ -1221,6 +1253,7 @@
         ${pill(r.score, r.feasible)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
         <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche · meilleure heure ${hm(r.best.t)}` : "pas assez de temps sur place"}</small>
+        ${feuxCourts(r) ? `<span class="feux">${feuxCourts(r)}</span>` : ""}
         ${strip(r.spot)}</span>
       </button>`;
     const hors = state.results.filter(r => !classe(r.spot));
@@ -1274,6 +1307,7 @@
     $("#sheetBody").innerHTML = `
       <h2>${esc(s.name)} ${pill(r.score, r.feasible)}</h2>
       <p class="sub">${esc(s.commune)} · ${r.drive} min de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
+      ${feuxLongs(feuxDe(r))}
       ${s.explore ? exploreBanner(s) : ""}
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
@@ -1372,7 +1406,8 @@
         body = `<p class="sub">Dorade : calée 40-60 g, près des enrochements ou dans la veine de courant du grau ; appâts durs (crabe, couteau, moule) [P].</p>`;
       }
       return `<div class="win"><div class="win-top">${pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
-        <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} · départ de ${esc(state.origin.name)} vers ${hm(dep)}</p>
+        <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} ${ressentiTxt(spot, p.i) ? ` · ${ressentiTxt(spot, p.i)}` : ""} · départ de ${esc(state.origin.name)} vers ${hm(dep)}</p>
+        ${feuxLongs(feuxHeures(spot, w.hours.map(h => h.i)).filter(f => f.feu === "noir"))}
         ${p.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${body}</div>`;
     }).join("");
   }

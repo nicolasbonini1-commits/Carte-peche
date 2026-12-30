@@ -1,6 +1,6 @@
-# Chantier 14 — Fonds manquants : Ponant, Thau, Grau-du-Roi, Petit Rhône (30 déc. 2026)
+# Chantier 15 — Fonds manquants : Ponant, Thau, Grau-du-Roi, Petit Rhône (30 déc. 2026)
 
-**État : essai v40 sur la branche `essai-fonds-manquants`, 65/65 (run 52845898362, `essais-fonds-manquants/passage-2026-12-30-22h42`), PAS EN LIGNE, accord de Nico attendu.** Demande de Nico (30 déc., 22 h 06) : trouver des relevés fiables, surtout pour l'étang du Ponant et le chenal du Grau-du-Roi ; rien inventer.
+**État : essai v41 (par-dessus la v40 « feux ») sur la branche `essai-fonds-manquants`, PAS EN LIGNE, accord de Nico attendu.** Demande de Nico (30 déc., 22 h 06) : trouver des relevés fiables, surtout pour l'étang du Ponant et le chenal du Grau-du-Roi ; rien inventer.
 
 ## Trouvé et mis dans l'appli (Shom, points de sonde en Licence Ouverte 2.0, `outils/fonds/telecharger_leves.py`)
 | Où | Levé | Points | Comment c'est montré |
