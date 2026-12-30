@@ -1,0 +1,2 @@
+sw.js:const CACHE = "carte-peche-v41";
+/tmp/main/sw.js:const CACHE = "carte-peche-v40";

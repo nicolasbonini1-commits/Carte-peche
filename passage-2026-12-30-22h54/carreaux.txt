@@ -1,0 +1,4 @@
+OK   points du laser inchangés : 1135939 contrôlés, 0 changés
+OK   liste = fichiers : 88
+OK   raccord 2010 / laser : marche médiane sous 15 cm : 4675 contacts, médiane 0.15 m, 95 % 0.35 m (dans le laser : 0.00 / 0.10)
+1774625 points ajoutés
