@@ -1,0 +1,94 @@
+OK   liste branche 
+OK   liste main 
+OK   F1 même ordre, mêmes notes que main ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"]
+OK   0 erreur JS [[],[]]
+OK   rouge = postes 6, 11, 16, 23, 27 
+Ton heure de départ (06:00) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.
+
+MEILLEUR CHOIX
+68
+Digues du port de Carnon
+
+Mauguio-Carnon · 65 min de route · en pêche de 07 h 05 à 08 h 55
+
+⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).
+
+Meilleure heure : 08 h 00 (69/100, loup) · Calme, aube ou crépuscule · ressenti 4 °C
+
+Leurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,4 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].
+
+Ensuite : Embouchure du Lez et plage des Épis (68) · Grau du Prévost (68)
+
+Y aller (Maps)
+Waze
+Détails
+DEMAIN {"reco":"MEILLEUR CHOIX\n73\nDigues du port de Carnon\n\nMauguio-Carnon · 65 min de route · en pêche de 07 h 35 à 09 h 25\n\n⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).\n\nMeilleure heure : 08 h 00 (74/100, loup) · Calme, aube ou crépuscule · ressenti 10 °C\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,3 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nEnsuite : Embouchure du Petit Rhône (72) · Grau du Prévost (71)\n\nY aller (Maps)\nWaze\nDétails","liste":[{"id":11,"note":"73","feux":["⛔ Interdit"]},{"id":1,"note":"72","feux":[]},{"id":13,"note":"71","feux":[]},{"id":12,"note":"70","feux":[]},{"id":16,"note":"70","feux":["⛔ Interdit"]},{"id":6,"note":"68","feux":["⛔ Interdit"]},{"id":7,"note":"68","feux":[]},{"id":8,"note":"68","feux":[]},{"id":9,"note":"68","feux":[]},{"id":2,"note":"67","feux":[]},{"id":5,"note":"67","feux":[]},{"id":21,"note":"60","feux":[]},{"id":15,"note":"59","feux":[]},{"id":22,"note":"52","feux":[]},{"id":3,"note":"47","feux":[]},{"id":4,"note":"47","feux":[]},{"id":14,"note":"47","feux":[]},{"id":10,"note":"34","feux":[]},{"id":26,"note":"—","feux":["≈ Travaux"]},{"id":27,"note":"—","feux":["⛔ Interdit"]},{"id":23,"note":"—","feux":["⛔ Interdit"]},{"id":24,"note":"—","feux":[]},{"id":25,"note":"—","feux":[]},{"id":17,"note":"—","feux":[]},{"id":20,"note":"65","feux":[]},{"id":18,"note":"62","feux":[]},{"id":19,"note":"62","feux":[]},{"id":28,"note":"57","feux":[]},{"id":29,"note":"—","feux":[]}]}
+OK   liste du 21 déc. 
+22 DEC {"reco":"MEILLEUR CHOIX\n80\nLa Tamarissière – jetée de l'Hérault\n\nAgde · 102 min de route · en pêche de 07 h 12 à 11 h 48\n\n≈ Travaux : dragage au pied du phare, vu le 22 déc. 2026 : eau plus trouble que l'estimation, qui n'en tient pas compte.\n\nMeilleure heure : 09 h 00 (84/100, loup) · Mer qui retombe après un coup de mer · ressenti 7 °C\n\nLeurre : M2 Tide Minnow (Neo Pearl, Real Anchovy) ; L1 Kaki pailleté. Linéaire lent coupé d'à-coups et de pauses. Eau à 13,8 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nEnsuite : Embouchure du Petit Rhône (72) · Passe du Ponant (grau des Abîmes) (71)\n\nY aller (Maps)\nWaze\nDétails","liste":[{"id":26,"note":"80","feux":["≈ Travaux"]},{"id":1,"note":"72","feux":[]},{"id":8,"note":"71","feux":[]},{"id":21,"note":"70","feux":[]},{"id":6,"note":"69","feux":["⛔ Interdit"]},{"id":11,"note":"69","feux":["⛔ Interdit"]},{"id":27,"note":"69","feux":["⛔ Interdit"]},{"id":9,"note":"67","feux":[]},{"id":23,"note":"66","feux":["⛔ Interdit"]},{"id":12,"note":"65","feux":[]},{"id":16,"note":"65","feux":["⛔ Interdit"]},{"id":13,"note":"64","feux":[]},{"id":2,"note":"63","feux":[]},{"id":5,"note":"63","feux":[]},{"id":7,"note":"57","feux":[]},{"id":4,"note":"54","feux":[]},{"id":15,"note":"54","feux":[]},{"id":22,"note":"54","feux":[]},{"id":24,"note":"54","feux":[]},{"id":25,"note":"54","feux":[]},{"id":3,"note":"52","feux":[]},{"id":10,"note":"39","feux":[]},{"id":14,"note":"37","feux":[]},{"id":17,"note":"—","feux":[]},{"id":29,"note":"77","feux":[]},{"id":20,"note":"75","feux":[]},{"id":18,"note":"72","feux":[]},{"id":19,"note":"65","feux":[]},{"id":28,"note":"64","feux":[]}]}
+OK   0 erreur JS (rejeu) []
+[{"feux":["≈ Travaux : dragage au pied du phare, vu le 22 déc. 2026 : eau plus trouble que l'estimation, qui n'en tient pas compte."],"jour":["77\n1. 20 h 00 – 23 h 00\n\nnuit · Mer qui retombe après un coup de mer · ouest 8 km/h · mer peu agitée qui retombe · ressenti 5 °C · départ de Poulx vers 18 h 18\n\nEau teintée · coloris clair (nuit sombre : un coloris clair se voit mieux)\n\nPrès du fond en premier"]},{"feux":["⛔ Interdit : jetée du feu vert interdite au public, signalé sur place le 22 déc. 2026 (texte officiel non trouvé)."],"jour":["67\n1. 20 h 00 – 23 h 00\n\nnuit · Nuit sombre, mer calme · tramontane (NO) 14 km/h · mer calme · ressenti 7 °C · départ de Poulx vers 18 h 17\n\nEau claire · coloris clair (nuit sombre : un coloris clair se voit mieux)\n\nPrès du fond en premier (eau à 13,3 °C, sous"]}]
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y354000101&grandeur_hydro=H&timestep=60&date_debut_obs=2026-12-29T18:28:37&size=100&fields=date_obs,resultat_obs n=27
+HUBEAU 200 api/v2/hydrometrie/obs_elab?code_entite=V720001002&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab n=384
+HUBEAU 200 api/v2/hydrometrie/obs_elab?code_entite=Y346400501&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab n=204
+HUBEAU 200 api/v2/hydrometrie/obs_elab?code_entite=Y321002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab n=223
+HUBEAU 200 api/v2/hydrometrie/obs_elab?code_entite=Y237002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab n=433
+HUBEAU 200 api/v2/hydrometrie/obs_elab?code_entite=Y257002001&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab n=168
+METEO api.open-meteo.com/v1/ 43.29 3.4499998 time,wind_speed_10m_meteofrance_seamless,wind_direction_10m_meteofrance_seamless,wind_gusts_10m_meteofrance_seamless,cloud_cover_meteofrance_seamless,precipitation_meteofrance_seamless,temperature_2m_meteofrance_seamless,wind_speed_10m_ecmwf_ifs025,wind_direction_10m_ecmwf_ifs025,wind_gusts_10m_ecmwf_ifs025,cloud_cover_ecmwf_ifs025,precipitation_ecmwf_ifs025,temperature_2m_ecmwf_ifs025
+2026-12-21T06:00 wind_speed_10m_mf=37.3 wind_direction_10m_mf=276 wind_gusts_10m_mf=42.8 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=8.5 wind_speed_10m_ec=36 wind_direction_10m_ec=279 wind_gusts_10m_ec=62.6 cloud_cover_ec=85 precipitation_ec=0.03 temperature_2m_ec=9.1
+2026-12-21T08:00 wind_speed_10m_mf=36.5 wind_direction_10m_mf=264 wind_gusts_10m_mf=33.5 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=7.8 wind_speed_10m_ec=36.8 wind_direction_10m_ec=279 wind_gusts_10m_ec=63.4 cloud_cover_ec=80 precipitation_ec=0 temperature_2m_ec=9.3
+2026-12-21T09:00 wind_speed_10m_mf=37.1 wind_direction_10m_mf=270 wind_gusts_10m_mf=35.3 cloud_cover_mf=1 precipitation_mf=0 temperature_2m_mf=8.1 wind_speed_10m_ec=39.3 wind_direction_10m_ec=281 wind_gusts_10m_ec=64.8 cloud_cover_ec=80 precipitation_ec=0 temperature_2m_ec=9.4
+2026-12-21T10:00 wind_speed_10m_mf=40 wind_direction_10m_mf=281 wind_gusts_10m_mf=45 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=9 wind_speed_10m_ec=40.6 wind_direction_10m_ec=283 wind_gusts_10m_ec=65.5 cloud_cover_ec=75 precipitation_ec=0 temperature_2m_ec=9.6
+2026-12-21T11:00 wind_speed_10m_mf=40.5 wind_direction_10m_mf=284 wind_gusts_10m_mf=49 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=10.2 wind_speed_10m_ec=40.3 wind_direction_10m_ec=283 wind_gusts_10m_ec=64.8 cloud_cover_ec=59 precipitation_ec=0 temperature_2m_ec=10.1
+2026-12-21T12:00 wind_speed_10m_mf=36 wind_direction_10m_mf=286 wind_gusts_10m_mf=41.4 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=11.1 wind_speed_10m_ec=38.9 wind_direction_10m_ec=284 wind_gusts_10m_ec=63.4 cloud_cover_ec=37 precipitation_ec=0 temperature_2m_ec=10.7
+2026-12-21T14:00 wind_speed_10m_mf=41.9 wind_direction_10m_mf=293 wind_gusts_10m_mf=51.5 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=11.7 wind_speed_10m_ec=31.4 wind_direction_10m_ec=288 wind_gusts_10m_ec=56.5 cloud_cover_ec=22 precipitation_ec=0 temperature_2m_ec=11.3
+2026-12-21T17:00 wind_speed_10m_mf=19.5 wind_direction_10m_mf=293 wind_gusts_10m_mf=29.2 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=9.6 wind_speed_10m_ec=18.2 wind_direction_10m_ec=297 wind_gusts_10m_ec=40 cloud_cover_ec=52 precipitation_ec=0 temperature_2m_ec=10.6
+2026-12-21T18:00 wind_speed_10m_mf=14.3 wind_direction_10m_mf=313 wind_gusts_10m_mf=16.6 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=8.1 wind_speed_10m_ec=16.5 wind_direction_10m_ec=293 wind_gusts_10m_ec=34.2 cloud_cover_ec=70 precipitation_ec=0 temperature_2m_ec=9.9
+2026-12-21T20:00 wind_speed_10m_mf=8.3 wind_direction_10m_mf=270 wind_gusts_10m_mf=7.6 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=6.8 wind_speed_10m_ec=12.7 wind_direction_10m_ec=277 wind_gusts_10m_ec=24.1 cloud_cover_ec=91 precipitation_ec=0.03 temperature_2m_ec=9.2
+2026-12-22T06:00 wind_speed_10m_mf=36.5 wind_direction_10m_mf=257 wind_gusts_10m_mf=43.9 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=10.3 wind_speed_10m_ec=25.4 wind_direction_10m_ec=252 wind_gusts_10m_ec=49 cloud_cover_ec=91 precipitation_ec=0.4 temperature_2m_ec=9.8
+2026-12-22T08:00 wind_speed_10m_mf=21.5 wind_direction_10m_mf=291 wind_gusts_10m_mf=24.8 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=9.2 wind_speed_10m_ec=28.2 wind_direction_10m_ec=276 wind_gusts_10m_ec=50 cloud_cover_ec=94 precipitation_ec=0 temperature_2m_ec=9.5
+2026-12-22T09:00 wind_speed_10m_mf=16.2 wind_direction_10m_mf=302 wind_gusts_10m_mf=23 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=9 wind_speed_10m_ec=26.6 wind_direction_10m_ec=283 wind_gusts_10m_ec=45.4 cloud_cover_ec=100 precipitation_ec=0 temperature_2m_ec=9.4
+2026-12-22T10:00 wind_speed_10m_mf=24.6 wind_direction_10m_mf=295 wind_gusts_10m_mf=33.8 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=9.4 wind_speed_10m_ec=26.1 wind_direction_10m_ec=288 wind_gusts_10m_ec=42.5 cloud_cover_ec=100 precipitation_ec=0 temperature_2m_ec=9.5
+2026-12-22T11:00 wind_speed_10m_mf=25.9 wind_direction_10m_mf=309 wind_gusts_10m_mf=24.5 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=9.9 wind_speed_10m_ec=27.5 wind_direction_10m_ec=292 wind_gusts_10m_ec=43.9 cloud_cover_ec=81 precipitation_ec=0 temperature_2m_ec=9.9
+2026-12-22T12:00 wind_speed_10m_mf=25 wind_direction_10m_mf=310 wind_gusts_10m_mf=33.8 cloud_cover_mf=100 precipitation_mf=0 temperature_2m_mf=11 wind_speed_10m_ec=29.8 wind_direction_10m_ec=293 wind_gusts_10m_ec=47.2 cloud_cover_ec=52 precipitation_ec=0 temperature_2m_ec=10.4
+2026-12-22T14:00 wind_speed_10m_mf=36.9 wind_direction_10m_mf=322 wind_gusts_10m_mf=48.6 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=11.2 wind_speed_10m_ec=30.6 wind_direction_10m_ec=297 wind_gusts_10m_ec=50.4 cloud_cover_ec=21 precipitation_ec=0 temperature_2m_ec=10.8
+2026-12-22T17:00 wind_speed_10m_mf=32.3 wind_direction_10m_mf=315 wind_gusts_10m_mf=41.8 cloud_cover_mf=1 precipitation_mf=0 temperature_2m_mf=9.2 wind_speed_10m_ec=26.9 wind_direction_10m_ec=295 wind_gusts_10m_ec=47.9 cloud_cover_ec=15 precipitation_ec=0 temperature_2m_ec=9.5
+2026-12-22T18:00 wind_speed_10m_mf=31.1 wind_direction_10m_mf=316 wind_gusts_10m_mf=36 cloud_cover_mf=0 precipitation_mf=0 temperature_2m_mf=8.3 wind_speed_10m_ec=26.3 wind_direction_10m_ec=289 wind_gusts_10m_ec=45 cloud_cover_ec=14 precipitation_ec=0 temperature_2m_ec=8.7
+2026-12-22T20:00 wind_speed_10m_mf=27.6 wind_direction_10m_mf=311 wind_gusts_10m_mf=29.2 cloud_cover_mf=21 precipitation_mf=0 temperature_2m_mf=7.4 wind_speed_10m_ec=23.6 wind_direction_10m_ec=278 wind_gusts_10m_ec=41.4 cloud_cover_ec=41 precipitation_ec=0 temperature_2m_ec=7.8
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=V720001002&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:28:37&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y346400501&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:28:37&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y321002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:28:37&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y237002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:28:37&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y257002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:28:37&size=500&fields=date_obs,resultat_obs n=383
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y354000101&grandeur_hydro=H&timestep=60&date_debut_obs=2026-12-29T18:29:11&size=100&fields=date_obs,resultat_obs n=27
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=V720001002&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:29:11&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y346400501&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:29:11&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y321002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:29:11&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y237002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:29:11&size=500&fields=date_obs,resultat_obs n=382
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y257002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-14T21:29:11&size=500&fields=date_obs,resultat_obs n=383
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y354000101&grandeur_hydro=H&timestep=60&date_debut_obs=2026-12-20T16:00:00&size=100&fields=date_obs,resultat_obs n=241
+MER 2026-12-20T00:00 0.82 169 6.8 14.3
+MER 2026-12-20T06:00 0.82 169 7.4 14.2
+MER 2026-12-20T09:00 0.76 166 6.85 14.2
+MER 2026-12-20T12:00 0.8 171 5.95 14.2
+MER 2026-12-20T15:00 0.9 187 5.55 14.2
+MER 2026-12-20T18:00 0.94 207 5.15 14.1
+MER 2026-12-20T21:00 1.24 226 5.25 14.1
+MER 2026-12-21T00:00 1.28 239 5.25 14
+MER 2026-12-21T06:00 0.9 250 4.25 13.9
+MER 2026-12-21T09:00 0.9 255 4 13.9
+MER 2026-12-21T12:00 0.94 260 3.9 13.8
+MER 2026-12-21T15:00 0.78 262 3.75 13.8
+MER 2026-12-21T18:00 0.52 253 3.75 13.8
+MER 2026-12-21T21:00 0.32 230 4 13.8
+MER 2026-12-22T00:00 0.3 223 3.55 13.8
+MER 2026-12-22T06:00 0.52 229 3.05 13.8
+MER 2026-12-22T09:00 0.64 241 3.25 13.8
+MER 2026-12-22T12:00 0.72 261 3.35 13.8
+MER 2026-12-22T15:00 0.72 275 3.5 13.8
+MER 2026-12-22T18:00 0.68 277 3.45 13.8
+MER 2026-12-22T21:00 0.64 278 3.4 13.7
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=V720001002&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-05T19:00:00&size=500&fields=date_obs,resultat_obs n=601
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y346400501&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-05T19:00:00&size=500&fields=date_obs,resultat_obs n=517
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y321002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-05T19:00:00&size=500&fields=date_obs,resultat_obs n=600
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y237002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-05T19:00:00&size=500&fields=date_obs,resultat_obs n=601
+HUBEAU 200 api/v2/hydrometrie/observations_tr?code_entite=Y257002001&grandeur_hydro=Q&timestep=60&date_debut_obs=2026-12-05T19:00:00&size=500&fields=date_obs,resultat_obs n=603
