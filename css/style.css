@@ -135,3 +135,26 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds span { flex: 1; text-align: center; font-size: .8rem; }
 .fonds b { display: block; font-size: 1rem; }
 .relief-cote { filter: saturate(.35); }
+.loup-leg i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin: 0 3px 0 8px; }
+.loup-poste { image-rendering: auto; }
+.vue-loup .relief-poste, .vue-loup .relief-cote { filter: saturate(.25); }
+.mapcard .row.eau .btn { padding-left: 9px; padding-right: 9px; }
+.z-stable, .z-fragile { display: inline-block; width: 14px; height: 10px; border-radius: 3px; background: #ff8a1e; }
+.z-fragile { background: repeating-linear-gradient(135deg, #ff8a1e 0 2px, transparent 2px 5px); outline: 1px solid #ff8a1e; }
+.zones { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.zones .btn { text-align: left; } .zones .btn i { margin-right: 6px; } .zones .btn small { opacity: .75; margin-left: 6px; }
+
+/* Trois vues de la mer (30 déc. 2026) : un bouton chacune, au-dessus de la carte */
+.vues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px; }
+.vues button { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.vues button.on { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+.mapcard .row.vue-poste { padding: 0 10px 10px; }
+.vue-poste select { width: 100%; min-height: 44px; }
+.vue-poste[hidden], .maptools [hidden] { display: none; }
+.prof-txt { display: flex; align-items: center; justify-content: center; color: #fff; font: 700 11px/1 system-ui, sans-serif; text-shadow: 0 0 3px #0b1c33, 0 0 3px #0b1c33, 0 0 2px #0b1c33; white-space: nowrap; }
+.viser-txt { background: #ffe14d; color: #14161a; border: 1px solid #14161a; border-radius: 10px; font: 700 12px/18px system-ui, sans-serif; text-align: center; white-space: nowrap; }
+.loup-leg span, .fonds-leg span { display: inline-block; margin-right: 14px; white-space: nowrap; }
+.loup-leg i { margin: 0 5px 0 0; }
+.fonds-leg .cercle { display: inline-block; width: 13px; height: 13px; border: 2px dashed #d3222a; border-radius: 50%; margin-right: 5px; vertical-align: -3px; }
+.fonds-leg .etoile { background: #ffe14d; color: #14161a; border-radius: 8px; padding: 0 5px; margin-right: 5px; }
+.de-pres .dot span { transform: scale(.5); }

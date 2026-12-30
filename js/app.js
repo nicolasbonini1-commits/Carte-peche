@@ -77,7 +77,7 @@
   });
   // Relief des fonds (essai du 30 déc. 2026, demande de Nico). Deux couches :
   //  - toute la côte : images ombrées du Shom (WMS, Licence Ouverte) ; rien n'est stocké dans l'appli ;
-  //  - autour de chaque poste (600 m) : grille fonds/p<id>.png (1 point pour 1,5 m, ~20 Ko), coloriée et ombrée ici, dans le téléphone.
+  //  - autour de chaque poste (600 m) et de chaque point « autour » (450 m) : grilles fonds/*.png (1 point pour 1,5 m, 10 à 30 Ko), coloriée et ombrée ici, dans le téléphone.
   const shom = l => L.tileLayer.wms("https://services.data.shom.fr/INSPIRE/wms/r", { layers: l, format: "image/png", transparent: true, opacity: 0.85, maxZoom: 19, attribution: "Relief © Shom, Litto3D®", className: "relief-cote" });
   const reliefCote = L.layerGroup([shom("LITTO3D_PACA_2015_PYR_3857_WMSR"), shom("L3D_MAR_LR_2014_2015_WMSR_3857")]);
   const reliefPostes = L.layerGroup(), GRILLES = {};
@@ -87,7 +87,7 @@
     const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n;
     const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
     const src = cx.getImageData(0, 0, n, n).data, out = cx.createImageData(n, n), Z = new Float32Array(n * n);
-    for (let k = 0; k < n * n; k++) { const v = src[4 * k]; Z[k] = v === 0 ? NaN : v === 255 ? -1 : (v - 1) * 0.05; }
+    for (let k = 0; k < n * n; k++) { const v = src[4 * k]; Z[k] = v === 0 ? NaN : v >= 254 ? -1 : (v - 1) * 0.05; }
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const k = y * n + x, z = Z[k]; if (!(z >= 0)) continue; // terre ou pas de mesure : transparent
       const g = (a, b) => { const p = Z[a], q = Z[b]; return p >= 0 && q >= 0 ? q - p : 0; };
@@ -99,47 +99,146 @@
       for (let q = 0; q < 3; q++) out.data[4 * k + q] = Math.min(255, c[q] * f);
       out.data[4 * k + 3] = 255;
     }
-    cx.putImageData(out, 0, 0); return { url: cv.toDataURL("image/png"), Z, n };
+    const v8 = new Uint8Array(n * n); for (let k = 0; k < n * n; k++) v8[k] = src[4 * k];
+    cx.putImageData(out, 0, 0); return { url: cv.toDataURL("image/png"), Z, n, v: v8 };
   }
+  const enRelief = () => vueEau === "relief" || vueEau === "loup";
   function chargerRelief() {
-    if (vueEau !== "relief" || map.getZoom() < 13) return;
+    if (!enRelief() || map.getZoom() < 13) return;
     const vue = map.getBounds();
-    Object.entries(window.FONDS || {}).forEach(([id, f]) => {
-      if (!f.g || GRILLES[id]) return;
-      const b = L.latLngBounds([f.g[0], f.g[1]], [f.g[2], f.g[3]]); if (!vue.intersects(b)) return;
-      GRILLES[id] = { b }; const img = new Image();
-      img.onload = () => { Object.assign(GRILLES[id], peindre(img)); L.imageOverlay(GRILLES[id].url, b, { attribution: "Relief © Shom, Litto3D®", className: "relief-poste" }).addTo(reliefPostes); };
+    Object.values(window.ZONES || {}).forEach(({ f: id, g, vol }) => { // id = nom de la grille ; plusieurs points peuvent partager celle du poste
+      if (!g || GRILLES[id]) return;
+      const f = { g }, b = L.latLngBounds([f.g[0], f.g[1]], [f.g[2], f.g[3]]); if (!vue.intersects(b)) return;
+      GRILLES[id] = { b, vol }; const img = new Image();
+      img.onload = () => { Object.assign(GRILLES[id], peindre(img)); L.imageOverlay(GRILLES[id].url, b, { attribution: "Relief © Shom, Litto3D®", className: "relief-poste" }).addTo(reliefPostes); if (/^p\d+$/.test(id)) reperes(+id.slice(1)); dessinerLoup(); };
       img.onerror = () => { delete GRILLES[id]; }; // réessayé au prochain déplacement de la carte
-      img.src = `fonds/p${id}.png`;
+      img.src = `fonds/${id}.png`;
     });
   }
+  // Zones loup (30 déc. 2026) : js/loup.js, calculées dans le téléphone pour chaque point de js/zones.js (postes et points « autour »).
+  // Pleine = retrouvée avec les reliefs de 2009 et 2011 (t ≥ 0,55 et 10 points de mieux que le hasard [P], hors plage) ; rayée = tout le reste.
+  const loupPostes = L.layerGroup(), loupPoints = L.layerGroup(), LOUPS = {}, loupVus = {}; let loupLum = null, loupTour = 0;
+  const poste = id => window.SPOTS.find(x => x.id === +id), pc = v => Math.round(v * 100);
+  function etatZone(z) {
+    if (z.sans) return { e: "sans", court: "pas de zone", txt: `Pas de zone loup ici : ${z.sans}.` };
+    const plage = poste(z.s).type.startsWith("plage") || /^Plage/.test(z.nom), plat = z.m < 1.5 ? ` Fond presque plat : les endroits se valent (le meilleur vaut ${z.m.toFixed(1).replace(".", ",")} fois la moyenne).` : "";
+    const cmp = z.t == null ? "" : `${pc(z.t)} % de la zone retrouvés avec les anciens relevés, contre ${pc(z.h)} % au hasard`;
+    if (z.t == null) return { e: "fragile", court: "pas vérifiée", txt: `Zone pas vérifiée : aucun ancien relevé pour comparer${plage ? ", et le sable bouge" : ""}.${plat}` };
+    if (!plage && z.t >= 0.55 && z.t - z.h >= 0.1) return { e: "stable", court: "stable", txt: `Zone stable : ${cmp}.${plat}` };
+    return { e: "fragile", court: "peu fiable", txt: `Zone peu fiable, le fond bouge : ${cmp}.${plat}` };
+  }
+  const COUL_LOUP = [null, [255, 214, 64, 120], [255, 138, 30, 165], [222, 30, 38, 205]];
+  function lumiereMaintenant() {
+    const d = new Date(), sun = state.data && state.data.sun[localKey(d)], m = d.getHours() * 60 + d.getMinutes(), r = sun ? sun.rise : 495, c = sun ? sun.set : 1035;
+    return Math.abs(m - r) <= 60 || Math.abs(m - c) <= 60 ? "aube" : m > r && m < c ? "jour" : "nuit";
+  }
+  function eauFroide(s) {
+    const S = state.data && state.data.S[s.zone]; if (!S) return [11, 0, 1, 2, 3].includes(new Date().getMonth());
+    const i = Math.max(0, state.data.times.findIndex(t => t > Date.now())), v = S.sst.slice(i).find(x => x != null); return v == null ? true : v < M.COLD_WATER;
+  }
+  // Image d'une zone. Là où deux points se touchent, chaque endroit revient au point le plus proche : les couleurs ne se superposent pas.
+  function imageLoup(k, z, g, lum, froid) {
+    const pr = map.options.crs, a = pr.project(g.b.getNorthWest()), c = pr.project(g.b.getSouthEast()), pos = p => { const q = pr.project(L.latLng(p[0], p[1])); return [(q.x - a.x) / (c.x - a.x) * g.n, (q.y - a.y) / (c.y - a.y) * g.n]; };
+    const [rx, ry] = pos(z.pt), r = window.LOUP.zone({ v: g.v, N: g.n, pas: 1.5, rx, ry, lumiere: lum, froid }); if (!r) return null;
+    const voisins = Object.entries(window.ZONES).filter(([i, y]) => i !== k && y.f).map(([, y]) => pos(y.pt)).filter(([x, y]) => Math.hypot(x - rx, y - ry) < 300);
+    const raye = etatZone(z).e !== "stable", cv = document.createElement("canvas"); cv.width = cv.height = r.n; const cx = cv.getContext("2d"), o = cx.createImageData(r.n, r.n);
+    r.cases.forEach(q => {
+      const x = q % r.n, y = q / r.n | 0, d = Math.hypot(2 * x - rx, 2 * y - ry); if (voisins.some(v => Math.hypot(2 * x - v[0], 2 * y - v[1]) < d)) return;
+      if (raye && (x + y) % 6 < 3) return; o.data.set(COUL_LOUP[r.niveau[q]] || [255, 255, 255, 46], 4 * q);
+    });
+    cx.putImageData(o, 0, 0); return cv.toDataURL("image/png");
+  }
+  function dessinerLoup() {
+    if (vueEau !== "loup") return;
+    const lum = loupLum || lumiereMaintenant(), tour = ++loupTour;
+    document.querySelectorAll("[data-lum]").forEach(b => { const on = b.dataset.lum === lum; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    const file = Object.entries(window.ZONES).filter(([, z]) => z.f && GRILLES[z.f] && GRILLES[z.f].v);
+    (function suite() { // une zone à la fois (≈ 20 ms sur ordinateur) : la carte reste fluide
+      if (tour !== loupTour || vueEau !== "loup" || !file.length) return;
+      const [k, z] = file.shift(), froid = eauFroide(poste(z.s)), cle = `${k}|${lum}|${froid}`, vu = loupVus[k];
+      if (vu && vu.cle === cle) return suite();
+      const neuf = !(cle in LOUPS); if (neuf) LOUPS[cle] = imageLoup(k, z, GRILLES[z.f], lum, froid);
+      if (vu && vu.im) loupPostes.removeLayer(vu.im);
+      loupVus[k] = { cle, im: LOUPS[cle] ? L.imageOverlay(LOUPS[cle], GRILLES[z.f].b, { className: `loup-poste loup-${etatZone(z).e}` }).addTo(loupPostes) : null };
+      neuf ? setTimeout(suite, 0) : suite();
+    })();
+  }
+  // Petits points gris de la vue « Loup » : les points « autour », avec le nom et la confiance de leur zone
+  Object.entries(window.ZONES || {}).forEach(([k, z]) => { if (k.includes("_") || z.s === 1) L.circleMarker(z.pt, { radius: 6, color: "#333", weight: 1, fillColor: z.sans ? "#fff" : "#9aa0a6", fillOpacity: 0.95, bubblingMouseEvents: false, className: "loup-point" }).bindPopup(`<b>${esc(z.nom)}</b><br><small>${esc(etatZone(z).txt)}</small>`).addTo(loupPoints); });
+  function zoneProche(ll) { let m = null, d = 220; Object.values(window.ZONES).forEach(z => { const e = z.f ? ll.distanceTo(z.pt) : 1e9; if (e < d) { d = e; m = z; } }); return m; }
   // Profondeur mesurée en un point, si une grille chargée le couvre (null sinon)
   function fondMesure(ll) {
     for (const [id, g] of Object.entries(GRILLES)) if (g.Z && g.b.contains(ll)) {
       const p = map.options.crs.project(ll), a = map.options.crs.project(g.b.getNorthWest()), c = map.options.crs.project(g.b.getSouthEast());
       const x = Math.floor((p.x - a.x) / (c.x - a.x) * g.n), y = Math.floor((p.y - a.y) / (c.y - a.y) * g.n), z = g.Z[y * g.n + x];
-      if (z >= 0) return { z, vol: window.FONDS[id].vol };
+      if (z >= 0) return { z, vol: g.vol };
     }
     return null;
   }
-  // Vue de l'eau : simple, profondeurs (EMODnet) ou relief. L'ancien choix « Profondeurs » (cp_bathy) est repris.
-  let vueEau = LS.get("cp_eau", LS.get("cp_bathy", true) ? "prof" : "simple");
-  function choisirEau(v) {
-    vueEau = v; LS.set("cp_eau", v); setBaseLayer(); chargerRelief();
+  // Repères de la vue « Fonds » (30 déc. 2026, comme l'image des trois postes) : profondeur écrite sur les traits de 1 m, cercle de 60 m
+  // (portée de lancer) autour du point mesuré, étoile sur le creux à viser. Visibles de près seulement (zoom 15 et plus).
+  const reliefReperes = L.layerGroup(), PORTEE = 60;
+  const aViser = (s, f) => f.viser || (f.creux && !s.type.startsWith("plage") ? f.creux : null);
+  function reperes(id) {
+    const g = GRILLES["p" + id], f = window.FONDS[id], s = window.SPOTS.find(x => x.id === +id), n = g.n, crs = map.options.crs, a = crs.project(g.b.getNorthWest()), c = crs.project(g.b.getSouthEast());
+    const pose = [], loin = (x, y, d) => pose.every(([i, j]) => Math.hypot(i - x, j - y) >= d);
+    const ici = (x, y) => crs.unproject(L.point(a.x + (x + 0.5) / n * (c.x - a.x), a.y + (y + 0.5) / n * (c.y - a.y)));
+    const q = f.pt ? crs.project(L.latLng(f.pt[0], f.pt[1])) : null, X = q ? (q.x - a.x) / (c.x - a.x) * n : n / 2, Y = q ? (q.y - a.y) / (c.y - a.y) * n : n / 2;
+    // Ni sur le poste, ni sur l'étoile
+    const z = aViser(s, f); pose.push([X, Y]);
+    if (z) { const w = crs.project(L.latLng(z.lat, z.lon)), x = (w.x - a.x) / (c.x - a.x) * n, y = (w.y - a.y) / (c.y - a.y) * n; pose.push([x, y], [x + 24, y]); }
+    // Pour chaque mètre : les points du trait les plus proches du poste, espacés d'au moins 45 m, quatre au plus
+    for (let e = 1; e <= 12; e++) {
+      const t = [];
+      for (let y = 6; y < n - 6; y++) for (let x = 6; x < n - 6; x++) { const k = y * n + x, u = g.Z[k], v = g.Z[k + 1], w = g.Z[k + n]; if (u >= 0 && ((v >= 0 && (u < e) !== (v < e)) || (w >= 0 && (u < e) !== (w < e)))) t.push([Math.hypot(x - X, y - Y), x, y]); }
+      t.sort((i, j) => i[0] - j[0]); let nb = 0;
+      for (const [, x, y] of t) { if (nb === 4) break; if (!loin(x, y, 30) || (nb && !loin(x, y, 55))) continue; pose.push([x, y]); nb++; L.marker(ici(x, y), { interactive: false, keyboard: false, icon: L.divIcon({ className: "prof-txt", html: `${e} m`, iconSize: [34, 16] }) }).addTo(reliefReperes); }
+    }
+    if (f.pt) L.circle(f.pt, { radius: PORTEE, color: "#d3222a", weight: 2, dashArray: "6 5", fill: false, interactive: false, className: "portee" }).addTo(reliefReperes);
+    if (z) L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }), zIndexOffset: 2000 }).addTo(reliefReperes);
   }
-  document.querySelectorAll("[data-eau]").forEach(b => b.addEventListener("click", () => choisirEau(b.dataset.eau)));
+  function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
+  // Vue de la mer, un bouton pour chacune (demande de Nico, 30 déc. 2026) : « carte » (celle d'avant), « relief » (Fonds), « loup » (Zones loup).
+  // Les profondeurs du large (EMODnet), avant une vue à part, sont une option de la carte. Anciens choix repris : cp_eau « simple » ou « prof », cp_bathy.
+  let vueEau = LS.get("cp_eau", "carte"), profLarge = LS.get("cp_prof", vueEau === "simple" ? false : vueEau === "prof" ? true : LS.get("cp_bathy", true));
+  if (!["carte", "relief", "loup"].includes(vueEau)) vueEau = "carte";
+  const montrable = (id, v) => { const f = (window.FONDS || {})[id]; return !!(f && f.g && (v !== "loup" || window.ZONES[id].f)); };
+  function choisirEau(v) {
+    vueEau = v; LS.set("cp_eau", v); setBaseLayer(); chargerRelief(); dessinerLoup();
+  }
+  // De loin, les fonds et les zones ne se voient pas : le bouton va au poste ouvert en dernier, sinon au premier du classement qui en a.
+  function allerVue(v) {
+    if (v === "carte") { map.closePopup(); return choisirEau(v); }
+    const vue = map.getBounds(), dedans = map.getZoom() >= 16 && window.SPOTS.some(s => montrable(s.id, v) && vue.contains([s.lat, s.lon]));
+    if (dedans) { map.closePopup(); return choisirEau(v); }
+    const ordre = [state.selected, ...state.results.filter(r => r.feasible && !r.spot.horsClassement).map(r => r.spot.id), ...window.SPOTS.map(s => s.id)], id = ordre.find(i => i != null && montrable(i, v));
+    if (id != null) voirRelief(window.SPOTS.find(s => s.id === +id), v, false); else choisirEau(v);
+  }
+  document.querySelectorAll("[data-eau]").forEach(b => b.addEventListener("click", () => allerVue(b.dataset.eau)));
+  $("#eauPoste").addEventListener("change", e => { const s = window.SPOTS.find(x => x.id === +e.target.value); if (s) voirRelief(s, vueEau, false); });
+  $("#profBtn").addEventListener("click", () => { profLarge = !profLarge; LS.set("cp_prof", profLarge); setBaseLayer(); });
+  function listePostes() { // postes qui ont des fonds (ou une zone loup), et celui que la carte montre
+    const el = $("#eauPoste"); if (vueEau === "carte") return;
+    if (el.dataset.vue !== vueEau) { el.dataset.vue = vueEau; el.innerHTML = `<option value="">Choisir un poste…</option>` + window.SPOTS.filter(s => montrable(s.id, vueEau)).map(s => `<option value="${s.id}">${s.id}. ${esc(s.name)}</option>`).join(""); }
+    const c = map.getCenter(), pr = window.SPOTS.filter(s => montrable(s.id, vueEau)).map(s => [map.distance(c, window.FONDS[s.id].pt || [s.lat, s.lon]), s.id]).sort((x, y) => x[0] - y[0])[0];
+    el.value = map.getZoom() >= 14 && pr && pr[0] < 700 ? String(pr[1]) : "";
+  }
+  map.on("moveend", listePostes); map.on("zoomend", voirReperes);
+  document.querySelectorAll("[data-lum]").forEach(b => b.addEventListener("click", () => { loupLum = b.dataset.lum; dessinerLoup(); }));
   map.on("moveend", chargerRelief);
 
   let base = null, useSat = false, usePechePro = LS.get("cp_peche_pro", false);
   function setBaseLayer() {
     const want = useSat ? layers.sat : layers[theme()];
     if (base !== want) { if (base) map.removeLayer(base); base = want.addTo(map); base.bringToBack(); }
-    [[bathy, "prof"], [reliefCote, "relief"], [reliefPostes, "relief"]].forEach(([c, v]) => {
-      if (vueEau === v && !map.hasLayer(c)) c.addTo(map);
-      if (vueEau !== v && map.hasLayer(c)) map.removeLayer(c);
+    [[bathy, profLarge ? ["carte"] : []], [reliefCote, ["relief", "loup"]], [reliefPostes, ["relief", "loup"]], [loupPostes, ["loup"]]].forEach(([c, v]) => {
+      if (v.includes(vueEau) && !map.hasLayer(c)) c.addTo(map);
+      if (!v.includes(vueEau) && map.hasLayer(c)) map.removeLayer(c);
     });
     document.querySelectorAll("[data-eau]").forEach(b => { const on = b.dataset.eau === vueEau; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-    $("#reliefNote").hidden = vueEau !== "relief";
+    $("#reliefNote").hidden = vueEau !== "relief"; $("#loupNote").hidden = vueEau !== "loup"; $("#eauPosteBox").hidden = !enRelief();
+    $("#profBtn").hidden = vueEau !== "carte"; $("#profBtn").classList.toggle("on", profLarge); $("#profBtn").setAttribute("aria-pressed", profLarge); $("#legend").hidden = vueEau !== "carte";
+    voirReperes(); listePostes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
     voirHalos();
     if (usePechePro && !map.hasLayer(pechePro)) pechePro.addTo(map);
     if (!usePechePro && map.hasLayer(pechePro)) map.removeLayer(pechePro);
@@ -153,8 +252,8 @@
   map.on("click", async e => {
     if (dragging) return;
     const { lat, lng } = e.latlng;
-    const m = vueEau === "relief" ? fondMesure(e.latlng) : null;
-    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ≈ ${m.z.toFixed(1).replace(".", ",")} m<br><small>relevé laser du Shom, ${m.vol}, ± 30 à 50 cm</small>`).openOn(map); return; }
+    const m = enRelief() ? fondMesure(e.latlng) : null, z = m && vueEau === "loup" ? zoneProche(e.latlng) : null;
+    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ≈ ${m.z.toFixed(1).replace(".", ",")} m<br><small>relevé laser du Shom, ${m.vol}, ± 30 à 50 cm</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}`).openOn(map); return; }
     const pop = L.popup().setLatLng(e.latlng).setContent("Profondeur…").openOn(map);
     try {
       const { j } = await fetchT(`https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lng.toFixed(5)}%20${lat.toFixed(5)})`, DELAI.profondeur);
@@ -164,7 +263,8 @@
   });
 
   // Halos des postes (600 m) : retirés en vue « Relief » rapprochée, sinon ils teintent les couleurs de profondeur
-  function voirHalos() { const op = vueEau === "relief" && map.getZoom() >= 13 ? 0 : 0.28; Object.values(markers).forEach(m => m.halo.setStyle({ fillOpacity: op })); }
+  function voirHalos() { const pres = map.getZoom() >= 13, l = vueEau === "loup"; $("#loupZoom").hidden = pres; l && pres ? loupPoints.addTo(map) : loupPoints.remove(); const op = enRelief() && map.getZoom() >= 13 ? 0 : 0.28; Object.values(markers).forEach(m => m.halo.setStyle({ fillOpacity: op }));
+    $("#map").classList.toggle("de-pres", enRelief() && map.getZoom() >= 15); } // de près, pastilles réduites : elles cachaient le creux et le rouge
   map.on("zoomend", voirHalos);
 
   const markers = {};
@@ -1081,6 +1181,7 @@
       renderDay(s, state.dayView);
     });
     if ($("#reliefBtn")) $("#reliefBtn").onclick = () => voirRelief(s);
+    document.querySelectorAll("[data-zone]").forEach(b => b.onclick = () => voirZone(b.dataset.zone));
     $("#hereBtn").onclick = () => { state.relPick = {}; $("#releveBox").hidden = false; renderReleveBox(s); };
     // Relevé de moins de 12 h sur ce poste : la fiche de sortie est pré-remplie avec.
     $("#logHere").onclick = () => { closeSheet(); const rel = recentReleve(id); if (rel) prefillCarnet(rel); else { showView("carnet"); $("#fSpot").value = id; } };
@@ -1149,7 +1250,7 @@
   const vir = (v, n = 1) => v.toFixed(n).replace(".", ",");
   function fondsHtml(s) {
     const f = (window.FONDS || {})[s.id]; if (!f) return "";
-    if (f.sans) return `<h3>Fonds à portée de lancer</h3><p class="sub">Pas de relevé utilisable : ${esc(f.sans)}.</p>`;
+    if (f.sans) return `<h3>Fonds à portée de lancer</h3><p class="sub">Pas de relevé utilisable : ${esc(f.sans)}. Donc ni relief ni zone loup.</p>`;
     const plage = s.type.startsWith("plage"), D = [10, 20, 30, 45, 60];
     const ans = f.ans && f.ans.length === 2 ? "les relevés de 2009, 2011 et celui-ci" : f.ans ? `le relevé de ${f.ans[0]} et celui-ci` : "";
     const stable = f.ecart == null ? "" : f.ecart <= 0.5 ? `Fond stable : moins de 50 cm d'écart entre ${ans}.`
@@ -1164,13 +1265,22 @@
       <p>${vise}</p><p class="sub">${plage ? "Plage : les barres de sable bougent à chaque coup de mer, ces chiffres donnent seulement l'allure. " : ""}${stable}</p>
       ${f.autour ? `<p class="sub">Autour, à 30 m du bord : ${f.autour.map(([n, z]) => `${esc(n)} ${z == null ? "?" : vir(z) + " m"}`).join(" · ")}</p>` : ""}
       <p class="sub">Relevé laser du Shom, ${f.vol}, ± 30 à 50 cm [M]. Un creux n'est pas une preuve de loup.</p>
-      <button type="button" class="btn small" id="reliefBtn">Voir le relief sur la carte</button>`;
+      <div class="row"><button type="button" class="btn small" id="reliefBtn">Voir les fonds sur la carte</button></div>
+      ${zonesHtml(s)}`;
   }
-  function voirRelief(s) {
-    const f = window.FONDS[s.id], c = f.viser || f.creux;
-    closeSheet(); choisirEau("relief"); map.setView([(f.g[0] + f.g[2]) / 2, (f.g[1] + f.g[3]) / 2], 16, { animate: false });
-    if (c) L.popup().setLatLng([c.lat, c.lon]).setContent(`${esc(f.viser ? f.viser.t : "creux")} : ${vir(c.z)} m`).openOn(map);
-    $("#map").scrollIntoView({ block: "center" });
+  function zonesHtml(s) {
+    const zs = Object.entries(window.ZONES || {}).filter(([, z]) => z.s === s.id), z = window.ZONES[s.id];
+    return `<h3>Zone loup : où lancer d'abord <small>(essai)</small></h3><p class="sub">${esc(etatZone(z).txt)}</p>
+      <div class="zones">${zs.map(([k, y]) => y.sans ? `<span class="sub">${esc(y.nom)} : pas de zone, ${esc(y.sans)}.</span>` : `<button type="button" class="btn small" data-zone="${k}"${k === String(s.id) ? ' id="loupBtn"' : ""}><i class="z-${etatZone(y).e}"></i>${k === String(s.id) ? "Ce poste" : esc(y.nom)} <small>${etatZone(y).court}</small></button>`).join("")}</div>`;
+  }
+  function voirZone(k) { closeSheet(); choisirEau("loup"); map.closePopup(); map.setView(window.ZONES[k].pt, 17, { animate: false }); montrerCarte(); }
+  // Haut de la carte juste sous le bandeau fixe : calculé, car la marge CSS (scroll-margin) n'est pas suivie par tous les Chrome (essai du 30 déc.)
+  function montrerCarte() { const b = $("#banner"), h = $(".top").offsetHeight + (b.hidden ? 0 : b.offsetHeight); window.scrollTo(0, window.scrollY + $("#carteMer").getBoundingClientRect().top - h - 6); }
+  function voirRelief(s, vue = "relief", defiler = true) {
+    const f = window.FONDS[s.id];
+    closeSheet(); choisirEau(vue); map.closePopup();
+    map.setView(f.pt ? f.pt : [(f.g[0] + f.g[2]) / 2, (f.g[1] + f.g[3]) / 2], vue === "loup" ? 17 : 16, { animate: false });
+    if (defiler) montrerCarte();
   }
   // Pêche de zone : petits points gris des postes voisins, visibles seulement quand la fiche du poste est ouverte.
   let autourLayer = null;

@@ -50,13 +50,16 @@ def creux(P,la,lo,sea,w,pr):
     lo2,la2=TI(best[1],best[2]);z=lambda p:(lambda v:None if not np.isfinite(v) else round(-v,1))(float(np.nanmean(val(p,[best[1]-2,best[1],best[1]+2],[best[2]]*3))))
     dist=math.hypot(best[1]-x,best[2]-y);cap=(math.degrees(math.atan2(best[1]-x,best[2]-y))+360)%360
     return dict(z=round(best[0],1),lat=round(la2,5),lon=round(lo2,5),m=round(dist),cap=round(cap),avant={k:v for k,v in(('2009',z(E)),('2011',z(D))) if v is not None and v>0})
-def grille_png(sid,P,la,lo,sea):
-    # 400 x 400 points de 1,5 m, alignés sur la projection de la carte ; valeur 0 = pas de mesure, 255 = terre, sinon (v-1) x 5 cm de fond
+def grille_png(sid,P,la,lo,sea,n=400,dec=80):
+    # 400 x 400 points de 1,5 m, alignés sur la projection de la carte ; valeur 0 = pas de mesure, 255 = terre, 254 = ouvrage ou roche émergé
+    # (terre à plus de 0,6 m avec une pente d'au moins 35 % à moins de 4 m : digue, épi, jetée, falaise), sinon (v-1) x 5 cm de fond
     M=Transformer.from_crs(4326,3857,always_xy=True);MI=Transformer.from_crs(3857,2154,always_xy=True);ML=Transformer.from_crs(3857,4326,always_xy=True)
-    k=1/math.cos(math.radians(la));cx,cy=M.transform(lo,la);cx+=math.sin(math.radians(sea))*80*k;cy+=math.cos(math.radians(sea))*80*k;p=1.5*k;n=400
+    k=1/math.cos(math.radians(la));cx,cy=M.transform(lo,la);cx+=math.sin(math.radians(sea))*dec*k;cy+=math.cos(math.radians(sea))*dec*k;p=1.5*k
     X=cx+(np.arange(n)-n/2+.5)*p;Y=cy-(np.arange(n)-n/2+.5)*p;gx,gy=np.meshgrid(X,Y);lx,ly=MI.transform(gx,gy);z=val(P,lx,ly)
     ok=np.isfinite(z);f=np.where(ok,z,0);w=gaussian_filter(ok.astype(float),1);z2=np.where(ok,gaussian_filter(f,1)/np.maximum(w,1e-6),np.nan)
-    v=np.zeros((n,n),'uint8');v[ok]=np.clip(np.round(-z2[ok]/.05)+1,1,254);v[ok&(z2>0)]=255
+    v=np.zeros((n,n),'uint8');v[ok]=np.clip(np.round(-z2[ok]/.05)+1,1,253);v[ok&(z2>0)]=255
+    from scipy.ndimage import maximum_filter
+    gy,gx=np.gradient(np.where(ok,z,0),1.5);raide=maximum_filter(np.hypot(gx,gy)*ok,5)>=0.35;v[ok&(z>0.6)&raide]=254
     Image.fromarray(v,'L').save(f'{R}/fonds/p{sid}.png',optimize=True)
     w1,s1=ML.transform(cx-n/2*p,cy-n/2*p);e1,n1=ML.transform(cx+n/2*p,cy+n/2*p);return [round(q,6) for q in(s1,w1,n1,e1)],round(float((v>0).mean()),2)
 out={}
@@ -76,6 +79,7 @@ for s in S:
     if c and i in SANS_2009:c['avant'].pop('2009',None)
     if c:o['creux']=c
     if e:o['ecart']=round(max(e),1);o['ans']=[n for n,q in h.items() if len(q)>1]
+    o['pt']=[la,lo]
     o['g'],cov=grille_png(i,P,la,lo,sea)
     au=[]
     for a in s['autour']:
@@ -86,3 +90,31 @@ for s in S:
     out[i]=o;print(i,s['name'][:28],'eau à',w,'m',p,'écart',o.get('ecart'),h,c,'couv',cov)
 js="// Fonds à portée de lancer, poste par poste. FICHIER FABRIQUÉ par outils/fonds/generer.py (30 déc. 2026) : ne pas modifier à la main.\n// p = profondeur médiane (m) à 10, 20, 30, 45 et 60 m du bord de l'eau, face au large (±20°) ; stop = un ouvrage ou la terre coupe la suite.\n// creux = point nettement plus profond (≥ 0,6 m) à portée ; avant = profondeur au même point en 2009 et 2011 ; ecart = plus grand écart entre relevés à 20-60 m.\n// g = coins de fonds/p<id>.png [S, O, N, E]. Source : Shom, Litto3D (Licence Ouverte), altitudes IGN69, ± 30 à 50 cm. [M]\nwindow.FONDS = {\n"+",\n".join(f"  {k}: {json.dumps(v,ensure_ascii=False)}" for k,v in out.items())+"\n};\n"
 open(f'{R}/js/fonds.js','w').write(js)
+
+# ---------- Zones loup : TOUS les points de l'appli (postes + points « autour »), demande de Nico du 30 déc. 14 h 21 → js/zones.js ----------
+# Un point « autour » assez au centre de la grille de son poste s'en sert ; sinon il a sa grille de 450 m (fonds/p<id>_<n>.png).
+MM=Transformer.from_crs(4326,3857,always_xy=True).transform
+# Contrôlé sur le profil du relevé : 4_1 sans mesure de 40 à 150 m devant le point ; 29_1 à 2 m de fond, à plus de 80 m de la terre
+SANS_PT={'4_1':"le relevé a un trou entre la plage et l'eau",'29_1':"en 2013 il y avait 2 m d'eau à cet endroit : la pointe a bougé depuis"}
+Z={}
+def dedans(g,la,lo):
+    x,y=MM(lo,la);a,b=MM(g[1],g[0]);c,d=MM(g[3],g[2]);k=1/math.cos(math.radians(la));return min(x-a,c-x,y-b,d-y)/k>=215
+for s in S:
+    i=s['id'];o=out[i]
+    if 'g' in o:Z[str(i)]=dict(s=i,nom=o.get('ref',s['name']),pt=o['pt'],f=f'p{i}',g=o['g'],vol=o['vol'])
+    else:Z[str(i)]=dict(s=i,nom=s['name'],pt=[s['lat'],s['lon']],sans=o['sans'])
+    for n,a in enumerate(s['autour']):
+        if i in REF and n==REF[i]:continue
+        c=f'{i}_{n+1}';la,lo=a['lat'],a['lon']
+        if 'g' in o and dedans(o['g'],la,lo):Z[c]=dict(s=i,nom=a['name'],pt=[la,lo],f=f'p{i}',g=o['g'],vol=o['vol']);continue
+        if c in SANS_PT:Z[c]=dict(s=i,nom=a['name'],pt=[la,lo],sans=SANS_PT[c]);continue
+        if i==17:Z[c]=dict(s=i,nom=a['name'],pt=[la,lo],sans=SANS[17]);continue   # même côte que le poste 17 : elle a bougé depuis 2013
+        P=B if i==29 else A;x,y=T(lo,la);v=val(P,*np.meshgrid(x+np.arange(-60,61,6),y+np.arange(-60,61,6)));part=float((v<-0.4).mean());bord=0
+        if part<0.1:  # point sur le sable ou en retrait : on avance jusqu'au bord de l'eau du relevé, face au large, comme pour les postes
+            bord=eau(P,la,lo,s['seaward'])
+            if bord is None:Z[c]=dict(s=i,nom=a['name'],pt=[la,lo],sans="pas de fond mesuré devant ce point");print(c,a['name'],'SANS',part);continue
+            r=math.radians(s['seaward']);lo2,la2=TI(x+math.sin(r)*bord,y+math.cos(r)*bord);print(c,a['name'],'bord de l eau à',bord,'m');la,lo=round(la2,5),round(lo2,5)
+        g,cov=grille_png(c,P,la,lo,s['seaward'],300,20);Z[c]=dict(s=i,nom=a['name'],pt=[la,lo],f=f'p{c}',g=g,vol=VOL.get(i,'sept. 2015'))
+        if bord:Z[c]['bord']=bord
+js="// Zones loup : un point par poste et par point « autour ». FICHIER FABRIQUÉ par outils/fonds/generer.py puis verifier_zones.js : ne pas modifier à la main.\n// s = poste ; pt = point ; f = grille fonds/<f>.png, g = ses coins [S, O, N, E] ; sans = pourquoi il n'y a pas de zone ;\n// t = part de la moitié la plus probable retrouvée avec les reliefs de 2009 et 2011 (le plus mauvais des deux ; null = pas de comparaison) ;\n// h = ce qu'on retrouverait au hasard ; m = combien de fois le meilleur endroit dépasse la moyenne (proche de 1 = fond plat) ; bord = mètres avancés jusqu'à l'eau.\nwindow.ZONES = {\n"+",\n".join(f"  \"{k}\": {json.dumps(v,ensure_ascii=False)}" for k,v in Z.items())+"\n};\n"
+open(f'{R}/js/zones.js','w').write(js)
