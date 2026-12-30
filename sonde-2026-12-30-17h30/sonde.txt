@@ -1,0 +1,52 @@
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20261229.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20261230.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20261231.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20270101.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20270102.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20270103.dl.zip
+ECHEC HTTP Error 404:  https://services.data.shom.fr/telechargement/oceano/HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD_20270104.dl.zip
+200 912888 2.2 s CORS: https://nicolasbonini1-commits.github.io https://services.data.shom.fr/ncwms2/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0
+['HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/salinity', 'HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/temperature', 'HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/u', 'HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/u:v-dir', 'HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/u:v-mag', 'HYDRODYN-SURF_HYCOM3D-SURF_R2000_MEDOCNORD/v']
+200 275 4.5 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=13096&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+13096 []
+200 685 4.1 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=13004&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+13004 [('V730000302', 'Le Rhône à Arles - CNR', True), ('Y430651001', '[La Roybine de la chapelette] à Arles [Caparon]', False), ('Y430651901', '[Le Canal centre Crau] à Arles - Les Généraux', False)]
+200 402 4.2 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=30117&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+30117 [('V730000202', 'Le Rhône à Fourques - CNR', True)]
+200 275 3.5 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=30258&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+30258 []
+200 433 4.2 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=30133&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+30133 [('Y354000101', '[La Méditerranée] au Grau-du-Roi - Marégraphe de Port-Camargue', True)]
+200 275 3.3 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=34192&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+34192 []
+200 275 2.6 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_commune_station=34344&format=json&size=50&fields=code_station,libelle_station,en_service,libelle_
+34344 []
+200 4514 5.1 s CORS: * https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?bbox=3.2,43.2,4.95,43.75&en_service=true&format=json&size=200&fields=code_station,libelle_station,long
+{'code_station': 'V730000202', 'libelle_station': 'Le Rhône à Fourques - CNR', 'longitude_station': 4.614199014, 'latitude_station': 43.688581497}
+{'code_station': 'V730000302', 'libelle_station': 'Le Rhône à Arles - CNR', 'longitude_station': 4.621171281, 'latitude_station': 43.678742551}
+{'code_station': 'Y214001002', 'libelle_station': "L'Hérault à Gignac - Aval", 'longitude_station': 3.534623845, 'latitude_station': 43.651522709}
+{'code_station': 'Y214002001', 'libelle_station': "L'Hérault à Saint-Guilhem-le-Désert [La Combe du Corps]", 'longitude_station': 3.599180401, 'latitude_station': 43.749188877}
+{'code_station': 'Y221001001', 'libelle_station': 'La Lergue à Lodève', 'longitude_station': 3.323993421, 'latitude_station': 43.728488528}
+{'code_station': 'Y223001001', 'libelle_station': "Le Salagou à Clermont-l'Hérault [Mas Audran]", 'longitude_station': 3.414124288, 'latitude_station': 43.669144801}
+{'code_station': 'Y230002001', 'libelle_station': "L'Hérault à Aspiran", 'longitude_station': 3.470100762, 'latitude_station': 43.570381096}
+{'code_station': 'Y233001002', 'libelle_station': "L'Hérault à Montagnac", 'longitude_station': 3.44418881, 'latitude_station': 43.476126523}
+{'code_station': 'Y234001101', 'libelle_station': 'La Peyne à Pézenas', 'longitude_station': 3.423689251, 'latitude_station': 43.463918743}
+{'code_station': 'Y237001002', 'libelle_station': "L'Hérault à Florensac", 'longitude_station': 3.446707161, 'latitude_station': 43.384050257}
+{'code_station': 'Y237002001', 'libelle_station': "L'Hérault à Agde - Ecluse de Prades", 'longitude_station': 3.47833641, 'latitude_station': 43.326099291}
+{'code_station': 'Y258002002', 'libelle_station': "L'Orb à Béziers [Béziers] - Pont neuf", 'longitude_station': 3.208215241, 'latitude_station': 43.338453385}
+{'code_station': 'Y303000101', 'libelle_station': '[La Méditerranée] à Sète - Marégraphe au port de pêche', 'longitude_station': 3.698877431, 'latitude_station': 43.397689238}
+{'code_station': 'Y311000201', 'libelle_station': "La Mosson [Ruisseau de l'Avy - affluent de la Mosson] à Grabels - Source Avy", 'longitude_station': 3.792233956, 'latitude_station': 43.646754245}
+{'code_station': 'Y311000301', 'libelle_station': 'La Mosson à Juvignac', 'longitude_station': 3.81719941, 'latitude_station': 43.615305578}
+{'code_station': 'Y311000401', 'libelle_station': 'La Mosson à Lavérune', 'longitude_station': 3.812285952, 'latitude_station': 43.571309553}
+{'code_station': 'Y314001001', 'libelle_station': 'La Mosson à Saint-Jean-de-Védas', 'longitude_station': 3.821010639, 'latitude_station': 43.552503815}
+{'code_station': 'Y320001001', 'libelle_station': 'Le Lez [source] à Saint-Clément-de-Rivière', 'longitude_station': 3.847281832, 'latitude_station': 43.716477128}
+{'code_station': 'Y320002001', 'libelle_station': 'Le Lez à Montferrier-sur-Lez [Lavalette]', 'longitude_station': 3.87075972, 'latitude_station': 43.651465264}
+{'code_station': 'Y320003001', 'libelle_station': 'Le Lirou au Triadou [Pont du Lien]', 'longitude_station': 3.867579771, 'latitude_station': 43.728780761}
+{'code_station': 'Y321002001', 'libelle_station': 'Le Lez à Lattes [3ème écluse]', 'longitude_station': 3.895080838, 'latitude_station': 43.562967873}
+{'code_station': 'Y321002101', 'libelle_station': 'Le Lez à Montpellier - Trinquat', 'longitude_station': 3.904095942, 'latitude_station': 43.592487899}
+{'code_station': 'Y331001001', 'libelle_station': 'Le Salaison à Mauguio', 'longitude_station': 3.994666452, 'latitude_station': 43.610152016}
+{'code_station': 'Y346400501', 'libelle_station': 'Le Vidourle à Gallargues-le-Montueux [Autoroute A9]', 'longitude_station': 4.150629746, 'latitude_station': 43.722998658}
+{'code_station': 'Y352501101', 'libelle_station': 'Le Vieux Vistre à Vestric-et-Candiac', 'longitude_station': 4.263394589, 'latitude_station': 43.719183624}
+{'code_station': 'Y352501301', 'libelle_station': 'Le Rhony à Vergèze [A 9]', 'longitude_station': 4.208174059, 'latitude_station': 43.749170943}
+{'code_station': 'Y353401001', 'libelle_station': 'Le Vieux Vistre [lit mineur] au Cailar', 'longitude_station': 4.244717494, 'latitude_station': 43.670541399}
+{'code_station': 'Y354000101', 'libelle_station': '[La Méditerranée] au Grau-du-Roi - Marégraphe de Port-Camargue', 'longitude_station': 4.12640193, 'latitude_station': 43.520316771}
