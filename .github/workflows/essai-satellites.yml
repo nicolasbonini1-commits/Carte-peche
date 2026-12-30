@@ -1,0 +1,21 @@
+# Essai (30 déc. 2026) : sources satellite gratuites pouvant compléter Sentinel-2. N'écrit que dans la branche essais-satellites.
+name: essai-satellites
+on:
+  push:
+    branches: [essai-satellites]
+    paths: ["outils/essai_satellites/**", ".github/workflows/essai-satellites.yml"]
+permissions:
+  contents: write
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pillow numpy && python3 outils/essai_satellites/sonde.py
+      - if: always()
+        run: |
+          cd /tmp; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; P=passage-$(TZ=Europe/Paris date '+%Y-%m-%d-%Hh%M')
+          git clone -q --depth 1 -b essais-satellites "$U" d || { mkdir d; cd d; git init -q; git checkout -q -b essais-satellites; git remote add origin "$U"; cd ..; }
+          cd d; mkdir -p "$P"; cp -r /tmp/out/* "$P"/; git config user.name essai-bot; git config user.email essai@users.noreply.github.com
+          git add .; git commit -qm "essai satellites $P"; git push -q origin essais-satellites
