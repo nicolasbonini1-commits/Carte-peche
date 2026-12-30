@@ -40,5 +40,7 @@ Banc `outils/essai_fleches/` (`essai.js`, puis `terre.py` : contrôle à part, s
 ## Photos (point 3, accord de Nico 21 h 39)
 Photo nette ouverte d'office quand elle existe ; vue large fermée, renommée « Panaches au large ». Si une nouvelle liste arrive pendant la lecture, ce que Nico a ouvert ou fermé est gardé. 2e essai (run 52835749447, `passage-2026-12-30-21h40`) : 80/80, 11 postes sur 29 avec une photo nette.
 
+En ligne : commit 1f74d9f, v39 vue à 21 h 53, contrôle du vrai site **80/80** (run 52837768427). Alertes : passage lancé par Home Assistant à 21 h 05 réussi en 22 s.
+
 ## Détail du bord : déjà là (question de Nico, 21 h 39)
 Mesuré le 30 déc. sur l'eau à moins de 100 m du bord, dans un rayon de 600 m autour de chaque poste et point « autour » : tout ce que le laser a vu y est à 1,7 m par point (carreaux z16), le reste (0 à 4 %) à 3,5 m. Vide = jamais mesuré, pas un défaut de précision : lit du Petit Rhône, chenal du Grau-du-Roi, partie de l'Hérault, de La Grande-Motte (9) et du Grand Rhône (29), étangs du Ponant (20) et de Thau (28). Les fichiers du Shom sont à 1 m : passer de 1,7 à 1 m gagnerait peu, l'erreur en hauteur étant de 30 à 50 cm. Rien ajouté.
