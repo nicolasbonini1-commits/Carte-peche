@@ -15,6 +15,7 @@ concurrency: alertes
 jobs:
   alertes:
     runs-on: ubuntu-latest
+    timeout-minutes: 25 # 30 déc. 2026 : un passage est resté bloqué plus d'une heure sur la météo et retenait les suivants (limite de GitHub : 6 h)
     env:
       TZ: Europe/Paris
       DEST: ${{ github.ref_name == 'main' && 'donnees' || 'essais-houle' }}
@@ -31,7 +32,7 @@ jobs:
         run: |
           mkdir -p /tmp/m
           node notif/alertes.js urls | while read -r n u; do
-            curl -sS -m 90 --retry 3 --retry-delay 15 --retry-all-errors "$u" -o "/tmp/m/$n.json" || echo "échec $n"
+            curl -sS -m 90 --retry 3 --retry-delay 15 --retry-max-time 240 --retry-all-errors "$u" -o "/tmp/m/$n.json" || echo "échec $n"
           done
           ls -la /tmp/m
       - name: Houle mesurée (Candhis) et prévue au même endroit
@@ -42,8 +43,8 @@ jobs:
           mkdir -p /tmp/h
           node notif/houle.js urls | while read -r n u; do
             case "$n" in
-              candhis_*) [ -n "$K" ] && curl -sS -m 60 --retry 2 --retry-delay 20 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
-              *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
+              candhis_*) [ -n "$K" ] && curl -sS -m 60 --retry 2 --retry-delay 20 --retry-max-time 150 -H "Authorization: $K" "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
+              *) curl -sS -m 90 --retry 3 --retry-delay 15 --retry-max-time 240 --retry-all-errors "$u" -o "/tmp/h/$n.json" || echo "échec $n" ;;
             esac
           done
           node notif/houle.js /tmp/h /tmp/ancienne_houle.json > /tmp/houle.json || cp /tmp/ancienne_houle.json /tmp/houle.json

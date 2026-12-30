@@ -26,3 +26,9 @@ Demandes de Nico (30 déc., 18 h 20, 4 captures) : (1) les fonds s'arrêtent net
 - Trous réels du relevé, laissés vides : port de Sète (≈ 4 km), lits du Petit et du Grand Rhône (eau trop trouble pour le laser, supposé), étangs du Ponant et de Thau, taches au large.
 - Aux Saintes, là où les deux relevés se recouvrent, celui de 2014 est moins profond que celui de 2013 de 0,6 m (médiane) : le raccord peut montrer une petite marche. Cause non établie (sable ou calage), rien n'a été corrigé.
 - Pas vu : l'A55 en vrai.
+
+## Essais
+Banc : `outils/essai_continu/essai.js`, tâche `essai-continu.yml`, résultats `essais-fonds-continus`. 18 h 55 : 162/164 et 19 h 09 : 163/164 (deux défauts du script : point hors du relevé, fiche qui replace la carte sur son poste) ; 19 h 23 : **164/164** (29 fiches puis Fonds et Zones loup, 7 endroits sans fiche, joints des carreaux sur 29 postes à deux zooms, mêmes notes et même ordre que `main` 3 fois sur 3, alertes identiques, hors réseau et retour, 0 erreur JS).
+
+## Alertes bloquées (même branche, `alertes.yml`)
+Passage 52799360106 (18 h 10) arrêté sur le téléchargement de la météo ; le 26 déc., même arrêt de 23 h 08 à 1 h 00, fini 25 s après minuit UTC. Hypothèse : quota journalier d'Open-Meteo atteint sur la machine GitHub, et curl attend le délai demandé par le serveur (`Retry-After`). Tant qu'il attend, les passages suivants attendent aussi (`concurrency`). Correctif : 4 min de nouveaux essais au plus par requête, 25 min au plus par passage. Pas encore essayé en vrai.
