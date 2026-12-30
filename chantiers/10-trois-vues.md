@@ -1,8 +1,6 @@
 # Chantier 10 — Trois vues de la mer (30 déc. 2026)
 
-**30 déc., 15 h 05 : réuni avec le chantier 9 (zones sur tous les points) dans la branche `essai-vues-et-zones`, cache v36 ; c'est cette branche qui est à mettre en ligne, pas `essai-trois-vues`.**
-
-**État : essai sur la branche `essai-trois-vues` (part de `essai-zones-loup`, chantier 9), pas en ligne. Attend l'accord de Nico.**
+**État : en ligne (v36), réuni avec le chantier 9 ; accord de Nico 30 déc. 16 h 28, commit 74c002d, vue en ligne à 16 h 31, contrôle du vrai site 232/232 `essais-vues-et-zones/passage-2026-12-30-16h31/`.**
 
 Demande de Nico (30 déc., 14 h 22) : un bouton pour chaque vue : la carte actuelle, les fonds avec la profondeur (comme l'image des trois postes), les zones de probabilité du loup.
 
@@ -14,4 +12,4 @@ Demande de Nico (30 déc., 14 h 22) : un bouton pour chaque vue : la carte actue
 - Note, classement et alertes inchangés.
 
 ## Essais
-Banc : `outils/essai_vues/essai.js`, tâche `essai-vues.yml`, résultats `essais-trois-vues`. Passages : 14 h 26 (143/143, mais boutons cachés sous le bandeau, vu sur les captures) ; 14 h 39 (153/159, contrôle des boutons ajouté) ; dernier passage : voir `REPRISE.md`.
+Banc : `outils/essai_vues/essai.js`, tâche `essai-vues.yml`, résultats `essais-trois-vues`. Passages : 14 h 26 (143/143, mais boutons cachés sous le bandeau, vu sur les captures) ; 14 h 39 (153/159, contrôle des boutons ajouté) ; 14 h 52 (**157/157**, notes et ordre identiques à `main`, alertes identiques, hors réseau et retour, jour et nuit). Pas vu : l'A55 en vrai. À savoir : l'étoile peut être hors du cercle (poste 8) : le creux se vise en avançant sur la jetée.

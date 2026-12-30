@@ -1,7 +1,7 @@
 # Chantier 9 — Zones loup d'après le relief (30 déc. 2026)
 
-**État (30 déc. 2026, 14 h 50) : v36 en essai sur la branche `essai-vues-et-zones`, pas en ligne. Attend l'accord de Nico.**
-Cette branche réunit deux essais faits en même temps par deux conversations : `essai-trois-vues` (boutons Carte / Fonds / Zones loup, profondeurs écrites, liste des postes) et `essai-zones-loup` (zones sur tous les points). Ne pas mettre l'une des deux en ligne seule : elles modifient les mêmes lignes.
+**État : en ligne (v36), accord de Nico 30 déc. 16 h 28, commit 74c002d, vue en ligne à 16 h 31, contrôle du vrai site 232/232 `essais-vues-et-zones/passage-2026-12-30-16h31/`.**
+Cette branche réunit deux essais faits en même temps par deux conversations : `essai-trois-vues` (boutons Carte / Fonds / Zones loup, profondeurs écrites, liste des postes) et `essai-zones-loup` (zones sur tous les points). 
 
 ## Tous les points (demande de Nico, 14 h 21)
 `js/zones.js` : 79 entrées = 29 postes + 51 points « autour » (le poste 1 est mesuré depuis son 1er point « autour »). 71 zones, 8 points sans zone.
