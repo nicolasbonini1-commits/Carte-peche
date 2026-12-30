@@ -1,0 +1,43 @@
+# Essai « fonds à portée de lancer » + vue « Relief » (30 déc. 2026). N'écrit que dans la branche essais-fonds (un dossier par passage).
+name: essai-fonds
+on:
+  push:
+    branches: [essai-fonds]
+    paths: ["js/**", "css/**", "index.html", "sw.js", "fonds/**", "outils/essai_fonds/**", ".github/workflows/essai-fonds.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: essai-fonds
+jobs:
+  essai:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+          git fetch -q --depth 1 origin main && git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+      - name: Alertes identiques à main (mêmes réponses météo)
+        run: |
+          mkdir -p /tmp/m; node notif/alertes.js urls | while read n u; do curl -sS --retry 3 -m 90 "$u" -o /tmp/m/$n.json || true; done
+          node notif/alertes.js rien.json /tmp/m | grep -v genere > /tmp/a1.json; (cd /tmp/main && node notif/alertes.js rien.json /tmp/m | grep -v genere) > /tmp/a2.json
+          cmp /tmp/a1.json /tmp/a2.json && [ -s /tmp/a1.json ] && echo "alertes identiques" | tee /tmp/out/alertes.txt
+      - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_fonds/essai.js
+      - if: always()
+        run: |
+          cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b essais-fonds "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-fonds && git remote add origin "$R"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai fonds $P" && git push -q origin essais-fonds
