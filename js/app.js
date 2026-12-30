@@ -206,14 +206,18 @@
 
   // ---------- Courant (30 déc. 2026, demandes de Nico) : js/courant.js ----------
   // Bleu : mer (modèle du Shom). Orange : fleuves (débit mesuré ÷ section) et graus (sens probable). Longueur = vitesse, échelle écrite sous la carte.
-  // N'entre pas dans la note. Dessiné sur un seul canvas, redessiné à chaque arrêt de la carte ; les flèches restent accrochées aux mêmes endroits.
+  // N'entre pas dans la note. Dessiné sur un seul canvas, redessiné à chaque arrêt de la carte.
+  // v39 (30 déc. 2026, Nico : flèches sur la terre, et qui bougent au zoom) : emplacements fixes, le canvas suit la carte pendant le zoom, et une flèche n'est dessinée que si elle tient tout entière en mer.
   const CO = window.COURANT, H1 = 3600000, heureRonde = t => Math.round(+t / H1) * H1;
-  let usCour = LS.get("cp_cour_on", true), courQuand = "now", masque = null, courEchelle = 26;
+  let usCour = LS.get("cp_cour_on", true), courQuand = "now", masque = null, courPose = null, courEchelle = 26;
   try { localStorage.removeItem("cp_courant"); } catch (e) { }
   const COUR = LS.get("cp_courant2", {}), courLu = {}, courEnCours = {}; // COUR[heure] = { at, b } ; relu au bout de 6 h (le modèle est recalculé chaque jour)
   state.mer = LS.get("cp_mer", null);
-  { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); masque = { w: im.width, h: im.height, d: x.getImageData(0, 0, im.width, im.height).data }; dessinerCourant(); }; im.src = CO.MASQUE.src; }
-  const enMer = (lat, lon) => { if (!masque) return false; const x = Math.floor((lon - CO.MASQUE.o) / CO.MASQUE.p), y = Math.floor((CO.MASQUE.n - lat) / CO.MASQUE.p); return x >= 0 && y >= 0 && x < masque.w && y < masque.h && masque.d[4 * (y * masque.w + x)] > 127; };
+  { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); masque = { w: im.width, h: im.height, d: x.getImageData(0, 0, im.width, im.height).data }; dessinerCourant(); }; im.src = CO.DIST.src; }
+  // Distance à la terre (m) au point de grille i, j (1/8 de maille) ; 0 = terre, port, chenal, lit ou étang
+  const auBord = (i, j) => masque && i >= 0 && j >= 0 && i < masque.w && j < masque.h ? masque.d[4 * (j * masque.w + i)] ** 2 / 4 : 0;
+  // Un point touché est en mer si un point de grille voisin est plus loin de la terre que de lui
+  const enMer = (lat, lon) => { const x = (lon * 60 - CO.G.x0) * CO.DIST.n, y = (CO.G.y1 - lat * 60) * CO.DIST.n, i = Math.floor(x), j = Math.floor(y), k = 1852 / CO.DIST.n; return [[i, j], [i + 1, j], [i, j + 1], [i + 1, j + 1]].some(([a, b]) => auBord(a, b) > Math.hypot((x - a) * k * Math.cos(lat * Math.PI / 180), (y - b) * k)); };
   async function imageCour(c, h) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
     try {
@@ -266,13 +270,29 @@
     return n.sens ? { sens: n.sens, court: `${n.sens} ?`, long: `${c.nom} : l'eau ${n.sens} probablement (${detail}). À vérifier sur place : le vent peut l'inverser.` } : { sens: null, court: "?", long: `${c.nom} : sens indécis (${detail}).` };
   }
   map.createPane("courant"); map.getPane("courant").style.zIndex = 450; map.getPane("courant").style.pointerEvents = "none";
-  const courCv = L.DomUtil.create("canvas", "leaflet-zoom-hide", map.getPane("courant")); courCv.id = "courCv";
+  const courCv = L.DomUtil.create("canvas", "leaflet-zoom-animated", map.getPane("courant")); courCv.id = "courCv";
+  // Pendant un zoom, le canvas est déplacé et agrandi avec la carte (même calcul que L.Renderer) : chaque flèche reste sur son point
+  function suivreZoom(centre, zoom) {
+    if (!courPose) return; const k = map.getZoomScale(zoom, courPose.z);
+    L.DomUtil.setTransform(courCv, courPose.demi.multiplyBy(-k).add(map.project(courPose.c, zoom)).subtract(map._getNewPixelOrigin(centre, zoom)), k);
+  }
+  map.on("zoom", () => suivreZoom(map.getCenter(), map.getZoom())); map.on("zoomanim", e => suivreZoom(e.center, e.zoom));
   function trait(x, X, Y, d, l, o) { // flèche fine centrée en X, Y ; d = cap, l = longueur en pixels ; o = { f: couleur, b: bord, w: épaisseur, creux, double }
     const r = d * Math.PI / 180, s = Math.sin(r), c = -Math.cos(r), t = Math.min(6, 2.5 + l * 0.14) * (o.w > 2 ? 1.35 : 1), pointe = (px, py, sg) => { x.moveTo(px - sg * s * t + c * t * 0.62, py - sg * c * t - s * t * 0.62); x.lineTo(px, py); x.lineTo(px - sg * s * t - c * t * 0.62, py - sg * c * t + s * t * 0.62); };
     const ax = X - s * l / 2, ay = Y - c * l / 2, bx = X + s * l / 2, by = Y + c * l / 2; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); pointe(bx, by, 1); if (o.double) pointe(ax, ay, -1);
     x.lineCap = x.lineJoin = "round"; x.strokeStyle = o.b; x.lineWidth = o.w + 2; x.stroke(); x.strokeStyle = o.f; x.lineWidth = o.w; x.stroke();
   }
+  // Flèche courbée le long de l'axe d'un chenal P (pixels), centrée à l'abscisse s, longueur l : elle reste dans l'eau, même dans un coude
+  function traitAxe(x, P, s, l, o) {
+    const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + P[i].distanceTo(P[i - 1]));
+    const en = q => { let i = 0; while (i < P.length - 2 && D[i + 1] < q) i++; const u = (q - D[i]) / (D[i + 1] - D[i]); return [P[i].x + (P[i + 1].x - P[i].x) * u, P[i].y + (P[i + 1].y - P[i].y) * u]; };
+    const Q = []; for (let k = 0; k <= 12; k++) Q.push(en(s - l / 2 + l * k / 12)); if (o.entre) Q.reverse(); // axe : de la mer vers l'amont ; Q[0] = pointe quand l'eau sort
+    const t = Math.min(6, 2.5 + l * 0.14) * 1.35, pointe = (a, b) => { const n = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, ux = (a[0] - b[0]) / n, uy = (a[1] - b[1]) / n; x.moveTo(a[0] - ux * t - uy * t * 0.62, a[1] - uy * t + ux * t * 0.62); x.lineTo(a[0], a[1]); x.lineTo(a[0] - ux * t + uy * t * 0.62, a[1] - uy * t - ux * t * 0.62); };
+    x.beginPath(); Q.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); pointe(Q[0], Q[2]); if (o.double) pointe(Q[12], Q[10]);
+    x.lineCap = x.lineJoin = "round"; x.strokeStyle = o.b; x.lineWidth = o.w + 2; x.stroke(); x.strokeStyle = o.f; x.lineWidth = o.w; x.stroke(); return Q;
+  }
   function dessinerCourant() {
+    if (map._animatingZoom || (map._zoom && map._zoom % 1)) return; // zoom en cours : redessiné à l'arrêt de la carte
     const t = courHeure(), so = courSortie(), jh = d => `${dayName(d)} ${d.getHours()} h`, x = courCv.getContext("2d");
     $("#courBtn").classList.toggle("on", usCour); $("#courBtn").setAttribute("aria-pressed", usCour); $("#courNote").hidden = !usCour; courCv.hidden = !usCour; state.cour = null;
     if (!usCour) { courCv.width = 1; return; }
@@ -281,30 +301,32 @@
     $("#courSortie").hidden = !so; if (so) $("#courSortie").textContent = `Ma sortie (${jh(so)})`;
     const ch = champ(+t), z = map.getZoom(), S = map.getSize(), M0 = 80, w = S.x + 2 * M0, h = S.y + 2 * M0, r = Math.min(2, window.devicePixelRatio || 1), nuit = theme() === "nuit";
     $("#courAge").textContent = ch ? `Mer : courant prévu pour ${jh(new Date(ch.h))}, reçu ${dayName(new Date(ch.at))} à ${hm(new Date(ch.at))}.` : courEnCours[heureRonde(t)] ? "Mer : courant en cours de réception…" : +t > Date.now() + 80 * H1 ? "Mer : pas encore prévu pour cette heure (le Shom va jusqu'à 4 jours)." : "Mer : courant pas reçu.";
-    courCv.width = w * r; courCv.height = h * r; courCv.style.width = w + "px"; courCv.style.height = h + "px"; L.DomUtil.setPosition(courCv, map.containerPointToLayerPoint([-M0, -M0])); x.scale(r, r);
+    courCv.width = w * r; courCv.height = h * r; courCv.style.width = w + "px"; courCv.style.height = h + "px"; L.DomUtil.setPosition(courCv, map.containerPointToLayerPoint([-M0, -M0])); courPose = { c: map.getCenter(), z, demi: L.point(w / 2, h / 2) }; x.scale(r, r);
+    const coin = map.getPixelOrigin().subtract(map._getMapPanePos()), pix = q => map.project(q).subtract(coin); // position exacte : latLngToContainerPoint arrondit au pixel (28 m au zoom 12, plus large que bien des chenaux)
     const bleu = { f: nuit ? "#d5ebff" : "#0b2f66", b: nuit ? "rgba(4,14,28,.85)" : "rgba(255,255,255,.85)", w: 1.5 }, or = { f: nuit ? "#ffb454" : "#b34700", b: bleu.b, w: 2.4 };
-    // Pas entre deux flèches, en mailles du modèle : ≈ 24 pixels de loin, ≈ 48 à partir du zoom 13 (là, valeurs lissées entre les mailles)
-    const pres = z >= 13, pas = Math.pow(2, (pres ? 12 : 11) - z); courEchelle = pres ? 40 : 26; const vues = [];
+    // Pas entre deux flèches, en mailles du modèle : ≈ 24 pixels de loin, ≈ 48 aux zooms 13 à 15 (valeurs lissées entre les mailles). Plus près, on n'en ajoute pas :
+    // au plus 8 par maille, soit une tous les 170 à 230 m, toujours aux mêmes endroits. Le modèle n'a qu'un point tous les 2 km.
+    const pres = z >= 13, pas = Math.max(1 / CO.DIST.n, Math.pow(2, (pres ? 12 : 11) - z)), mpp = 156543.03 * Math.cos(43.4 * Math.PI / 180) / Math.pow(2, z); courEchelle = pres ? 40 : 26; const vues = [];
     if (ch) {
       const b = map.getBounds().pad(0.2), X0 = Math.max(CO.G.x0, Math.floor(b.getWest() * 60 / pas) * pas), Y0 = Math.max(CO.G.y0, Math.floor(b.getSouth() * 60 / pas) * pas);
       for (let gy = Y0; gy <= Math.min(CO.G.y1, b.getNorth() * 60); gy += pas) for (let gx = X0; gx <= Math.min(CO.G.x1, b.getEast() * 60); gx += pas) {
-        const la = gy / 60, lo = gx / 60; if (!enMer(la, lo)) continue; const q = CO.lire(ch.c, la, lo); if (!q) continue;
-        const p = map.latLngToContainerPoint([la, lo]), l = Math.min(60, q.v * courEchelle); vues.push([la, lo, q.v, q.d]);
+        const la = gy / 60, lo = gx / 60, bord = auBord(Math.round((gx - CO.G.x0) * CO.DIST.n), Math.round((CO.G.y1 - gy) * CO.DIST.n)); if (!bord) continue; const q = CO.lire(ch.c, la, lo); if (!q) continue;
+        const l = Math.min(60, q.v * courEchelle), t = Math.min(6, 2.5 + l * 0.14), rayon = l < 3 ? 2 : Math.max(l / 2, Math.hypot(l / 2 - t, t * 0.62)) + 1.8;
+        if (rayon * mpp + 25 > bord) continue; // toute la flèche en mer, à 25 m au moins du bord [P : le trait de côte bouge]
+        const p = pix([la, lo]); vues.push([la, lo, q.v, q.d, l]);
         if (l < 3) { x.beginPath(); x.arc(p.x + M0, p.y + M0, 1.4, 0, 7); x.fillStyle = bleu.f; x.fill(); } else trait(x, p.x + M0, p.y + M0, q.d, l, bleu);
       }
     }
     const orange = [];
     if (z >= 12) Object.keys(CO.CHENAUX).forEach(id => {
-      const c = CO.CHENAUX[id], e = chenal(id, +t), P = c.axe.map(q => map.latLngToContainerPoint(q)), total = P[0].distanceTo(P[P.length - 1]), nb = Math.max(1, Math.min(6, Math.floor(total / 60)));
-      if (!P.some(p => p.x > -M0 && p.y > -M0 && p.x < S.x + M0 && p.y < S.y + M0)) return;
-      for (let k = 0; k < nb; k++) {
-        const f = (k + 0.5) / nb * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), u = f - i, X = P[i].x + (P[i + 1].x - P[i].x) * u + M0, Y = P[i].y + (P[i + 1].y - P[i].y) * u + M0;
-        const cap = (Math.atan2(P[i].x - P[i + 1].x, P[i + 1].y - P[i].y) * 180 / Math.PI + 360) % 360, l = e.v ? Math.max(12, Math.min(60, (e.v[0] + e.v[1]) / 2 * courEchelle)) : 16;
-        trait(x, X, Y, e.sens === "entre" ? cap + 180 : cap, l, { ...or, double: !e.sens }); orange.push([id, e.sens, Math.round(cap), Math.round(l)]);
-      }
-      if (z >= 13) { const p = P[P.length - 1]; x.font = "700 12px system-ui, sans-serif"; x.textAlign = "center"; x.lineWidth = 3.5; x.strokeStyle = nuit ? "#06101c" : "#fff"; x.strokeText(e.court, p.x + M0, p.y + M0 - 14); x.fillStyle = or.f; x.fillText(e.court, p.x + M0, p.y + M0 - 14); }
+      const c = CO.CHENAUX[id], e = chenal(id, +t), P = c.axe.map(q => pix(q).add([M0, M0])), total = P.reduce((s, p, i) => i ? s + p.distanceTo(P[i - 1]) : 0, 0);
+      if (!P.some(p => p.x > 0 && p.y > 0 && p.x < w && p.y < h)) return;
+      // Emplacements fixes : le milieu de l'axe, puis les quarts, puis les huitièmes, quand la place le permet
+      const l = e.v ? Math.max(12, Math.min(60, (e.v[0] + e.v[1]) / 2 * courEchelle)) : 16; let n = 2; while (n < 8 && total / (2 * n) >= Math.max(60, l + 14)) n *= 2;
+      if (l <= total) for (let k = 1; k < n; k++) { const s = total * k / n; if (s < l / 2 || s > total - l / 2) continue; const Q = traitAxe(x, P, s, l, { ...or, double: !e.sens, entre: e.sens === "entre" }); orange.push([id, e.sens, k / n, Math.round(l), Q.map(q => { const g = map.containerPointToLatLng([q[0] - M0, q[1] - M0]); return [g.lat, g.lng]; })]); }
+      if (z >= 13) { const p = P[P.length - 1]; x.font = "700 12px system-ui, sans-serif"; x.textAlign = "center"; x.lineWidth = 3.5; x.strokeStyle = nuit ? "#06101c" : "#fff"; x.strokeText(e.court, p.x, p.y - 14); x.fillStyle = or.f; x.fillText(e.court, p.x, p.y - 14); }
     });
-    state.cour = { h: ch && ch.h, vues, orange }; $("#courRegle").style.width = courEchelle + "px"; window.COUR_VU = state.cour; // COUR_VU : lu par le banc d'essai
+    state.cour = { h: ch && ch.h, z, mpp, vues, orange }; $("#courRegle").style.width = courEchelle + "px"; window.COUR_VU = state.cour; // COUR_VU : lu par le banc d'essai
     const ici = Object.keys(CO.CHENAUX).filter(id => map.getBounds().contains(CO.CHENAUX[id].axe[0])); $("#courChenaux").textContent = z >= 12 ? ici.map(id => chenal(id, +t).long).join(" ") : "Zoome sur une embouchure pour voir le courant du fleuve ou du chenal.";
   }
   const courIci = ll => { const c = usCour && champ(+courHeure()), q = c && enMer(ll.lat, ll.lng) ? CO.lire(c.c, ll.lat, ll.lng) : null; return q ? `<br><small>Courant ≈ ${merTexte(q)} (Shom, ${new Date(c.h).getHours()} h)</small>` : ""; };
@@ -332,7 +354,7 @@
     document.querySelectorAll("[data-eau]").forEach(b => { const on = b.dataset.eau === vueEau; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     $("#reliefNote").hidden = vueEau !== "relief"; $("#loupNote").hidden = vueEau !== "loup"; $("#eauPosteBox").hidden = !enRelief();
     $("#profBtn").hidden = vueEau !== "carte"; $("#profBtn").classList.toggle("on", profLarge); $("#profBtn").setAttribute("aria-pressed", profLarge); $("#legend").hidden = vueEau !== "carte";
-    voirReperes(); listePostes(); $("#map").classList.toggle("vue-loup", vueEau === "loup"); $("#map").classList.toggle("vue-fonds", enRelief());
+    voirReperes(); listePostes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
     voirHalos();
     if (usePechePro && !map.hasLayer(pechePro)) pechePro.addTo(map);
     if (!usePechePro && map.hasLayer(pechePro)) map.removeLayer(pechePro);
@@ -586,7 +608,7 @@
       : `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.${suite.prochain}</p>`;
     const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
-    return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
+    return `<details class="photos nette" open><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map((p, k) => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
         <figcaption class="sub">${k ? "<b>Avant, pour comparer</b> · " : ""}${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
@@ -598,20 +620,22 @@
     const P = state.photos; if (!P || !P.large || !P.large_bornes) return "";
     const jourDe = p => new Date(p.date + "T12:00:00"), age = p => Math.round((new Date().setHours(0, 0, 0, 0) - jourDe(p).setHours(0, 0, 0, 0)) / 86400000);
     const l = P.large.filter(p => age(p) <= PHOTOS_JOURS).sort((a, b) => b.date.localeCompare(a.date));
-    if (!l.length) return `<p class="sub">🌍 Vue large de la côte : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    if (!l.length) return `<p class="sub">🌍 Panaches au large : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
     const vu = p => p.visibles.includes(s.id), avant = l.slice(1).find(vu) || l[1];
     const [o, su, e, n] = P.large_bornes, x = (s.lon - o) / (e - o) * 100, y = (n - s.lat) / (n - su) * 100;
     const quand = p => `${dayName(jourDe(p))} (${age(p) <= 0 ? "aujourd'hui" : age(p) === 1 ? "hier" : `il y a ${age(p)} j`})`;
     const vue = (p, titre) => `<figure><a class="vue" href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Vue satellite large de la côte" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.parentNode.remove()"><i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"></i></a>
         <figcaption class="sub"><b>${titre}</b> · ${quand(p)} · ${vu(p) ? "côte visible à ce poste" : "nuages ou voile à ce poste"}</figcaption></figure>`;
-    return `<details class="photos"><summary>🌍 Vue large de la côte (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
+    return `<details class="photos"><summary>🌍 Panaches au large (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
       ${vue(l[0], "La plus récente")}${avant ? vue(avant, "Avant, pour comparer") : `<p class="sub">Pas d'image antérieure assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`}
       <p class="sub">Rond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.</p></details>`;
   }
   function remplirPhotos() {
     const box = document.querySelector("#photoBox");
-    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (s) box.innerHTML = renderPhotos(s) + renderLarge(s); }
+    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (!s) return;
+      const nette = d => d.classList.contains("nette"), avant = box.dataset.poste === String(s.id) ? [...box.querySelectorAll("details.photos")].map(d => [nette(d), d.open]) : []; // nouvelle liste reçue, fiche déjà lue : garder ce que tu as ouvert ou fermé
+      box.dataset.poste = s.id; box.innerHTML = renderPhotos(s) + renderLarge(s); box.querySelectorAll("details.photos").forEach(d => { const a = avant.find(a => a[0] === nette(d)); if (a) d.open = a[1]; }); }
   }
   // Note houle sur 5 d'un poste à l'heure i, pour le loup et la dorade (facteur « Mer » de la note).
   function seaNow(spot, i) {

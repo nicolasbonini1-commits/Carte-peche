@@ -23,4 +23,4 @@ Demandes de Nico : 16 h 51 « notifier via des flèches le courant, si possible 
 - À caler avec Nico : noter « ça entre / ça sort » sur place, puis comparer.
 
 ## Outils
-`outils/courant/osm_chenaux.py` (tracés), `chenaux.py` (axe, largeur, profondeur), `masque.py` (`fonds/mer.png`), `outils/essai_courant/` (banc).
+`outils/courant/osm_chenaux.py` (tracés), `chenaux.py` (axe, largeur, profondeur), `distance.py` (`fonds/dist.png`, remplace `masque.py` et `mer.png` depuis le chantier 13), `outils/essai_courant/` (banc).

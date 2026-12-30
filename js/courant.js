@@ -50,7 +50,7 @@
     return { t, e, m, sens: e >= 5 && m >= 1 ? "entre" : e <= -5 && m <= -1 ? "sort" : null };
   }
   const VERS = ["le nord", "le nord-est", "l'est", "le sud-est", "le sud", "le sud-ouest", "l'ouest", "le nord-ouest"], vers = d => VERS[Math.round(((d % 360) + 360) % 360 / 45) % 8];
-  const C = { G, W, H, url, ms, ranger, ouvrir, lire, CHENAUX, vitesse, niveau, vers, MASQUE: { src: "fonds/mer.png", o: 3.15, n: 43.6, p: 0.0012 } };
+  const C = { G, W, H, url, ms, ranger, ouvrir, lire, CHENAUX, vitesse, niveau, vers, DIST: { src: "fonds/dist.png", n: 8 } }; // distance à la terre, 8 points par maille (outils/courant/distance.py)
   if (typeof window !== "undefined") window.COURANT = C;
   if (typeof module !== "undefined") module.exports = C;
 })();
