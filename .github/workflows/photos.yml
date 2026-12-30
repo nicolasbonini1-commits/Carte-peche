@@ -9,7 +9,7 @@ on:
     - cron: "41 16 * * *"
   workflow_dispatch:
   push:
-    branches: [essai-photos]
+    branches: [essai-photos, essai-photos-2]
     paths: ["outils/satellite/**", ".github/workflows/photos.yml", "js/spots.js"]
 permissions:
   contents: write

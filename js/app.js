@@ -303,19 +303,36 @@
       for (const l of Object.values(d.postes)) for (const p of l) { try { await fetch(PHOTOS_BASE + p.fichier); } catch (e) { return; } }
     } catch (e) { /* sans réseau : la liste gardée reste affichée */ }
   }
+  // Pourquoi il manque une photo, et quand le satellite repasse (accord de Nico, 30 déc. 2026). Passages et prévision (même
+  // orbite tous les 10 jours) calculés par la tâche « photos » ; absents d'une ancienne liste gardée → message simple.
+  function passagesPhotos(s, age) {
+    const P = state.photos || {}, id = String(s.id), jourDe = j => new Date(j + "T12:00:00");
+    const tous = (P.passages && P.passages[id]) || [], vus = tous.filter(p => age({ date: jourDe(p.jour) }) <= PHOTOS_JOURS);
+    const dates = l => l.map(p => dayName(jourDe(p.jour))).join(", ");
+    const nuages = vus.filter(p => p.etat === "nuages"), hors = vus.filter(p => p.etat === "hors");
+    const motif = [nuages.length ? `nuages (${dates(nuages)})` : "", hors.length ? `satellite passé à côté (${dates(hors)})` : ""].filter(Boolean).join(" ; ");
+    const connus = new Set(tous.map(p => p.jour)), fait = tous.length ? tous[tous.length - 1].jour : "";
+    const j = ((P.prochains && P.prochains[id]) || []).find(d => !connus.has(d) && d > fait && age({ date: jourDe(d) }) <= 1);
+    const n = j ? age({ date: jourDe(j) }) : null;
+    const prochain = !j ? "" : n > 0 ? ` Passage prévu ${dayName(jourDe(j))} : image pas encore reçue.`
+      : ` Prochain passage prévu : ${n === 0 ? "aujourd'hui" : dayName(jourDe(j))} vers midi, photo le soir ou le lendemain si le ciel est dégagé.`;
+    return { motif, prochain };
+  }
   function renderPhotos(s) {
     const age = p => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.date).setHours(0, 0, 0, 0)) / 86400000); // jours du calendrier
     const l0 = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
     if (l0 === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
     const l = l0.filter(p => age(p) <= PHOTOS_JOURS);
-    if (!l.length) return `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    const suite = passagesPhotos(s, age);
+    if (!l.length) return suite.motif ? `<p class="sub">📷 Pas de photo satellite nette de ce poste ces ${PHOTOS_JOURS} derniers jours : ${suite.motif}.${suite.prochain}</p>`
+      : `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.${suite.prochain}</p>`;
     const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
     return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map(p => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
-        <figcaption class="sub">${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}</figcaption></figure>`).join("")}
-      <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, ${PHOTOS_JOURS} jours au plus. Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
+        <figcaption class="sub">${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
+      <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, ${PHOTOS_JOURS} jours au plus.${suite.prochain} Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
   }
   function remplirPhotos() {
     const box = document.querySelector("#photoBox");
