@@ -69,9 +69,22 @@
       <div id="map" role="application" aria-label="Carte des postes"></div>
       <div class="row maptools">
         <button class="btn small" id="satBtn">Satellite</button>
+        <button class="btn small" id="courBtn">Courant</button>
         <button class="btn small" id="profBtn">Profondeurs du large</button>
         <button class="btn small" id="peche-proBtn">Bateaux de pêche</button>
         <span class="legend" id="legend"></span>
+      </div>
+      <div id="courNote" hidden>
+        <div class="row eau" role="group" aria-label="Heure du courant"><span>Courant</span>
+          <button type="button" class="btn small" data-cour="now">Maintenant</button><button type="button" class="btn small" data-cour="sortie" id="courSortie" hidden>Ma sortie</button></div>
+        <p class="sub cour-leg"><span><i class="regle" id="courRegle"></i>1 km/h : la longueur suit la vitesse</span><span><b class="c-mer">→</b>Mer</span><span><b class="c-fl">→</b>Fleuve ou chenal</span></p>
+        <p class="sub" id="courChenaux"></p>
+        <p class="sub" id="courAge"></p>
+        <details class="help"><summary>D'où viennent ces flèches ?</summary><ul>
+          <li><b>Mer :</b> prévision du Shom, un point tous les 2 km environ, recalculée chaque jour. De près, les flèches sont lissées entre ces points. Le courant collé à la digue ou à la plage n'y est pas.</li>
+          <li><b>Fleuves</b> (Petit Rhône, Lez, Hérault, Orb) : débit mesuré, divisé par la largeur et la profondeur du chenal. C'est un ordre de grandeur. Au Petit Rhône et à l'Hérault, la profondeur n'est pas connue, d'où la fourchette.</li>
+          <li><b>Graus d'étang</b> (Grau-du-Roi, Ponant, Prévost, Pisse-Saumes) : sens probable d'après le niveau de la mer mesuré à Port-Camargue. Flèche double : indécis. À vérifier sur place.</li>
+          <li>Rien de tout cela ne compte dans la note.</li></ul></details>
       </div>
       <div id="loupNote" hidden>
         <p class="sub" id="loupZoom"><b>Zoome, ou choisis un poste au-dessus de la carte, pour voir sa zone.</b></p>
@@ -165,6 +178,7 @@
         <li>Vent, rafales, nuages, pluie : <a href="https://open-meteo.com/en/docs/meteofrance-api" target="_blank" rel="noopener">Open-Meteo</a>, modèles Météo-France AROME (2 premiers jours) puis ARPEGE (jusqu'à 4 jours), puis ECMWF (jours 5 à 7). Les deux modèles sont comparés pour signaler les prévisions incertaines.</li>
         <li>Débits des fleuves : <a href="https://hubeau.eaufrance.fr/page/api-hydrometrie" target="_blank" rel="noopener">Hub'Eau Hydrométrie</a> (données Vigicrues), mises à jour toutes les 5 à 60 min.</li>
         <li>Houle et température de l'eau : <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo Marine</a> ; sur cette côte, les vagues viennent du modèle MFWAM de Météo-France.</li>
+        <li>Courant (flèches) : <a href="https://data.shom.fr" target="_blank" rel="noopener">Shom</a>, prévisions océanographiques HYCOM3D Méditerranée nord (Licence Ouverte 2.0), maille ~2 km ; fleuves et niveau de la mer à Port-Camargue : Hub'Eau ; tracé et largeur des chenaux : OpenStreetMap, profondeur : laser du Shom.</li>
         <li>Profondeurs : <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">EMODnet Bathymetry</a>, MNT 2024, maille ~115 m.</li>
         <li>Relief des fonds et profondeurs à portée de lancer : <a href="https://diffusion.shom.fr/l3d-mar-lang-rous-2014-2015.html" target="_blank" rel="noopener">Shom, Litto3D® partie maritime Languedoc-Roussillon 2014-2015</a> et Litto3D® PACA (Licence Ouverte), un point par mètre.</li>
         <li>Temps de route : <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> + 10 min pour se garer et marcher.</li>
@@ -199,6 +213,7 @@
 <script src="js/loup.js"></script>
 <script src="js/model.js"></script>
 <script src="js/data.js"></script>
+<script src="js/courant.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

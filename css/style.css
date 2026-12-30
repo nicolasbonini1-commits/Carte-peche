@@ -158,3 +158,9 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds-leg .cercle { display: inline-block; width: 13px; height: 13px; border: 2px dashed #d3222a; border-radius: 50%; margin-right: 5px; vertical-align: -3px; }
 .fonds-leg .etoile { background: #ffe14d; color: #14161a; border-radius: 8px; padding: 0 5px; margin-right: 5px; }
 .de-pres .dot span { transform: scale(.5); }
+
+/* Courant (30 déc. 2026) */
+.cour-leg span { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; white-space: nowrap; }
+.cour-leg .regle { display: inline-block; height: 7px; border: 1.5px solid currentColor; border-top: 0; }
+.cour-leg b { font-size: 17px; line-height: 1; } .c-mer { color: #0b2f66; } .c-fl { color: #b34700; } [data-theme="nuit"] .c-mer { color: #d5ebff; } [data-theme="nuit"] .c-fl { color: #ffb454; }
+#courChenaux:empty { display: none; }
