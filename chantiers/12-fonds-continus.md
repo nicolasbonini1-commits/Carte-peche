@@ -30,5 +30,6 @@ Demandes de Nico (30 déc., 18 h 20, 4 captures) : (1) les fonds s'arrêtent net
 ## Essais
 Banc : `outils/essai_continu/essai.js`, tâche `essai-continu.yml`, résultats `essais-fonds-continus`. 18 h 55 : 162/164 et 19 h 09 : 163/164 (deux défauts du script : point hors du relevé, fiche qui replace la carte sur son poste) ; 19 h 23 : **164/164** (29 fiches puis Fonds et Zones loup, 7 endroits sans fiche, joints des carreaux sur 29 postes à deux zooms, mêmes notes et même ordre que `main` 3 fois sur 3, alertes identiques, hors réseau et retour, 0 erreur JS). En ligne : commit 3b2f981, v38 vue à 19 h 41, contrôle du vrai site **164/164** (`passage-2026-12-30-19h40`).
 
-## Alertes bloquées
-Passage du 30 déc. 18 h 10 bloqué sur la météo ; correctif de `alertes.yml` prêt sur la branche `essai-fonds-continus`, pas en ligne : attend l'accord de Nico. Détail dans la fiche de cette branche.
+## Alertes bloquées (réglé le 30 déc., 20 h 08)
+Passage 52799360106 arrêté sur le téléchargement de la météo de 18 h 10 à 20 h 08 ; même blocage de 2 h le 26 déc., fini 25 s après minuit UTC. Simulé : sur une réponse 429 avec `Retry-After: 3600`, l'ancien réglage de curl attend une heure ; avec `--retry-max-time` il abandonne tout de suite. Que ce soit bien la réponse d'Open-Meteo (quota journalier) reste une hypothèse. Pendant l'attente, les passages suivants attendent aussi (`concurrency`).
+Correctif en ligne (accord de Nico 20 h 07, commit bfb0bc1) : 4 min de nouveaux essais au plus par requête, 25 min au plus par passage. Sans météo, le passage échoue et l'ancien fichier de `donnees` est gardé. Passage de contrôle 52820183094 : réussi, 19 s.
