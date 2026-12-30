@@ -1,0 +1,7 @@
+main : mer 11989 flèches, 492 touchent la terre {10: 2, 15: 74, 16: 133, 17: 195, 11: 8, 12: 25, 13: 22, 14: 33} | fleuves 0 dont 0 sur la terre []
+   ex. [[10, 43.36667, 4.56667, 'OSM'], [15, 43.44792, 4.40208, 'laser'], [15, 43.44792, 4.40417, 'laser'], [15, 43.44792, 4.40625, 'laser'], [16, 43.44687, 4.40313, 'laser'], [16, 43.44792, 4.40104, 'laser']]
+branche : mer 8994 flèches, 0 touchent la terre {} | fleuves 97 dont 0 sur la terre []
+   ex. []
+OK   témoin : défaut retrouvé dans la version de départ
+OK   aucune flèche de mer sur la terre
+OK   aucune flèche de fleuve sur la terre

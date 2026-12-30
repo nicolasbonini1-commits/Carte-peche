@@ -1,0 +1,776 @@
+{
+ "genere": "2026-12-30T20:53:39.558Z",
+ "cas": [
+  {
+   "nom": "F5-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "F1-main",
+   "controles": [
+    {
+     "nom": "courant du Shom reçu",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "flèches relevées",
+     "ok": true,
+     "detail": {
+      "10": 5500,
+      "11": 6586,
+      "12": 6895,
+      "13": 1938,
+      "14": 1885,
+      "15": 1791,
+      "16": 1706,
+      "17": 1622
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F1-branche",
+   "controles": [
+    {
+     "nom": "courant du Shom reçu",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "flèches relevées",
+     "ok": true,
+     "detail": {
+      "10": 5384,
+      "11": 6432,
+      "12": 6725,
+      "13": 1868,
+      "14": 1798,
+      "15": 1651,
+      "16": 476,
+      "17": 154
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F2-emplacements",
+   "controles": [
+    {
+     "nom": "zoom 12 → 13 : mêmes points, même flèche",
+     "ok": true,
+     "detail": {
+      "n": 320,
+      "perdues": 0,
+      "autres": 0
+     }
+    },
+    {
+     "nom": "zoom 13 → 14 : mêmes points, même flèche",
+     "ok": true,
+     "detail": {
+      "n": 66,
+      "perdues": 0,
+      "autres": 0
+     }
+    },
+    {
+     "nom": "zoom 14 → 15 : mêmes points, même flèche",
+     "ok": true,
+     "detail": {
+      "n": 60,
+      "perdues": 0,
+      "autres": 0
+     }
+    },
+    {
+     "nom": "zoom 15 → 16 : mêmes points, même flèche",
+     "ok": true,
+     "detail": {
+      "n": 63,
+      "perdues": 0,
+      "autres": 0
+     }
+    },
+    {
+     "nom": "zoom 16 → 17 : mêmes points, même flèche",
+     "ok": true,
+     "detail": {
+      "n": 9,
+      "perdues": 0,
+      "autres": 0
+     }
+    }
+   ]
+  },
+  {
+   "nom": "F3-pendant-le-zoom",
+   "controles": [
+    {
+     "nom": "à deux doigts : l'écart entre la flèche et son point reste sous 2 pixels",
+     "ok": true,
+     "detail": {
+      "avant": {
+       "k": [
+        43.416666666666664,
+        4.416666666666667,
+        0.7068027267859113,
+        278.91922323047174,
+        28.27210907143645
+       ],
+       "w": 538,
+       "z": 13
+      },
+      "suivi": [
+       [
+        13.23,
+        1.17,
+        0.5
+       ],
+       [
+        13.43,
+        1.35,
+        0.5
+       ],
+       [
+        13.61,
+        1.53,
+        0.6
+       ],
+       [
+        13.77,
+        1.7,
+        0.7
+       ],
+       [
+        13.91,
+        1.88,
+        0.7
+       ],
+       [
+        14.04,
+        2.05,
+        0.8
+       ],
+       [
+        14.15,
+        2.22,
+        0.9
+       ],
+       [
+        14.26,
+        2.4,
+        1
+       ],
+       [
+        14.36,
+        2.57,
+        1
+       ],
+       [
+        14.46,
+        2.75,
+        1.1
+       ]
+      ]
+     }
+    },
+    {
+     "nom": "après le geste : même flèche, au même point",
+     "ok": true,
+     "detail": {
+      "retrouvee": true,
+      "z": 14,
+      "transform": "translate3d(-80px, -80px, 0px)"
+     }
+    },
+    {
+     "nom": "bouton + : le canvas est agrandi avec la carte",
+     "ok": true,
+     "detail": "translate3d(-348.539px, -397.591px, 0px) scale(2)"
+    },
+    {
+     "nom": "carte déplacée : mêmes emplacements",
+     "ok": true,
+     "detail": [
+      70,
+      68,
+      63
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "F4-couleurs",
+   "controles": [
+    {
+     "nom": "vue carte : aucun fond de carte grisé",
+     "ok": true,
+     "detail": [
+      [
+       "tuiles-nuit",
+       "invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9)"
+      ],
+      [
+       "",
+       "none"
+      ]
+     ]
+    },
+    {
+     "nom": "vue relief : aucun fond de carte grisé",
+     "ok": true,
+     "detail": [
+      [
+       "tuiles-nuit",
+       "invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9)"
+      ],
+      [
+       "relief-bande",
+       "none"
+      ]
+     ]
+    },
+    {
+     "nom": "vue loup : aucun fond de carte grisé",
+     "ok": true,
+     "detail": [
+      [
+       "tuiles-nuit",
+       "invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9)"
+      ],
+      [
+       "relief-bande",
+       "saturate(0.25)"
+      ]
+     ]
+    },
+    {
+     "nom": "« Bateaux de pêche » en couleur",
+     "ok": true,
+     "detail": [
+      "invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9)",
+      "none",
+      "none"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "F6-toucher",
+   "controles": [
+    {
+     "nom": "toucher au large : courant donné",
+     "ok": true,
+     "detail": "Profondeur moyenne ≈ 34.7 m\nEMODnet, maille ~115 m\nCourant ≈ 0,1 km/h vers le nord (Shom, 22 h)"
+    },
+    {
+     "nom": "toucher terre, Saintes-Maries : pas de courant",
+     "ok": true,
+     "detail": "Profondeur moyenne ≈ 0.8 m\nEMODnet, maille ~115 m"
+    },
+    {
+     "nom": "toucher lit du Petit Rhône : pas de courant",
+     "ok": true,
+     "detail": "Profondeur moyenne ≈ 1.9 m\nEMODnet, maille ~115 m"
+    },
+    {
+     "nom": "toucher port du Grau-du-Roi : pas de courant",
+     "ok": true,
+     "detail": "Profondeur moyenne ≈ 4.2 m\nEMODnet, maille ~115 m"
+    }
+   ]
+  },
+  {
+   "nom": "F8-photos",
+   "controles": [
+    {
+     "nom": "poste 1 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 1 : l'image nette s'affiche",
+     "ok": true,
+     "detail": 900
+    },
+    {
+     "nom": "vue large : s'ouvre au toucher",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "poste 2 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 3 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 4 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 5 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 6 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 7 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 8 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 9 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 10 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 11 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 12 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 13 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 14 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 15 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 16 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 17 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 18 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 19 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 523
+     }
+    },
+    {
+     "nom": "poste 20 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 506
+     }
+    },
+    {
+     "nom": "poste 21 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 22 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 23 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 24 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 25 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 26 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 27 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 28 : pas de photo nette, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": null,
+      "large": false,
+      "haut": 0
+     }
+    },
+    {
+     "nom": "poste 29 : photo nette ouverte, vue large fermée",
+     "ok": true,
+     "detail": {
+      "nette": true,
+      "large": false,
+      "haut": 840
+     }
+    },
+    {
+     "nom": "postes avec une photo nette",
+     "ok": true,
+     "detail": 11
+    }
+   ]
+  },
+  {
+   "nom": "F6-jour",
+   "controles": [
+    {
+     "nom": "courant reçu",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F6-nuit",
+   "controles": [
+    {
+     "nom": "courant reçu",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F7-hors-reseau",
+   "controles": [
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : mêmes flèches",
+     "ok": true,
+     "detail": [
+      101,
+      101
+     ]
+    },
+    {
+     "nom": "retour du réseau : 0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ]
+  }
+ ],
+ "bilan": "80/80"
+}
