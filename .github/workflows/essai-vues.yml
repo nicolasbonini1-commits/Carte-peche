@@ -1,13 +1,13 @@
-# Essai « zones loup » (js/loup.js) (30 déc. 2026). N'écrit que dans la branche essais-zones-loup (un dossier par passage).
-name: essai-zones-loup
+# Essai « trois vues de la mer » (30 déc. 2026). N'écrit que dans la branche essais-trois-vues (un dossier par passage).
+name: essai-trois-vues
 on:
   push:
-    branches: [essai-zones-loup]
-    paths: ["js/**", "css/**", "index.html", "sw.js", "fonds/**", "outils/essai_zones/**", ".github/workflows/essai-zones-loup.yml"]
+    branches: [essai-trois-vues]
+    paths: ["js/**", "css/**", "index.html", "sw.js", "fonds/**", "outils/essai_vues/**", ".github/workflows/essai-vues.yml"]
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: essai-zones-loup
+concurrency: essai-trois-vues
 jobs:
   essai:
     if: github.ref_name != 'main'
@@ -33,16 +33,16 @@ jobs:
       - run: |
           python3 -m http.server 8080 > /dev/null 2>&1 &
           (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
-          if [ -f outils/essai_zones/EN_LIGNE ]; then
+          if [ -f outils/essai_vues/EN_LIGNE ]; then
             U=https://nicolasbonini1-commits.github.io/Carte-peche/; V=$(grep -m1 -o 'carte-peche-v[0-9]*' sw.js)
             for k in $(seq 1 40); do curl -sS -m 20 "${U}sw.js?$k" | grep -q "$V" && echo "en ligne : $V, vu à $(date '+%Hh%M')" | tee /tmp/out/en_ligne.txt && break; sleep 15; done
             [ -s /tmp/out/en_ligne.txt ] || { echo "pas encore publié"; exit 1; }; export BR=$U
           fi
-          sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_zones/essai.js
+          sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_vues/essai.js
       - if: always()
         run: |
           cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git clone -q --depth 1 -b essais-zones-loup "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-zones-loup && git remote add origin "$R"; fi
+          if git clone -q --depth 1 -b essais-trois-vues "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-trois-vues && git remote add origin "$R"; fi
           mkdir -p "$P" && cp -r /tmp/out/* "$P"/
           git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
-          git add . && git commit -qm "essai zones $P" && git push -q origin essais-zones-loup
+          git add . && git commit -qm "essai vues $P" && git push -q origin essais-trois-vues

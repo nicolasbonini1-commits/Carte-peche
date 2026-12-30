@@ -1,4 +1,4 @@
-// Essai « zones loup » (30 déc. 2026) : reprend le banc « fonds » et ajoute F6. Chrome sans écran, VRAIES API, taille téléphone.
+// Essai « trois vues » (30 déc. 2026) : reprend le banc « zones loup » et ajoute F7 (boutons Carte / Fonds / Zones loup, repères, nuit). Chrome sans écran, VRAIES API, taille téléphone.
 //  F1 classement identique à main (3 paires, ordre alterné) ; F2 les 29 fiches ; F3 bouton « Voir le relief » pour chaque poste mesuré ;
 //  F4 les 3 vues de l'eau, choix gardé, profondeur au toucher ; F5 hors réseau puis retour. Résultats : essais-zones-loup/<passage>/, jamais dans donnees.
 const puppeteer = require("puppeteer"), fs = require("fs");
@@ -43,14 +43,33 @@ const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click
   }
   ok(cas, "images du Shom reçues", cas.shom.ok > 20 && cas.shom.ko === 0, cas.shom); ok(cas, "0 erreur JS", !cas.erreurs.length, cas.erreurs);
   const v = { nom: "F4-vues", controles: [], erreurs: cas.erreurs }; res.cas.push(v);
-  for (const [w, sel] of [["simple", false], ["prof", false], ["relief", true]]) {
-    await page.evaluate(w => document.querySelector(`[data-eau="${w}"]`).click(), w); await sleep(1500);
-    const e = await page.evaluate(() => ({ on: [...document.querySelectorAll("[data-eau].on")].map(x => x.dataset.eau), rel: document.querySelectorAll("img.relief-poste").length, note: !document.querySelector("#reliefNote").hidden }));
-    ok(v, `vue « ${w} »`, e.on.length === 1 && e.on[0] === w && (e.rel > 0) === sel && e.note === sel, e);
-  }
+  const etat = () => page.evaluate(() => { const vu = q => !document.querySelector(q).hidden; return { on: [...document.querySelectorAll("[data-eau].on")].map(x => x.dataset.eau), rel: document.querySelectorAll("img.relief-poste").length, loup: document.querySelectorAll("img.loup-poste").length, txt: document.querySelectorAll(".prof-txt").length, cercle: document.querySelectorAll("path.portee").length, noteFonds: vu("#reliefNote"), noteLoup: vu("#loupNote"), choix: vu("#eauPosteBox"), poste: document.querySelector("#eauPoste").value, large: vu("#profBtn") }; });
+  const clic = async w => { await page.evaluate(w => document.querySelector(`[data-eau="${w}"]`).click(), w); await sleep(3500); return etat(); };
+  let e = await clic("carte"); ok(v, "Carte : ni fonds ni zones", e.on.join() === "carte" && !e.rel && !e.loup && !e.txt && !e.noteFonds && !e.noteLoup && !e.choix && e.large, e);
+  e = await clic("relief"); ok(v, "Fonds : relief, profondeurs écrites, cercle de 60 m", e.on.join() === "relief" && e.rel > 0 && !e.loup && e.txt >= 3 && e.cercle > 0 && e.noteFonds && !e.noteLoup && e.choix && e.poste && !e.large, e);
+  e = await clic("loup"); ok(v, "Zones loup : zones, sans repères de fonds", e.on.join() === "loup" && e.rel > 0 && !e.txt && !e.cercle && !e.noteFonds && e.noteLoup && e.choix, e);
   await fiche(page, 8); await page.evaluate(() => document.querySelector("#reliefBtn").click()); await sleep(2500);
   const box = await (await page.$("#map")).boundingBox(); await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.7); await sleep(2500);
   const pop = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); ok(v, "toucher la mer : fond mesuré", /Fond ≈ \d,\d m/.test(pop), pop);
+  // F7 : première ouverture, carte de loin, un seul appui sur chaque bouton ; puis choix d'un poste dans la liste ; puis la nuit
+  for (const [th, ph] of [["jour", 1], ["nuit", 0]]) {
+    const o = await ouvrir(b, `F7-${th}`), g = o.page, k = o.cas; await g.goto(BR, { waitUntil: "domcontentloaded" });
+    await g.evaluate(t => localStorage.setItem("cp_theme", JSON.stringify(t)), th); await g.reload({ waitUntil: "domcontentloaded" }); ok(k, "liste affichée", await liste(g)); await sleep(15000);
+    ok(k, `thème ${th}`, (await g.evaluate(() => document.documentElement.dataset.theme || document.body.dataset.theme)) === th);
+    ok(k, "vue de départ : Carte", (await g.$$eval("[data-eau].on", x => x.map(y => y.dataset.eau).join())) === "carte");
+    const cap = async n => { await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(6000); await g.screenshot({ path: `${OUT}/vue_${n}_${th}.png` }); };
+    await cap("1_carte");
+    for (const [w, img, n] of [["relief", "img.relief-poste", "2_fonds"], ["loup", "img.loup-poste", "3_loup"]]) {
+      await g.evaluate(() => { const z = document.querySelector(".leaflet-control-zoom-out"); for (let i = 0; i < 8; i++) z.click(); }); await sleep(2500);
+      await g.evaluate(w => document.querySelector(`[data-eau="${w}"]`).click(), w);
+      ok(k, `un appui sur « ${w} » depuis la carte de loin : visible`, await g.waitForSelector(img, { timeout: 15000 }).then(() => true).catch(() => false), await g.$eval("#eauPoste", x => x.selectedOptions[0] && x.selectedOptions[0].text)); await cap(n);
+      const vals = await g.$$eval("#eauPoste option", x => x.map(y => y.value).filter(Boolean)), att = S.filter(s => { const f = F[s.id]; return f.g && (w !== "loup" || (f.tient >= 0.55 && !s.type.startsWith("plage"))); }).map(s => String(s.id));
+      ok(k, `liste des postes « ${w} »`, vals.join() === att.join(), vals.length);
+      for (const id of ["1", "8", "13"]) { await g.select("#eauPoste", id); await sleep(5000); ok(k, `${w}, poste ${id} choisi`, (await g.$eval("#eauPoste", x => x.value)) === id && (await g.$$(img)).length > 0); if (ph) await g.screenshot({ path: `${OUT}/${n}_poste${id}.png` }); }
+    }
+    ok(k, "rien ne dépasse en largeur", await g.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    ok(k, "0 erreur JS", !k.erreurs.length, k.erreurs); await o.ctx.close();
+  }
   const z = { nom: "F6-zones-loup", controles: [], erreurs: cas.erreurs }; res.cas.push(z);
   for (const s of S) {
     const f = F[s.id], att = !!(f.tient >= 0.55 && !s.type.startsWith("plage")); await fiche(page, s.id, 4);
@@ -64,11 +83,12 @@ const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click
   const [j, n] = [await im("jour"), await im("nuit")]; ok(z, "jour et nuit donnent des zones différentes", j && n && j !== n);
   await page.evaluate(() => document.querySelector('[data-eau="relief"]').click()); await sleep(800); ok(z, "retour au relief : zones retirées", (await page.$$("img.loup-poste")).length === 0);
   const h = { nom: "F5-hors-reseau", controles: [], erreurs: cas.erreurs }; res.cas.push(h);
-  await page.reload({ waitUntil: "domcontentloaded" }); await liste(page); ok(h, "vue « Relief » gardée après redémarrage", await page.$eval('[data-eau="relief"]', e => e.classList.contains("on")));
+  await page.reload({ waitUntil: "domcontentloaded" }); await liste(page); ok(h, "vue « Fonds » gardée après redémarrage", await page.$eval('[data-eau="relief"]', e => e.classList.contains("on")));
   await fiche(page, 8); await page.evaluate(() => document.querySelector("#reliefBtn").click()); await sleep(4000);
   await page.setOfflineMode(true); await page.reload({ waitUntil: "domcontentloaded" }).catch(() => { }); ok(h, "hors réseau : liste affichée", await liste(page));
   await fiche(page, 8); await page.evaluate(() => document.querySelector("#reliefBtn").click());
   ok(h, "hors réseau : relief déjà vu affiché", await page.waitForSelector("img.relief-poste", { timeout: 15000 }).then(() => true).catch(() => false)); await page.screenshot({ path: `${OUT}/hors_reseau.png` });
+  await page.evaluate(() => document.querySelector('[data-eau="loup"]').click()); ok(h, "hors réseau : zones loup", await page.waitForSelector("img.loup-poste", { timeout: 15000 }).then(() => true).catch(() => false)); await page.evaluate(() => document.querySelector('[data-eau="relief"]').click());
   await page.setOfflineMode(false); ok(h, "retour du réseau : bandeau parti", await page.waitForFunction(() => { const b = document.querySelector("#banner"); return !b || b.hidden || !/réseau/i.test(b.innerText); }, { timeout: 120000 }).then(() => true).catch(() => false));
   ok(h, "0 erreur JS", !h.erreurs.length, h.erreurs);
   await b.close(); const T = res.cas.flatMap(c => c.controles); res.bilan = `${T.filter(c => c.ok).length}/${T.length}`;
