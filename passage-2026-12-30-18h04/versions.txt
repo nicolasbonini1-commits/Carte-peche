@@ -1,0 +1,6 @@
+sw.js:const CACHE = "carte-peche-v37";
+/tmp/main/sw.js:const CACHE = "carte-peche-v37";
+js/data.js identique à main
+js/model.js identique à main
+js/spots.js identique à main
+notif/alertes.js identique à main

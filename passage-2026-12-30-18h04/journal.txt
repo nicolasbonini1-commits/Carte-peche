@@ -1,0 +1,79 @@
+OK   F1-branche-1 — liste affichée
+OK   F1-branche-1 — 0 erreur JS : []
+OK   F1-main-1 — liste affichée
+OK   F1-main-1 — 0 erreur JS : []
+OK   F1-main-2 — liste affichée
+OK   F1-main-2 — 0 erreur JS : []
+OK   F1-branche-2 — liste affichée
+OK   F1-branche-2 — 0 erreur JS : []
+OK   F1-branche-3 — liste affichée
+OK   F1-branche-3 — 0 erreur JS : []
+OK   F1-main-3 — liste affichée
+OK   F1-main-3 — 0 erreur JS : []
+OK   F1-comparaison — paire 1 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   F1-comparaison — paire 2 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   F1-comparaison — paire 3 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   C-jour — liste affichée
+OK   C-jour — flèches de mer affichées
+OK   C-jour — heure = maintenant : "Mer : courant prévu pour mer. 30 déc. 18 h, reçu mer. 30 déc. à 18 h 10."
+OK   C-jour — 219 flèches ; valeurs = lecture directe du Shom : {"n":15,"ecartKmh":0.037,"ecartDeg":4.1}
+OK   C-jour — dézoomé : flèches là : 107
+OK   C-jour — Ma sortie dans 4 jours : bonne heure, bonnes valeurs : ["Ma sortie (dim. 3 janv. 8 h)","Mer : courant prévu pour dim. 3 janv. 8 h, reçu mer. 30 déc. à 18 h 11.",{"n":10,"ecartKmh":0.022,"ecartDeg":3.9}]
+OK   C-jour — dans 5 jours, hors prévision : le dit, pas de fausse flèche : "Mer : pas encore prévu pour cette heure (le Shom va jusqu'à 4 jours)."
+OK   C-jour — fiche 1 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,4 km/h vers le nord-ouest. Petit Rhône : l'eau sort vers la mer, 0,6 à 1,3 km/h en moyenne (calcul avec 126 m³/s, part du Rhône, débit de 18 h 05). En surface, il peut être plus rapide.",0.6256551724137931]
+OK   C-jour — carte 1 : flèches du chenal vers la mer, et mer à côté : [[["1","sort",165,38]],76,"Petit Rhône : l'eau sort vers la mer, 0,6 à 1,3 km/h en moyenne (calcul avec 126 m³/s, part du Rhône, débit de 18 h 05). En surface, il peut être plus rapide."]
+OK   C-jour — fiche 12 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-ouest. Lez : l'eau sort vers la mer, 0,3 à 0,4 km/h en moyenne (calcul avec 5 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.29250000000000004]
+OK   C-jour — carte 12 : flèches du chenal vers la mer, et mer à côté : [[["12","sort",128,14]],64,"Lez : l'eau sort vers la mer, 0,3 à 0,4 km/h en moyenne (calcul avec 5 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-jour — fiche 26 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,2 km/h vers l'ouest. Hérault : l'eau sort vers la mer, 0,1 à 0,3 km/h en moyenne (calcul avec 23 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.12535714285714286]
+OK   C-jour — carte 26 : flèches du chenal vers la mer, et mer à côté : [[["26","sort",180,12]],83,"Hérault : l'eau sort vers la mer, 0,1 à 0,3 km/h en moyenne (calcul avec 23 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-jour — fiche 27 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,2 km/h vers le sud-ouest. Orb : l'eau sort vers la mer, ≈ 0,1 km/h en moyenne (calcul avec 12 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.12659574468085105]
+OK   C-jour — carte 27 : flèches du chenal vers la mer, et mer à côté : [[["27","sort",180,12]],79,"Orb : l'eau sort vers la mer, ≈ 0,1 km/h en moyenne (calcul avec 12 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-jour — fiche 6 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-est. Chenal du Grau-du-Roi : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-jour — carte 6 : flèches du chenal, et mer à côté : [[["6",null,232,16]],42,"Chenal du Grau-du-Roi : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-jour — fiche 8 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-est. Passe du Ponant : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-jour — carte 8 : flèches du chenal, et mer à côté : [[["8",null,207,16]],71,"Passe du Ponant : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-jour — fiche 13 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,2 km/h vers le sud-ouest. Grau du Prévost : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-jour — carte 13 : flèches du chenal, et mer à côté : [[["13",null,138,16]],69,"Grau du Prévost : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-jour — fiche 23 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,5 km/h vers le sud-ouest. Grau de Pisse-Saumes : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-jour — carte 23 : flèches du chenal, et mer à côté : [[["23",null,128,16]],61,"Grau de Pisse-Saumes : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-jour — fiche 18 (étang) : pas de courant de mer
+OK   C-jour — bouton coupé : plus rien : {"c":{"h":1798650000000,"vues":[[43.440625,4.395833333333333,0.44977802579522463,292.73755572750775],[43.440625,4.396875,0.44882232693727536,293.10684819010726],[43.440625,4.397916666666666,0.4478853525273652,293.4777012300028],[43.440625,4.398958333333334,0.44696722032131775,293.850093491488],[43.4
+OK   C-jour — choix gardé après réouverture
+OK   C-jour — rallumé
+OK   C-jour — hors réseau : flèches gardées
+OK   C-jour — retour du réseau : flèches là : "Mer : courant prévu pour mer. 30 déc. 18 h, reçu mer. 30 déc. à 18 h 13."
+OK   C-jour — 0 erreur JS : []
+OK   C-jour — place prise dans le téléphone < 200 Ko : 51769
+OK   C-nuit — liste affichée
+OK   C-nuit — flèches de mer affichées
+OK   C-nuit — heure = maintenant : "Mer : courant prévu pour mer. 30 déc. 18 h, reçu mer. 30 déc. à 18 h 14."
+OK   C-nuit — 219 flèches ; valeurs = lecture directe du Shom : {"n":15,"ecartKmh":0.037,"ecartDeg":4.1}
+OK   C-nuit — dézoomé : flèches là : 107
+OK   C-nuit — Ma sortie dans 4 jours : bonne heure, bonnes valeurs : ["Ma sortie (dim. 3 janv. 8 h)","Mer : courant prévu pour dim. 3 janv. 8 h, reçu mer. 30 déc. à 18 h 14.",{"n":10,"ecartKmh":0.022,"ecartDeg":3.9}]
+OK   C-nuit — dans 5 jours, hors prévision : le dit, pas de fausse flèche : "Mer : pas encore prévu pour cette heure (le Shom va jusqu'à 4 jours)."
+OK   C-nuit — fiche 1 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,4 km/h vers le nord-ouest. Petit Rhône : l'eau sort vers la mer, 0,6 à 1,3 km/h en moyenne (calcul avec 126 m³/s, part du Rhône, débit de 18 h 05). En surface, il peut être plus rapide.",0.6256551724137931]
+OK   C-nuit — carte 1 : flèches du chenal vers la mer, et mer à côté : [[["1","sort",165,38]],76,"Petit Rhône : l'eau sort vers la mer, 0,6 à 1,3 km/h en moyenne (calcul avec 126 m³/s, part du Rhône, débit de 18 h 05). En surface, il peut être plus rapide."]
+OK   C-nuit — fiche 12 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-ouest. Lez : l'eau sort vers la mer, 0,3 à 0,4 km/h en moyenne (calcul avec 5 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.29250000000000004]
+OK   C-nuit — carte 12 : flèches du chenal vers la mer, et mer à côté : [[["12","sort",128,14]],64,"Lez : l'eau sort vers la mer, 0,3 à 0,4 km/h en moyenne (calcul avec 5 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-nuit — fiche 26 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,2 km/h vers l'ouest. Hérault : l'eau sort vers la mer, 0,1 à 0,3 km/h en moyenne (calcul avec 23 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.12535714285714286]
+OK   C-nuit — carte 26 : flèches du chenal vers la mer, et mer à côté : [[["26","sort",180,12]],83,"Hérault : l'eau sort vers la mer, 0,1 à 0,3 km/h en moyenne (calcul avec 23 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-nuit — fiche 27 : vitesse du fleuve = débit ÷ section : ["Courant en mer, à 1 km : maintenant 0,2 km/h vers le sud-ouest. Orb : l'eau sort vers la mer, ≈ 0,1 km/h en moyenne (calcul avec 12 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser.",0.12659574468085105]
+OK   C-nuit — carte 27 : flèches du chenal vers la mer, et mer à côté : [[["27","sort",180,12]],79,"Orb : l'eau sort vers la mer, ≈ 0,1 km/h en moyenne (calcul avec 12 m³/s, débit de 18 h 00). C'est faible : une mer qui monte peut le freiner ou l'inverser."]
+OK   C-nuit — fiche 6 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-est. Chenal du Grau-du-Roi : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-nuit — carte 6 : flèches du chenal, et mer à côté : [[["6",null,232,16]],42,"Chenal du Grau-du-Roi : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-nuit — fiche 8 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,1 km/h vers le sud-est. Passe du Ponant : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-nuit — carte 8 : flèches du chenal, et mer à côté : [[["8",null,207,16]],71,"Passe du Ponant : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-nuit — fiche 13 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,2 km/h vers le sud-ouest. Grau du Prévost : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-nuit — carte 13 : flèches du chenal, et mer à côté : [[["13",null,138,16]],69,"Grau du Prévost : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-nuit — fiche 23 : chenal décrit : "Courant en mer, à 1 km : maintenant 0,5 km/h vers le sud-ouest. Grau de Pisse-Saumes : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."
+OK   C-nuit — carte 23 : flèches du chenal, et mer à côté : [[["23",null,128,16]],61,"Grau de Pisse-Saumes : sens indécis (mer à +5 cm de sa moyenne sur 24 h, −7 cm en 3 h, mesuré à Port-Camargue à 18 h 00)."]
+OK   C-nuit — fiche 18 (étang) : pas de courant de mer
+OK   C-nuit — bouton coupé : plus rien : {"c":{"h":1798650000000,"vues":[[43.440625,4.395833333333333,0.44977802579522463,292.73755572750775],[43.440625,4.396875,0.44882232693727536,293.10684819010726],[43.440625,4.397916666666666,0.4478853525273652,293.4777012300028],[43.440625,4.398958333333334,0.44696722032131775,293.850093491488],[43.4
+OK   C-nuit — choix gardé après réouverture
+OK   C-nuit — rallumé
+OK   C-nuit — 0 erreur JS : []
+OK   C-nuit — place prise dans le téléphone < 200 Ko : 51769
+OK   C5-muet — service du Shom muet : l'appli s'affiche
+OK   C5-muet — et le dit : "Mer : courant pas reçu."
+OK   C5-muet — 0 erreur JS : []
+78/78
