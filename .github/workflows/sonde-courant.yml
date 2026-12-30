@@ -1,0 +1,21 @@
+name: sonde-courant
+on:
+  push:
+    branches: [essai-courant-shom]
+    paths: ["outils/courant/sonde*", ".github/workflows/sonde-courant.yml"]
+permissions:
+  contents: write
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q netCDF4 numpy && mkdir -p /tmp/out && (python3 outils/courant/sonde.py 2>&1 | tee /tmp/out/sonde.txt) || true
+      - if: always()
+        run: |
+          cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; git clone -q --depth 1 -b essais-courant "$R" d && cd d
+          P=sonde-$(date '+%Y-%m-%d-%Hh%M'); mkdir -p $P && cp /tmp/out/* $P/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"; git add . && git commit -qm "$P" && git push -q origin essais-courant
