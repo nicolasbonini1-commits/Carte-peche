@@ -46,8 +46,13 @@ const cap = async (p, n) => { await haut(p); await pret(p); await sleep(3500); a
   for (const [n, la, lo, z] of [["passe du Ponant", 43.5535, 4.0995, 15], ["étang du Ponant", 43.5640, 4.1100, 15], ["Ponant de plus loin", 43.5560, 4.1000, 13], ["entre deux postes, Petit Travers", 43.5560, 4.0500, 15], ["Petit Rhône", 43.4470, 4.4010, 14], ["port de Sète", 43.4050, 3.7200, 14], ["toute la côte", 43.50, 4.10, 10]]) for (const w of ["relief", "loup"]) {
     await bouton(page, "carte"); await poser(page, la, lo, z); const a = await etat(page); await bouton(page, w); const e = await etat(page); ok(r, `${n} (zoom ${z}) → ${w} : la carte ne bouge pas`, m(a, e) < 2 && a.z === e.z && e.vue === w, { m: Math.round(m(a, e)), z: e.z, poste: e.poste, note: e.note });
   }
-  await bouton(page, "carte"); await fiche(page, 11); await fermer(page); await haut(page); await poser(page, 43.5535, 4.0995, 15);
-  { const x = await (await page.$("#map")).boundingBox(), c = await page.createCDPSession(), t = (type, X, Y) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: X, y: Y }] }); await fiche(page, 11); await fermer(page); await haut(page); await t("touchStart", x.x + 200, 500); for (let k = 1; k <= 8; k++) { await t("touchMove", x.x + 200 + 5 * k, 500 + 4 * k); await sleep(40); } await t("touchEnd"); await sleep(1500); const a = await etat(page); await bouton(page, "relief"); const e = await etat(page); ok(r, "fiche 11, puis carte bougée au doigt vers le Ponant : reste au Ponant", m(a, e) < 2 && e.poste === "8", { m: Math.round(m(a, e)), poste: e.poste }); }
+  { // fiche 11 ouverte puis fermée, la carte montre le Ponant ; un vrai glissement du doigt doit suffire à oublier la fiche
+    await bouton(page, "carte"); await poser(page, 43.5535, 4.0995, 15); await fiche(page, 11); await fermer(page); await haut(page); await sleep(800); const suivi = [await etat(page)];
+    const x = await page.$eval("#map", e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }), X = x.x + x.w / 2, Y = x.y + x.h * 0.7, c = await page.createCDPSession(), t = (type, X, Y) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: X, y: Y }] });
+    await page.screenshot({ path: `${OUT}/glisser_avant.png`, captureBeyondViewport: false });
+    await t("touchStart", X, Y); for (let k = 1; k <= 8; k++) { await t("touchMove", X + 5 * k, Y - 4 * k); await sleep(40); } await t("touchEnd"); await sleep(1500); const a = await etat(page); suivi.push(a);
+    await bouton(page, "relief"); const e = await etat(page); suivi.push(e); await page.screenshot({ path: `${OUT}/glisser_apres.png`, captureBeyondViewport: false });
+    ok(r, "fiche 11, puis carte bougée au doigt au Ponant : reste au Ponant", m(suivi[0], a) > 20 && m(a, e) < 2 && e.poste === "8", { x, suivi: suivi.map(q => [q.lat.toFixed(4), q.lon.toFixed(4), q.z, q.poste]) }); }
   // G4 : tous les carreaux attendus sont peints, et rien ne saute d'un carreau à l'autre
   const g = { nom: "G4-continuite", controles: [] }; res.cas.push(g);
   for (const s of S) for (const z of [16, 14]) {
@@ -63,7 +68,7 @@ const cap = async (p, n) => { await haut(p); await pret(p); await sleep(3500); a
   }
   ok(g, "plus d'image pâle du Shom, aucun carreau manquant", !cas.ombrage && !cas.rates.length, [cas.ombrage, cas.rates.slice(0, 3)]);
   const t = { nom: "G5-toucher", controles: [] }; res.cas.push(t);
-  for (const [n, la, lo] of [["entre Carnon et Palavas", 43.5290, 3.9560], ["devant l'Espiguette", 43.4800, 4.1050], ["entre Marseillan et Sète", 43.3420, 3.5900]]) {
+  for (const [n, la, lo] of [["entre Carnon et Palavas", 43.5290, 3.9560], ["devant l'Espiguette", 43.4790, 4.1340], ["entre Marseillan et Sète", 43.3420, 3.5900]]) {
     await bouton(page, "relief"); await poser(page, la, lo, 15); await pret(page); await page.evaluate(() => { __map.closePopup(); __map.fire("click", { latlng: __map.getCenter() }); }); await sleep(800);
     const p = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); ok(t, `${n} : fond du Shom`, /Fond (≈ \d+,\d|de plus de 12) m/.test(p), p);
   }
