@@ -12,7 +12,7 @@ const MAX_TILES = 3000;
 const PHOTOS = "carte-peche-photos";
 const MAX_PHOTOS = 120;
 const PHOTO_RE = /^\/nicolasbonini1-commits\/Carte-peche\/(essais-)?photos\/(p\d+_[\d-]+_\d{4}|large_[\d-]+_N2\d_[0-9a-f]{6})\.jpg$/;
-const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/fonds.js", "js/loup.js", "js/model.js", "js/data.js", "js/app.js", "icon.svg", "manifest.webmanifest",
+const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/fonds.js", "js/zones.js", "js/loup.js", "js/model.js", "js/data.js", "js/app.js", "icon.svg", "manifest.webmanifest",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

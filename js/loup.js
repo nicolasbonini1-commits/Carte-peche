@@ -11,6 +11,7 @@
   L.MAX = { fond: 4, creux: 3, pente: 3, ouvrage: 4 };
   L.PORTEE = 60;   // m, lancer
   L.RIVE = 150;    // m de rive autour du poste
+  L.TERRE = 80;    // m, distance maximale entre le point et la terre du relevé
   L.TIRAGES = 80;
   const lim = x => x < 0 ? 0 : x > 1 ? 1 : x;
   const alea = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -25,7 +26,7 @@
     // Rive joignable : terre d'un seul tenant depuis le poste (les brise-lames détachés sont écartés), à 150 m au plus
     const X = Math.round(rx / 2), Y = Math.round(ry / 2); let dep = -1, best = 1e9;
     for (let k = 0; k < m; k++) if (T[k]) { const d = Math.hypot(k % n - X, (k / n | 0) - Y); if (d < best) { best = d; dep = k; } }
-    if (dep < 0 || best * p > 40) return null;
+    if (dep < 0 || best * p > L.TERRE) return null;
     const R = new Uint8Array(m), pile = [dep]; R[dep] = 1;
     while (pile.length) { const k = pile.pop(), x = k % n, y = k / n | 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const a = x + i, b = y + j, q = b * n + a; if (a >= 0 && b >= 0 && a < n && b < n && T[q] && !R[q] && Math.hypot(a - X, b - Y) * p <= L.RIVE) { R[q] = 1; pile.push(q); } } }
     const dist = (M, max) => { // distance (m) au plus proche point de M, exacte jusqu'à max

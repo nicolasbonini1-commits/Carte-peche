@@ -139,3 +139,7 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .loup-poste { image-rendering: auto; }
 .vue-loup .relief-poste, .vue-loup .relief-cote { filter: saturate(.25); }
 .mapcard .row.eau .btn { padding-left: 9px; padding-right: 9px; }
+.z-stable, .z-fragile { display: inline-block; width: 14px; height: 10px; border-radius: 3px; background: #ff8a1e; }
+.z-fragile { background: repeating-linear-gradient(135deg, #ff8a1e 0 2px, transparent 2px 5px); outline: 1px solid #ff8a1e; }
+.zones { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.zones .btn { text-align: left; } .zones .btn i { margin-right: 6px; } .zones .btn small { opacity: .75; }

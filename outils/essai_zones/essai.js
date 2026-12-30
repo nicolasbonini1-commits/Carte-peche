@@ -18,8 +18,8 @@ const classement = p => p.$$eval("#list .spot", e => e.map(x => x.dataset.id + "
 const fiche = async (p, id, j = 0) => { await p.evaluate((i, j) => { document.querySelector("#goDay").value = String(j); document.querySelector("#goSpot").value = String(i); document.querySelector("#goBtn").click(); }, id, j); await sleep(700); };
 const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click());
 (async () => {
-  global.window = {}; require(process.cwd() + "/js/spots.js"); require(process.cwd() + "/js/fonds.js");
-  const S = global.window.SPOTS, F = global.window.FONDS;
+  global.window = {}; require(process.cwd() + "/js/spots.js"); require(process.cwd() + "/js/fonds.js"); require(process.cwd() + "/js/zones.js");
+  const S = global.window.SPOTS, F = global.window.FONDS, ZO = global.window.ZONES;
   const b = await puppeteer.launch({ args: ["--no-sandbox"], headless: true });
   const A = [];
   for (let n = 1; n <= 3; n++) for (const [v, u] of (n % 2 ? [["branche", BR], ["main", MAIN]] : [["main", MAIN], ["branche", BR]])) {
@@ -52,13 +52,30 @@ const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click
   const box = await (await page.$("#map")).boundingBox(); await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.7); await sleep(2500);
   const pop = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); ok(v, "toucher la mer : fond mesuré", /Fond ≈ \d,\d m/.test(pop), pop);
   const z = { nom: "F6-zones-loup", controles: [], erreurs: cas.erreurs }; res.cas.push(z);
+  // Tous les points : 29 postes + 51 points « autour » (le poste 1 est mesuré depuis son 1er point « autour » : 79 entrées)
+  const nb = S.length + S.reduce((n, s) => n + (s.autour || []).length, 0) - 1; ok(z, `tous les points sont dans la liste (${nb})`, Object.keys(ZO).length === nb, Object.keys(ZO).length);
+  const etats = {};
   for (const s of S) {
-    const f = F[s.id], att = !!(f.tient >= 0.55 && !s.type.startsWith("plage")); await fiche(page, s.id, 4);
-    const a = !!(await page.$("#loupBtn")); let vu = null;
-    if (a) { await page.evaluate(() => document.querySelector("#loupBtn").click()); vu = await page.waitForFunction(() => document.querySelectorAll("img.loup-poste").length > 0, { timeout: 15000 }).then(() => true).catch(() => false);
-      if ([1, 8].includes(s.id)) { await page.evaluate(() => document.querySelector('[data-lum="aube"]').click()); await sleep(4000); await page.screenshot({ path: `${OUT}/loup_${s.id}.png` }); } } else await fermer(page);
-    ok(z, `poste ${s.id} : ${att ? "zone affichée" : "pas de zone"}`, a === att && (!att || vu));
+    await fiche(page, s.id, 4); const t = await page.$eval("#sheetBody", e => e.innerText), cles = Object.keys(ZO).filter(k => ZO[k].s === s.id), avec = cles.filter(k => ZO[k].f);
+    const bt = await page.$$eval("[data-zone]", e => e.map(x => x.dataset.zone)); ok(z, `fiche ${s.id} : un bouton par zone, une raison par manque`, bt.join() === avec.join() && !/undefined|NaN|null/.test(t) && (F[s.id].sans ? /ni relief ni zone loup/.test(t) : cles.every(k => !ZO[k].sans || t.includes(ZO[k].sans))), bt);
+    for (const k of avec) {
+      if (!(await page.$(`[data-zone="${k}"]`)) || await page.$eval("#sheet", e => e.hidden)) await fiche(page, s.id, 4);
+      await page.evaluate(k => document.querySelector(`[data-zone="${k}"]`).click(), k);
+      const vu = await page.waitForFunction(() => { const c = document.querySelector("#map").getBoundingClientRect(), x = c.left + c.width / 2, y = c.top + c.height / 2; return [...document.querySelectorAll("img.loup-poste")].some(i => { const r = i.getBoundingClientRect(); return r.left < x && r.right > x && r.top < y && r.bottom > y; }); }, { timeout: 15000 }).then(() => true).catch(() => false);
+      ok(z, `zone ${k} (${ZO[k].nom.slice(0, 30)}) affichée`, vu);
+      if (["1", "8", "3", "10", "13", "9_1", "29", "24"].includes(k)) { await page.evaluate(() => document.querySelector('[data-lum="aube"]').click()); await sleep(4000); await page.screenshot({ path: `${OUT}/loup_${k}.png` }); }
+    }
+    await fermer(page);
   }
+  await fiche(page, 1, 4); await page.evaluate(() => document.querySelector("#loupBtn").scrollIntoView({ block: "center" })); await sleep(500); await page.screenshot({ path: `${OUT}/fiche_1.png` }); await fermer(page);
+  await page.evaluate(() => { const n = document.querySelector("#loupNote"); n.scrollIntoView({ block: "center" }); }); await sleep(500); await page.screenshot({ path: `${OUT}/legende.png` });
+  await fiche(page, 13); await page.evaluate(() => document.querySelector("#loupBtn").click()); await sleep(2500);
+  await page.evaluate(() => { const e = document.querySelectorAll("path.loup-point"); e[0].dispatchEvent(new MouseEvent("click", { bubbles: true })); }); await sleep(600);
+  const pp = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); ok(z, "toucher un point gris : nom et confiance", /Zone |Pas de zone/.test(pp), pp);
+  const bx = await (await page.$("#map")).boundingBox(); let pz = ""; for (const [u, w] of [[.5, .62], [.4, .6], [.6, .6], [.5, .7]]) { await page.touchscreen.tap(bx.x + bx.width * u, bx.y + bx.height * w); await sleep(900); pz = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); if (/Fond ≈[^]*Zone /.test(pz)) break; }
+  ok(z, "toucher la zone : fond et confiance", /Fond ≈[^]*Zone /.test(pz), pz);
+  await page.evaluate(() => { for (let i = 0; i < 7; i++) document.querySelector(".leaflet-control-zoom-out").click(); }); await sleep(2500);
+  ok(z, "carte de loin : message « Zoome »", await page.$eval("#loupZoom", e => !e.hidden && e.offsetHeight > 0)); 
   const im = async l => { await page.evaluate(l => document.querySelector(`[data-lum="${l}"]`).click(), l); await sleep(800); return page.$$eval("img.loup-poste", e => e.map(x => x.src.length + x.src.slice(-60)).join("|")); };
   await fiche(page, 8); await page.evaluate(() => document.querySelector("#loupBtn").click()); await sleep(2500);
   const [j, n] = [await im("jour"), await im("nuit")]; ok(z, "jour et nuit donnent des zones différentes", j && n && j !== n);
