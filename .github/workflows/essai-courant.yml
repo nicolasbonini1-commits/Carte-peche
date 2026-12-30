@@ -1,0 +1,44 @@
+# Essai « Courant » (30 déc. 2026). N'écrit que dans la branche essais-courant (un dossier par passage).
+name: essai-courant
+on:
+  push:
+    branches: [essai-courant]
+    paths: ["js/**", "css/**", "index.html", "sw.js", "outils/essai_courant/**", ".github/workflows/essai-courant.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: essai-courant
+jobs:
+  essai:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+          git fetch -q --depth 1 origin main && git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+          for f in js/data.js js/model.js js/spots.js notif/alertes.js; do cmp $f /tmp/main/$f && echo "$f identique à main" | tee -a /tmp/out/versions.txt; done
+      - run: npm i --no-save --silent puppeteer@23 > /dev/null 2>&1 && echo ok
+      - run: |
+          python3 -m http.server 8080 > /dev/null 2>&1 &
+          (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          if [ -f outils/essai_courant/EN_LIGNE ]; then
+            U=https://nicolasbonini1-commits.github.io/Carte-peche/; V=$(grep -m1 -o 'carte-peche-v[0-9]*' sw.js)
+            for k in $(seq 1 40); do curl -sS -m 20 "${U}sw.js?$k" | grep -q "$V" && echo "en ligne : $V, vu à $(date '+%Hh%M')" | tee /tmp/out/en_ligne.txt && break; sleep 15; done
+            [ -s /tmp/out/en_ligne.txt ] || { echo "pas encore publié"; exit 1; }; export BR=$U
+          fi
+          sleep 2; set -o pipefail; NODE_PATH=$PWD/node_modules node outils/essai_courant/essai.js 2>&1 | tee /tmp/out/journal.txt
+      - if: always()
+        run: |
+          cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b essais-courant "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-courant && git remote add origin "$R"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai courant $P" && git push -q origin essais-courant
