@@ -3,6 +3,10 @@
 // maille 1/12° (≈ 8 km), une valeur par heure, recalculé une fois par jour. La direction est celle VERS laquelle l'eau va
 // (contraire du vent et de la houle). Vérifié sur 3 mois et 22 points à moins de 8 km du bord (29 sept. - 30 déc. 2026) : houle de SE
 // ≥ 1,2 m -> courant vers O ou NO 86 % du temps ; houle de SO -> vers E ou SE 85 %.
+// Fiabilité [S] (rapport de qualité Copernicus CMEMS-GLO-QUID-001-024, relu le 30 déc.) : la circulation du modèle sous-estime la vitesse
+// (pente ≈ 0,5 face aux bouées dérivantes) mais tourne peu (écart d'angle médian 3°) ; près des côtes d'Espagne, pointes mesurées jusqu'à
+// presque 3 fois plus fortes que le modèle. Mesuré devant Sète par 65 m de fond (Michaud et al. 2013) : au plus 0,4 m/s (1,4 km/h) par temps
+// ordinaire, 0,8 m/s (2,9 km/h) en tempête ; le modèle n'a pas dépassé 2,0 km/h sur ces 3 mois. D'où : le sens compte plus que la force.
 // Ne dit rien du courant au pied d'une digue, dans un chenal ou entre les barres d'une plage : la maille est trop grande.
 (function () {
   // Centres des mailles en mer, de 0,5 à 20 km du bord, en douzièmes de degré [lat, lon] (outils/courant/points.py)
