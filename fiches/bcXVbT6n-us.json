@@ -1,0 +1,142 @@
+{
+ "id": "bcXVbT6n-us",
+ "genre": "réserve",
+ "chaine": "ARTWATER",
+ "titre": "Loups aux leurres du bord, Méditerranée / ARTWATER FISHING",
+ "publiee": "2020-01-23",
+ "duree_s": 134,
+ "lien": "https://www.youtube.com/watch?v=bcXVbT6n-us",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 9946,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "musique ou bruit seulement",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Méditerranée",
+      "minute": "00:02",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:18",
+      "quoi": "capture d'un loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "00:30",
+      "quoi": "capture d'un loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "00:54",
+      "quoi": "capture d'un loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:04",
+      "quoi": "capture d'un loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:21",
+      "quoi": "capture d'un loup",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Montage vidéo dynamique présentant plusieurs combats et captures de loups (bars) au leurre depuis la côte méditerranéenne, accompagné exclusivement de musique."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 9670,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "musique ou bruit seulement",
+    "type_video": "autre",
+    "interet_commercial": "Artwater Fishing",
+    "conditions": [
+     {
+      "champ": "mer",
+      "valeur": "Méditerranée",
+      "minute": "00:02",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:18",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "00:30",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "00:38",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "00:56",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:04",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:10",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:22",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:38",
+      "quoi": "Loup (bar) capturé",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Bande-annonce et montage vidéo musical montrant plusieurs captures de loups (bars) au leurre depuis le bord en Méditerranée."
+   }
+  }
+ }
+}

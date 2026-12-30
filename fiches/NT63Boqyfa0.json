@@ -1,0 +1,136 @@
+{
+ "id": "NT63Boqyfa0",
+ "genre": "sortie",
+ "chaine": "Bernard 84",
+ "titre": "PECHE DU LOUP EN PLAGE AUX LEURRES    HD 720p",
+ "publiee": "2022-11-07",
+ "duree_s": 601,
+ "lien": "https://www.youtube.com/watch?v=NT63Boqyfa0",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37711,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "05/11/2022",
+      "minute": "00:00",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:02",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "dégagé et ensoleillé",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "mer",
+      "valeur": "bien démontée",
+      "minute": "00:11",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "mistral",
+      "minute": "00:15",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "02:00",
+      "quoi": "loup (portion)",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:56",
+      "quoi": "loup (800-900g)",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup aux leurres depuis la plage par mer démontée et fort vent de mistral. Le pêcheur réalise une capture de deux loups au cours de la matinée."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37706,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "05/11/2022",
+      "minute": "00:02",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage",
+      "minute": "00:02",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "champ": "mer",
+      "valeur": "bien démontée",
+      "minute": "00:11",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "mistral",
+      "minute": "00:15",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "dégagé et ensoleillé",
+      "minute": "00:04",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "02:00",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:56",
+      "quoi": "présentation de deux loups (bars) capturés durant la session",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) aux leurres depuis le bord sur une plage, dans de très fortes conditions de vent et de mer démontée. Le pêcheur réalise deux captures."
+   }
+  }
+ }
+}

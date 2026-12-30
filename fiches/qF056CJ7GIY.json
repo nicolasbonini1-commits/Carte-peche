@@ -1,0 +1,122 @@
+{
+ "id": "qF056CJ7GIY",
+ "genre": "sortie",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "Pêche du loup à vue au crab-sea, la discrétion est la clé ! ",
+ "publiee": "2026-04-18",
+ "duree_s": 331,
+ "lien": "https://www.youtube.com/watch?v=qF056CJ7GIY",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 21614,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "canal bordé de végétation",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "encore tôt dans la saison",
+      "minute": "05:26",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:55",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche à vue d'un loup en mouvement",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "lancer devant le poisson, poser sur le fond et faire trembler doucement",
+      "profondeur": "fond",
+      "conseil": "Lancer le leurre suffisamment loin devant la trajectoire du poisson, le laisser couler au fond et le faire trembler légèrement.",
+      "pourquoi": "Éviter d'effrayer le poisson avec le bruit de l'impact du leurre à la surface.",
+      "citation": "tu lances suffisamment loin pour pas que le plouf l'emmerde",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "03:24",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple crabe",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup à vue du bord dans un canal avec une imitation souple de crabe. Le pêcheur ajuste ses lancers et l'animation pour réussir à faire mordre un joli bar posé au fond avant de le relâcher."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 22300,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "canal / embouchure",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "04:55",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche à vue d'un loup en déplacement",
+      "leurre_famille": "souple",
+      "leurre_modele": "imitation crabe",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "lancer devant le poisson, poser au fond et faire trembler doucement",
+      "profondeur": "fond",
+      "conseil": "Lancer suffisamment loin devant la trajectoire du poisson pour éviter le bruit d'impact, poser le leurre au fond puis le faire trembler légèrement.",
+      "pourquoi": "Pour ne pas effrayer le poisson avec l'impact de l'eau et inciter l'attaque",
+      "citation": "tu lances suffisamment loin pour pas que le plouf l'emmerde",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "03:24",
+      "quoi": "capture d'un loup",
+      "leurre": "crabe souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du bord le long d'un canal en ciblant les poissons à vue avec des imitations de crabe souple. Après une première tentative manquée sur un poisson statique, un loup en maraude est repéré puis capturé grâce à une animation discrète au fond."
+   }
+  }
+ }
+}

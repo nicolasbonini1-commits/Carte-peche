@@ -1,0 +1,244 @@
+{
+ "id": "3ImhamyHwQI",
+ "genre": "sortie",
+ "chaine": "chassepechestories",
+ "titre": "🐟 Pêche du Bar en étang : des attaques de Folie au leurre de surface !🔥",
+ "publiee": "2026-09-25",
+ "duree_s": 659,
+ "lien": "https://www.youtube.com/watch?v=3ImhamyHwQI",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 41394,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "00:07",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "eau transparente",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "un peu de vent",
+      "minute": "04:00",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:23",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Pêcher avec un leurre de surface accompagné d'un teaser petit raglou",
+      "pourquoi": "non dit",
+      "citation": "Aujourd'hui je vais pêcher avec un leurre de surface avec un teaser un petit raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:20",
+      "sujet": "animation",
+      "dans_quelles_conditions": "présence de nombreux petits poissons",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "rapide",
+      "profondeur": "surface",
+      "conseil": "Faire des animations rapides",
+      "pourquoi": "Pour essayer d'esquiver les petits poissons",
+      "citation": "Je fais des animations rapides pour essayer d'esquiver les petits",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:52",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:52",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:26",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:49",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:00",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:08",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:30",
+      "quoi": "capture d'un petit loup",
+      "leurre": "raglou (teaser)",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup en wading dans un étang de Camargue. Le pêcheur utilise un montage d'un leurre de surface combiné avec un teaser raglou et enchaîne plusieurs captures de petits loups qu'il remet à l'eau."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 41866,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Camargue",
+      "minute": "00:06",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "étang",
+      "minute": "00:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "un peu trop transparente",
+      "minute": "00:31",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "un peu de vent",
+      "minute": "04:00",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:23",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "surface",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Pêcher avec un leurre de surface accompagné d'un petit raglou en teaser.",
+      "pourquoi": "non dit",
+      "citation": "aujourd'hui je vais pêcher avec un leurre de surface avec un teaser un petit raglou",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "04:20",
+      "sujet": "animation",
+      "dans_quelles_conditions": "présence de nombreux petits poissons",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "rapide",
+      "profondeur": "non dit",
+      "conseil": "Faire des animations rapides.",
+      "pourquoi": "Pour essayer d'esquiver les petits poissons",
+      "citation": "fait des animations rapides pour essayer de d'esquiver les petits",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:45",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "03:14",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:32",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:47",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:54",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:14",
+      "quoi": "Capture d'un loup",
+      "leurre": "Raglou",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre en wading dans un étang en Camargue. Le pêcheur utilise une combinaison leurre de surface et teaser (raglou) et enchaîne les captures de petits loups."
+   }
+  }
+ }
+}

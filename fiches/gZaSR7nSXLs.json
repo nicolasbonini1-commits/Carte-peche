@@ -1,0 +1,80 @@
+{
+ "id": "gZaSR7nSXLs",
+ "genre": "sortie",
+ "chaine": "Royale Fishing",
+ "titre": "Pêche du loup au leurre souple en Méditerranée avril 2018",
+ "publiee": "2018-04-28",
+ "duree_s": 341,
+ "lien": "https://www.youtube.com/watch?v=gZaSR7nSXLs",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 22724,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "non dit",
+    "peche": "mélange",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "port / bordure rocheuse",
+      "minute": "00:26",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "lever du soleil",
+      "minute": "03:08",
+      "preuve": "écrit à l'écran"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:26",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "01:16",
+      "quoi": "capture et relâche d'un petit loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:01",
+      "quoi": "capture d'un loup mis à l'épuisette",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:58",
+      "quoi": "capture d'un autre loup",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:14",
+      "quoi": "capture d'un sparidé au bouchon",
+      "leurre": "bouchon / appât",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche nocturne du loup au leurre souple du bord et des pontons, suivie d'une pêche au bouchon au lever du soleil avec plusieurs captures."
+   }
+  }
+ }
+}

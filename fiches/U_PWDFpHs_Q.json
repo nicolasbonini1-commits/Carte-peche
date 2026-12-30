@@ -1,0 +1,194 @@
+{
+ "id": "U_PWDFpHs_Q",
+ "genre": "sortie",
+ "chaine": "Fada2pêche ",
+ "titre": "Pêche du loup/bar au leurre de surface en CAMARGUE !!! EXCEPTIONNEL !!!",
+ "publiee": "2022-07-21",
+ "duree_s": 1372,
+ "lien": "https://www.youtube.com/watch?v=U_PWDFpHs_Q",
+ "sites_description": [
+  "fr.aliexpress.com"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 55356,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "grau et plage près d'un étang",
+      "minute": "04:23",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "vent de face",
+      "minute": "05:24",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "température de l'eau",
+      "valeur": "eau très chaude (bouillante)",
+      "minute": "05:41",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "fin d'après-midi jusqu'au coucher du soleil",
+      "minute": "03:14",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "05:33",
+      "sujet": "animation",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Patchinko",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "jaune",
+      "animation": "walking the dog avec de petits à-coups",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre de surface en walking the dog avec des petits coups de scion.",
+      "pourquoi": "non dit",
+      "citation": "on l'anime en walking the dog, hein, on met des petits à-coups",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:33",
+      "quoi": "attaque et décroché de loup",
+      "leurre": "Patchinko jaune",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:55",
+      "quoi": "capture d'un loup d'environ 700g",
+      "leurre": "Patchinko jaune",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:13",
+      "quoi": "capture d'un loup",
+      "leurre": "Patchinko jaune",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Sortie de pêche du loup depuis le bord au leurre de surface (Patchinko) le long d'un cordon dunaire entre mer et étang. Le pêcheur explique le maniement en walking the dog et réalise plusieurs captures malgré un incident technique sur son moulinet."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 55013,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "vent",
+      "valeur": "vent de face",
+      "minute": "05:24",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "température de l'eau",
+      "valeur": "eau bouillante",
+      "minute": "05:41",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "bord de mer à proximité d'étangs et eau saumâtre",
+      "minute": "04:24",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "05:33",
+      "sujet": "animation",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "surface",
+      "leurre_modele": "Patchinko",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "jaune",
+      "animation": "walking the dog avec de petits à-coups",
+      "profondeur": "surface",
+      "conseil": "Animer le leurre de surface en walking the dog en donnant de petits à-coups avec la canne.",
+      "pourquoi": "non dit",
+      "citation": "on l'anime en walking the dog, on met des petits à-coups",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "12:15",
+      "sujet": "animation",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "surface",
+      "leurre_modele": "Patchinko",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "jaune",
+      "animation": "pauses",
+      "profondeur": "surface",
+      "conseil": "Faire des pauses de temps en temps lors de l'animation du leurre.",
+      "pourquoi": "non dit",
+      "citation": "de temps en temps on fait des pauses",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "06:35",
+      "quoi": "décroché d'un loup",
+      "leurre": "Patchinko jaune",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "07:55",
+      "quoi": "capture d'un loup d'environ 700g",
+      "leurre": "Patchinko jaune",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "11:18",
+      "quoi": "capture d'un loup par le coéquipier",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:34",
+      "quoi": "capture d'un loup maillé",
+      "leurre": "Patchinko jaune",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "18:16",
+      "quoi": "capture d'un loup par le coéquipier",
+      "leurre": "non dit",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup du bord en wading dans un secteur lagunaire méditerranéen. Les pêcheurs exploitent des zones de courant et de chasses au leurre de surface (Patchinko) au coucher du soleil, enregistrant de nombreuses attaques et plusieurs captures de loups."
+   }
+  }
+ }
+}

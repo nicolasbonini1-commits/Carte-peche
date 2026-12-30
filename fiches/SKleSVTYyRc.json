@@ -1,0 +1,146 @@
+{
+ "id": "SKleSVTYyRc",
+ "genre": "sortie",
+ "chaine": "Ariège Fishing",
+ "titre": "Pêche du BAR en Méditerranée !",
+ "publiee": "2022-07-11",
+ "duree_s": 612,
+ "lien": "https://www.youtube.com/watch?v=SKleSVTYyRc",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37725,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "vent",
+      "valeur": "pas mal de vent / marin",
+      "minute": "01:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue rocheuse",
+      "minute": "01:13",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:13",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "par temps de vent avec vagues qui cassent sur la digue",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher le long de la digue quand la mer frappe les rochers",
+      "pourquoi": "Le vent et les vagues ramènent la nourriture sur la digue, rendant les poissons actifs",
+      "citation": "ça ramène toute la nourriture sur la digue",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "02:18",
+      "quoi": "Capture d'un petit bar (loup)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:51",
+      "quoi": "Capture d'un bar (loup)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:03",
+      "quoi": "Capture d'un bar (loup)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du bar (loup) au leurre souple depuis une digue en Méditerranée par jour de vent marin, avec plusieurs prises effectuées près du bord dans les rochers."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 37832,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "vent",
+      "valeur": "pas mal de vent / marin",
+      "minute": "01:13",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue et enrochements",
+      "minute": "01:13",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "01:13",
+      "sujet": "mer ou vent",
+      "dans_quelles_conditions": "en présence de vent marin fort cassant sur la digue",
+      "leurre_famille": "souple",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Insister sur les enrochements exposés au vent marin",
+      "pourquoi": "Le vent et les vagues ramènent toute la nourriture sur la digue ce qui active les poissons",
+      "citation": "ça ramène toute la nourriture sur la digue",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "02:18",
+      "quoi": "capture d'un petit loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:49",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:02",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "leurre souple",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre souple du bord sur une digue rocheuse en Méditerranée lors d'une journée de vent marin. La houle et le vent ramenant la nourriture contre les rochers rendent les loups (bars) actifs près du bord, permettant la capture de plusieurs spécimens."
+   }
+  }
+ }
+}

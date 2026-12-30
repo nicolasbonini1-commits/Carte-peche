@@ -1,0 +1,364 @@
+{
+ "id": "kPUIv2sHMX8",
+ "genre": "sortie",
+ "chaine": "Fada2pêche ",
+ "titre": "Pêche loup/bar au leurre en méditerranée. Let's go !",
+ "publiee": "2023-07-20",
+ "duree_s": 2068,
+ "lien": "https://www.youtube.com/watch?v=kPUIv2sHMX8",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 84331,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Sponsor et partenariat avec la boutique Sea Bass Lure Shop.",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "nuit",
+      "minute": "03:25",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "début juillet",
+      "minute": "04:49",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "5h30 du matin / lever du soleil",
+      "minute": "05:04",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "mistral",
+      "minute": "05:43",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "plage avec trou et banc de sable",
+      "minute": "18:09",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "16 juillet",
+      "minute": "23:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "21h / coucher du soleil / nuit",
+      "minute": "23:34",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "18:15",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "pêche du loup en plage",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Lancer dans le trou entre le bord et le banc de sable ou derrière le banc de sable.",
+      "pourquoi": "Le poisson se trouve souvent dans le trou ou juste derrière le banc de sable.",
+      "citation": "souvent le poisson il se trouve soit dans le trou... soit derrière le banc de sable",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "32:36",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche à la traîne lente côtière",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist FR80 / FR100",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "traîne lente à 2-3 nœuds",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un montage prêt à l'emploi avec teasers et ajouter un leurre à bavette en bout de ligne.",
+      "pourquoi": "C'est un montage très simple et très efficace pour la traîne côtière.",
+      "citation": "en bout vous mettez un leurre à bavette",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "34:02",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche à la traîne en bateau",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Penser à bien desserrer le frein du moulinet.",
+      "pourquoi": "Pour éviter que le poisson ne casse tout ou ne se déchire la bouche sous la tension du bateau.",
+      "citation": "pensez à bien desserrer le frein",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "03:45",
+      "quoi": "capture d'un petit loup",
+      "leurre": "montage bulle d'eau et tube rouge imitation ver",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:08",
+      "quoi": "capture d'un petit loup (37-38 cm)",
+      "leurre": "poisson nageur bleu/gris",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:48",
+      "quoi": "capture d'un sévereau",
+      "leurre": "jig 20g doré/noir",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "11:49",
+      "quoi": "capture d'un sévereau",
+      "leurre": "jig 20g",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "13:10",
+      "quoi": "capture d'un pageot",
+      "leurre": "jig 20g",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "20:45",
+      "quoi": "capture d'un petit loup",
+      "leurre": "poisson nageur Artist FR80 bleu/naturel",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "22:04",
+      "quoi": "capture d'un petit loup",
+      "leurre": "poisson nageur Artist FR80 bleu/naturel",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "26:04",
+      "quoi": "casse sur un beau poisson en traîne",
+      "leurre": "montage traîne avec leurre à bavette",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "28:30",
+      "quoi": "capture d'un petit loup (25 cm)",
+      "leurre": "teaser du montage de traîne",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "30:25",
+      "quoi": "capture d'un loup (43-45 cm)",
+      "leurre": "montage traîne lente",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Compilation de plusieurs sessions de pêche en Méditerranée : au leurre du bord en plage/wading, au jig en bateau et à la traîne lente côtière. Le pêcheur capture plusieurs petits loups, sévereaux et un pageot tout en expliquant ses montages et choix tactiques."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 82754,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Sea Bass Lure Shop et Top-Fishing.fr",
+    "conditions": [
+     {
+      "champ": "mois ou saison",
+      "valeur": "début juillet",
+      "minute": "04:48",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "5h30 du matin",
+      "minute": "05:04",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "beaucoup de vent / mistral",
+      "minute": "05:12",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "pleine lune",
+      "minute": "05:40",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "vers 5h30 / 6h du matin",
+      "minute": "14:27",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mois ou saison",
+      "valeur": "16 juillet",
+      "minute": "23:33",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "21h (tombée de la nuit)",
+      "minute": "23:34",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:15",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche du loup de nuit du bord",
+      "leurre_famille": "autre",
+      "leurre_modele": "tubes rouge et bulle d'eau, imitation vers",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "rouge",
+      "animation": "non dit",
+      "profondeur": "surface",
+      "conseil": "Utiliser un montage de tubes rouges avec bulle d'eau imitant des vers",
+      "pourquoi": "non dit",
+      "citation": "non dit",
+      "preuve": "écrit à l'écran"
+     },
+     {
+      "minute": "18:22",
+      "sujet": "poste ou placement",
+      "dans_quelles_conditions": "pêche du loup en plage avec trous et bancs de sable",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Lancer dans le trou entre le bord et le banc de sable, ou derrière le banc de sable",
+      "pourquoi": "Le poisson se trouve souvent dans le trou entre le bord et le banc de sable ou derrière le banc de sable",
+      "citation": "souvent le poisson il se trouve soit dans le trou entre le bord et le banc de sable",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "33:25",
+      "sujet": "vitesse",
+      "dans_quelles_conditions": "pêche à la traîne lente côtière en bateau",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "leurre à bavette type Artist FR80 ou FR100",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "traîne lente",
+      "profondeur": "non dit",
+      "conseil": "Traîner entre 2 et 3 nœuds",
+      "pourquoi": "non dit",
+      "citation": "vous traînez entre 2 et 3 nœuds",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "34:03",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "pêche à la traîne en bateau",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Bien desserrer le frein du moulinet",
+      "pourquoi": "Pour éviter que le poisson ne casse la ligne ou ne se déchire la bouche avec la vitesse du bateau",
+      "citation": "penser à bien desserrer le frein",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "03:45",
+      "quoi": "capture d'un petit loup",
+      "leurre": "montage tubes rouges et bulle d'eau",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "07:08",
+      "quoi": "capture d'un petit loup",
+      "leurre": "poisson nageur bleu turquois / gris",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:25",
+      "quoi": "capture d'un sévereau",
+      "leurre": "jig 20g doré et noir",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:48",
+      "quoi": "capture d'un sévereau",
+      "leurre": "jig",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:10",
+      "quoi": "capture d'un pageot",
+      "leurre": "jig 20g",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "20:45",
+      "quoi": "capture d'un petit loup",
+      "leurre": "Artist FR80 bleu couleur naturelle",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "26:05",
+      "quoi": "casse sur un beau poisson",
+      "leurre": "leurre de traîne",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "28:30",
+      "quoi": "capture d'un petit loup",
+      "leurre": "teaser (montage mitraset/raglou)",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "30:25",
+      "quoi": "capture d'un loup de 45 cm",
+      "leurre": "poisson nageur en traîne",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Compilation de plusieurs sessions de pêche du loup (bar) et de divers poissons (sévereau, pageot) en Méditerranée. Le pêcheur pratique du bord sur la plage en waders (au poisson nageur et au jig), de nuit sur les rochers (montage bulle d'eau), ainsi qu'en bateau au jig et à la traîne côtière lente de nuit, tout en partageant ses conseils techniques."
+   }
+  }
+ }
+}

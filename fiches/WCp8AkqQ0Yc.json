@@ -1,0 +1,161 @@
+{
+ "id": "WCp8AkqQ0Yc",
+ "genre": "sortie",
+ "chaine": "CHASSE ET PÊCHE",
+ "titre": "PECHE AUX LOUPS AVEC LEURRES ARTISANAUX",
+ "publiee": "2025-09-12",
+ "duree_s": 1578,
+ "lien": "https://www.youtube.com/watch?v=WCp8AkqQ0Yc",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 65263,
+   "r": {
+    "filme_depuis": "bateau",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "aucun vu",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Étang de Thau (Balaruc, Mèze, Bouzigues)",
+      "minute": "00:26",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "Parcs à huîtres et fonds de 5 à 11 mètres",
+      "minute": "01:05",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "Ensoleillé",
+      "minute": "00:30",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "06:33",
+      "sujet": "profondeur",
+      "dans_quelles_conditions": "En pêche à la traîne dans l'étang",
+      "leurre_famille": "souple",
+      "leurre_modele": "Peau synthétique artisanale",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Traîne à basse vitesse",
+      "profondeur": "15 à 20 cm du fond",
+      "conseil": "Faire passer la peau de 15 à 20 cm au-dessus du fond.",
+      "pourquoi": "Éviter d'accrocher les algues tout en passant au plus près de la zone d'affût des loups.",
+      "citation": "L'idéal c'est de passer à 15 15 ou 20 centimètres du fond.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "11:00",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "Selon la profondeur, les UV et la couleur de l'eau",
+      "leurre_famille": "souple",
+      "leurre_modele": "Peau synthétique artisanale",
+      "taille": "13 à 14 cm",
+      "poids": "non dit",
+      "coloris": "Bleu pacifique, vert ou violet",
+      "animation": "non dit",
+      "profondeur": "Dépend de la couche d'eau prospectée",
+      "conseil": "Adapter la teinte de la peau à la profondeur : couleurs claires (bleu turquoise, vert) en surface ou eau claire, couleurs sombres (violet, rouge-gris) en profondeur.",
+      "pourquoi": "La lumière et les rayons UV diminuent avec la profondeur, modifiant le rendu visuel de la couleur sous l'eau.",
+      "citation": "Selon les UV, la couleur de l'eau, la profondeur, il faut mettre cette couleur.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "15:32",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "Montage d'une peau synthétique sur hameçon",
+      "leurre_famille": "souple",
+      "leurre_modele": "Peau synthétique artisanale",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Lester la tige de l'hameçon inox avec des enroulements de fil de plomb collés.",
+      "pourquoi": "Pour que l'hameçon reste parfaitement orienté et nage toujours pointe vers le haut sans tourner.",
+      "citation": "L'hameçon il faut qu'il soit lesté... pour que l'hameçon nage toujours comme ça.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "20:35",
+      "sujet": "matériel ou montage",
+      "dans_quelles_conditions": "Fabrication et piquage de la peau",
+      "leurre_famille": "souple",
+      "leurre_modele": "Peau synthétique artisanale",
+      "taille": "13 à 14 cm",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Nage ondulante",
+      "profondeur": "non dit",
+      "conseil": "Conserver une petite bosse (un pont) de peau entre l'œillet et la sortie de l'hameçon en s'aidant d'une allumette comme repère.",
+      "pourquoi": "La pression d'eau sur ce pont crée une dépression qui fait onduler le reste de la peau derrière l'hameçon.",
+      "citation": "Ce petit pont va faire des ondulations et me fera bien nager la peau.",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "22:15",
+      "sujet": "saison ou température",
+      "dans_quelles_conditions": "Début de saison de pêche dans l'étang",
+      "leurre_famille": "souple",
+      "leurre_modele": "Peau synthétique",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Attendre que l'eau monte à 17-18 °C en mai pour commencer la pêche à la peau.",
+      "pourquoi": "À cette température les poissons bleus s'activent et les loups se mettent à les chasser activement.",
+      "citation": "Quand l'eau commence à monter en température vers 17 18... le loup... il s'y jette dessus.",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:00",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Peau synthétique artisanale",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:00",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Peau synthétique artisanale",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:00",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Peau synthétique artisanale",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "11:58",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Peau synthétique artisanale",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "25:45",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Peau synthétique artisanale",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Présentation de la pêche traditionnelle du loup (bar) à la traîne dans l'étang de Thau à l'aide de leurres artisanaux en peau synthétique. Le pêcheur détaille le façonnage de la peau, le montage sur hameçon lesté au plomb, l'importance du réglage de la nage par un pont de matière et le choix précis des teintes en fonction des conditions d'eau et de lumière."
+   }
+  }
+ }
+}
