@@ -1,0 +1,1278 @@
+{
+ "genere": "2026-12-30T13:26:56.637Z",
+ "cas": [
+  {
+   "nom": "F1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 0,
+    "ko": 0
+   },
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F2-F3-fiches",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 1 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 1 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 2 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 2 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 3 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 3 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 4 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 4 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 5 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 5 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 6 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 6 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 7 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 7 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 8 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 8 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 9 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 9 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 10 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 10 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 11 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 11 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 12 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 12 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 13 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 13 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 14 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 14 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 15 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 15 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 16 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 16 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 17 : raison du manque",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 18 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 18 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 19 : raison du manque",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 20 : raison du manque",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 21 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 21 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 22 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 22 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 23 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 23 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 24 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 24 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 25 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 25 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 26 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 26 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 27 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 27 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 28 : raison du manque",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 29 : profondeurs",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief 29 affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "images du Shom reçues",
+     "ok": true,
+     "detail": {
+      "ok": 980,
+      "ko": 0
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "shom": {
+    "ok": 980,
+    "ko": 0
+   }
+  },
+  {
+   "nom": "F4-vues",
+   "controles": [
+    {
+     "nom": "vue « simple »",
+     "ok": true,
+     "detail": {
+      "on": [
+       "simple"
+      ],
+      "rel": 0,
+      "note": false
+     }
+    },
+    {
+     "nom": "vue « prof »",
+     "ok": true,
+     "detail": {
+      "on": [
+       "prof"
+      ],
+      "rel": 0,
+      "note": false
+     }
+    },
+    {
+     "nom": "vue « relief »",
+     "ok": true,
+     "detail": {
+      "on": [
+       "relief"
+      ],
+      "rel": 58,
+      "note": true
+     }
+    },
+    {
+     "nom": "toucher la mer : fond mesuré",
+     "ok": true,
+     "detail": "Fond ≈ 4,2 m\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm"
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F6-zones-loup",
+   "controles": [
+    {
+     "nom": "tous les points sont dans la liste (79)",
+     "ok": true,
+     "detail": 79
+    },
+    {
+     "nom": "fiche 1 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "1",
+      "1_2",
+      "1_3"
+     ]
+    },
+    {
+     "nom": "zone 1 (Pointe de la digue rive gauche) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 1_2 (Épi du Clos du Rhône) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 1_3 (Brise-lames du Clos du Rhône) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 2 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "2",
+      "2_1",
+      "2_2",
+      "2_3"
+     ]
+    },
+    {
+     "nom": "zone 2 (Épis et brise-lames du village) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 2_1 (Épi Launes Ouest) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 2_2 (Brise-lames du Clos du Rhône) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 2_3 (Digue ouest de Port Gardian) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 3 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "3",
+      "3_1",
+      "3_2",
+      "3_3"
+     ]
+    },
+    {
+     "nom": "zone 3 (Épis de l'Espiguette est) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 3_1 (4e épi) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 3_2 (7e épi) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 3_3 (11e et dernier épi) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 4 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "4",
+      "4_2"
+     ]
+    },
+    {
+     "nom": "zone 4 (Pointe et plage de l'Espiguett) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 4_2 (Plage, 1 km au sud-est) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 5 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "5",
+      "5_1",
+      "5_2"
+     ]
+    },
+    {
+     "nom": "zone 5 (Digue de l'Espiguette (extérie) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 5_1 (Épi sud de la plage sud de Por) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 5_2 (Épi nord de la plage sud de Po) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 6 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "6",
+      "6_1",
+      "6_2",
+      "6_3"
+     ]
+    },
+    {
+     "nom": "zone 6 (Jetées du chenal du Grau-du-Ro) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 6_1 (1er épi de la plage rive gauch) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 6_2 (2e épi de la plage rive gauche) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 6_3 (3e épi de la plage rive gauche) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 7 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "7",
+      "7_1",
+      "7_2",
+      "7_3"
+     ]
+    },
+    {
+     "nom": "zone 7 (Digue et épis du Boucanet) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 7_1 (Épi suivant (NO)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 7_2 (2e épi (NO)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 7_3 (3e épi (NO)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 8 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "8",
+      "8_1",
+      "8_2"
+     ]
+    },
+    {
+     "nom": "zone 8 (Passe du Ponant (grau des Abîm) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 8_1 (Brise-lames rattaché à la plag) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 8_2 (Rive est du grau (épi côté Bou) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 9 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "9",
+      "9_1",
+      "9_2"
+     ]
+    },
+    {
+     "nom": "zone 9 (Brise-lames à l'est du port et) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 9_1 (Feu vert, bout de la jetée est) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 9_2 (Plage face au 2e brise-lames) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 10 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "10",
+      "10_1",
+      "10_2"
+     ]
+    },
+    {
+     "nom": "zone 10 (Plages du Grand et du Petit Tr) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 10_1 (Brise-lames vers Carnon) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 10_2 (Plage vers La Grande-Motte) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 11 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "11",
+      "11_1",
+      "11_2"
+     ]
+    },
+    {
+     "nom": "zone 11 (Digues du port de Carnon) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 11_1 (Épi 34 (vers Palavas)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 11_2 (Épi suivant (vers Palavas)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 12 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "12",
+      "12_1",
+      "12_2",
+      "12_3"
+     ]
+    },
+    {
+     "nom": "zone 12 (Embouchure du Lez et plage des) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 12_1 (1er épi de la plage des Épis) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 12_2 (2e épi de la plage des Épis) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 12_3 (3e épi de la plage des Épis) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 13 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "13",
+      "13_1",
+      "13_2",
+      "13_3"
+     ]
+    },
+    {
+     "nom": "zone 13 (Grau du Prévost) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 13_1 (Bout de la jetée est du grau) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 13_2 (Brise-lames est (vers Palavas)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 13_3 (Plage vers Maguelone) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 14 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "14",
+      "14_1",
+      "14_2"
+     ]
+    },
+    {
+     "nom": "zone 14 (Plage de Maguelone (Pilou)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 14_1 (Plage vers Frontignan) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 14_2 (Plage vers Palavas) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 15 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "15",
+      "15_1",
+      "15_2"
+     ]
+    },
+    {
+     "nom": "zone 15 (Les Aresquiers (fonds rocheux)) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 15_1 (1er épi vers Frontignan) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 15_2 (Plage vers Maguelone) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 16 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "16",
+      "16_1",
+      "16_2"
+     ]
+    },
+    {
+     "nom": "zone 16 (Digues et grau de Frontignan) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 16_1 (1er épi à l'ouest) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 16_2 (2e épi à l'ouest) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 17 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "fiche 18 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "18"
+     ]
+    },
+    {
+     "nom": "zone 18 (Ponant A – chenal, rive de la ) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 19 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "fiche 20 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "fiche 21 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "21",
+      "21_1"
+     ]
+    },
+    {
+     "nom": "zone 21 (Corniche de Sète – digue du La) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 21_1 (Roches du cap de la Corniche) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 22 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "22",
+      "22_1",
+      "22_2"
+     ]
+    },
+    {
+     "nom": "zone 22 (Les Trois Digues) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 22_1 (2e épi) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 22_2 (3e épi) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 23 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "23",
+      "23_1",
+      "23_2"
+     ]
+    },
+    {
+     "nom": "zone 23 (Grau de Marseillan (Pisse-Saum) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 23_1 (Pied de la jetée, plage Robins) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 23_2 (Canal des Allemands (nom donné) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 24 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "24"
+     ]
+    },
+    {
+     "nom": "zone 24 (Cap d'Agde – digue Richelieu, ) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 25 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "25"
+     ]
+    },
+    {
+     "nom": "zone 25 (Cap d'Agde – roches de la Gran) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 26 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "26",
+      "26_1",
+      "26_2"
+     ]
+    },
+    {
+     "nom": "zone 26 (La Tamarissière – jetée de l'H) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 26_1 (Épi de la plage) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 26_2 (Épi suivant) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 27 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "27",
+      "27_1"
+     ]
+    },
+    {
+     "nom": "zone 27 (Embouchure de l'Orb – rive gau) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 27_1 (Pied de la digue, plage des Or) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 28 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "fiche 29 : un bouton par zone, une raison par manque",
+     "ok": true,
+     "detail": [
+      "29",
+      "29_2"
+     ]
+    },
+    {
+     "nom": "zone 29 (Embouchure du Grand Rhône – ri) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 29_2 (Crochet de sable, côté fleuve) affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "toucher un point gris : nom et confiance",
+     "ok": true,
+     "detail": "Pointe de la digue rive gauche\nZone stable : 66 % de la zone retrouvés avec les anciens relevés, contre 37 % au hasard."
+    },
+    {
+     "nom": "toucher la zone : fond et confiance",
+     "ok": false,
+     "detail": "Profondeur moyenne ≈ 0.9 m\nEMODnet, maille ~115 m"
+    },
+    {
+     "nom": "carte de loin : message « Zoome »",
+     "ok": false,
+     "detail": null
+    },
+    {
+     "nom": "jour et nuit donnent des zones différentes",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "retour au relief : zones retirées",
+     "ok": true,
+     "detail": null
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "F5-hors-reseau",
+   "controles": [
+    {
+     "nom": "vue « Relief » gardée après redémarrage",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : relief déjà vu affiché",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "retour du réseau : bandeau parti",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "poids": {
+  "1": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,3 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,3 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]"
+  ],
+  "2": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,8 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,8 m de fond à 30 m : 12 g [P]"
+  ],
+  "3": [
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 1,3 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]",
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 1,3 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]"
+  ],
+  "4": [
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 0,5 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]",
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 0,5 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]"
+  ],
+  "5": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,2 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,2 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]"
+  ],
+  "6": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,0 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,0 m de fond à 30 m : 12 g [P]"
+  ],
+  "7": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,1 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,1 m de fond à 30 m : 12 g [P]"
+  ],
+  "8": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,4 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,4 m de fond à 30 m : 12 g [P]"
+  ],
+  "9": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,3 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,3 m de fond à 30 m : 12 g [P]"
+  ],
+  "10": [],
+  "11": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,7 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,7 m de fond à 30 m : 12 g [P]"
+  ],
+  "12": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,6 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,6 m de fond à 30 m : 12 g [P]"
+  ],
+  "13": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,3 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,3 m de fond à 30 m : 12 g [P]"
+  ],
+  "14": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,1 m de fond à 30 m : 12 g [P]"
+  ],
+  "15": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 1,6 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 1,6 m de fond à 30 m : 12 g [P]"
+  ],
+  "16": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,1 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,1 m de fond à 30 m : 12 g [P]"
+  ],
+  "17": [
+   "L3 Black Minnow 120, tête Shallow 6 g"
+  ],
+  "18": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,5 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,5 m de fond à 30 m : 12 g [P]"
+  ],
+  "19": [
+   "L2 Black Minnow 120, tête Search 18 g",
+   "L2 Black Minnow 120, tête Search 18 g"
+  ],
+  "20": [
+   "L1 Black Minnow 120, tête Shore 12 g",
+   "L1 Black Minnow 120, tête Shore 12 g"
+  ],
+  "21": [
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 1,3 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]",
+   "L3 Black Minnow 120, tête Shallow 6 g\nPoids : 1,3 m de fond à 30 m : 6 g suffit, plus lourd accroche [P]"
+  ],
+  "22": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 1,8 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 1,8 m de fond à 30 m : 12 g [P]"
+  ],
+  "23": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,8 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,8 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]"
+  ],
+  "24": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,9 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,9 m de fond à 30 m : 12 g [P]"
+  ],
+  "25": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,4 m de fond à 30 m : 12 g [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,4 m de fond à 30 m : 12 g [P]"
+  ],
+  "26": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 3,7 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]"
+  ],
+  "27": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,3 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]",
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 4,3 m de fond à 30 m : 12 g ; passe à 18 g si tu ne sens plus le fond [P]"
+  ],
+  "28": [
+   "L2 Black Minnow 120, tête Search 18 g",
+   "L2 Black Minnow 120, tête Search 18 g"
+  ],
+  "29": [
+   "L1 Black Minnow 120, tête Shore 12 g\nPoids : 2,0 m de fond à 30 m : 12 g [P]"
+  ]
+ },
+ "bilan": "185/187"
+}
