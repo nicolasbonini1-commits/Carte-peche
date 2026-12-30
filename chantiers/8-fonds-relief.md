@@ -18,3 +18,8 @@ Demande de Nico (30 déc.) : appliquer aux autres postes la méthode « Fonds à
 - Shom : rien de plus récent à portée de lancer. Catalogue des levés après 2005 interrogé (30 levés dans la zone) : le plus proche d'un poste après sept. 2015 date de juillet 2018, à 460 m du poste 16.
 - Département de l'Hérault : profils plage + fond levés régulièrement, étendus à toute la côte héraultaise à partir de 2024 ; gratuits, sur demande par mail (odee.herault.fr, page « Les données »). Pourrait servir aux postes 8 à 16 et 21 à 27.
 - Gard et Saintes-Maries : rien trouvé en accès libre.
+
+## Essai (30 déc. 2026, vraies API)
+Tâche `essai-fonds`, résultats `essais-fonds/passage-2026-12-30-10h14/` : 81/81. Mêmes notes et même ordre que `main` (3 paires), alertes identiques, 29 fiches, relief affiché pour les 25 postes mesurés, 3 vues, fond au toucher, hors réseau et retour, 0 erreur JS.
+Pas vu : l'A55 en vrai ; la carte de nuit en vue Relief.
+À savoir : le « creux » d'un poste est le point le plus profond qui dépasse d'au moins 60 cm la pente voisine, à moins de 60 m environ ; au poste 27 il est à 77 m, donc en limite de lancer.
