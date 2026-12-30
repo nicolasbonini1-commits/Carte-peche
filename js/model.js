@@ -546,6 +546,21 @@
   M.coldNote = c => (c && c.sst != null && c.sst < M.COLD_WATER)
     ? ` <b>Eau à ${c.sst.toFixed(1).replace(".", ",")} °C :</b> commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].`
     : "";
+  // Poids de la tête selon le fond MESURÉ à 30 m du bord (js/fonds.js, relevés laser du Shom) — essai du 30 déc. 2026, demande de Nico.
+  // Usage des têtes [S] (Fiiish) : Shallow = peu d'eau et zones encombrées ; Shore = le compromis du bord, lancer-ramener lent juste au-dessus
+  // du fond ; Search = gratter le fond. Seuils 1,5 et 3,5 m, vent 30 km/h : [P], à caler avec le carnet.
+  // Sans mesure (étangs, Beauduc) : ancienne règle, selon le type de poste. Ne change pas la note.
+  M.FOND_PEU = 1.5; M.FOND_PROFOND = 3.5; M.VENT_FORT = 30;
+  M.fondA30 = spot => { const f = typeof window !== "undefined" && window.FONDS && window.FONDS[spot.id]; return f && f.p && f.p.length > 2 ? f.p[2] : null; };
+  M.headFor = (spot, rough, c, shallow) => {
+    const L1 = "L1 Black Minnow 120, tête Shore 12 g", L2 = "L2 Black Minnow 120, tête Search 18 g", L3 = "L3 Black Minnow 120, tête Shallow 6 g";
+    const z = M.fondA30(spot);
+    if (z == null) return { lure: rough || (spot.type === "grau" && !shallow) ? L2 : shallow || c.light === "nuit" ? L3 : L1, why: "" };
+    const vent = c.wind != null && c.wind >= M.VENT_FORT, m = z.toFixed(1).replace(".", ",") + " m de fond à 30 m";
+    if (z < M.FOND_PEU) return rough || vent ? { lure: L1, why: `${m}, ${rough ? "mer formée" : "vent fort"} : 12 g pour tenir, canne haute` } : { lure: L3, why: `${m} : 6 g suffit, plus lourd accroche` };
+    if (z < M.FOND_PROFOND) return rough ? { lure: L2, why: `${m}, mer formée : 18 g pour rester en contact` } : { lure: L1, why: `${m} : 12 g` };
+    return rough || vent ? { lure: L2, why: `${m}, ${rough ? "mer formée" : "vent fort"} : 18 g` } : { lure: L1, why: `${m} : 12 g ; passe à 18 g si tu ne sens plus le fond` };
+  };
   M.lureSequence = c => {
     const col = M.colorFor(c), st = M.seaState(c.hsLocal), spot = c.spot;
     const shallow = spot.type === "plage_lisse" || spot.type === "plage_barres";
@@ -565,9 +580,10 @@
     else if (c.light === "nuit" || shallow) steps.push({ zone: "Sous la surface (0-20 cm)", lure: "M1 Hagre Minnow 96 F", color: col.ex, anim: c.light === "nuit" ? "linéaire très lent, jusque dans les pieds" : "linéaire lent coupé de pauses" });
     else steps.push({ zone: "Sous la surface", lure: "M2 Tide Minnow Slim 140 (jerkbait)", color: col.fam === "naturel translucide" ? "Real Anchovy, Real Sand Lance" : "Neo Pearl", anim: c.falling ? "linéaire lent coupé d'à-coups et de pauses" : "linéaire lent, 2-3 à-coups puis arrêt" });
     // 3. Fond
-    const bm = st === "formée" || st === "forte" || (spot.type === "grau" && !shallow) ? "L2 Black Minnow 120, tête Search 18 g" : shallow || c.light === "nuit" ? "L3 Black Minnow 120, tête Shallow 6 g" : "L1 Black Minnow 120, tête Shore 12 g";
+    const head = M.headFor(spot, rough, c, shallow);
+    const bm = head.lure;
     const bmCol = col.fam === "blanc ou chartreuse" ? "Lime Juice" : col.fam === "sombre" ? "Kaki" : col.fam === "clair" ? "Ghost Minnow" : col.fam === "pailleté, kaki ou nacré" ? "Kaki pailleté" : "Kaki ou Ghost Minnow";
-    steps.push({ zone: "Près du fond", lure: bm, color: bmCol, anim: spot.type === "grau" || spot.type === "embouchure" ? "dérive dans la veine de courant, puis linéaire lent" : "linéaire lent près du fond, tirées-relâchées si rien" });
+    steps.push({ zone: "Près du fond", lure: bm, why: head.why, color: bmCol, anim: spot.type === "grau" || spot.type === "embouchure" ? "dérive dans la veine de courant, puis linéaire lent" : "linéaire lent près du fond, tirées-relâchées si rien" });
     // Eau froide (chantier 2, accord de Nico le 20 nov. 2026, 18 h 56) :
     //  - animation lente sur tous les leurres [S] : métabolisme de base du loup 36 mg O2/kg/h à 10 °C contre 89 à 20 °C
     //    (Claireaux & Lagardère 1999, J. Sea Res. 42) ; arrêt de l'alimentation vers 7 °C (Kara & Quignard 2018, cité par Mignucci et al. 2023) ;
