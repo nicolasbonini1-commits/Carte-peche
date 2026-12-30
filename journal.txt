@@ -1,0 +1,44 @@
+poste 1 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 2 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 3 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 4 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 5 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 6 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 7 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 8 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 9 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 10 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 11 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 12 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 13 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 14 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 15 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 16 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 17 2026-12-27T10:48 : nuages au poste 72%, sur l'image 77%, sans donnée 0% → écartée
+poste 18 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 19 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 20 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 21 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 22 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 23 2026-12-27T10:49 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 23 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 24 2026-12-27T10:49 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 24 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 25 2026-12-27T10:49 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 25 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 26 2026-12-27T10:49 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 26 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 27 2026-12-27T10:49 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+poste 28 2026-12-27T10:48 : nuages au poste 100%, sur l'image 100%, sans donnée 0% → écartée
+vue large 2026-12-30 NOAA-21 : 0/29 postes visibles
+vue large 2026-12-30 NOAA-20 : 0/29 postes visibles
+vue large 2026-12-29 NOAA-21 : 29/29 postes visibles
+vue large 2026-12-29 NOAA-20 : 29/29 postes visibles
+vue large 2026-12-28 NOAA-21 : 12/29 postes visibles
+vue large 2026-12-28 NOAA-20 : 8/29 postes visibles
+vue large 2026-12-27 NOAA-21 : 0/29 postes visibles
+vue large 2026-12-27 NOAA-20 : 0/29 postes visibles
+vue large 2026-12-26 NOAA-21 : 29/29 postes visibles
+vue large 2026-12-26 NOAA-20 : 18/29 postes visibles
+vue large 2026-12-25 NOAA-21 : 0/29 postes visibles
+vue large 2026-12-25 NOAA-20 : 0/29 postes visibles
