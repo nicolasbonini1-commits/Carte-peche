@@ -254,7 +254,7 @@
     let m = null, e = Infinity; CO.PTS.forEach((_, p) => { const q = map.distance(ll, CO.centre(p)); if (q < e) { e = q; m = p; } });
     const x = CO.valeur(c, m, CO.rang(c, t)); return x && { ...x, km: Math.round(e / 1000) };
   }
-  const courTexte = x => CO.classe(x.v) < 0 ? "presque nul" : `${kmh(x.v)} vers ${CO.vers(x.d)}, ${CO.NOMS[CO.classe(x.v)]}`;
+  const courTexte = x => CO.classe(x.v) < 0 ? "presque nul" : `${CO.NOMS[CO.classe(x.v)]}, ${kmh(x.v)} vers ${CO.vers(x.d)}`;
   const courBadge = L.control({ position: "topright" });
   courBadge.onAdd = () => L.DomUtil.create("div", "cour-badge"); courBadge.addTo(map);
   function dessinerCourant() {
@@ -289,7 +289,7 @@
     const s = SPOTS.find(x => x.id === state.selected), r = state.results.find(x => x.spot.id === state.selected); el.textContent = "";
     if (!s || s.horsClassement && s.id !== 29) return;
     const a = courantProche([s.lat, s.lon], new Date()), b = r && r.best ? courantProche([s.lat, s.lon], r.best.t) : null;
-    if (a || b) el.textContent = `Courant au large, à ${(a || b).km} km : ${a ? `${courTexte(a)} maintenant` : ""}${a && b ? " ; " : ""}${b ? `${courTexte(b)} à ta meilleure heure` : ""}. Au bord, il peut être différent.`;
+    if (a || b) el.textContent = `Courant au large, à ${(a || b).km} km : ${a ? `maintenant ${courTexte(a)}` : ""}${a && b ? " ; " : ""}${b ? `à ta meilleure heure ${courTexte(b)}` : ""}. Au bord, il peut être différent.`;
   }
   document.querySelectorAll("[data-cour]").forEach(b => b.addEventListener("click", () => { courQuand = b.dataset.cour; dessinerCourant(); }));
   $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); if (usCour) fetchCourant(false); });

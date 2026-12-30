@@ -54,7 +54,7 @@ const lire = g => g.evaluate(() => ({ n: document.querySelectorAll(".cour-pt").l
     ok(k, "Ma sortie (dans 4 jours) : autre heure", e.on === "sortie" && e.n === CO.PTS.length && so.length > 12 && e.age.includes(so.match(/\((.*)\)/)[1]), [so, e.age]);
     const j4 = new Date(); j4.setDate(j4.getDate() + 4); j4.setHours(+so.match(/(\d+) h/)[1], 0, 0, 0); ok(k, "sens et force = API (ma sortie)", !verif(e, j4), verif(e, j4)); await cap(g, `3_sortie_${th}`);
     await g.evaluate(() => document.querySelector('[data-cour="now"]').click());
-    await fiche(g, 1, 4); let l = await g.$eval("#courLigne", x => x.innerText); ok(k, "fiche 1 : ligne du courant", /Courant au large, à \d+ km : .* maintenant ; .* à ta meilleure heure/.test(l), l);
+    await fiche(g, 1, 4); let l = await g.$eval("#courLigne", x => x.innerText); ok(k, "fiche 1 : ligne du courant", /Courant au large, à \d+ km : maintenant .* ; à ta meilleure heure .*\. Au bord/.test(l), l);
     for (const i of [18, 28]) { await fiche(g, i); l = await g.$eval("#courLigne", x => x.innerText); ok(k, `fiche ${i} (étang) : pas de ligne`, l === "", l); }
     await fiche(g, 1); await g.evaluate(() => document.querySelector("#sheetClose").click()); await sleep(600); await zoom(g, "in", 4); await sleep(800);
     e = await lire(g); ok(k, "de près : pastille avec distance", /km\/h[\s\S]*courant au large[\s\S]*à \d+ km d'ici|Presque nul/.test(e.badge), e.badge); await cap(g, `4_pres_${th}`);
