@@ -144,7 +144,6 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .vues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px; }
 .vues button { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
 .vues button.on { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
-#carteMer { scroll-margin-top: 72px; }
 .mapcard .row.vue-poste { padding: 0 10px 10px; }
 .vue-poste select { width: 100%; min-height: 44px; }
 .vue-poste[hidden], .maptools [hidden] { display: none; }
@@ -155,4 +154,3 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds-leg .cercle { display: inline-block; width: 13px; height: 13px; border: 2px dashed #d3222a; border-radius: 50%; margin-right: 5px; vertical-align: -3px; }
 .fonds-leg .etoile { background: #ffe14d; color: #14161a; border-radius: 8px; padding: 0 5px; margin-right: 5px; }
 .de-pres .dot span { transform: scale(.5); }
-body:has(#banner:not([hidden])) #carteMer { scroll-margin-top: 128px; }
