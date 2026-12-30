@@ -1,6 +1,6 @@
 # Chantier 13 — Flèches sur la terre, couleurs perdues, vue satellite trop large (30 déc. 2026)
 
-**État : diagnostic fait, RIEN DE CODÉ. Branche `essai-fleches-couleurs` (partie de `main` v38). Captures de Nico : 30 déc., 20 h 44 à 20 h 47.**
+**État (30 déc., 21 h 30) : 1 et 2 codés et testés sur la branche `essai-fleches-couleurs` (cache v39), PAS EN LIGNE, accord de Nico attendu. 3 : question posée à Nico, rien de codé.** Captures de Nico : 30 déc., 20 h 44 à 20 h 47.
 
 ## 1. Flèches de mer sur la terre, et qui bougent au zoom
 - Cause sur la terre : `enMer` (js/app.js) lit `fonds/mer.png`, un point tous les ≈ 130 m : trop grossier de près.
@@ -25,3 +25,17 @@
 
 ## Ensuite
 Essai Chrome (banc `outils/essai_continu/essai.js` de la branche `essai-fonds-continus`) : ajouter « aucune flèche sur la terre » pour les 29 postes à plusieurs zooms, flèches fixes pendant un zoom à deux doigts, couleurs du fond de carte. Cache v39. Accord de Nico avant `main`.
+
+## Fait le 30 déc., 21 h - 21 h 30
+- `fonds/dist.png` (20 Ko, remplace `mer.png`) : distance à la terre tous les 1/8 de maille ; `outils/courant/distance.py`, 31 s, grille de 14 m, trait de côte par bandes. Terre = laser du Shom OU côte OSM. Ports, chenaux, lits : exclus (un cercle de 300 m de rayon n'y entre pas).
+- Flèche de mer dessinée seulement si elle tient tout entière en mer, à 25 m au moins du bord [P]. Pas de nouvel emplacement au-delà du zoom 15 : de très près (17 et plus), il y a peu ou pas de flèche à l'écran, c'est voulu.
+- Le canvas suit la carte pendant le zoom (`suivreZoom`, même calcul que `L.Renderer`). Position exacte (`pix`) : Leaflet arrondit au pixel, soit 28 m au zoom 12.
+- Flèches de fleuve (orange) courbées le long de l'axe, à emplacements fixes (milieu, quarts, huitièmes) ; pas dessinées si elles sont plus longues que l'axe.
+- 2 règles de gris retirées ; texte de la vue Fonds changé. La vue Zones loup garde ses fonds pâles (`.vue-loup .relief-bande`, voulu depuis la v36 pour faire ressortir les zones).
+- Découvert : au Petit Rhône, le laser de 2014-2015 code le milieu du lit comme de la terre. La photo Sentinel-2 du 29 déc. 2026 montre l'axe OSM au milieu de l'eau : la flèche orange est bien placée.
+
+## Essai
+Banc `outils/essai_fleches/` (`essai.js`, puis `terre.py` : contrôle à part, sans `dist.png`), tâche `essai-fleches.yml`, résultats `essais-fleches-couleurs/passage-2026-12-30-21h14/`, run 52831419241 : **48/48**. 29 postes x 8 zooms : flèches de mer touchant la terre 488 sur 11 989 (v38, témoin) → 0 sur 8 989 ; fleuves 0 sur 96. Classement identique 3 fois sur 3, alertes identiques, hors réseau OK, 0 erreur JS. Pas vu : l'A55 en vrai.
+
+## Pour mettre en ligne (après accord)
+Fusionner dans `main`, puis ajouter `outils/essai_fleches/EN_LIGNE` sur la branche d'essai pour contrôler le vrai site ; REPRISE.md (`dist.png` au lieu de `mer.png`).
