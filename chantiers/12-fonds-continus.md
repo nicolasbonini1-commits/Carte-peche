@@ -28,7 +28,7 @@ Demandes de Nico (30 déc., 18 h 20, 4 captures) : (1) les fonds s'arrêtent net
 - Pas vu : l'A55 en vrai.
 
 ## Essais
-Banc : `outils/essai_continu/essai.js`, tâche `essai-continu.yml`, résultats `essais-fonds-continus`. 18 h 55 : 162/164 et 19 h 09 : 163/164 (deux défauts du script : point hors du relevé, fiche qui replace la carte sur son poste) ; 19 h 23 : **164/164** (29 fiches puis Fonds et Zones loup, 7 endroits sans fiche, joints des carreaux sur 29 postes à deux zooms, mêmes notes et même ordre que `main` 3 fois sur 3, alertes identiques, hors réseau et retour, 0 erreur JS).
+Banc : `outils/essai_continu/essai.js`, tâche `essai-continu.yml`, résultats `essais-fonds-continus`. 18 h 55 : 162/164 et 19 h 09 : 163/164 (deux défauts du script : point hors du relevé, fiche qui replace la carte sur son poste) ; 19 h 23 : **164/164** (29 fiches puis Fonds et Zones loup, 7 endroits sans fiche, joints des carreaux sur 29 postes à deux zooms, mêmes notes et même ordre que `main` 3 fois sur 3, alertes identiques, hors réseau et retour, 0 erreur JS). En ligne : commit 3b2f981, v38 vue à 19 h 41, contrôle du vrai site **164/164** (`passage-2026-12-30-19h40`).
 
 ## Alertes bloquées
 Passage du 30 déc. 18 h 10 bloqué sur la météo ; correctif de `alertes.yml` prêt sur la branche `essai-fonds-continus`, pas en ligne : attend l'accord de Nico. Détail dans la fiche de cette branche.
