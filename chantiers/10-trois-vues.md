@@ -12,4 +12,4 @@ Demande de Nico (30 déc., 14 h 22) : un bouton pour chaque vue : la carte actue
 - Note, classement et alertes inchangés.
 
 ## Essais
-Banc : `outils/essai_vues/essai.js`, tâche `essai-vues.yml`, résultats `essais-trois-vues`. Passages : 14 h 26 (143/143, mais boutons cachés sous le bandeau, vu sur les captures) ; 14 h 39 (153/159, contrôle des boutons ajouté) ; dernier passage : voir `REPRISE.md`.
+Banc : `outils/essai_vues/essai.js`, tâche `essai-vues.yml`, résultats `essais-trois-vues`. Passages : 14 h 26 (143/143, mais boutons cachés sous le bandeau, vu sur les captures) ; 14 h 39 (153/159, contrôle des boutons ajouté) ; 14 h 52 (**157/157**, notes et ordre identiques à `main`, alertes identiques, hors réseau et retour, jour et nuit). Pas vu : l'A55 en vrai. À savoir : l'étoile peut être hors du cercle (poste 8) : le creux se vise en avançant sur la jetée.
