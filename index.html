@@ -59,31 +59,34 @@
     <article id="reco" class="card reco"></article>
     <div id="when" class="card when"></div>
 
-    <div class="card mapcard">
-      <div id="map" role="application" aria-label="Carte des postes"></div>
-      <div class="row eau" role="group" aria-label="Vue de l'eau">
-        <span>Eau</span>
-        <button type="button" class="btn small" data-eau="simple">Simple</button>
-        <button type="button" class="btn small" data-eau="prof">Profondeurs</button>
-        <button type="button" class="btn small" data-eau="relief">Relief</button>
-        <button type="button" class="btn small" data-eau="loup">Loup</button>
+    <div class="card mapcard" id="carteMer">
+      <div class="vues" role="group" aria-label="Vue de la mer">
+        <button type="button" data-eau="carte">Carte</button>
+        <button type="button" data-eau="relief">Fonds</button>
+        <button type="button" data-eau="loup">Zones loup</button>
       </div>
+      <div class="row vue-poste" id="eauPosteBox" hidden><label class="sr" for="eauPoste">Poste à montrer</label><select id="eauPoste"></select></div>
+      <div id="map" role="application" aria-label="Carte des postes"></div>
       <div class="row maptools">
         <button class="btn small" id="satBtn">Satellite</button>
+        <button class="btn small" id="profBtn">Profondeurs du large</button>
         <button class="btn small" id="peche-proBtn">Bateaux de pêche</button>
         <span class="legend" id="legend"></span>
       </div>
       <div id="loupNote" hidden>
-        <p class="sub" id="loupZoom"><b>Zoome sur un poste pour voir sa zone.</b></p>
+        <p class="sub" id="loupZoom"><b>Zoome, ou choisis un poste au-dessus de la carte, pour voir sa zone.</b></p>
         <div class="row eau" role="group" aria-label="Moment de la journée"><span>Moment</span>
           <button type="button" class="btn small" data-lum="jour">Jour</button><button type="button" class="btn small" data-lum="aube">Aube, soir</button><button type="button" class="btn small" data-lum="nuit">Nuit</button></div>
-        <p class="sub loup-leg"><i style="background:#de1e26"></i> 1 chance sur 4 <i style="background:#ff8a1e"></i> avec le rouge, 1 sur 2 <i style="background:#ffd640"></i> avec les deux, 3 sur 4</p>
-        <p class="sub loup-leg"><i class="z-stable"></i> <b>pleine</b> : retrouvée avec les relevés de 2009 et 2011 <i class="z-fragile"></i> <b>rayée</b> : peu fiable (le fond bouge) ou pas vérifiée. Touche la zone ou un point gris pour savoir.</p>
-        <p class="sub"><b>Essai, hypothèse à vérifier.</b> À lire : « s'il y a un loup à portée de lancer, il est le plus souvent dans le rouge ». Ce n'est pas la chance d'en prendre un. Calculé d'après la profondeur, les creux, les cassures de pente et les enrochements ; aucune étude ne chiffre leur effet à cette échelle. Le courant n'est pas compté. Pas de zone aux étangs du Ponant et de Thau ni à Beauduc : aucun relevé utilisable.</p>
+        <p class="sub loup-leg"><span><i style="background:#de1e26"></i>Le plus probable</span><span><i style="background:#ff8a1e"></i>Probable</span><span><i style="background:#ffd640"></i>Possible</span></p>
+        <p class="sub loup-leg"><span><i class="z-stable"></i>Couleur pleine : zone stable</span><span><i class="z-fragile"></i>Rayée : peu fiable</span></p>
+        <p class="sub">Stable : la zone se retrouve avec les relevés de 2009 ou 2011. Rayée : le fond bouge trop, ou pas d'ancien relevé pour comparer. Touche la zone ou un point gris pour savoir.</p>
+        <p class="sub"><b>Essai, pas une preuve.</b> S'il y a un loup à portée de lancer : 1 chance sur 4 qu'il soit dans le rouge, 1 sur 2 dans le rouge ou l'orange, 3 sur 4 en ajoutant le jaune. Ce n'est pas la chance d'en prendre un.</p>
+        <p class="sub">Calculé d'après la profondeur, les creux, les cassures de pente et les enrochements. Aucune étude ne chiffre leur effet à cette échelle, et le courant n'est pas compté. Pas de zone aux étangs du Ponant et de Thau ni à Beauduc : aucun relevé utilisable.</p>
       </div>
       <div id="reliefNote" hidden>
         <div class="echelle" aria-label="Échelle des profondeurs en mètres"><i></i><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 m et +</span></div></div>
-        <p class="sub">Relief mesuré au laser depuis un avion (Shom, oct. 2014 et sept. 2015 ; Grand Rhône : 2013), à 30-50 cm près. Traits fins : tous les mètres. En couleur autour des postes quand tu zoomes ; ailleurs, ombrage pâle du Shom. Le sable a bougé depuis : sur les plages, ne t'y fie que pour l'allure générale. Étangs du Ponant et de Thau : non mesurés.</p>
+        <p class="sub fonds-leg"><span><i class="cercle"></i>60 m, portée de lancer</span><span><b class="etoile">★</b>Creux à viser</span></p>
+        <p class="sub">Fonds mesurés au laser depuis un avion (Shom, oct. 2014 et sept. 2015 ; Grand Rhône : 2013), à 30-50 cm près. Traits fins : tous les mètres. En couleur autour des postes quand tu zoomes ; ailleurs, ombrage pâle du Shom. Le sable a bougé depuis : sur les plages, ne t'y fie que pour l'allure générale. Étangs du Ponant et de Thau : non mesurés.</p>
       </div>
       <p class="sub">Touche la mer pour connaître la profondeur. Touche un point pour la fiche du poste.</p>
       <p class="sub" id="pecheProNote" hidden>« Bateaux de pêche » : où les navires de pêche passent du temps, en moyenne sur l'année (EMODnet, d'après l'AIS). Ne montre que les bateaux équipés de l'AIS, surtout les chalutiers de plus de 15 m : les petits bateaux à filets n'y sont presque jamais. Ce n'est pas la position du jour, et le trajet depuis le port compte aussi. Année 2024. Couleurs : heures passées par km² et par mois.<br><img src="https://ows.emodnet-humanactivities.eu/wms?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image/png&amp;layer=vesseldensity_01avg" alt="Légende EMODnet : de 0,5 à plus de 100 heures par km² et par mois" height="140" loading="lazy"></p>
