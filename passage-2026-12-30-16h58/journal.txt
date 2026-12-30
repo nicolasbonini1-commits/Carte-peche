@@ -1,0 +1,59 @@
+OK   F1-branche-1 — liste affichée
+OK   F1-branche-1 — 0 erreur JS : []
+OK   F1-main-1 — liste affichée
+OK   F1-main-1 — 0 erreur JS : []
+RATÉ F1-main-2 — liste affichée
+OK   F1-main-2 — 0 erreur JS : []
+OK   F1-branche-2 — liste affichée
+OK   F1-branche-2 — 0 erreur JS : []
+OK   F1-branche-3 — liste affichée
+OK   F1-branche-3 — 0 erreur JS : []
+OK   F1-main-3 — liste affichée
+OK   F1-main-3 — 0 erreur JS : []
+OK   F1-comparaison — paire 1 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   F1-comparaison — paire 2 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   F1-comparaison — paire 3 : mêmes notes, même ordre : ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:
+OK   C-jour — liste affichée
+OK   C-jour — flèches affichées
+OK   C-jour — une flèche par maille : [61,61]
+OK   C-jour — sens et force = API (maintenant)
+OK   C-jour — heure, jour du calcul et heure de réception écrits : "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06."
+OK   C-jour — pas de pastille de loin : ""
+OK   C-jour — les pastilles des postes passent devant
+OK   C-jour — bouton Courant assez haut pour le pouce
+OK   C-jour — Ma sortie (dans 4 jours) : autre heure : ["Ma sortie (dim. 3 janv. 8 h)","Courant prévu pour dim. 3 janv. 8 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06."]
+OK   C-jour — sens et force = API (ma sortie)
+OK   C-jour — fiche 1 : ligne du courant : "Courant au large, à 4 km : 0,9 km/h vers le nord-ouest, moyen maintenant ; 0,5 km/h vers le sud-est, moyen à ta meilleure heure. Au bord, il peut être différent."
+OK   C-jour — fiche 18 (étang) : pas de ligne : ""
+OK   C-jour — fiche 28 (étang) : pas de ligne : ""
+OK   C-jour — de près : pastille avec distance : "0,9 km/h\ncourant au large\nà 4 km d'ici"
+OK   C-jour — bouton coupé : plus rien : {"n":0,"ang":[],"age":"Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06.","on":"now","note":false,"badge":""}
+OK   C-jour — choix gardé après réouverture : 0
+OK   C-jour — rallumé
+OK   C-jour — hors réseau : flèches gardées
+OK   C-jour — retour du réseau : flèches là : "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 07."
+OK   C-jour — 0 erreur JS : []
+OK   C-jour — place prise dans le téléphone < 200 Ko : 54381
+OK   C-nuit — liste affichée
+OK   C-nuit — flèches affichées
+OK   C-nuit — une flèche par maille : [61,61]
+OK   C-nuit — sens et force = API (maintenant)
+OK   C-nuit — heure, jour du calcul et heure de réception écrits : "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08."
+OK   C-nuit — pas de pastille de loin : ""
+OK   C-nuit — les pastilles des postes passent devant
+OK   C-nuit — bouton Courant assez haut pour le pouce
+OK   C-nuit — Ma sortie (dans 4 jours) : autre heure : ["Ma sortie (dim. 3 janv. 8 h)","Courant prévu pour dim. 3 janv. 8 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08."]
+OK   C-nuit — sens et force = API (ma sortie)
+OK   C-nuit — fiche 1 : ligne du courant : "Courant au large, à 4 km : 0,9 km/h vers le nord-ouest, moyen maintenant ; 0,5 km/h vers le sud-est, moyen à ta meilleure heure. Au bord, il peut être différent."
+OK   C-nuit — fiche 18 (étang) : pas de ligne : ""
+OK   C-nuit — fiche 28 (étang) : pas de ligne : ""
+OK   C-nuit — de près : pastille avec distance : "0,9 km/h\ncourant au large\nà 4 km d'ici"
+OK   C-nuit — bouton coupé : plus rien : {"n":0,"ang":[],"age":"Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08.","on":"now","note":false,"badge":""}
+OK   C-nuit — choix gardé après réouverture : 0
+OK   C-nuit — rallumé
+OK   C-nuit — 0 erreur JS : []
+OK   C-nuit — place prise dans le téléphone < 200 Ko : 54381
+OK   C5-muet — service du courant muet : l'appli s'affiche
+OK   C5-muet — et le dit : "Courant pas encore reçu."
+OK   C5-muet — 0 erreur JS : []
+57/58

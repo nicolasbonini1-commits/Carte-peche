@@ -1,0 +1,481 @@
+{
+ "genere": "2026-12-30T15:58:26.787Z",
+ "cas": [
+  {
+   "nom": "F1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [
+    [
+     "15:58:27",
+     200,
+     "meta"
+    ],
+    [
+     "15:58:28",
+     200,
+     "courant"
+    ]
+   ],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": false,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [
+    [
+     "16:02:51",
+     200,
+     "meta"
+    ],
+    [
+     "16:02:51",
+     200,
+     "courant"
+    ]
+   ],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [
+    [
+     "16:03:20",
+     200,
+     "meta"
+    ],
+    [
+     "16:03:21",
+     200,
+     "courant"
+    ],
+    [
+     "16:04:00",
+     200,
+     "meta"
+    ],
+    [
+     "16:04:00",
+     200,
+     "courant"
+    ]
+   ],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-main-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F1-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C-jour",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "flèches affichées",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "une flèche par maille",
+     "ok": true,
+     "detail": [
+      61,
+      61
+     ]
+    },
+    {
+     "nom": "sens et force = API (maintenant)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "heure, jour du calcul et heure de réception écrits",
+     "ok": true,
+     "detail": "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06."
+    },
+    {
+     "nom": "pas de pastille de loin",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "les pastilles des postes passent devant",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "bouton Courant assez haut pour le pouce",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "Ma sortie (dans 4 jours) : autre heure",
+     "ok": true,
+     "detail": [
+      "Ma sortie (dim. 3 janv. 8 h)",
+      "Courant prévu pour dim. 3 janv. 8 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06."
+     ]
+    },
+    {
+     "nom": "sens et force = API (ma sortie)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 1 : ligne du courant",
+     "ok": true,
+     "detail": "Courant au large, à 4 km : 0,9 km/h vers le nord-ouest, moyen maintenant ; 0,5 km/h vers le sud-est, moyen à ta meilleure heure. Au bord, il peut être différent."
+    },
+    {
+     "nom": "fiche 18 (étang) : pas de ligne",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 28 (étang) : pas de ligne",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "de près : pastille avec distance",
+     "ok": true,
+     "detail": "0,9 km/h\ncourant au large\nà 4 km d'ici"
+    },
+    {
+     "nom": "bouton coupé : plus rien",
+     "ok": true,
+     "detail": {
+      "n": 0,
+      "ang": [],
+      "age": "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 06.",
+      "on": "now",
+      "note": false,
+      "badge": ""
+     }
+    },
+    {
+     "nom": "choix gardé après réouverture",
+     "ok": true,
+     "detail": 0
+    },
+    {
+     "nom": "rallumé",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : flèches gardées",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "retour du réseau : flèches là",
+     "ok": true,
+     "detail": "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 07."
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "place prise dans le téléphone < 200 Ko",
+     "ok": true,
+     "detail": 54381
+    }
+   ],
+   "erreurs": [],
+   "req": [
+    [
+     "16:06:39",
+     200,
+     "meta"
+    ],
+    [
+     "16:06:39",
+     200,
+     "courant"
+    ],
+    [
+     "16:07:55",
+     200,
+     "meta"
+    ],
+    [
+     "16:07:56",
+     200,
+     "courant"
+    ]
+   ]
+  },
+  {
+   "nom": "C-nuit",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "flèches affichées",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "une flèche par maille",
+     "ok": true,
+     "detail": [
+      61,
+      61
+     ]
+    },
+    {
+     "nom": "sens et force = API (maintenant)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "heure, jour du calcul et heure de réception écrits",
+     "ok": true,
+     "detail": "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08."
+    },
+    {
+     "nom": "pas de pastille de loin",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "les pastilles des postes passent devant",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "bouton Courant assez haut pour le pouce",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "Ma sortie (dans 4 jours) : autre heure",
+     "ok": true,
+     "detail": [
+      "Ma sortie (dim. 3 janv. 8 h)",
+      "Courant prévu pour dim. 3 janv. 8 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08."
+     ]
+    },
+    {
+     "nom": "sens et force = API (ma sortie)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 1 : ligne du courant",
+     "ok": true,
+     "detail": "Courant au large, à 4 km : 0,9 km/h vers le nord-ouest, moyen maintenant ; 0,5 km/h vers le sud-est, moyen à ta meilleure heure. Au bord, il peut être différent."
+    },
+    {
+     "nom": "fiche 18 (étang) : pas de ligne",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 28 (étang) : pas de ligne",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "de près : pastille avec distance",
+     "ok": true,
+     "detail": "0,9 km/h\ncourant au large\nà 4 km d'ici"
+    },
+    {
+     "nom": "bouton coupé : plus rien",
+     "ok": true,
+     "detail": {
+      "n": 0,
+      "ang": [],
+      "age": "Courant prévu pour mer. 30 déc. 17 h, calcul du mer. 30 déc., reçu mer. 30 déc. à 17 h 08.",
+      "on": "now",
+      "note": false,
+      "badge": ""
+     }
+    },
+    {
+     "nom": "choix gardé après réouverture",
+     "ok": true,
+     "detail": 0
+    },
+    {
+     "nom": "rallumé",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "nom": "place prise dans le téléphone < 200 Ko",
+     "ok": true,
+     "detail": 54381
+    }
+   ],
+   "erreurs": [],
+   "req": [
+    [
+     "16:08:02",
+     200,
+     "meta"
+    ],
+    [
+     "16:08:02",
+     200,
+     "courant"
+    ]
+   ]
+  },
+  {
+   "nom": "C5-muet",
+   "controles": [
+    {
+     "nom": "service du courant muet : l'appli s'affiche",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "et le dit",
+     "ok": true,
+     "detail": "Courant pas encore reçu."
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "req": []
+  }
+ ],
+ "bilan": "57/58"
+}
