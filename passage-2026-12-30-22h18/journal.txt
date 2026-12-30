@@ -1,0 +1,41 @@
+OK   liste branche 
+OK   liste main 
+OK   F1 même ordre, mêmes notes que main ["11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—","11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"]
+OK   0 erreur JS [[],[]]
+OK   rouge = postes 6, 11, 16, 23, 27 
+Ton heure de départ (06:00) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.
+
+MEILLEUR CHOIX
+68
+Digues du port de Carnon
+
+Mauguio-Carnon · 65 min de route · en pêche de 07 h 05 à 08 h 55
+
+⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).
+
+Meilleure heure : 08 h 00 (69/100, loup) · Calme, aube ou crépuscule · ressenti 4 °C
+
+Leurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,4 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].
+
+Ensuite : Embouchure du Lez et plage des Épis (68) · Grau du Prévost (68)
+
+Y aller (Maps)
+Waze
+Détails
+DEMAIN {"reco":"MEILLEUR CHOIX\n73\nDigues du port de Carnon\n\nMauguio-Carnon · 65 min de route · en pêche de 07 h 35 à 09 h 25\n\n⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).\n\nMeilleure heure : 08 h 00 (74/100, loup) · Calme, aube ou crépuscule · ressenti 10 °C\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,3 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nEnsuite : Embouchure du Petit Rhône (72) · Grau du Prévost (71)\n\nY aller (Maps)\nWaze\nDétails","liste":[{"id":11,"note":"73","feux":["⛔ Interdit"]},{"id":1,"note":"72","feux":[]},{"id":13,"note":"71","feux":[]},{"id":12,"note":"70","feux":[]},{"id":16,"note":"70","feux":["⛔ Interdit"]},{"id":6,"note":"68","feux":["⛔ Interdit"]},{"id":7,"note":"68","feux":[]},{"id":8,"note":"68","feux":[]},{"id":9,"note":"68","feux":[]},{"id":2,"note":"67","feux":[]},{"id":5,"note":"67","feux":[]},{"id":21,"note":"60","feux":[]},{"id":15,"note":"59","feux":[]},{"id":22,"note":"52","feux":[]},{"id":3,"note":"47","feux":[]},{"id":4,"note":"47","feux":[]},{"id":14,"note":"47","feux":[]},{"id":10,"note":"34","feux":[]},{"id":26,"note":"—","feux":["≈ Travaux"]},{"id":27,"note":"—","feux":["⛔ Interdit"]},{"id":23,"note":"—","feux":["⛔ Interdit"]},{"id":24,"note":"—","feux":[]},{"id":25,"note":"—","feux":[]},{"id":17,"note":"—","feux":[]},{"id":20,"note":"65","feux":[]},{"id":18,"note":"62","feux":[]},{"id":19,"note":"62","feux":[]},{"id":28,"note":"57","feux":[]},{"id":29,"note":"—","feux":[]}]}
+API 599 https://marine-api.open-meteo.com/v1/marine?latitude=43.44,43.48,43.4,43.3,43.25&longitude TypeError: fetch failed
+API 599 https://marine-api.open-meteo.com/v1/marine?latitude=43.44,43.48,43.4,43.3,43.25&longitude TypeError: fetch failed
+API 599 https://marine-api.open-meteo.com/v1/marine?latitude=43.44,43.48,43.4,43.3,43.25&longitude TypeError: fetch failed
+API 599 https://marine-api.open-meteo.com/v1/marine?latitude=43.44,43.48,43.4,43.3,43.25&longitude TypeError: fetch failed
+RATE liste du 21 déc. 
+22 DEC {"reco":"Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).","liste":[]}
+OK   0 erreur JS (rejeu) []
+PLANTAGE TypeError: Cannot read properties of null (reading 'click')
+    at evaluate (evaluate at fiche (/home/runner/work/Carte-peche/Carte-peche/outils/essai_feux/essai.js:29:45), <anonymous>:0:75)
+    at #evaluate (/home/runner/work/Carte-peche/Carte-peche/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/ExecutionContext.js:391:56)
+    at async ExecutionContext.evaluate (/home/runner/work/Carte-peche/Carte-peche/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/ExecutionContext.js:278:16)
+    at async IsolatedWorld.evaluate (/home/runner/work/Carte-peche/Carte-peche/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/IsolatedWorld.js:100:16)
+    at async CdpFrame.evaluate (/home/runner/work/Carte-peche/Carte-peche/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Frame.js:348:20)
+    at async CdpPage.evaluate (/home/runner/work/Carte-peche/Carte-peche/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Page.js:812:20)
+    at async fiche (/home/runner/work/Carte-peche/Carte-peche/outils/essai_feux/essai.js:29:37)
+    at async /home/runner/work/Carte-peche/Carte-peche/outils/essai_feux/essai.js:45:92

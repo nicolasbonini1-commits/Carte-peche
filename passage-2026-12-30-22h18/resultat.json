@@ -1,0 +1,375 @@
+{
+ "controles": [
+  {
+   "n": "liste branche",
+   "ok": true
+  },
+  {
+   "n": "liste main",
+   "ok": true
+  },
+  {
+   "n": "F1 même ordre, mêmes notes que main",
+   "ok": true,
+   "d": [
+    "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+    "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+   ]
+  },
+  {
+   "n": "0 erreur JS",
+   "ok": true,
+   "d": [
+    [],
+    []
+   ]
+  },
+  {
+   "n": "rouge = postes 6, 11, 16, 23, 27",
+   "ok": true
+  },
+  {
+   "n": "liste du 21 déc.",
+   "ok": false
+  },
+  {
+   "n": "0 erreur JS (rejeu)",
+   "ok": true,
+   "d": []
+  }
+ ],
+ "aujourdhui": [
+  {
+   "id": 11,
+   "note": "68",
+   "feux": [
+    "⛔ Interdit"
+   ]
+  },
+  {
+   "id": 12,
+   "note": "68",
+   "feux": []
+  },
+  {
+   "id": 13,
+   "note": "68",
+   "feux": []
+  },
+  {
+   "id": 16,
+   "note": "68",
+   "feux": [
+    "⛔ Interdit"
+   ]
+  },
+  {
+   "id": 1,
+   "note": "66",
+   "feux": []
+  },
+  {
+   "id": 6,
+   "note": "64",
+   "feux": [
+    "⛔ Interdit"
+   ]
+  },
+  {
+   "id": 8,
+   "note": "63",
+   "feux": []
+  },
+  {
+   "id": 15,
+   "note": "56",
+   "feux": []
+  },
+  {
+   "id": 2,
+   "note": "53",
+   "feux": []
+  },
+  {
+   "id": 9,
+   "note": "53",
+   "feux": []
+  },
+  {
+   "id": 5,
+   "note": "52",
+   "feux": []
+  },
+  {
+   "id": 7,
+   "note": "52",
+   "feux": []
+  },
+  {
+   "id": 22,
+   "note": "52",
+   "feux": []
+  },
+  {
+   "id": 21,
+   "note": "51",
+   "feux": []
+  },
+  {
+   "id": 14,
+   "note": "32",
+   "feux": []
+  },
+  {
+   "id": 3,
+   "note": "29",
+   "feux": []
+  },
+  {
+   "id": 4,
+   "note": "29",
+   "feux": []
+  },
+  {
+   "id": 10,
+   "note": "20",
+   "feux": []
+  },
+  {
+   "id": 26,
+   "note": "—",
+   "feux": [
+    "≈ Travaux"
+   ]
+  },
+  {
+   "id": 27,
+   "note": "—",
+   "feux": [
+    "⛔ Interdit"
+   ]
+  },
+  {
+   "id": 23,
+   "note": "—",
+   "feux": [
+    "⛔ Interdit"
+   ]
+  },
+  {
+   "id": 24,
+   "note": "—",
+   "feux": []
+  },
+  {
+   "id": 25,
+   "note": "—",
+   "feux": []
+  },
+  {
+   "id": 17,
+   "note": "—",
+   "feux": []
+  },
+  {
+   "id": 20,
+   "note": "63",
+   "feux": []
+  },
+  {
+   "id": 28,
+   "note": "61",
+   "feux": []
+  },
+  {
+   "id": 18,
+   "note": "60",
+   "feux": []
+  },
+  {
+   "id": 19,
+   "note": "60",
+   "feux": []
+  },
+  {
+   "id": 29,
+   "note": "—",
+   "feux": []
+  }
+ ],
+ "reco": "Ton heure de départ (06:00) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.\n\nMEILLEUR CHOIX\n68\nDigues du port de Carnon\n\nMauguio-Carnon · 65 min de route · en pêche de 07 h 05 à 08 h 55\n\n⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).\n\nMeilleure heure : 08 h 00 (69/100, loup) · Calme, aube ou crépuscule · ressenti 4 °C\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,4 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nEnsuite : Embouchure du Lez et plage des Épis (68) · Grau du Prévost (68)\n\nY aller (Maps)\nWaze\nDétails",
+ "demain": {
+  "reco": "MEILLEUR CHOIX\n73\nDigues du port de Carnon\n\nMauguio-Carnon · 65 min de route · en pêche de 07 h 35 à 09 h 25\n\n⛔ Interdit : pêche interdite depuis les ouvrages du port, digue comprise très probablement (à confirmer à la capitainerie).\n\nMeilleure heure : 08 h 00 (74/100, loup) · Calme, aube ou crépuscule · ressenti 10 °C\n\nLeurre : S1 Patchinko (Ghost Lançon, Mat White) en zigzag avec pauses ; sinon M1 en coloris naturel, linéaire lent. Eau à 13,3 °C : commence près du fond, surface en court essai [P] à vérifier ; tout en plus lent [S].\n\nEnsuite : Embouchure du Petit Rhône (72) · Grau du Prévost (71)\n\nY aller (Maps)\nWaze\nDétails",
+  "liste": [
+   {
+    "id": 11,
+    "note": "73",
+    "feux": [
+     "⛔ Interdit"
+    ]
+   },
+   {
+    "id": 1,
+    "note": "72",
+    "feux": []
+   },
+   {
+    "id": 13,
+    "note": "71",
+    "feux": []
+   },
+   {
+    "id": 12,
+    "note": "70",
+    "feux": []
+   },
+   {
+    "id": 16,
+    "note": "70",
+    "feux": [
+     "⛔ Interdit"
+    ]
+   },
+   {
+    "id": 6,
+    "note": "68",
+    "feux": [
+     "⛔ Interdit"
+    ]
+   },
+   {
+    "id": 7,
+    "note": "68",
+    "feux": []
+   },
+   {
+    "id": 8,
+    "note": "68",
+    "feux": []
+   },
+   {
+    "id": 9,
+    "note": "68",
+    "feux": []
+   },
+   {
+    "id": 2,
+    "note": "67",
+    "feux": []
+   },
+   {
+    "id": 5,
+    "note": "67",
+    "feux": []
+   },
+   {
+    "id": 21,
+    "note": "60",
+    "feux": []
+   },
+   {
+    "id": 15,
+    "note": "59",
+    "feux": []
+   },
+   {
+    "id": 22,
+    "note": "52",
+    "feux": []
+   },
+   {
+    "id": 3,
+    "note": "47",
+    "feux": []
+   },
+   {
+    "id": 4,
+    "note": "47",
+    "feux": []
+   },
+   {
+    "id": 14,
+    "note": "47",
+    "feux": []
+   },
+   {
+    "id": 10,
+    "note": "34",
+    "feux": []
+   },
+   {
+    "id": 26,
+    "note": "—",
+    "feux": [
+     "≈ Travaux"
+    ]
+   },
+   {
+    "id": 27,
+    "note": "—",
+    "feux": [
+     "⛔ Interdit"
+    ]
+   },
+   {
+    "id": 23,
+    "note": "—",
+    "feux": [
+     "⛔ Interdit"
+    ]
+   },
+   {
+    "id": 24,
+    "note": "—",
+    "feux": []
+   },
+   {
+    "id": 25,
+    "note": "—",
+    "feux": []
+   },
+   {
+    "id": 17,
+    "note": "—",
+    "feux": []
+   },
+   {
+    "id": 20,
+    "note": "65",
+    "feux": []
+   },
+   {
+    "id": 18,
+    "note": "62",
+    "feux": []
+   },
+   {
+    "id": 19,
+    "note": "62",
+    "feux": []
+   },
+   {
+    "id": 28,
+    "note": "57",
+    "feux": []
+   },
+   {
+    "id": 29,
+    "note": "—",
+    "feux": []
+   }
+  ]
+ },
+ "fiche26": {
+  "feux": [
+   "≈ Travaux : dragage au pied du phare, vu le 22 déc. 2026 : eau plus trouble que l'estimation, qui n'en tient pas compte."
+  ],
+  "jour": [
+   "62\n1. 22 h 00 – 23 h 00\n\nnuit · Nuit sombre, mer calme · mistral (N) 14 km/h · mer calme · ressenti 6 °C · départ de Poulx vers 20 h 18\n\nEau claire · coloris clair (nuit sombre : un coloris clair se voit mieux)\n\nPrès du fond en premier (eau à 12,9 °C, sous 14 "
+  ]
+ },
+ "veille22": {
+  "reco": "Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).",
+  "liste": []
+ }
+}
