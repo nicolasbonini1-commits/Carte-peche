@@ -1,6 +1,6 @@
 # Chantier 11 — Flèches du courant (30 déc. 2026)
 
-**État : mis en ligne (v37), accord de Nico 30 déc. 18 h 04.**
+**État : mis en ligne (v37), accord de Nico 30 déc. 18 h 04, commit 5f0fe32, vue en ligne à 18 h 05, contrôle du vrai site 78/78 `essais-courant/passage-2026-12-30-18h04/`.**
 
 Demandes de Nico : 16 h 51 « notifier via des flèches le courant, si possible actualisé » ; 17 h 28 : flèches trop grosses, pas à l'échelle, et il manque le courant des fleuves et chenaux. La 1re version (SMOC, 8 km) est abandonnée.
 
