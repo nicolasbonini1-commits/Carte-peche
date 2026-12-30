@@ -47,7 +47,7 @@ const cap = async (p, n) => { await haut(p); await pret(p); await sleep(3500); a
     await bouton(page, "carte"); await poser(page, la, lo, z); const a = await etat(page); await bouton(page, w); const e = await etat(page); ok(r, `${n} (zoom ${z}) → ${w} : la carte ne bouge pas`, m(a, e) < 2 && a.z === e.z && e.vue === w, { m: Math.round(m(a, e)), z: e.z, poste: e.poste, note: e.note });
   }
   { // fiche 11 ouverte puis fermée, la carte montre le Ponant ; un vrai glissement du doigt doit suffire à oublier la fiche
-    await bouton(page, "carte"); await poser(page, 43.5535, 4.0995, 15); await fiche(page, 11); await fermer(page); await haut(page); await sleep(800); const suivi = [await etat(page)];
+    await bouton(page, "carte"); await poser(page, 43.5535, 4.0995, 15); await fiche(page, 11); await fermer(page); /* ouvrir une fiche place la carte sur le poste : on la remet au Ponant */ await poser(page, 43.5535, 4.0995, 15); await haut(page); await sleep(800); const suivi = [await etat(page)];
     const x = await page.$eval("#map", e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }), X = x.x + x.w / 2, Y = x.y + x.h * 0.7, c = await page.createCDPSession(), t = (type, X, Y) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: X, y: Y }] });
     await page.screenshot({ path: `${OUT}/glisser_avant.png`, captureBeyondViewport: false });
     await t("touchStart", X, Y); for (let k = 1; k <= 8; k++) { await t("touchMove", X + 5 * k, Y - 4 * k); await sleep(40); } await t("touchEnd"); await sleep(1500); const a = await etat(page); suivi.push(a);
