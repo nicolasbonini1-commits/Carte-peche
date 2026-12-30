@@ -53,6 +53,41 @@
   // dir = d'où vient le vent. S'il vient de la direction où regarde le poste, il arrive de la mer.
   M.onshore = (spot, windSpeed, windDir) => windSpeed * Math.cos(rad(M.angleDiff(windDir, spot.seaward)));
 
+  // ---------- Feux d'un poste (essai du 30 déc. 2026, demande de Nico) ----------
+  // But : écarter la veille les postes où il ne sert à rien d'aller. La note et l'ordre du classement ne changent pas.
+  //  noir   = mer démontée ou gros vent venant de la mer. Le vent est compté selon l'orientation du poste (seaward) : un vent de terre
+  //           (nord sur cette côte) pousse la mer vers le large et ne compte pas, sauf au-delà de rafMax.
+  //  rouge  = accès ou pêche interdits (champ `interdit` de js/spots.js) : le poste reste proposé, avec la mention.
+  //  orange = fleuve en crue : simple information. L'eau sale seule n'exclut pas le loup (36 vidéos triées le 30 déc. [V]).
+  // Tous les seuils sont [P], à caler avec les relevés de Nico.
+  M.FEUX = { hsOuvrage: 1.5, hsPlage: 1.8, rafMer: 50, rafMax: 90, rafGene: 45, crue: 3, partNoire: 0.5 };
+  M.feuNoir = (spot, c) => {
+    const X = M.FEUX, plage = spot.type === "plage_barres" || spot.type === "plage_lisse", raf = c.gustMax ?? c.gust, f1 = v => v.toFixed(1).replace(".", ",");
+    if (c.hsLocal != null && c.hsLocal >= (plage ? X.hsPlage : X.hsOuvrage)) return `mer démontée, ~${f1(c.hsLocal)} m au poste`;
+    const mer = raf != null && c.windDir != null ? M.onshore(spot, raf, c.windDir) : 0;
+    if (mer >= X.rafMer) return `gros vent de mer (${M.compass(c.windDir)}), rafales ${Math.round(raf)} km/h`;
+    if (raf >= X.rafMax) return `vent trop fort, rafales ${Math.round(raf)} km/h`;
+    return null;
+  };
+  // cs = conditions heure par heure de la sortie (avec t) ; noms = { rhone: "Rhône", … }. Renvoie les feux allumés, le plus grave d'abord.
+  M.feux = (spot, cs, noms) => {
+    const X = M.FEUX, out = [], n = cs.map(c => M.feuNoir(spot, c)), k = n.filter(Boolean).length;
+    if (k && k >= cs.length * X.partNoire) out.push({ feu: "noir", titre: "Pas la peine d'y aller", txt: n.find(Boolean) + (k < cs.length ? ` (${k} h sur ${cs.length})` : "") });
+    if (spot.interdit) out.push({ feu: "rouge", titre: "Interdit", txt: spot.interdit });
+    const best = {};
+    cs.forEach(c => Object.entries(c.crue || {}).forEach(([r, m]) => { const R = M.TURB.rivers[r], e = R && R.k[spot.id]; if (e >= 0.2 && m >= X.crue && !(best[r] >= m)) best[r] = m; }));
+    Object.entries(best).forEach(([r, m]) => out.push({ feu: "orange", titre: "Fleuve en crue", txt: `${noms && noms[r] || r} monté à ${m.toFixed(1).replace(".", ",")} fois son débit habituel dans les 4 derniers jours : eau chargée, débris possibles` }));
+    // Vent gênant : seuil [P] tiré d'une seule sortie (Agde, 22 déc. 2026) : 45 à 50 km/h donnés par l'ECMWF, touches impossibles à sentir. Le plus fort des deux modèles.
+    const g = cs.map(c => c.gustMax ?? c.gust ?? 0), gm = Math.max(0, ...g);
+    if (!out.some(f => f.feu === "noir") && g.filter(v => v >= X.rafGene).length >= Math.max(1, cs.length * X.partNoire)) out.push({ feu: "orange", titre: "Vent gênant", txt: `rafales jusqu'à ${Math.round(gm)} km/h : touches difficiles à sentir` });
+    // Travaux vus sur place : feu orange pendant 45 jours [P] après la date où ils ont été vus (fin réelle inconnue).
+    const w = spot.travaux, t0 = cs.length && cs[0].t;
+    if (w && t0 && t0 - new Date(w.vu + "T00:00") >= 0 && t0 - new Date(w.vu + "T00:00") < 45 * 86400000) out.push({ feu: "orange", titre: "Travaux", txt: w.txt });
+    return out;
+  };
+  // Température ressentie (formule de refroidissement éolien d'Environnement Canada, valable à 10 °C et moins et dès 5 km/h).
+  M.ressenti = (t, v) => t == null ? null : t > 10 || !(v >= 5) ? t : 13.12 + 0.6215 * t + (0.3965 * t - 11.37) * Math.pow(v, 0.16);
+
   // Houle au poste : la houle du large est réduite si elle n'arrive pas de face. [P]
   M.localWave = (spot, hs, waveDir) => {
     if (hs == null) return null;
