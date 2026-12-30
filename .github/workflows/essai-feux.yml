@@ -32,6 +32,10 @@ jobs:
           set -o pipefail
           python3 -m http.server 8080 > /dev/null 2>&1 &
           (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          U=https://nicolasbonini1-commits.github.io/Carte-peche/
+          for k in $(seq 1 40); do curl -sS -m 20 "${U}sw.js?$k" | grep -q carte-peche-v40 && echo "en ligne : v40, vu à $(date '+%Hh%M')" | tee /tmp/out/en_ligne.txt && break; sleep 15; done
+          [ -s /tmp/out/en_ligne.txt ] || { echo "pas encore publié"; exit 1; }
+          export BR=$U
           sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_feux/essai.js 2>&1 | tee /tmp/out/journal.txt
       - if: always()
         run: |

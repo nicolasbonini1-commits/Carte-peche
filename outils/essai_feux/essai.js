@@ -1,7 +1,7 @@
 // Essai « feux » (30 déc. 2026) : Chrome sans écran, vraies API, taille téléphone. Résultats : branche essais-feux.
 //  F1 même ordre et mêmes notes que main, à réponses égales ; F2 images du jour ; F3 « veille du 22 déc. » rejouée (météo relue après coup, pas celle affichée ce soir-là).
 const puppeteer = require("puppeteer"), fs = require("fs");
-const BR = "http://localhost:8080/", MAIN = "http://localhost:8081/", OUT = "/tmp/out", sleep = ms => new Promise(r => setTimeout(r, ms));
+const BR = process.env.BR || "http://localhost:8080/", MAIN = "http://localhost:8081/", OUT = "/tmp/out", sleep = ms => new Promise(r => setTimeout(r, ms));
 const res = { controles: [] }, ok = (n, c, d) => { res.controles.push({ n, ok: !!c, d }); console.log(c ? "OK  " : "RATE", n, d == null ? "" : JSON.stringify(d).slice(0, 700)); };
 const cle = u => u.replace(",temperature_2m", ""), garde = new Map();
 async function ouvrir(b, { date, api } = {}) {
