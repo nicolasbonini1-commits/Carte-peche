@@ -1,0 +1,1574 @@
+{
+ "genere": "2026-12-30T18:23:58.825Z",
+ "cas": [
+  {
+   "nom": "G1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-main-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": [],
+   "classement": "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "G1-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:68,12:68,13:68,16:68,1:66,6:64,8:63,15:56,2:53,9:53,5:52,7:52,22:52,21:51,14:32,3:29,4:29,10:20,26:—,27:—,23:—,24:—,25:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "G2-meme-poste",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "relief après la fiche 1",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "1",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 2",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "2",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 3",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "3",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 4",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "4",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 5",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "5",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 6",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "6",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 7",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "7",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 8",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 9",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "9",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 10",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "10",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 11",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "11",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 12",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "12",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 13",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "13",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 14",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "14",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 15",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "15",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 16",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "16",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 17",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "17",
+      "note": "Pointe de Beauduc – grau de l'étang (vidéo) : le relevé (2013) montre une lagune à cet endroit : la côte a bougé depuis."
+     }
+    },
+    {
+     "nom": "relief après la fiche 18",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "18",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 19",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "19",
+      "note": "Ponant B – pointe de la pinède : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "relief après la fiche 20",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "20",
+      "note": "Ponant C – arrivée du Vidourle : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "relief après la fiche 21",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "21",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 22",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "22",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 23",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "23",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 24",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "24",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 25",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "25",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 26",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "26",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 27",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "27",
+      "note": ""
+     }
+    },
+    {
+     "nom": "relief après la fiche 28",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "28",
+      "note": "Pointe Courte (canal de Sète, étang de Thau) : l'étang de Thau n'a pas été mesuré ici."
+     }
+    },
+    {
+     "nom": "relief après la fiche 29",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "29",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 1",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "1",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 2",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "2",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 3",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "3",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 4",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "4",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 5",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "5",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 6",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "6",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 7",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "7",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 8",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 9",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "9",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 10",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "10",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 11",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "11",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 12",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "12",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 13",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "13",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 14",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "14",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 15",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "15",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 16",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "16",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 17",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "17",
+      "note": "Pointe de Beauduc – grau de l'étang (vidéo) : le relevé (2013) montre une lagune à cet endroit : la côte a bougé depuis."
+     }
+    },
+    {
+     "nom": "loup après la fiche 18",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "18",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 19",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "19",
+      "note": "Ponant B – pointe de la pinède : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "loup après la fiche 20",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "20",
+      "note": "Ponant C – arrivée du Vidourle : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "loup après la fiche 21",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "21",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 22",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "22",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 23",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "23",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 24",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "24",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 25",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "25",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 26",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "26",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 27",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "27",
+      "note": ""
+     }
+    },
+    {
+     "nom": "loup après la fiche 28",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "28",
+      "note": "Pointe Courte (canal de Sète, étang de Thau) : l'étang de Thau n'a pas été mesuré ici."
+     }
+    },
+    {
+     "nom": "loup après la fiche 29",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "poste": "29",
+      "note": ""
+     }
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": []
+  },
+  {
+   "nom": "G3-sur-place",
+   "controles": [
+    {
+     "nom": "passe du Ponant (zoom 15) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "passe du Ponant (zoom 15) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "étang du Ponant (zoom 15) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "19",
+      "note": "Ponant B – pointe de la pinède : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "étang du Ponant (zoom 15) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "19",
+      "note": "Ponant B – pointe de la pinède : l'étang du Ponant n'a pas été mesuré."
+     }
+    },
+    {
+     "nom": "Ponant de plus loin (zoom 13) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 13,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "Ponant de plus loin (zoom 13) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 13,
+      "poste": "8",
+      "note": ""
+     }
+    },
+    {
+     "nom": "entre deux postes, Petit Travers (zoom 15) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "",
+      "note": ""
+     }
+    },
+    {
+     "nom": "entre deux postes, Petit Travers (zoom 15) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 15,
+      "poste": "",
+      "note": "Pas de zone loup ici : elles sont calculées seulement autour des postes."
+     }
+    },
+    {
+     "nom": "Petit Rhône (zoom 14) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 14,
+      "poste": "1",
+      "note": ""
+     }
+    },
+    {
+     "nom": "Petit Rhône (zoom 14) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 14,
+      "poste": "1",
+      "note": ""
+     }
+    },
+    {
+     "nom": "port de Sète (zoom 14) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 14,
+      "poste": "",
+      "note": ""
+     }
+    },
+    {
+     "nom": "port de Sète (zoom 14) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 14,
+      "poste": "",
+      "note": "Pas de zone loup ici : elles sont calculées seulement autour des postes."
+     }
+    },
+    {
+     "nom": "toute la côte (zoom 10) → relief : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 10,
+      "poste": "",
+      "note": "Zoome sur la côte, ou choisis un poste."
+     }
+    },
+    {
+     "nom": "toute la côte (zoom 10) → loup : la carte ne bouge pas",
+     "ok": true,
+     "detail": {
+      "m": 0,
+      "z": 10,
+      "poste": "",
+      "note": ""
+     }
+    },
+    {
+     "nom": "fiche 11, puis carte bougée au doigt au Ponant : reste au Ponant",
+     "ok": true,
+     "detail": {
+      "x": {
+       "x": 17,
+       "y": 138.78125,
+       "w": 378,
+       "h": 475.796875
+      },
+      "suivi": [
+       [
+        "43.5535",
+        "4.0995",
+        15,
+        ""
+       ],
+       [
+        "43.5525",
+        "4.0978",
+        15,
+        ""
+       ],
+       [
+        "43.5525",
+        "4.0978",
+        15,
+        "8"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nom": "G4-continuite",
+   "controles": [
+    {
+     "nom": "poste 1, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 11.2,
+      "voisin": 12.7,
+      "n": 2038
+     }
+    },
+    {
+     "nom": "poste 1, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 13,
+      "voisin": 11.6,
+      "n": 1830
+     }
+    },
+    {
+     "nom": "poste 2, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 12.3,
+      "voisin": 12.7,
+      "n": 1407
+     }
+    },
+    {
+     "nom": "poste 2, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 6.5,
+      "voisin": 6,
+      "n": 979
+     }
+    },
+    {
+     "nom": "poste 3, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 13.6,
+      "voisin": 14.2,
+      "n": 1378
+     }
+    },
+    {
+     "nom": "poste 3, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 14.9,
+      "voisin": 14.8,
+      "n": 1235
+     }
+    },
+    {
+     "nom": "poste 4, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 20.5,
+      "voisin": 22.3,
+      "n": 1209
+     }
+    },
+    {
+     "nom": "poste 4, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 13.2,
+      "voisin": 13.6,
+      "n": 1558
+     }
+    },
+    {
+     "nom": "poste 5, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 13.5,
+      "voisin": 13.3,
+      "n": 1560
+     }
+    },
+    {
+     "nom": "poste 5, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 21,
+      "voisin": 19.6,
+      "n": 1395
+     }
+    },
+    {
+     "nom": "poste 6, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 17.9,
+      "voisin": 15.7,
+      "n": 1248
+     }
+    },
+    {
+     "nom": "poste 6, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 27.5,
+      "voisin": 28.8,
+      "n": 428
+     }
+    },
+    {
+     "nom": "poste 7, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 12.5,
+      "voisin": 12.6,
+      "n": 2441
+     }
+    },
+    {
+     "nom": "poste 7, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 16.6,
+      "voisin": 17.1,
+      "n": 1110
+     }
+    },
+    {
+     "nom": "poste 8, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 16.8,
+      "voisin": 16.5,
+      "n": 952
+     }
+    },
+    {
+     "nom": "poste 8, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 11,
+      "voisin": 13.3,
+      "n": 1086
+     }
+    },
+    {
+     "nom": "poste 9, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 11.4,
+      "voisin": 12.1,
+      "n": 964
+     }
+    },
+    {
+     "nom": "poste 9, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 9,
+      "voisin": 12,
+      "n": 760
+     }
+    },
+    {
+     "nom": "poste 10, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 19.2,
+      "voisin": 20.2,
+      "n": 826
+     }
+    },
+    {
+     "nom": "poste 10, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 17.2,
+      "voisin": 15.3,
+      "n": 1019
+     }
+    },
+    {
+     "nom": "poste 11, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 18.4,
+      "voisin": 20.3,
+      "n": 1432
+     }
+    },
+    {
+     "nom": "poste 11, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 15.3,
+      "voisin": 15.7,
+      "n": 809
+     }
+    },
+    {
+     "nom": "poste 12, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 31.9,
+      "voisin": 31.3,
+      "n": 696
+     }
+    },
+    {
+     "nom": "poste 12, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 18.2,
+      "voisin": 18.9,
+      "n": 970
+     }
+    },
+    {
+     "nom": "poste 13, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 16.3,
+      "voisin": 17.8,
+      "n": 1398
+     }
+    },
+    {
+     "nom": "poste 13, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 15.3,
+      "voisin": 13,
+      "n": 770
+     }
+    },
+    {
+     "nom": "poste 14, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 23.7,
+      "voisin": 26,
+      "n": 603
+     }
+    },
+    {
+     "nom": "poste 14, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 19.5,
+      "voisin": 19.2,
+      "n": 929
+     }
+    },
+    {
+     "nom": "poste 15, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 19.5,
+      "voisin": 19.2,
+      "n": 1444
+     }
+    },
+    {
+     "nom": "poste 15, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 22.9,
+      "voisin": 22.8,
+      "n": 971
+     }
+    },
+    {
+     "nom": "poste 16, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 20.8,
+      "voisin": 20.1,
+      "n": 1980
+     }
+    },
+    {
+     "nom": "poste 16, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 26.5,
+      "voisin": 25.3,
+      "n": 1119
+     }
+    },
+    {
+     "nom": "poste 17, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 26.7,
+      "voisin": 26.5,
+      "n": 123
+     }
+    },
+    {
+     "nom": "poste 17, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 26.3,
+      "voisin": 27.8,
+      "n": 618
+     }
+    },
+    {
+     "nom": "poste 18, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 29.9,
+      "voisin": 33.7,
+      "n": 242
+     }
+    },
+    {
+     "nom": "poste 18, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 12.6,
+      "voisin": 13.3,
+      "n": 582
+     }
+    },
+    {
+     "nom": "poste 19, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 0,
+      "voisin": 0,
+      "n": 0
+     }
+    },
+    {
+     "nom": "poste 19, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 12.6,
+      "voisin": 13.3,
+      "n": 582
+     }
+    },
+    {
+     "nom": "poste 20, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 4,
+      "joint": 0,
+      "voisin": 0,
+      "n": 0
+     }
+    },
+    {
+     "nom": "poste 20, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 36.8,
+      "voisin": 37,
+      "n": 213
+     }
+    },
+    {
+     "nom": "poste 21, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 11.8,
+      "voisin": 11.7,
+      "n": 1914
+     }
+    },
+    {
+     "nom": "poste 21, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 25.2,
+      "voisin": 25.9,
+      "n": 615
+     }
+    },
+    {
+     "nom": "poste 22, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 25,
+      "voisin": 23.5,
+      "n": 1288
+     }
+    },
+    {
+     "nom": "poste 22, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 20.2,
+      "voisin": 20.1,
+      "n": 1262
+     }
+    },
+    {
+     "nom": "poste 23, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 25.2,
+      "voisin": 24.7,
+      "n": 875
+     }
+    },
+    {
+     "nom": "poste 23, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 16.8,
+      "voisin": 13.6,
+      "n": 914
+     }
+    },
+    {
+     "nom": "poste 24, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 23,
+      "voisin": 23.3,
+      "n": 1350
+     }
+    },
+    {
+     "nom": "poste 24, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 16.6,
+      "voisin": 17.8,
+      "n": 1591
+     }
+    },
+    {
+     "nom": "poste 25, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 24.2,
+      "voisin": 24.2,
+      "n": 1167
+     }
+    },
+    {
+     "nom": "poste 25, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 17.9,
+      "voisin": 19.5,
+      "n": 931
+     }
+    },
+    {
+     "nom": "poste 26, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 13.6,
+      "voisin": 13.5,
+      "n": 2732
+     }
+    },
+    {
+     "nom": "poste 26, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 8.9,
+      "voisin": 8.6,
+      "n": 1413
+     }
+    },
+    {
+     "nom": "poste 27, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 9,
+      "joint": 19.8,
+      "voisin": 20.9,
+      "n": 1485
+     }
+    },
+    {
+     "nom": "poste 27, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 4,
+      "joint": 19.2,
+      "voisin": 20,
+      "n": 503
+     }
+    },
+    {
+     "nom": "poste 28, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 0,
+      "voisin": 0,
+      "n": 0
+     }
+    },
+    {
+     "nom": "poste 28, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 101.7,
+      "voisin": 78.5,
+      "n": 3
+     }
+    },
+    {
+     "nom": "poste 29, zoom 16 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 23,
+      "voisin": 25.9,
+      "n": 1019
+     }
+    },
+    {
+     "nom": "poste 29, zoom 14 : pas de joint",
+     "ok": true,
+     "detail": {
+      "carreaux": 6,
+      "joint": 24.3,
+      "voisin": 23,
+      "n": 838
+     }
+    },
+    {
+     "nom": "plus d'image pâle du Shom, aucun carreau manquant",
+     "ok": true,
+     "detail": [
+      0,
+      []
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "G5-toucher",
+   "controles": [
+    {
+     "nom": "entre Carnon et Palavas : fond du Shom",
+     "ok": true,
+     "detail": "Fond ≈ 7,7 m\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nCourant ≈ 0,1 km/h vers le sud-ouest (Shom, 20 h)"
+    },
+    {
+     "nom": "devant l'Espiguette : fond du Shom",
+     "ok": true,
+     "detail": "Fond ≈ 3,4 m\nrelevé laser du Shom, oct. 2014, ± 30 à 50 cm\nCourant ≈ 0,1 km/h vers le nord-ouest (Shom, 20 h)"
+    },
+    {
+     "nom": "entre Marseillan et Sète : fond du Shom",
+     "ok": true,
+     "detail": "Fond ≈ 2,6 m\nrelevé laser du Shom, oct. 2014, ± 30 à 50 cm\nCourant ≈ 0,4 km/h vers le sud-ouest (Shom, 20 h)"
+    }
+   ]
+  },
+  {
+   "nom": "G6-jour",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": []
+  },
+  {
+   "nom": "G6-nuit",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "ombrage": 0,
+   "rates": []
+  },
+  {
+   "nom": "G7-vitesse",
+   "controles": [
+    {
+     "nom": "carte repeinte en moins de 3 s",
+     "ok": true,
+     "detail": [
+      167,
+      130,
+      152,
+      139
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "G8-hors-reseau",
+   "controles": [
+    {
+     "nom": "vue Fonds gardée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "hors réseau : fonds déjà vus affichés",
+     "ok": true,
+     "detail": [
+      9,
+      9
+     ]
+    },
+    {
+     "nom": "retour du réseau : les fonds jamais vus arrivent seuls",
+     "ok": true,
+     "detail": 6
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  }
+ ],
+ "bilan": "164/164"
+}
