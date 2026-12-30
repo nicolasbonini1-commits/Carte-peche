@@ -184,6 +184,9 @@
     const pose = [], loin = (x, y, d) => pose.every(([i, j]) => Math.hypot(i - x, j - y) >= d);
     const ici = (x, y) => crs.unproject(L.point(a.x + (x + 0.5) / n * (c.x - a.x), a.y + (y + 0.5) / n * (c.y - a.y)));
     const q = f.pt ? crs.project(L.latLng(f.pt[0], f.pt[1])) : null, X = q ? (q.x - a.x) / (c.x - a.x) * n : n / 2, Y = q ? (q.y - a.y) / (c.y - a.y) * n : n / 2;
+    // Ni sur le poste, ni sur l'étoile
+    const z = aViser(s, f); pose.push([X, Y]);
+    if (z) { const w = crs.project(L.latLng(z.lat, z.lon)), x = (w.x - a.x) / (c.x - a.x) * n, y = (w.y - a.y) / (c.y - a.y) * n; pose.push([x, y], [x + 24, y]); }
     // Pour chaque mètre : les points du trait les plus proches du poste, espacés d'au moins 45 m, quatre au plus
     for (let e = 1; e <= 12; e++) {
       const t = [];
@@ -192,7 +195,6 @@
       for (const [, x, y] of t) { if (nb === 4) break; if (!loin(x, y, 30) || (nb && !loin(x, y, 55))) continue; pose.push([x, y]); nb++; L.marker(ici(x, y), { interactive: false, keyboard: false, icon: L.divIcon({ className: "prof-txt", html: `${e} m`, iconSize: [34, 16] }) }).addTo(reliefReperes); }
     }
     if (f.pt) L.circle(f.pt, { radius: PORTEE, color: "#d3222a", weight: 2, dashArray: "6 5", fill: false, interactive: false, className: "portee" }).addTo(reliefReperes);
-    const z = aViser(s, f);
     if (z) L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }), zIndexOffset: 2000 }).addTo(reliefReperes);
   }
   function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
@@ -1271,12 +1273,14 @@
     return `<h3>Zone loup : où lancer d'abord <small>(essai)</small></h3><p class="sub">${esc(etatZone(z).txt)}</p>
       <div class="zones">${zs.map(([k, y]) => y.sans ? `<span class="sub">${esc(y.nom)} : pas de zone, ${esc(y.sans)}.</span>` : `<button type="button" class="btn small" data-zone="${k}"${k === String(s.id) ? ' id="loupBtn"' : ""}><i class="z-${etatZone(y).e}"></i>${k === String(s.id) ? "Ce poste" : esc(y.nom)} <small>${etatZone(y).court}</small></button>`).join("")}</div>`;
   }
-  function voirZone(k) { closeSheet(); choisirEau("loup"); map.closePopup(); map.setView(window.ZONES[k].pt, 17, { animate: false }); $("#carteMer").scrollIntoView({ block: "start" }); }
+  function voirZone(k) { closeSheet(); choisirEau("loup"); map.closePopup(); map.setView(window.ZONES[k].pt, 17, { animate: false }); montrerCarte(); }
+  // Haut de la carte juste sous le bandeau fixe : calculé, car la marge CSS (scroll-margin) n'est pas suivie par tous les Chrome (essai du 30 déc.)
+  function montrerCarte() { const b = $("#banner"), h = $(".top").offsetHeight + (b.hidden ? 0 : b.offsetHeight); window.scrollTo(0, window.scrollY + $("#carteMer").getBoundingClientRect().top - h - 6); }
   function voirRelief(s, vue = "relief", defiler = true) {
     const f = window.FONDS[s.id];
     closeSheet(); choisirEau(vue); map.closePopup();
     map.setView(f.pt ? f.pt : [(f.g[0] + f.g[2]) / 2, (f.g[1] + f.g[3]) / 2], vue === "loup" ? 17 : 16, { animate: false });
-    if (defiler) $("#carteMer").scrollIntoView({ block: "start" });
+    if (defiler) montrerCarte();
   }
   // Pêche de zone : petits points gris des postes voisins, visibles seulement quand la fiche du poste est ouverte.
   let autourLayer = null;

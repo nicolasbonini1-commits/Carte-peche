@@ -57,9 +57,11 @@ const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click
     await g.evaluate(t => localStorage.setItem("cp_theme", JSON.stringify(t)), th); await g.reload({ waitUntil: "domcontentloaded" }); ok(k, "liste affichée", await liste(g)); await sleep(15000);
     ok(k, `thème ${th}`, (await g.evaluate(() => document.documentElement.dataset.theme || document.body.dataset.theme)) === th);
     ok(k, "vue de départ : Carte", (await g.$$eval("[data-eau].on", x => x.map(y => y.dataset.eau).join())) === "carte");
-    const cap = async n => { await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(6000); await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(400);
-      const h = await g.evaluate(() => { const y = document.querySelector("#carteMer").getBoundingClientRect().top; return { y, vus: [...document.querySelectorAll("[data-eau]")].filter(b => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).length }; }); ok(k, `les 3 boutons visibles (${n})`, h.vus === 3, h);
-      await g.screenshot({ path: `${OUT}/vue_${n}_${th}.png`, captureBeyondViewport: false }); };
+    const haut = () => g.evaluate(() => { const b = document.querySelector("#banner"); scrollTo(0, scrollY + document.querySelector("#carteMer").getBoundingClientRect().top - document.querySelector(".top").offsetHeight - (b.hidden ? 0 : b.offsetHeight) - 6); });
+    const vus = () => g.evaluate(() => [...document.querySelectorAll("[data-eau]")].filter(b => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).length);
+    const cap = async n => { await haut(); await sleep(6000); await haut(); await sleep(400); await g.screenshot({ path: `${OUT}/vue_${n}_${th}.png`, captureBeyondViewport: false }); };
+    for (const q of ["#reliefBtn", "#loupBtn"]) { await fiche(g, 1, 4); await g.evaluate(q => document.querySelector(q).click(), q); await sleep(2500); const n = await vus(); ok(k, `depuis la fiche (${q}) : les 3 boutons visibles`, n === 3, n); }
+    await g.evaluate(() => document.querySelector('[data-eau="carte"]').click()); for (let i = 0; i < 7; i++) { await g.evaluate(() => document.querySelector(".leaflet-control-zoom-out").click()); await sleep(600); }
     await cap("1_carte");
     for (const [w, img, n] of [["relief", "img.relief-poste", "2_fonds"], ["loup", "img.loup-poste", "3_loup"]]) {
       for (let i = 0; i < 8; i++) { await g.evaluate(() => document.querySelector(".leaflet-control-zoom-out").click()); await sleep(700); } ok(k, "carte de loin : profondeurs chiffrées retirées", (await g.$$(".prof-txt")).length === 0);
