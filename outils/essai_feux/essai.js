@@ -43,5 +43,10 @@ const fiche = async (p, id, n) => { await p.evaluate(i => { const e = document.q
   res.veille22 = { reco: await r.$eval("#reco", e => e.innerText), liste: await lire(r) }; console.log("22 DEC", JSON.stringify(res.veille22).slice(0, 5000));
   ok("0 erreur JS (rejeu)", !r.err.length, r.err);
   await cap(r, "#reco", "rejeu22-choix"); await cap(r, "#map", "rejeu22-carte"); res.f26 = await fiche(r, 26, "rejeu22-fiche26"); res.f23 = await fiche(r, 23, "rejeu22-fiche23"); console.log(JSON.stringify([res.f26, res.f23]));
+  // Chiffres bruts du 22 déc. pour la zone d'Agde (A = 7e point météo, 5e point mer) et débits reçus
+  for (const [k, v] of garde) { const r = await v; let j; try { j = JSON.parse(r.body); } catch (e) { continue; }
+    if (/hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud/.test(k) && Array.isArray(j)) { const h = j[6].hourly; console.log("METEO", k.slice(8, 30), j[6].latitude, j[6].longitude, Object.keys(h).join()); h.time.forEach((t, i) => { if (/2026-12-2[12]T(06|08|09|10|11|12|14|17|18|20)/.test(t)) console.log(t, Object.keys(h).filter(x => x !== "time").map(x => x.replace("_meteofrance_seamless", "_mf").replace("_ecmwf_ifs025", "_ec") + "=" + h[x][i]).join(" ")); }); }
+    if (/marine/.test(k) && Array.isArray(j)) { const h = j[4].hourly; h.time.forEach((t, i) => { if (/2026-12-2[012]T(00|06|09|12|15|18|21)/.test(t)) console.log("MER", t, h.wave_height[i], h.wave_direction[i], h.wave_period[i], h.sea_surface_temperature[i]); }); }
+    if (/hubeau/.test(k)) console.log("HUBEAU", r.status, k.slice(28, 230), "n=" + (j.data || []).length); }
   await b.close(); fs.writeFileSync(OUT + "/resultat.json", JSON.stringify(res, null, 1)); process.exit(res.controles.every(c => c.ok) ? 0 : 1);
 })().catch(e => { console.log("PLANTAGE", e.stack); fs.writeFileSync(OUT + "/resultat.json", JSON.stringify(res, null, 1)); process.exit(1); });
