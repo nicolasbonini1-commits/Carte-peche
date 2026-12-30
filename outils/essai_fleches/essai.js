@@ -66,6 +66,19 @@ const courant = p => p.waitForFunction(() => window.COUR_VU && COUR_VU.h, { time
   await page.evaluate(() => document.querySelector("#peche-proBtn").click()); await bouton(page, "relief"); const pp = await page.evaluate(() => [...document.querySelectorAll(".leaflet-tile-pane > .leaflet-layer")].map(e => getComputedStyle(e).filter)); ok(f4, "« Bateaux de pêche » en couleur", pp.every(x => !/grayscale/.test(x)), pp); await cap(page, "bateaux_fonds"); await page.evaluate(() => document.querySelector("#peche-proBtn").click());
   const txt = [["au large", 43.40, 4.20], ["terre, Saintes-Maries", 43.4560, 4.4200], ["lit du Petit Rhône", 43.4530, 4.3962], ["port du Grau-du-Roi", 43.5367, 4.1360]], f6 = { nom: "F6-toucher", controles: [] }; res.cas.push(f6); await bouton(page, "carte");
   for (const [n, la, lo] of txt) { await poser(page, la, lo, 15); await page.evaluate(() => { __map.closePopup(); __map.fire("click", { latlng: __map.getCenter() }); }); await sleep(L0 ? 1500 : 6000); const q = await page.$$eval(".leaflet-popup-content", e => e.map(x => x.innerText).join("|")); ok(f6, `toucher ${n} : ${n === "au large" ? "courant donné" : "pas de courant"}`, /Courant/.test(q) === (n === "au large"), q); await page.evaluate(() => __map.closePopup()); }
+  // F8 : fiche, photo nette ouverte d'office quand elle existe, vue large fermée mais accessible
+  if (!L0) {
+    const f8 = { nom: "F8-photos", controles: [] }; res.cas.push(f8); const J = await (await fetch("https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/photos/photos.json")).json(); let avecPhoto = 0;
+    const limite = new Date().setHours(0, 0, 0, 0) - 5 * 86400000 - 3600000;
+    for (const s of S) {
+      await page.evaluate(i => { document.querySelector("#goDay").value = "0"; document.querySelector("#goSpot").value = String(i); document.querySelector("#goBtn").click(); }, s.id); await sleep(500);
+      const attendu = (J.postes[String(s.id)] || []).some(p => new Date(p.date).setHours(0, 0, 0, 0) >= limite), e = await page.evaluate(() => { const n = document.querySelector("details.photos.nette"), l = [...document.querySelectorAll("details.photos")].find(d => /Panaches au large/.test(d.textContent)); return { nette: n ? n.open : null, large: l ? l.open : null, haut: n ? n.offsetHeight : 0 }; }); avecPhoto += attendu;
+      ok(f8, `poste ${s.id} : ${attendu ? "photo nette ouverte" : "pas de photo nette"}, vue large fermée`, e.nette === (attendu ? true : null) && e.large === false, e);
+      if (s.id === 1) { const im = await page.evaluate(async () => { const n = document.querySelector("details.photos.nette img"); if (!n) return null; n.scrollIntoView({ block: "center" }); for (let k = 0; k < 50 && !(n.complete && n.naturalWidth); k++) await new Promise(r => setTimeout(r, 200)); return n.naturalWidth; }); ok(f8, "poste 1 : l'image nette s'affiche", !attendu || im > 0, im); await page.screenshot({ path: `${OUT}/fiche1_photo.png`, captureBeyondViewport: false });
+        ok(f8, "vue large : s'ouvre au toucher", await page.evaluate(() => { const l = [...document.querySelectorAll("details.photos")].find(d => /Panaches au large/.test(d.textContent)); l.querySelector("summary").click(); const o = l.open; l.querySelector("summary").click(); return o; })); }
+      await page.evaluate(() => document.querySelector("#sheetClose").click());
+    } ok(f8, "postes avec une photo nette", avecPhoto > 0, avecPhoto);
+  }
   ok(cas, "0 erreur JS", !cas.erreurs.length, cas.erreurs);
   for (const th of ["jour", "nuit"]) {
     const o = await ouvrir(b, `F6-${th}`), p = o.page; await p.goto(BR, { waitUntil: "domcontentloaded" }); await p.evaluate(t => localStorage.setItem("cp_theme", JSON.stringify(t)), th); await p.reload({ waitUntil: "domcontentloaded" }); await liste(p); await sleep(L0 ? 1500 : 12000); ok(o.cas, "courant reçu", await courant(p));

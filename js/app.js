@@ -608,7 +608,7 @@
       : `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.${suite.prochain}</p>`;
     const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
-    return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
+    return `<details class="photos nette" open><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map((p, k) => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
         <figcaption class="sub">${k ? "<b>Avant, pour comparer</b> · " : ""}${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
@@ -620,20 +620,22 @@
     const P = state.photos; if (!P || !P.large || !P.large_bornes) return "";
     const jourDe = p => new Date(p.date + "T12:00:00"), age = p => Math.round((new Date().setHours(0, 0, 0, 0) - jourDe(p).setHours(0, 0, 0, 0)) / 86400000);
     const l = P.large.filter(p => age(p) <= PHOTOS_JOURS).sort((a, b) => b.date.localeCompare(a.date));
-    if (!l.length) return `<p class="sub">🌍 Vue large de la côte : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    if (!l.length) return `<p class="sub">🌍 Panaches au large : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
     const vu = p => p.visibles.includes(s.id), avant = l.slice(1).find(vu) || l[1];
     const [o, su, e, n] = P.large_bornes, x = (s.lon - o) / (e - o) * 100, y = (n - s.lat) / (n - su) * 100;
     const quand = p => `${dayName(jourDe(p))} (${age(p) <= 0 ? "aujourd'hui" : age(p) === 1 ? "hier" : `il y a ${age(p)} j`})`;
     const vue = (p, titre) => `<figure><a class="vue" href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Vue satellite large de la côte" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.parentNode.remove()"><i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"></i></a>
         <figcaption class="sub"><b>${titre}</b> · ${quand(p)} · ${vu(p) ? "côte visible à ce poste" : "nuages ou voile à ce poste"}</figcaption></figure>`;
-    return `<details class="photos"><summary>🌍 Vue large de la côte (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
+    return `<details class="photos"><summary>🌍 Panaches au large (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
       ${vue(l[0], "La plus récente")}${avant ? vue(avant, "Avant, pour comparer") : `<p class="sub">Pas d'image antérieure assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`}
       <p class="sub">Rond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.</p></details>`;
   }
   function remplirPhotos() {
     const box = document.querySelector("#photoBox");
-    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (s) box.innerHTML = renderPhotos(s) + renderLarge(s); }
+    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (!s) return;
+      const nette = d => d.classList.contains("nette"), avant = box.dataset.poste === String(s.id) ? [...box.querySelectorAll("details.photos")].map(d => [nette(d), d.open]) : []; // nouvelle liste reçue, fiche déjà lue : garder ce que tu as ouvert ou fermé
+      box.dataset.poste = s.id; box.innerHTML = renderPhotos(s) + renderLarge(s); box.querySelectorAll("details.photos").forEach(d => { const a = avant.find(a => a[0] === nette(d)); if (a) d.open = a[1]; }); }
   }
   // Note houle sur 5 d'un poste à l'heure i, pour le loup et la dorade (facteur « Mer » de la note).
   function seaNow(spot, i) {
