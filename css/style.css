@@ -154,3 +154,5 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .loup-leg i { margin: 0 5px 0 0; }
 .fonds-leg .cercle { display: inline-block; width: 13px; height: 13px; border: 2px dashed #d3222a; border-radius: 50%; margin-right: 5px; vertical-align: -3px; }
 .fonds-leg .etoile { background: #ffe14d; color: #14161a; border-radius: 8px; padding: 0 5px; margin-right: 5px; }
+.de-pres .dot span { transform: scale(.5); }
+body:has(#banner:not([hidden])) #carteMer { scroll-margin-top: 128px; }

@@ -57,15 +57,17 @@ const fermer = p => p.evaluate(() => document.querySelector("#sheetClose").click
     await g.evaluate(t => localStorage.setItem("cp_theme", JSON.stringify(t)), th); await g.reload({ waitUntil: "domcontentloaded" }); ok(k, "liste affichée", await liste(g)); await sleep(15000);
     ok(k, `thème ${th}`, (await g.evaluate(() => document.documentElement.dataset.theme || document.body.dataset.theme)) === th);
     ok(k, "vue de départ : Carte", (await g.$$eval("[data-eau].on", x => x.map(y => y.dataset.eau).join())) === "carte");
-    const cap = async n => { await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(6000); await g.screenshot({ path: `${OUT}/vue_${n}_${th}.png` }); };
+    const cap = async n => { await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(6000); await g.evaluate(() => document.querySelector("#carteMer").scrollIntoView({ block: "start" })); await sleep(400);
+      const h = await g.evaluate(() => { const y = document.querySelector("#carteMer").getBoundingClientRect().top; return { y, vus: [...document.querySelectorAll("[data-eau]")].filter(b => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).length }; }); ok(k, `les 3 boutons visibles (${n})`, h.vus === 3, h);
+      await g.screenshot({ path: `${OUT}/vue_${n}_${th}.png`, captureBeyondViewport: false }); };
     await cap("1_carte");
     for (const [w, img, n] of [["relief", "img.relief-poste", "2_fonds"], ["loup", "img.loup-poste", "3_loup"]]) {
-      await g.evaluate(() => { const z = document.querySelector(".leaflet-control-zoom-out"); for (let i = 0; i < 8; i++) z.click(); }); await sleep(2500);
+      for (let i = 0; i < 8; i++) { await g.evaluate(() => document.querySelector(".leaflet-control-zoom-out").click()); await sleep(700); } ok(k, "carte de loin : profondeurs chiffrées retirées", (await g.$$(".prof-txt")).length === 0);
       await g.evaluate(w => document.querySelector(`[data-eau="${w}"]`).click(), w);
       ok(k, `un appui sur « ${w} » depuis la carte de loin : visible`, await g.waitForSelector(img, { timeout: 15000 }).then(() => true).catch(() => false), await g.$eval("#eauPoste", x => x.selectedOptions[0] && x.selectedOptions[0].text)); await cap(n);
       const vals = await g.$$eval("#eauPoste option", x => x.map(y => y.value).filter(Boolean)), att = S.filter(s => { const f = F[s.id]; return f.g && (w !== "loup" || (f.tient >= 0.55 && !s.type.startsWith("plage"))); }).map(s => String(s.id));
       ok(k, `liste des postes « ${w} »`, vals.join() === att.join(), vals.length);
-      for (const id of ["1", "8", "13"]) { await g.select("#eauPoste", id); await sleep(5000); ok(k, `${w}, poste ${id} choisi`, (await g.$eval("#eauPoste", x => x.value)) === id && (await g.$$(img)).length > 0); if (ph) await g.screenshot({ path: `${OUT}/${n}_poste${id}.png` }); }
+      for (const id of w === "relief" ? ["1", "8", "13", "10", "11"] : ["1", "8", "13", "11"]) { await g.select("#eauPoste", id); await sleep(5000); ok(k, `${w}, poste ${id} choisi`, (await g.$eval("#eauPoste", x => x.value)) === id && (await g.$$(img)).length > 0); if (ph) await g.screenshot({ path: `${OUT}/${n}_poste${id}.png`, captureBeyondViewport: false }); }
     }
     ok(k, "rien ne dépasse en largeur", await g.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     ok(k, "0 erreur JS", !k.erreurs.length, k.erreurs); await o.ctx.close();
