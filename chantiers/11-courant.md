@@ -11,6 +11,7 @@ Demandes de Nico : 16 h 51 « notifier via des flèches le courant, si possible 
 - Maintenant / Ma sortie ; heures gardées pour le hors réseau : maintenant, +3, +6, +9, +12 h et la sortie. Note, classement et alertes inchangés.
 
 ## Contrôles
+- Essai Chrome, vraies API, `essais-courant/passage-2026-12-30-17h44/` : 77/78, classement identique à `main` 3 fois sur 3. Le raté : le Shom n'a répondu qu'à 4 relectures de contrôle sur 10 (les 4 bonnes) ; le même contrôle est bon de nuit, 10 sur 10.
 - [M] Décodage des images contre lecture directe du Shom, 90 points : écart maximum 0,01 m/s.
 - [M] Shom contre SMOC (deux modèles), 16-31 déc., 8 points : même sens à 45° près dans 48 à 100 % des cas ; Petit Rhône 67 %, Grand Rhône ouest 48 %.
 - [M] Sel : le Shom voit le panache du Grand Rhône (30 au lieu de 37), pas le Petit Rhône ni les autres fleuves.
