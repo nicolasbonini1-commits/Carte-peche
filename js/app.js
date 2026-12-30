@@ -202,11 +202,11 @@
   }
   map.on("moveend", listePostes); map.on("zoomend", voirReperes);
   // Sondes anciennes (js/sondes_data.js) : chiffres orange datés, vue Fonds, de près ; jamais deux chiffres l'un sur l'autre, les plus profondes d'abord
-  const sondes = L.layerGroup().addTo(map);
+  const sondes = L.layerGroup().addTo(map); let sondesZ = null, sondesMis = []; // au même zoom, on ajoute sans rien retirer : sinon la bulle ouverte se referme quand la carte se décale pour la montrer
   function voirSondes() {
-    sondes.clearLayers(); if (vueEau !== "relief" || map.getZoom() < 15) return; const b = map.getBounds().pad(0.1), mis = [];
+    const zs = vueEau === "relief" && map.getZoom() >= 15 ? map.getZoom() : null; if (zs !== sondesZ) { sondes.clearLayers(); sondesMis = []; sondesZ = zs; } if (zs == null) return; const b = map.getBounds().pad(0.1), mis = sondesMis;
     (window.SONDES || []).forEach(g => [...g.pts].sort((a, c) => c[2] - a[2]).forEach(([la, lo, z]) => {
-      if (!b.contains([la, lo])) return; const p = map.latLngToContainerPoint([la, lo]); if (mis.some(q => Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 17)) return; mis.push(p); const t = z.toFixed(1).replace(".", ",");
+      if (!b.contains([la, lo])) return; const p = map.project([la, lo], zs); if (mis.some(q => Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 17)) return; mis.push(p); const t = z.toFixed(1).replace(".", ",");
       L.marker([la, lo], { icon: L.divIcon({ className: "sonde", html: t, iconSize: [30, 17] }), keyboard: false, zIndexOffset: -500 }).bindPopup(`<b>${esc(g.nom)} : ${t} m</b><br><small>Sonde de ${g.an} (Shom), ± 30 cm à 1 m. Le fond a pu changer depuis.</small>`).addTo(sondes);
     }));
   }
