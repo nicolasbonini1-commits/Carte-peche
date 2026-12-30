@@ -33,6 +33,11 @@ jobs:
       - run: |
           python3 -m http.server 8080 > /dev/null 2>&1 &
           (cd /tmp/main && python3 -m http.server 8081 > /dev/null 2>&1 &)
+          if [ -f outils/essai_fonds/EN_LIGNE ]; then
+            U=https://nicolasbonini1-commits.github.io/Carte-peche/; V=$(grep -m1 -o 'carte-peche-v[0-9]*' sw.js)
+            for k in $(seq 1 40); do curl -sS -m 20 "${U}sw.js?$k" | grep -q "$V" && echo "en ligne : $V, vu à $(date '+%Hh%M')" | tee /tmp/out/en_ligne.txt && break; sleep 15; done
+            [ -s /tmp/out/en_ligne.txt ] || { echo "pas encore publié"; exit 1; }; export BR=$U
+          fi
           sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_fonds/essai.js
       - if: always()
         run: |
