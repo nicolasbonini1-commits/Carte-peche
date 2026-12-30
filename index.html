@@ -62,15 +62,22 @@
     <div class="card mapcard">
       <div id="map" role="application" aria-label="Carte des postes"></div>
       <div class="row eau" role="group" aria-label="Vue de l'eau">
-        <span>Vue de l'eau</span>
+        <span>Eau</span>
         <button type="button" class="btn small" data-eau="simple">Simple</button>
         <button type="button" class="btn small" data-eau="prof">Profondeurs</button>
         <button type="button" class="btn small" data-eau="relief">Relief</button>
+        <button type="button" class="btn small" data-eau="loup">Loup</button>
       </div>
       <div class="row maptools">
         <button class="btn small" id="satBtn">Satellite</button>
         <button class="btn small" id="peche-proBtn">Bateaux de pêche</button>
         <span class="legend" id="legend"></span>
+      </div>
+      <div id="loupNote" hidden>
+        <div class="row eau" role="group" aria-label="Moment de la journée"><span>Moment</span>
+          <button type="button" class="btn small" data-lum="jour">Jour</button><button type="button" class="btn small" data-lum="aube">Aube, soir</button><button type="button" class="btn small" data-lum="nuit">Nuit</button></div>
+        <p class="sub loup-leg"><i style="background:#de1e26"></i> 1 chance sur 4 <i style="background:#ff8a1e"></i> avec le rouge, 1 sur 2 <i style="background:#ffd640"></i> avec les deux, 3 sur 4</p>
+        <p class="sub"><b>Essai, hypothèse à vérifier.</b> À lire : « s'il y a un loup à portée de lancer, il est le plus souvent dans le rouge ». Ce n'est pas la chance d'en prendre un. Calculé d'après la profondeur, les creux, les cassures de pente et les enrochements ; aucune étude ne chiffre leur effet à cette échelle. Le courant n'est pas compté.</p>
       </div>
       <div id="reliefNote" hidden>
         <div class="echelle" aria-label="Échelle des profondeurs en mètres"><i></i><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 m et +</span></div></div>
@@ -183,6 +190,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="js/spots.js"></script>
 <script src="js/fonds.js"></script>
+<script src="js/loup.js"></script>
 <script src="js/model.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>

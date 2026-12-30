@@ -135,3 +135,7 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds span { flex: 1; text-align: center; font-size: .8rem; }
 .fonds b { display: block; font-size: 1rem; }
 .relief-cote { filter: saturate(.35); }
+.loup-leg i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin: 0 3px 0 8px; }
+.loup-poste { image-rendering: auto; }
+.vue-loup .relief-poste, .vue-loup .relief-cote { filter: saturate(.25); }
+.mapcard .row.eau .btn { padding-left: 9px; padding-right: 9px; }

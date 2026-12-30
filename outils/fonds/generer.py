@@ -51,12 +51,15 @@ def creux(P,la,lo,sea,w,pr):
     dist=math.hypot(best[1]-x,best[2]-y);cap=(math.degrees(math.atan2(best[1]-x,best[2]-y))+360)%360
     return dict(z=round(best[0],1),lat=round(la2,5),lon=round(lo2,5),m=round(dist),cap=round(cap),avant={k:v for k,v in(('2009',z(E)),('2011',z(D))) if v is not None and v>0})
 def grille_png(sid,P,la,lo,sea):
-    # 400 x 400 points de 1,5 m, alignés sur la projection de la carte ; valeur 0 = pas de mesure, 255 = terre, sinon (v-1) x 5 cm de fond
+    # 400 x 400 points de 1,5 m, alignés sur la projection de la carte ; valeur 0 = pas de mesure, 255 = terre, 254 = ouvrage ou roche émergé
+    # (terre à plus de 0,6 m avec une pente d'au moins 35 % à moins de 4 m : digue, épi, jetée, falaise), sinon (v-1) x 5 cm de fond
     M=Transformer.from_crs(4326,3857,always_xy=True);MI=Transformer.from_crs(3857,2154,always_xy=True);ML=Transformer.from_crs(3857,4326,always_xy=True)
     k=1/math.cos(math.radians(la));cx,cy=M.transform(lo,la);cx+=math.sin(math.radians(sea))*80*k;cy+=math.cos(math.radians(sea))*80*k;p=1.5*k;n=400
     X=cx+(np.arange(n)-n/2+.5)*p;Y=cy-(np.arange(n)-n/2+.5)*p;gx,gy=np.meshgrid(X,Y);lx,ly=MI.transform(gx,gy);z=val(P,lx,ly)
     ok=np.isfinite(z);f=np.where(ok,z,0);w=gaussian_filter(ok.astype(float),1);z2=np.where(ok,gaussian_filter(f,1)/np.maximum(w,1e-6),np.nan)
-    v=np.zeros((n,n),'uint8');v[ok]=np.clip(np.round(-z2[ok]/.05)+1,1,254);v[ok&(z2>0)]=255
+    v=np.zeros((n,n),'uint8');v[ok]=np.clip(np.round(-z2[ok]/.05)+1,1,253);v[ok&(z2>0)]=255
+    from scipy.ndimage import maximum_filter
+    gy,gx=np.gradient(np.where(ok,z,0),1.5);raide=maximum_filter(np.hypot(gx,gy)*ok,5)>=0.35;v[ok&(z>0.6)&raide]=254
     Image.fromarray(v,'L').save(f'{R}/fonds/p{sid}.png',optimize=True)
     w1,s1=ML.transform(cx-n/2*p,cy-n/2*p);e1,n1=ML.transform(cx+n/2*p,cy+n/2*p);return [round(q,6) for q in(s1,w1,n1,e1)],round(float((v>0).mean()),2)
 out={}
@@ -76,6 +79,7 @@ for s in S:
     if c and i in SANS_2009:c['avant'].pop('2009',None)
     if c:o['creux']=c
     if e:o['ecart']=round(max(e),1);o['ans']=[n for n,q in h.items() if len(q)>1]
+    o['pt']=[la,lo]
     o['g'],cov=grille_png(i,P,la,lo,sea)
     au=[]
     for a in s['autour']:
