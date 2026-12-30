@@ -29,10 +29,12 @@ const fermer = page => page.evaluate(() => { const b = document.querySelector("#
 async function photosFiche(page) {
   return page.evaluate(async () => {
     const box = document.querySelector("#photoBox"); if (!box) return { box: false };
-    const d = box.querySelector("details"); if (d) d.open = true;
+    const D = [...box.querySelectorAll("details")]; D.forEach(d => { d.open = true; });
     await new Promise(r => setTimeout(r, 4000));
-    const imgs = [...box.querySelectorAll("img")].map(i => ({ src: i.src.split("/").pop(), w: i.naturalWidth }));
-    return { box: true, texte: box.innerText.slice(0, 1500), imgs };
+    const toutes = [...box.querySelectorAll("img")].map(i => ({ src: i.src.split("/").pop(), w: i.naturalWidth }));
+    const imgs = toutes.filter(i => !i.src.startsWith("large_")), larges = toutes.filter(i => i.src.startsWith("large_"));
+    const points = [...box.querySelectorAll(".vue i")].map(i => [parseFloat(i.style.left), parseFloat(i.style.top)]);
+    return { box: true, larges, points, texte: box.innerText.slice(0, 3000), imgs };
   });
 }
 (async () => {
@@ -45,6 +47,7 @@ async function photosFiche(page) {
   const c0 = { nom: "P0-liste", controles: [], erreurs: [] };
   ok(c0, "toutes les photos ont nuages_photo < 5 % et nuages_poste < 3 %", !sansNuagePhoto.length, sansNuagePhoto);
   ok(c0, "aucune photo de plus de 5 jours dans la liste", Object.values(brut).flat().every(p => age(p.date) <= 5), null);
+  ok(c0, "vue large : images de 5 jours au plus, moitié des postes visibles au moins", (doc.large || []).length && doc.large.every(q => age(q.date + "T12:00") <= 5 && q.visibles.length >= IDS.length / 2), (doc.large || []).map(q => [q.date, q.satellite, q.visibles.length]));
   // 30 déc. 2026 : passages, passages prévus, images coupées
   ok(c0, "29 postes, chacun avec passages et passages prévus", IDS.length === 29 && IDS.every(i => doc.passages[i] && doc.passages[i].length && doc.prochains[i] && doc.prochains[i].some(d => age(d + "T12:00") <= 0)), null);
   ok(c0, "un passage dit « photo » a bien sa photo", IDS.every(i => doc.passages[i].filter(p => p.etat === "photo").every(p => brut[i].some(q => q.date.startsWith(p.jour)))), null);
@@ -70,7 +73,9 @@ async function photosFiche(page) {
     const n = (attendu[String(id)] || []).length;
     const bon = p.box && (n ? p.imgs.length === n && p.imgs.every(i => i.w > 0) && /Photos satellite/.test(p.texte) : /Pas de photo satellite/.test(p.texte) && /(nuages \(|passé à côté \()/.test(p.texte));
     const attCoupee = (attendu[String(id)] || []).some(q => q.coupee);
-    ok(cas, `fiche ${id} : prochain passage dit, image coupée ${attCoupee ? "signalée" : "non citée"}`, /[Pp]rochain passage prévu|Passage prévu/.test(p.texte) && /image coupée/.test(p.texte) === attCoupee, p.texte.slice(-330));
+    ok(cas, `fiche ${id} : prochain passage dit, image coupée ${attCoupee ? "signalée" : "non citée"}`, /[Pp]rochain passage prévu|Passage prévu/.test(p.texte) && /image coupée/.test(p.texte) === attCoupee, p.texte.slice(0, 330));
+    const L = (doc.large || []).filter(q => age(q.date + "T12:00") <= 5), av = L.slice(1).find(q => q.visibles.includes(id)) || L[1], att = [L[0], av].filter(Boolean).map(q => q.fichier);
+    ok(cas, `fiche ${id} : vue large, récente + antérieure`, att.length && JSON.stringify(p.larges.map(i => i.src)) === JSON.stringify(att) && p.larges.every(i => i.w === 1400) && p.points.length === att.length && p.points.every(([a, b]) => a > 0 && a < 100 && b > 0 && b < 100), { att, larges: p.larges, points: p.points });
     ok(cas, `fiche ${id} : ${n} photo(s) attendue(s)`, bon, p);
   }
   ok(cas, "0 erreur JS", !cas.erreurs.length, cas.erreurs); res.cas.push(cas);
@@ -83,7 +88,8 @@ async function photosFiche(page) {
   await fermer(page); res.cas.push(c3);
   // Captures : un poste sans photo et une image coupée
   for (const [nom, i] of [["sans_photo", IDS.find(i => !attendu[i].length)], ["coupee", IDS.find(i => attendu[i].some(p => p.coupee))]]) if (i) {
-    await ouvrirFiche(page, i); await photosFiche(page); await page.evaluate(() => document.querySelector("#photoBox").scrollIntoView()); await page.screenshot({ path: `${OUT}/P3_${nom}_poste${i}.png` }); await fermer(page);
+    await ouvrirFiche(page, i); await photosFiche(page); await page.evaluate(() => document.querySelector("#photoBox").scrollIntoView()); await page.screenshot({ path: `${OUT}/P3_${nom}_poste${i}.png` });
+    await page.evaluate(() => [...document.querySelectorAll("#photoBox details")].pop().scrollIntoView()); await page.screenshot({ path: `${OUT}/P3_large_poste${i}.png` }); await fermer(page);
   }
   // P5 : ancienne liste gardée (sans passages ni prochains) → message simple, pas d'erreur
   const c5 = { nom: "P5-ancienne-liste", controles: [], erreurs: [] };
@@ -103,6 +109,7 @@ async function photosFiche(page) {
   ok(off, "hors réseau : liste affichée", await page.waitForFunction(() => document.querySelectorAll("#list .spot").length >= 10, { timeout: 60000 }).then(() => true).catch(() => false), ((Date.now() - t) / 1000).toFixed(1) + " s");
   await ouvrirFiche(page, ID); const p4 = await photosFiche(page);
   ok(off, `hors réseau : photos du poste ${ID} affichées`, p4.imgs.length === (attendu[String(ID)] || []).length && p4.imgs.length > 0 && p4.imgs.every(i => i.w > 0), p4);
+  ok(off, "hors réseau : vue large affichée", p4.larges.length && p4.larges.every(i => i.w > 0), p4.larges);
   await fermer(page);
   t = Date.now(); await page.setOfflineMode(false);
   ok(off, "retour du réseau : bandeau parti", await page.waitForFunction(() => { const b = document.querySelector("#banner"); return !b || b.hidden || !/réseau/i.test(b.innerText); }, { timeout: 120000 }).then(() => true).catch(() => false), ((Date.now() - t) / 1000).toFixed(1) + " s");

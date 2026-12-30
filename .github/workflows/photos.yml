@@ -38,6 +38,9 @@ jobs:
           ls /tmp/avant | head
       - name: Photos
         run: python3 outils/satellite/photos_postes.py /tmp/postes.json /tmp/avant /tmp/apres 5
+      - name: Vue large de la côte (VIIRS, NASA GIBS ; une panne ici ne bloque pas les photos des postes)
+        continue-on-error: true
+        run: python3 outils/satellite/vue_large.py /tmp/postes.json /tmp/avant /tmp/apres
       - name: Enregistrer (branche photos, ou essais-photos pour un essai)
         run: |
           cd /tmp/apres && git init -q && git checkout -q -b "$DEST"

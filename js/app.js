@@ -300,7 +300,7 @@
       state.photos = d;
       remplirPhotos();
       // Téléchargement d'avance (une image à la fois ; celles déjà gardées ne coûtent rien)
-      for (const l of Object.values(d.postes)) for (const p of l) { try { await fetch(PHOTOS_BASE + p.fichier); } catch (e) { return; } }
+      for (const l of [d.large || [], ...Object.values(d.postes)]) for (const p of l) { try { await fetch(PHOTOS_BASE + p.fichier); } catch (e) { return; } }
     } catch (e) { /* sans réseau : la liste gardée reste affichée */ }
   }
   // Pourquoi il manque une photo, et quand le satellite repasse (accord de Nico, 30 déc. 2026). Passages et prévision (même
@@ -329,14 +329,31 @@
     const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
     return `<details class="photos"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
-      ${l.map(p => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
+      ${l.map((p, k) => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
-        <figcaption class="sub">${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
+        <figcaption class="sub">${k ? "<b>Avant, pour comparer</b> · " : ""}${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
       <p class="sub">Point rouge = le poste, jaunes = points autour ; image de 3 km de large. Couleur de l'eau à l'œil : une indication, pas une mesure (l'eau a pu changer depuis). Photo gardée seulement sans nuage, ${PHOTOS_JOURS} jours au plus.${suite.prochain} Contient des données Copernicus Sentinel modifiées (ESA), via Earth Search.</p></details>`;
+  }
+  // Vue large de la côte (VIIRS, 375 m, chaque jour), en complément de Sentinel-2 (Nico, 30 déc. 2026) : l'image la plus récente
+  // et une image antérieure, de 5 jours au plus, où ce poste est visible, pour comparer si la récente est voilée ou incomplète.
+  function renderLarge(s) {
+    const P = state.photos; if (!P || !P.large || !P.large_bornes) return "";
+    const jourDe = p => new Date(p.date + "T12:00:00"), age = p => Math.round((new Date().setHours(0, 0, 0, 0) - jourDe(p).setHours(0, 0, 0, 0)) / 86400000);
+    const l = P.large.filter(p => age(p) <= PHOTOS_JOURS).sort((a, b) => b.date.localeCompare(a.date));
+    if (!l.length) return `<p class="sub">🌍 Vue large de la côte : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    const vu = p => p.visibles.includes(s.id), avant = l.slice(1).find(vu) || l[1];
+    const [o, su, e, n] = P.large_bornes, x = (s.lon - o) / (e - o) * 100, y = (n - s.lat) / (n - su) * 100;
+    const quand = p => `${dayName(jourDe(p))} (${age(p) <= 0 ? "aujourd'hui" : age(p) === 1 ? "hier" : `il y a ${age(p)} j`})`;
+    const vue = (p, titre) => `<figure><a class="vue" href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Vue satellite large de la côte" loading="lazy"
+        onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.parentNode.remove()"><i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"></i></a>
+        <figcaption class="sub"><b>${titre}</b> · ${quand(p)} · ${vu(p) ? "côte visible à ce poste" : "nuages ou voile à ce poste"}</figcaption></figure>`;
+    return `<details class="photos"><summary>🌍 Vue large de la côte (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
+      ${vue(l[0], "La plus récente")}${avant ? vue(avant, "Avant, pour comparer") : `<p class="sub">Pas d'image antérieure assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`}
+      <p class="sub">Rond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.</p></details>`;
   }
   function remplirPhotos() {
     const box = document.querySelector("#photoBox");
-    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (s) box.innerHTML = renderPhotos(s); }
+    if (box && state.selected != null) { const s = SPOTS.find(x => x.id === state.selected); if (s) box.innerHTML = renderPhotos(s) + renderLarge(s); }
   }
   // Note houle sur 5 d'un poste à l'heure i, pour le loup et la dorade (facteur « Mer » de la note).
   function seaNow(spot, i) {
