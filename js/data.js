@@ -24,9 +24,9 @@
     zl.forEach((z, i) => {
       const h = raw.f[i].hourly;
       const m = v => mergeModels(h, v);
-      const ws = m("wind_speed_10m"), wd = m("wind_direction_10m");
-      F[z] = { wind: ws.val, dir: wd.val, gust: m("wind_gusts_10m").val, cloud: m("cloud_cover").val, rain: m("precipitation").val, temp: m("temperature_2m").val };
-      if (ws.ec) alt[z] = { wind: ws.ec, dir: wd.ec };
+      const ws = m("wind_speed_10m"), wd = m("wind_direction_10m"), wg = m("wind_gusts_10m");
+      F[z] = { wind: ws.val, dir: wd.val, gust: wg.val, cloud: m("cloud_cover").val, rain: m("precipitation").val, temp: m("temperature_2m").val };
+      if (ws.ec) alt[z] = { wind: ws.ec, dir: wd.ec, gust: wg.ec };
       if (z === "C") { srcC = ws.src; if (ws.src) mfEnd = ws.src.lastIndexOf("MF"); }
     });
     // Avec deux modèles, Open-Meteo renomme aussi le lever et le coucher (sunrise_meteofrance_seamless…) : on prend le premier trouvé.

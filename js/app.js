@@ -1028,9 +1028,21 @@
       darkNight: moon.illum < 0.35 || cloud >= 70,
       wind, windDir, gust, windSrc: auPoste ? "poste" : "zone",
       onshore: M.onshore(spot, wind, windDir),
-      mem, temp: F.temp ? F.temp[i] ?? null : null, hsLocal, hsOff: w.hs, waveDir: w.dir, period: w.per, waveSrc: w.src, waveBuoy: w.buoy, waveRatio: w.ratio, waveAt: w.at, falling, rising, rain72, rain7, apiCoast, apiBasin, flow, sst, turb,
+      crue: Object.fromEntries(Object.keys(M.TURB.rivers).map(r => [r, crueRecente(r, t)])), gustMax: Math.max(gust, (D.alt && D.alt[z] && D.alt[z].gust && D.alt[z].gust[i]) || 0), temp: F.temp ? F.temp[i] ?? null : null, hsLocal, hsOff: w.hs, waveDir: w.dir, period: w.per, waveSrc: w.src, waveBuoy: w.buoy, waveRatio: w.ratio, waveAt: w.at, falling, rising, rain72, rain7, apiCoast, apiBasin, flow, sst, turb,
       future: D.times[i].getTime() > Date.now() + 3 * 3600000
     };
+  }
+
+  // Crue récente pour le feu orange : plus fort débit moyen journalier des 4 derniers jours connus, rapporté au débit habituel du mois.
+  const crueCache = {};
+  function crueRecente(key, t) {
+    const r = state.flows && state.flows[key]; if (!r || !r.ref) return null;
+    const ck = `${key}|${r.pts.length}|${r.pts[r.pts.length - 1][0]}|${localKey(t)}`; if (ck in crueCache) return crueCache[ck];
+    const days = {}; for (const [ms, q] of r.pts) { const k = localKey(new Date(ms)); (days[k] = days[k] || []).push(q); }
+    let max = 0;
+    for (let lag = 0; lag <= 4; lag++) { const d = new Date(t); d.setDate(d.getDate() - lag); const qs = days[localKey(d)], ref = r.ref[d.getMonth() + 1];
+      if (qs && qs.length >= 6 && ref && ref.q > 0) max = Math.max(max, qs.reduce((a, b) => a + b, 0) / qs.length / ref.q); }
+    return (crueCache[ck] = max);
   }
 
   // Facteur « Carnet » (nouvelle formule du 25 nov. 2026, voir M.learnCarnet) : calculé une fois par carnet et par espèce.
