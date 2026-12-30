@@ -134,10 +134,16 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds { display: flex; gap: 4px; align-items: flex-end; margin: 6px 0; }
 .fonds span { flex: 1; text-align: center; font-size: .8rem; }
 .fonds b { display: block; font-size: 1rem; }
-.relief-cote { filter: saturate(.35); }
+/* Vue « Fonds » : tout ce qui n'est pas mesuré est en gris, pour ne pas confondre l'eau de la carte et l'échelle des profondeurs */
+.vue-fonds .leaflet-tile-pane .leaflet-layer:not(.relief-bande) { filter: grayscale(1) brightness(.92); }
+.vue-fonds .leaflet-tile-pane .leaflet-layer.tuiles-nuit { filter: invert(1) grayscale(1) brightness(.95) contrast(.9); }
+.carreau-fonds canvas { display: block; width: 256px; height: 256px; }
+.carreau-fonds .prof-txt { position: absolute; width: 36px; height: 18px; }
+.vue-loup .prof-txt { display: none; }
+.eau-vide { padding: 0 12px 10px; margin: 0; } .eau-vide[hidden] { display: none; }
 .loup-leg i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin: 0 3px 0 8px; }
 .loup-poste { image-rendering: auto; }
-.vue-loup .relief-poste, .vue-loup .relief-cote { filter: saturate(.25); }
+.vue-loup .relief-bande { filter: saturate(.25); }
 .mapcard .row.eau .btn { padding-left: 9px; padding-right: 9px; }
 .z-stable, .z-fragile { display: inline-block; width: 14px; height: 10px; border-radius: 3px; background: #ff8a1e; }
 .z-fragile { background: repeating-linear-gradient(135deg, #ff8a1e 0 2px, transparent 2px 5px); outline: 1px solid #ff8a1e; }
