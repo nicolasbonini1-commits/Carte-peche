@@ -227,73 +227,122 @@
   document.querySelectorAll("[data-lum]").forEach(b => b.addEventListener("click", () => { loupLum = b.dataset.lum; dessinerLoup(); }));
   map.on("moveend", chargerRelief);
 
-  // ---------- Courant de surface au large (30 déc. 2026, demande de Nico) : js/courant.js ----------
-  // Une flèche par maille du modèle (≈ 8 km), dans le sens où va l'eau ; taille = force. De près (zoom 12 et plus), les flèches sont
-  // trop espacées : une pastille dans le coin de la carte donne la plus proche, avec sa distance. N'entre pas dans la note.
-  const CO = window.COURANT, courPoints = L.layerGroup();
-  let usCour = LS.get("cp_cour_on", true), courQuand = "now";
-  state.courant = LS.get("cp_courant", null);
-  if (state.courant && state.courant.n !== CO.PTS.length) state.courant = null; // grille changée depuis
-  const COUR_MAX = 3 * 3600000; // redemandé au bout de 3 h [P] : le modèle n'est recalculé qu'une fois par jour
-  let courEnCours = null;
-  function fetchCourant(force) {
-    if (courEnCours) return courEnCours;
-    if (!force && state.courant && Date.now() - state.courant.at < COUR_MAX) return Promise.resolve();
-    return courEnCours = Promise.all([fetchT(CO.url(), DELAI.mer), fetchT(CO.META, DELAI.houle).catch(() => null)]).then(([{ j }, m]) => {
-      const c = CO.reduire(j, Date.now(), m && m.j && m.j.last_run_initialisation_time ? m.j.last_run_initialisation_time * 1000 : null);
-      state.courant = c; LS.set("cp_courant", c); dessinerCourant(); remplirCourant();
-    }).catch(() => { dessinerCourant(); }).finally(() => { courEnCours = null; }); // sans réponse : dernières valeurs gardées
+  // ---------- Courant (30 déc. 2026, demandes de Nico) : js/courant.js ----------
+  // Bleu : mer (modèle du Shom). Orange : fleuves (débit mesuré ÷ section) et graus (sens probable). Longueur = vitesse, échelle écrite sous la carte.
+  // N'entre pas dans la note. Dessiné sur un seul canvas, redessiné à chaque arrêt de la carte ; les flèches restent accrochées aux mêmes endroits.
+  const CO = window.COURANT, H1 = 3600000, heureRonde = t => Math.round(+t / H1) * H1;
+  let usCour = LS.get("cp_cour_on", true), courQuand = "now", masque = null, courEchelle = 26;
+  try { localStorage.removeItem("cp_courant"); } catch (e) { }
+  const COUR = LS.get("cp_courant2", {}), courLu = {}, courEnCours = {}; // COUR[heure] = { at, b } ; relu au bout de 6 h (le modèle est recalculé chaque jour)
+  state.mer = LS.get("cp_mer", null);
+  { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); masque = { w: im.width, h: im.height, d: x.getImageData(0, 0, im.width, im.height).data }; dessinerCourant(); }; im.src = CO.MASQUE.src; }
+  const enMer = (lat, lon) => { if (!masque) return false; const x = Math.floor((lon - CO.MASQUE.o) / CO.MASQUE.p), y = Math.floor((CO.MASQUE.n - lat) / CO.MASQUE.p); return x >= 0 && y >= 0 && x < masque.w && y < masque.h && masque.d[4 * (y * masque.w + x)] > 127; };
+  async function imageCour(c, h) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await fetch(CO.url(c, h), { signal: ctl.signal }), b = await r.blob(); if (!r.ok || !/png/.test(b.type)) throw new Error("pas prévu"); // hors période : le Shom répond un texte d'erreur
+      const im = await createImageBitmap(b, { colorSpaceConversion: "none" }), cv = document.createElement("canvas"); cv.width = CO.W; cv.height = CO.H; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0);
+      return x.getImageData(0, 0, CO.W, CO.H).data;
+    } finally { clearTimeout(t); }
   }
-  // Heure de la sortie : meilleure heure du 1er poste du classement
-  const courSortie = () => { const r = state.results.find(x => x.feasible && x.best); return r ? r.best.t : null; };
+  const courRate = {}; // heure refusée ou muette : réessayée au bout de 10 min
+  function chercherHeure(h, force) {
+    if (courEnCours[h]) return courEnCours[h];
+    if (!force && Date.now() - (courRate[h] || 0) < 600000) return Promise.resolve();
+    if (COUR[h] && !force && Date.now() - COUR[h].at < 6 * H1) return Promise.resolve();
+    return courEnCours[h] = Promise.all([imageCour("u", h), imageCour("v", h)]).then(([u, v]) => {
+      COUR[h] = { at: Date.now(), b: CO.ranger(u, v) }; delete courLu[h];
+      Object.keys(COUR).filter(k => +k < Date.now() - 3 * H1).forEach(k => { delete COUR[k]; delete courLu[k]; });
+      LS.set("cp_courant2", COUR); dessinerCourant(); remplirCourant();
+    }).catch(() => { courRate[h] = Date.now(); }).finally(() => { delete courEnCours[h]; if ($("#courNote")) dessinerCourant(); });
+  }
+  async function fetchMer(force) { // niveau de la mer mesuré à Port-Camargue (Hub'Eau), 26 dernières heures
+    if (!force && state.mer && Date.now() - state.mer.at < 20 * 60000) return;
+    try {
+      const { j } = await fetchT(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y354000101&grandeur_hydro=H&timestep=60&date_debut_obs=${new Date(Date.now() - 27 * H1).toISOString().slice(0, 19)}&size=100&fields=date_obs,resultat_obs`, DELAI.debits);
+      const pts = (j.data || []).map(o => [Date.parse(o.date_obs), o.resultat_obs]).filter(p => isFinite(p[0]) && p[1] != null).sort((x, y) => x[0] - y[0]);
+      if (pts.length) { state.mer = { at: Date.now(), pts }; LS.set("cp_mer", state.mer); dessinerCourant(); remplirCourant(); }
+    } catch (e) { /* niveau gardé ; trop vieux (3 h) : pas de sens affiché */ }
+  }
+  // Maintenant et la sortie d'abord, puis les 12 prochaines heures toutes les 3 h (pour l'avoir sans réseau sur la digue). Une heure à la fois.
+  async function fetchCourant(force) {
+    if (!usCour) return; fetchMer(force); const n = heureRonde(Date.now()), so = courSortie();
+    for (const h of [...new Set([n, so && so > Date.now() - H1 ? heureRonde(so) : n, n + 3 * H1, n + 6 * H1, n + 9 * H1, n + 12 * H1])]) await chercherHeure(h, force);
+  }
+  const courSortie = () => { const r = state.results.find(x => x.feasible && x.best); return r ? r.best.t : null; }; // meilleure heure du 1er poste du classement
   const courHeure = () => courQuand === "sortie" && courSortie() || new Date();
-  const fleche = (d, k, px) => `<svg class="cour-f cour-${k}" width="${px}" height="${px}" viewBox="0 0 24 24" style="transform:rotate(${d}deg)" aria-hidden="true"><path d="M12 1.5 19 10h-4.2v12.5H9.2V10H5z"/></svg>`;
-  const kmh = v => `${v.toFixed(1).replace(".", ",")} km/h`;
-  function courantProche(ll, t) { // valeur de la maille la plus proche, avec sa distance en km
-    const c = state.courant; if (!c) return null;
-    let m = null, e = Infinity; CO.PTS.forEach((_, p) => { const q = map.distance(ll, CO.centre(p)); if (q < e) { e = q; m = p; } });
-    const x = CO.valeur(c, m, CO.rang(c, t)); return x && { ...x, km: Math.round(e / 1000) };
+  // Champ gardé le plus proche de l'heure voulue, à 90 min au plus
+  function champ(t) { const h = Object.keys(COUR).map(Number).sort((x, y) => Math.abs(x - t) - Math.abs(y - t))[0]; return h && Math.abs(h - t) <= 1.5 * H1 ? { h, at: COUR[h].at, c: courLu[h] || (courLu[h] = CO.ouvrir(COUR[h].b)) } : null; }
+  const kmh = v => v.toFixed(1).replace(".", ","), merTexte = x => x.v < 0.05 ? "presque nul" : `${kmh(x.v)} km/h vers ${CO.vers(x.d)}`;
+  // Ce que fait un chenal : { sens: "sort" | "entre" | null, v: [min, max] km/h ou null, court, long }
+  function chenal(id, t) {
+    const c = CO.CHENAUX[id], fl = c.q && (state.flows || {})[c.q], der = fl && fl.pts.length ? fl.pts[fl.pts.length - 1] : null, Q = der && Date.now() - der[0] < 24 * H1 ? der[1] : null, loin = t - Date.now() > 3 * H1;
+    if (c.type === "fleuve") {
+      if (Q == null) return { sens: "sort", v: null, court: c.nom, long: `${c.nom} : débit pas reçu, vitesse non calculée.` };
+      const { q, v } = CO.vitesse(c, Q), a = kmh(v[0]), b = kmh(v[1]), txt = a === b ? `≈ ${a}` : `${a} à ${b}`;
+      return { sens: "sort", v, court: `${txt} km/h`, long: `${c.nom} : l'eau sort vers la mer, ${txt} km/h en moyenne (calcul avec ${Math.round(q)} m³/s${c.part ? ", part du Rhône" : ""}, débit de ${hm(new Date(der[0]))}).${v[1] < 0.5 ? " C'est faible : une mer qui monte peut le freiner ou l'inverser." : " En surface, il peut être plus rapide."}${loin ? " Débit d'aujourd'hui, pas celui du jour de ta sortie." : ""}` };
+    }
+    if (loin) return { sens: null, court: "?", long: `${c.nom} : sens du courant pas prévisible aussi loin. Regarde le jour même.` };
+    if (Q != null && fl.ref && Q / fl.ref >= 4) return { sens: "sort", court: "sort", long: `${c.nom} : l'eau sort sans doute, le Vidourle est en crue. À vérifier sur place.` };
+    const n = state.mer && CO.niveau(state.mer.pts); if (!n || Date.now() - n.t > 3 * H1) return { sens: null, court: "?", long: `${c.nom} : niveau de la mer pas reçu, sens inconnu.` };
+    const s = z => `${z >= 0 ? "+" : "−"}${Math.abs(Math.round(z))} cm`, detail = `mer à ${s(n.e)} de sa moyenne sur 24 h, ${s(n.m)} en 3 h, mesuré à Port-Camargue à ${hm(new Date(n.t))}`;
+    return n.sens ? { sens: n.sens, court: `${n.sens} ?`, long: `${c.nom} : l'eau ${n.sens} probablement (${detail}). À vérifier sur place : le vent peut l'inverser.` } : { sens: null, court: "?", long: `${c.nom} : sens indécis (${detail}).` };
   }
-  const courTexte = x => CO.classe(x.v) < 0 ? "presque nul" : `${CO.NOMS[CO.classe(x.v)]}, ${kmh(x.v)} vers ${CO.vers(x.d)}`;
-  const courBadge = L.control({ position: "topright" });
-  courBadge.onAdd = () => L.DomUtil.create("div", "cour-badge"); courBadge.addTo(map);
+  map.createPane("courant"); map.getPane("courant").style.zIndex = 450; map.getPane("courant").style.pointerEvents = "none";
+  const courCv = L.DomUtil.create("canvas", "leaflet-zoom-hide", map.getPane("courant")); courCv.id = "courCv";
+  function trait(x, X, Y, d, l, o) { // flèche fine centrée en X, Y ; d = cap, l = longueur en pixels ; o = { f: couleur, b: bord, w: épaisseur, creux, double }
+    const r = d * Math.PI / 180, s = Math.sin(r), c = -Math.cos(r), t = Math.min(6, 2.5 + l * 0.14) * (o.w > 2 ? 1.35 : 1), pointe = (px, py, sg) => { x.moveTo(px - sg * s * t + c * t * 0.62, py - sg * c * t - s * t * 0.62); x.lineTo(px, py); x.lineTo(px - sg * s * t - c * t * 0.62, py - sg * c * t + s * t * 0.62); };
+    const ax = X - s * l / 2, ay = Y - c * l / 2, bx = X + s * l / 2, by = Y + c * l / 2; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); pointe(bx, by, 1); if (o.double) pointe(ax, ay, -1);
+    x.lineCap = x.lineJoin = "round"; x.strokeStyle = o.b; x.lineWidth = o.w + 2; x.stroke(); x.strokeStyle = o.f; x.lineWidth = o.w; x.stroke();
+  }
   function dessinerCourant() {
-    const el = courBadge.getContainer(), c = state.courant, t = courHeure(), k = c ? CO.rang(c, t) : -1;
-    courPoints.clearLayers(); el.hidden = true;
-    $("#courBtn").classList.toggle("on", usCour); $("#courBtn").setAttribute("aria-pressed", usCour); $("#courNote").hidden = !usCour;
-    if (!usCour) { courPoints.remove(); return; }
-    const so = courSortie(), jh = d => `${dayName(d)} ${d.getHours()} h`;
+    const t = courHeure(), so = courSortie(), jh = d => `${dayName(d)} ${d.getHours()} h`, x = courCv.getContext("2d");
+    $("#courBtn").classList.toggle("on", usCour); $("#courBtn").setAttribute("aria-pressed", usCour); $("#courNote").hidden = !usCour; courCv.hidden = !usCour; state.cour = null;
+    if (!usCour) { courCv.width = 1; return; }
     if (!so) courQuand = "now";
     document.querySelectorAll("[data-cour]").forEach(b => { const on = b.dataset.cour === courQuand; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     $("#courSortie").hidden = !so; if (so) $("#courSortie").textContent = `Ma sortie (${jh(so)})`;
-    $("#courAge").textContent = k < 0 ? (c ? "Pas de courant gardé pour cette heure. Il se mettra à jour au retour du réseau." : "Courant pas encore reçu.")
-      : `Courant prévu pour ${jh(new Date(c.t[k]))}${c.calcul ? `, calcul du ${dayName(new Date(c.calcul))}` : ""}, reçu ${dayName(new Date(c.at))} à ${hm(new Date(c.at))}.`;
-    if (k < 0) return;
-    const z = map.getZoom(), px = z <= 8 ? 14 : z === 9 ? 20 : 28;
-    if (z >= 12) {
-      const x = courantProche(map.getCenter(), t); if (!x) return;
-      const q = CO.classe(x.v); el.hidden = false;
-      el.innerHTML = `${q < 0 ? "" : fleche(x.d, q, 26)}<span><b>${q < 0 ? "Presque nul" : kmh(x.v)}</b><br>courant au large<br>à ${x.km} km d'ici</span>`;
+    const ch = champ(+t), z = map.getZoom(), S = map.getSize(), M0 = 80, w = S.x + 2 * M0, h = S.y + 2 * M0, r = Math.min(2, window.devicePixelRatio || 1), nuit = theme() === "nuit";
+    $("#courAge").textContent = ch ? `Mer : courant prévu pour ${jh(new Date(ch.h))}, reçu ${dayName(new Date(ch.at))} à ${hm(new Date(ch.at))}.` : courEnCours[heureRonde(t)] ? "Mer : courant en cours de réception…" : +t > Date.now() + 80 * H1 ? "Mer : pas encore prévu pour cette heure (le Shom va jusqu'à 4 jours)." : "Mer : courant pas reçu.";
+    courCv.width = w * r; courCv.height = h * r; courCv.style.width = w + "px"; courCv.style.height = h + "px"; L.DomUtil.setPosition(courCv, map.containerPointToLayerPoint([-M0, -M0])); x.scale(r, r);
+    const bleu = { f: nuit ? "#d5ebff" : "#0b2f66", b: nuit ? "rgba(4,14,28,.85)" : "rgba(255,255,255,.85)", w: 1.5 }, or = { f: nuit ? "#ffb454" : "#b34700", b: bleu.b, w: 2.4 };
+    // Pas entre deux flèches, en mailles du modèle : ≈ 24 pixels de loin, ≈ 48 à partir du zoom 13 (là, valeurs lissées entre les mailles)
+    const pres = z >= 13, pas = Math.pow(2, (pres ? 12 : 11) - z); courEchelle = pres ? 40 : 26; const vues = [];
+    if (ch) {
+      const b = map.getBounds().pad(0.2), X0 = Math.max(CO.G.x0, Math.floor(b.getWest() * 60 / pas) * pas), Y0 = Math.max(CO.G.y0, Math.floor(b.getSouth() * 60 / pas) * pas);
+      for (let gy = Y0; gy <= Math.min(CO.G.y1, b.getNorth() * 60); gy += pas) for (let gx = X0; gx <= Math.min(CO.G.x1, b.getEast() * 60); gx += pas) {
+        const la = gy / 60, lo = gx / 60; if (!enMer(la, lo)) continue; const q = CO.lire(ch.c, la, lo); if (!q) continue;
+        const p = map.latLngToContainerPoint([la, lo]), l = Math.min(60, q.v * courEchelle); vues.push([la, lo, q.v, q.d]);
+        if (l < 3) { x.beginPath(); x.arc(p.x + M0, p.y + M0, 1.4, 0, 7); x.fillStyle = bleu.f; x.fill(); } else trait(x, p.x + M0, p.y + M0, q.d, l, bleu);
+      }
     }
-    CO.PTS.forEach((_, p) => {
-      const x = CO.valeur(c, p, k); if (!x) return;
-      const q = CO.classe(x.v), s = q < 0 ? 8 : Math.round(px * [0.72, 0.9, 1.15][q]);
-      L.marker(CO.centre(p), { keyboard: false, zIndexOffset: -5000, icon: L.divIcon({ className: "cour-pt", iconSize: [s, s], html: q < 0 ? '<i class="cour-nul"></i>' : fleche(x.d, q, s) }) })
-        .bindPopup(`<b>Courant : ${courTexte(x)}</b><br><small>Moyenne sur environ 8 km, au large.</small>`).addTo(courPoints);
+    const orange = [];
+    if (z >= 12) Object.keys(CO.CHENAUX).forEach(id => {
+      const c = CO.CHENAUX[id], e = chenal(id, +t), P = c.axe.map(q => map.latLngToContainerPoint(q)), total = P[0].distanceTo(P[P.length - 1]), nb = Math.max(1, Math.min(6, Math.floor(total / 60)));
+      if (!P.some(p => p.x > -M0 && p.y > -M0 && p.x < S.x + M0 && p.y < S.y + M0)) return;
+      for (let k = 0; k < nb; k++) {
+        const f = (k + 0.5) / nb * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), u = f - i, X = P[i].x + (P[i + 1].x - P[i].x) * u + M0, Y = P[i].y + (P[i + 1].y - P[i].y) * u + M0;
+        const cap = (Math.atan2(P[i].x - P[i + 1].x, P[i + 1].y - P[i].y) * 180 / Math.PI + 360) % 360, l = e.v ? Math.max(12, Math.min(60, (e.v[0] + e.v[1]) / 2 * courEchelle)) : 16;
+        trait(x, X, Y, e.sens === "entre" ? cap + 180 : cap, l, { ...or, double: !e.sens }); orange.push([id, e.sens, Math.round(cap), Math.round(l)]);
+      }
+      if (z >= 13) { const p = P[P.length - 1]; x.font = "700 12px system-ui, sans-serif"; x.textAlign = "center"; x.lineWidth = 3.5; x.strokeStyle = nuit ? "#06101c" : "#fff"; x.strokeText(e.court, p.x + M0, p.y + M0 - 14); x.fillStyle = or.f; x.fillText(e.court, p.x + M0, p.y + M0 - 14); }
     });
-    if (!map.hasLayer(courPoints)) courPoints.addTo(map);
+    state.cour = { h: ch && ch.h, vues, orange }; $("#courRegle").style.width = courEchelle + "px"; window.COUR_VU = state.cour; // COUR_VU : lu par le banc d'essai
+    const ici = Object.keys(CO.CHENAUX).filter(id => map.getBounds().contains(CO.CHENAUX[id].axe[0])); $("#courChenaux").textContent = z >= 12 ? ici.map(id => chenal(id, +t).long).join(" ") : "Zoome sur une embouchure pour voir le courant du fleuve ou du chenal.";
   }
-  // Ligne « Courant au large » de la fiche ouverte (rien pour les étangs : le modèle n'y va pas)
+  const courIci = ll => { const c = usCour && champ(+courHeure()), q = c && enMer(ll.lat, ll.lng) ? CO.lire(c.c, ll.lat, ll.lng) : null; return q ? `<br><small>Courant ≈ ${merTexte(q)} (Shom, ${new Date(c.h).getHours()} h)</small>` : ""; };
+  // Lignes « courant » de la fiche ouverte (rien en mer pour les étangs). Point lu : 1 km devant le poste, côté mer.
   function remplirCourant() {
     const el = $("#courLigne"); if (!el) return;
-    const s = SPOTS.find(x => x.id === state.selected), r = state.results.find(x => x.spot.id === state.selected); el.textContent = "";
-    if (!s || s.horsClassement && s.id !== 29) return;
-    const a = courantProche([s.lat, s.lon], new Date()), b = r && r.best ? courantProche([s.lat, s.lon], r.best.t) : null;
-    if (a || b) el.textContent = `Courant au large, à ${(a || b).km} km : ${a ? `maintenant ${courTexte(a)}` : ""}${a && b ? " ; " : ""}${b ? `à ta meilleure heure ${courTexte(b)}` : ""}. Au bord, il peut être différent.`;
+    const s = SPOTS.find(x => x.id === state.selected), r = state.results.find(x => x.spot.id === state.selected); el.textContent = ""; if (!s) return;
+    const bout = CO.CHENAUX[s.id] ? chenal(s.id, Date.now()).long : ""; if (s.horsClassement && s.id !== 29) { el.textContent = bout; return; }
+    const a = s.seaward * Math.PI / 180, la = s.lat + Math.cos(a) / 111.2, lo = s.lon + Math.sin(a) / 80.8, val = t => { const c = champ(+t); return c && CO.lire(c.c, la, lo); };
+    const m = val(new Date()), b = r && r.best && r.best.t > Date.now() ? val(r.best.t) : null;
+    el.textContent = `${m || b ? `Courant en mer, à 1 km : ${m ? `maintenant ${merTexte(m)}` : ""}${m && b ? " ; " : ""}${b ? `à ta meilleure heure ${merTexte(b)}` : ""}. ` : ""}${bout}`;
   }
-  document.querySelectorAll("[data-cour]").forEach(b => b.addEventListener("click", () => { courQuand = b.dataset.cour; dessinerCourant(); }));
-  $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); if (usCour) fetchCourant(false); });
-  map.on("moveend", () => { if (usCour) dessinerCourant(); });
+  document.querySelectorAll("[data-cour]").forEach(b => b.addEventListener("click", () => { courQuand = b.dataset.cour; dessinerCourant(); fetchCourant(false); }));
+  $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); fetchCourant(false); });
+  map.on("moveend zoomend resize", () => { if (usCour) dessinerCourant(); });
 
   let base = null, useSat = false, usePechePro = LS.get("cp_peche_pro", false);
   function setBaseLayer() {
@@ -321,13 +370,13 @@
     if (dragging) return;
     const { lat, lng } = e.latlng;
     const m = enRelief() ? fondMesure(e.latlng) : null, z = m && vueEau === "loup" ? zoneProche(e.latlng) : null;
-    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ≈ ${m.z.toFixed(1).replace(".", ",")} m<br><small>relevé laser du Shom, ${m.vol}, ± 30 à 50 cm</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}`).openOn(map); return; }
+    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ≈ ${m.z.toFixed(1).replace(".", ",")} m<br><small>relevé laser du Shom, ${m.vol}, ± 30 à 50 cm</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}${courIci(e.latlng)}`).openOn(map); return; }
     const pop = L.popup().setLatLng(e.latlng).setContent("Profondeur…").openOn(map);
     try {
       const { j } = await fetchT(`https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lng.toFixed(5)}%20${lat.toFixed(5)})`, DELAI.profondeur);
       const v = j.avg ?? j.depth ?? j.mean;
-      pop.setContent(v != null ? `Profondeur moyenne ≈ ${Math.abs(v).toFixed(1)} m<br><small>EMODnet, maille ~115 m</small>` : "Pas de donnée ici");
-    } catch (err) { pop.setContent("Profondeur indisponible (service EMODnet)"); }
+      pop.setContent(v != null ? `Profondeur moyenne ≈ ${Math.abs(v).toFixed(1)} m<br><small>EMODnet, maille ~115 m</small>` : "Pas de donnée ici"); pop.setContent(pop.getContent() + courIci(e.latlng));
+    } catch (err) { pop.setContent("Profondeur indisponible (service EMODnet)" + courIci(e.latlng)); }
   });
 
   // Halos des postes (600 m) : retirés en vue « Relief » rapprochée, sinon ils teintent les couleurs de profondeur
@@ -1094,7 +1143,7 @@
     renderWhen();
     renderList();
     renderConditions();
-    dessinerCourant();
+    dessinerCourant(); fetchCourant(false); // l'heure de la sortie a pu changer
     $("#legend").innerHTML = PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<small class="sub">&nbsp;faible → forte</small>`;
     const D = state.data;
     const mfUntil = D.multi && D.mfEnd > 0 ? ` · Météo-France jusqu'au ${dayName(D.times[D.mfEnd])} ${D.times[D.mfEnd].getHours()} h, puis ECMWF` : D.multi ? "" : " · modèle par défaut d'Open-Meteo (Météo-France indisponible)";
