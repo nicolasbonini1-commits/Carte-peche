@@ -158,3 +158,12 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .fonds-leg .cercle { display: inline-block; width: 13px; height: 13px; border: 2px dashed #d3222a; border-radius: 50%; margin-right: 5px; vertical-align: -3px; }
 .fonds-leg .etoile { background: #ffe14d; color: #14161a; border-radius: 8px; padding: 0 5px; margin-right: 5px; }
 .de-pres .dot span { transform: scale(.5); }
+
+/* Courant au large (30 déc. 2026) : flèches bleues bordées, pour rester lisibles sur la carte, le satellite et la nuit */
+.cour-f { display: block; overflow: visible; } .cour-f path { stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; }
+.cour-0 path { fill: #5b8fb9; } .cour-1 path { fill: #1f5f9e; } .cour-2 path { fill: #08285a; }
+[data-theme="nuit"] .cour-f path { stroke: #06101c; } [data-theme="nuit"] .cour-0 path { fill: #7fb0d8; } [data-theme="nuit"] .cour-1 path { fill: #b5dcff; } [data-theme="nuit"] .cour-2 path { fill: #fff; }
+.cour-nul { display: block; width: 6px; height: 6px; margin: 1px; border-radius: 50%; background: #5b8fb9; }
+.cour-badge { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); color: var(--text); border: 1px solid var(--line); font-size: 12px; line-height: 1.25; pointer-events: none; }
+.cour-badge b { font-size: 14px; } .cour-badge[hidden] { display: none; }
+.cour-leg span { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; white-space: nowrap; }

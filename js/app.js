@@ -227,6 +227,74 @@
   document.querySelectorAll("[data-lum]").forEach(b => b.addEventListener("click", () => { loupLum = b.dataset.lum; dessinerLoup(); }));
   map.on("moveend", chargerRelief);
 
+  // ---------- Courant de surface au large (30 déc. 2026, demande de Nico) : js/courant.js ----------
+  // Une flèche par maille du modèle (≈ 8 km), dans le sens où va l'eau ; taille = force. De près (zoom 12 et plus), les flèches sont
+  // trop espacées : une pastille dans le coin de la carte donne la plus proche, avec sa distance. N'entre pas dans la note.
+  const CO = window.COURANT, courPoints = L.layerGroup();
+  let usCour = LS.get("cp_cour_on", true), courQuand = "now";
+  state.courant = LS.get("cp_courant", null);
+  if (state.courant && state.courant.n !== CO.PTS.length) state.courant = null; // grille changée depuis
+  const COUR_MAX = 3 * 3600000; // redemandé au bout de 3 h [P] : le modèle n'est recalculé qu'une fois par jour
+  let courEnCours = null;
+  function fetchCourant(force) {
+    if (courEnCours) return courEnCours;
+    if (!force && state.courant && Date.now() - state.courant.at < COUR_MAX) return Promise.resolve();
+    return courEnCours = Promise.all([fetchT(CO.url(), DELAI.mer), fetchT(CO.META, DELAI.houle).catch(() => null)]).then(([{ j }, m]) => {
+      const c = CO.reduire(j, Date.now(), m && m.j && m.j.last_run_initialisation_time ? m.j.last_run_initialisation_time * 1000 : null);
+      state.courant = c; LS.set("cp_courant", c); dessinerCourant(); remplirCourant();
+    }).catch(() => { dessinerCourant(); }).finally(() => { courEnCours = null; }); // sans réponse : dernières valeurs gardées
+  }
+  // Heure de la sortie : meilleure heure du 1er poste du classement
+  const courSortie = () => { const r = state.results.find(x => x.feasible && x.best); return r ? r.best.t : null; };
+  const courHeure = () => courQuand === "sortie" && courSortie() || new Date();
+  const fleche = (d, k, px) => `<svg class="cour-f cour-${k}" width="${px}" height="${px}" viewBox="0 0 24 24" style="transform:rotate(${d}deg)" aria-hidden="true"><path d="M12 1.5 19 10h-4.2v12.5H9.2V10H5z"/></svg>`;
+  const kmh = v => `${v.toFixed(1).replace(".", ",")} km/h`;
+  function courantProche(ll, t) { // valeur de la maille la plus proche, avec sa distance en km
+    const c = state.courant; if (!c) return null;
+    let m = null, e = Infinity; CO.PTS.forEach((_, p) => { const q = map.distance(ll, CO.centre(p)); if (q < e) { e = q; m = p; } });
+    const x = CO.valeur(c, m, CO.rang(c, t)); return x && { ...x, km: Math.round(e / 1000) };
+  }
+  const courTexte = x => CO.classe(x.v) < 0 ? "presque nul" : `${kmh(x.v)} vers ${CO.vers(x.d)}, ${CO.NOMS[CO.classe(x.v)]}`;
+  const courBadge = L.control({ position: "topright" });
+  courBadge.onAdd = () => L.DomUtil.create("div", "cour-badge"); courBadge.addTo(map);
+  function dessinerCourant() {
+    const el = courBadge.getContainer(), c = state.courant, t = courHeure(), k = c ? CO.rang(c, t) : -1;
+    courPoints.clearLayers(); el.hidden = true;
+    $("#courBtn").classList.toggle("on", usCour); $("#courBtn").setAttribute("aria-pressed", usCour); $("#courNote").hidden = !usCour;
+    if (!usCour) { courPoints.remove(); return; }
+    const so = courSortie(), jh = d => `${dayName(d)} ${d.getHours()} h`;
+    if (!so) courQuand = "now";
+    document.querySelectorAll("[data-cour]").forEach(b => { const on = b.dataset.cour === courQuand; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("#courSortie").hidden = !so; if (so) $("#courSortie").textContent = `Ma sortie (${jh(so)})`;
+    $("#courAge").textContent = k < 0 ? (c ? "Pas de courant gardé pour cette heure. Il se mettra à jour au retour du réseau." : "Courant pas encore reçu.")
+      : `Courant prévu pour ${jh(new Date(c.t[k]))}${c.calcul ? `, calcul du ${dayName(new Date(c.calcul))}` : ""}, reçu ${dayName(new Date(c.at))} à ${hm(new Date(c.at))}.`;
+    if (k < 0) return;
+    const z = map.getZoom(), px = z <= 8 ? 14 : z === 9 ? 20 : 28;
+    if (z >= 12) {
+      const x = courantProche(map.getCenter(), t); if (!x) return;
+      const q = CO.classe(x.v); el.hidden = false;
+      el.innerHTML = `${q < 0 ? "" : fleche(x.d, q, 26)}<span><b>${q < 0 ? "Presque nul" : kmh(x.v)}</b><br>courant au large<br>à ${x.km} km d'ici</span>`;
+    }
+    CO.PTS.forEach((_, p) => {
+      const x = CO.valeur(c, p, k); if (!x) return;
+      const q = CO.classe(x.v), s = q < 0 ? 8 : Math.round(px * [0.72, 0.9, 1.15][q]);
+      L.marker(CO.centre(p), { keyboard: false, zIndexOffset: -5000, icon: L.divIcon({ className: "cour-pt", iconSize: [s, s], html: q < 0 ? '<i class="cour-nul"></i>' : fleche(x.d, q, s) }) })
+        .bindPopup(`<b>Courant : ${courTexte(x)}</b><br><small>Moyenne sur environ 8 km, au large.</small>`).addTo(courPoints);
+    });
+    if (!map.hasLayer(courPoints)) courPoints.addTo(map);
+  }
+  // Ligne « Courant au large » de la fiche ouverte (rien pour les étangs : le modèle n'y va pas)
+  function remplirCourant() {
+    const el = $("#courLigne"); if (!el) return;
+    const s = SPOTS.find(x => x.id === state.selected), r = state.results.find(x => x.spot.id === state.selected); el.textContent = "";
+    if (!s || s.horsClassement && s.id !== 29) return;
+    const a = courantProche([s.lat, s.lon], new Date()), b = r && r.best ? courantProche([s.lat, s.lon], r.best.t) : null;
+    if (a || b) el.textContent = `Courant au large, à ${(a || b).km} km : ${a ? `${courTexte(a)} maintenant` : ""}${a && b ? " ; " : ""}${b ? `${courTexte(b)} à ta meilleure heure` : ""}. Au bord, il peut être différent.`;
+  }
+  document.querySelectorAll("[data-cour]").forEach(b => b.addEventListener("click", () => { courQuand = b.dataset.cour; dessinerCourant(); }));
+  $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); if (usCour) fetchCourant(false); });
+  map.on("moveend", () => { if (usCour) dessinerCourant(); });
+
   let base = null, useSat = false, usePechePro = LS.get("cp_peche_pro", false);
   function setBaseLayer() {
     const want = useSat ? layers.sat : layers[theme()];
@@ -1026,6 +1094,7 @@
     renderWhen();
     renderList();
     renderConditions();
+    dessinerCourant();
     $("#legend").innerHTML = PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<small class="sub">&nbsp;faible → forte</small>`;
     const D = state.data;
     const mfUntil = D.multi && D.mfEnd > 0 ? ` · Météo-France jusqu'au ${dayName(D.times[D.mfEnd])} ${D.times[D.mfEnd].getHours()} h, puis ECMWF` : D.multi ? "" : " · modèle par défaut d'Open-Meteo (Météo-France indisponible)";
@@ -1154,6 +1223,7 @@
       <p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : ""}
       ${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
       ${now ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
+      <p class="sub" id="courLigne"></p>
       ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}
       <h3>Pourquoi cette note</h3>
       <table class="facts"><tbody>${facts}</tbody></table>
@@ -1172,7 +1242,7 @@
       <div class="row">${goButtons(s)}</div>
       <div class="row"><button class="btn" id="logHere">Noter une sortie ici</button><button class="btn" id="moveBtn">Corriger la position</button></div>`;
     $("#sheet").hidden = false;
-    remplirPhotos();
+    remplirPhotos(); remplirCourant();
     showAutour(s);
     renderDay(s, state.dayView ?? 0);
     document.querySelectorAll("[data-day]").forEach(btn => btn.onclick = () => {
@@ -1425,6 +1495,7 @@
       // Météo d'abord ; débits et houle attendus au plus 8 s, sinon ils mettront l'affichage à jour en arrivant (22 nov. 2026).
       lancerVent(true); // vent au poste : jamais attendu, redessine en arrivant
       fetchPhotos(true); // photos satellite : jamais attendues (4 déc. 2026)
+      fetchCourant(true); // courant au large : jamais attendu (30 déc. 2026)
       const autres = Promise.all([fetchFlows(true).catch(() => state.flows || {}), fetchHoule(true).catch(() => state.houle)]);
       const [d, vite] = await Promise.all([fetchData(true), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
       if (d) state.data = d;
@@ -1445,7 +1516,7 @@
     const at = state.data && state.data.fetchedAt;
     banner("Pas de réseau." + (at ? ` J'affiche les prévisions reçues le ${dayName(at)} à ${hm(at)}.` : "") + " Nouvel essai automatique dès qu'il revient.");
   });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") retryNow(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { retryNow(); fetchCourant(false); dessinerCourant(); } });
 
   // ---------- Démarrage ----------
   async function start() {
@@ -1468,6 +1539,7 @@
     // En retard : on affiche avec les dernières valeurs gardées dans le téléphone, puis on redessine quand ils arrivent.
     lancerVent(false); // vent au poste : jamais attendu (22 nov. 2026)
     fetchPhotos(false); // photos satellite : jamais attendues (4 déc. 2026)
+    dessinerCourant(); fetchCourant(false); // courant au large : jamais attendu (30 déc. 2026)
     const autres = Promise.all([fetchFlows(false).catch(() => ({})), fetchHoule(false).catch(() => null), computeDrive().catch(() => { })]);
     const [data, vite] = await Promise.all([fetchData(false), Promise.race([autres, attendre(ATTENTE_SECONDAIRE).then(() => null)])]);
     if (data) state.data = data; // si la mise à jour échoue, on garde les prévisions déjà affichées
@@ -1478,7 +1550,7 @@
       state.flows = fl ? withRefs(fl.rivers) : {}; state.houle = ho ? ho.d : null;
       autres.then(([f, h]) => { state.flows = f; if (h) state.houle = h; if (state.data) render(); });
     }
-    setInterval(() => { applyTheme(); }, 5 * 60 * 1000);
+    setInterval(() => { applyTheme(); fetchCourant(false); dessinerCourant(); }, 5 * 60 * 1000); // la flèche suit l'heure
     if (!lastOk) retryT = setTimeout(() => refresh(false), RETRY_S[retryN++] * 1000);
     if (!data2) { $("#reco").innerHTML = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>"; return; }
     applyTheme(); render();
