@@ -81,11 +81,12 @@
   const etoiles = []; // positions des étoiles « creux à viser » : pas de chiffre dessous
   const CarreauxFonds = L.GridLayer.extend({
     createTile(c, fini) {
-      const el = L.DomUtil.create("div", "carreau-fonds"), cv = document.createElement("canvas"), s = RELIEF.source(c.z, c.x, c.y); cv.width = cv.height = 256;
-      if (!s) { setTimeout(() => fini(null, el), 0); return el; }
-      RELIEF.lire(s).then(v => {
-        const o = RELIEF.extraire(v, s, c.x, c.y), P = L.point(c.x * 256, c.y * 256);
-        RELIEF.peindre(cv.getContext("2d"), o, c.z, map.unproject(P, c.z).lat); el.appendChild(cv);
+      const el = L.DomUtil.create("div", "carreau-fonds"), cv = document.createElement("canvas"), s = RELIEF.source(c.z, c.x, c.y), e = RELIEF.sourceEau(c.z, c.x, c.y); cv.width = cv.height = 256;
+      if (!s && !e) { setTimeout(() => fini(null, el), 0); return el; }
+      Promise.all([s && RELIEF.lire(s), e && RELIEF.lireEau(e)]).then(([v, w]) => {
+        const o = v && RELIEF.extraire(v, s, c.x, c.y), P = L.point(c.x * 256, c.y * 256), cx = cv.getContext("2d", { willReadFrequently: !!w });
+        if (o) RELIEF.peindre(cx, o, c.z, map.unproject(P, c.z).lat); if (w) RELIEF.rayer(cx, w, e, c.x, c.y, o); el.appendChild(cv);
+        if (!o) return fini(null, el);
         if (c.z >= 15) RELIEF.chiffres(o, etoiles.map(e => { const q = map.project(e, c.z); return [q.x - P.x + 20, q.y - P.y]; })).forEach(([i, j, e]) => { const t = L.DomUtil.create("span", "prof-txt", el); t.textContent = `${e} m`; t.style.left = `${i - 18}px`; t.style.top = `${j - 9}px`; });
         fini(null, el);
       }).catch(e => { fondsRates = true; fini(e, el); });
@@ -171,6 +172,13 @@
     if (z) { etoiles.push([z.lat, z.lon]); L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }), zIndexOffset: 2000 }).addTo(reliefReperes); }
   });
   if (window.CONTOUR2024) L.polyline(window.CONTOUR2024, { color: "#fff", weight: 2, opacity: 0.9, dashArray: "4 5", interactive: false, className: "contour-2024" }).addTo(reliefReperes); // limite du levé 2024 de la passe du Ponant
+  // Nom des chenaux, ports, fleuves et étangs, vue Fonds : à partir du zoom 14 (13 pour les étangs) ; jamais deux noms l'un sur l'autre
+  const nomsEaux = L.layerGroup().addTo(map), fleuves = new Set(Object.values(window.COURANT.CHENAUX).filter(c => c.type === "fleuve").map(c => c.nom)); // déjà écrits en orange avec le courant
+  function voirNoms() {
+    nomsEaux.clearLayers(); const zo = map.getZoom(); if (vueEau !== "relief" || zo < 13) return; const vue = map.getBounds(), mis = [];
+    RELIEF.noms.forEach(([n, p]) => { if (!p || !vue.contains(p) || (usCour && fleuves.has(n)) || (zo < 14 && !n.startsWith("Étang"))) return; const q = map.project(p, zo); if (mis.some(a => Math.abs(a.x - q.x) < 110 && Math.abs(a.y - q.y) < 24)) return; mis.push(q); L.marker(p, { interactive: false, keyboard: false, zIndexOffset: -600, icon: L.divIcon({ className: "nom-eau", html: `<span>${esc(n)}</span>`, iconSize: [0, 0] }) }).addTo(nomsEaux); });
+  }
+  map.on("moveend", voirNoms);
   function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
   // Vue de la mer, un bouton pour chacune (demande de Nico, 30 déc. 2026) : « carte » (celle d'avant), « relief » (Fonds), « loup » (Zones loup).
   // Les profondeurs du large (EMODnet), avant une vue à part, sont une option de la carte. Anciens choix repris : cp_eau « simple » ou « prof », cp_bathy.
@@ -351,7 +359,7 @@
     el.textContent = `${m || b ? `Courant en mer, à 1 km : ${m ? `maintenant ${merTexte(m)}` : ""}${m && b ? " ; " : ""}${b ? `à ta meilleure heure ${merTexte(b)}` : ""}. ` : ""}${bout}`;
   }
   document.querySelectorAll("[data-cour]").forEach(b => b.addEventListener("click", () => { courQuand = b.dataset.cour; dessinerCourant(); fetchCourant(false); }));
-  $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); fetchCourant(false); });
+  $("#courBtn").addEventListener("click", () => { usCour = !usCour; LS.set("cp_cour_on", usCour); dessinerCourant(); voirNoms(); fetchCourant(false); });
   map.on("moveend zoomend resize", () => { if (usCour) dessinerCourant(); });
 
   let base = null, useSat = false, usePechePro = LS.get("cp_peche_pro", false);
@@ -365,7 +373,7 @@
     document.querySelectorAll("[data-eau]").forEach(b => { const on = b.dataset.eau === vueEau; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     $("#reliefNote").hidden = vueEau !== "relief"; $("#loupNote").hidden = vueEau !== "loup"; $("#eauPosteBox").hidden = !enRelief();
     $("#profBtn").hidden = vueEau !== "carte"; $("#profBtn").classList.toggle("on", profLarge); $("#profBtn").setAttribute("aria-pressed", profLarge); $("#legend").hidden = vueEau !== "carte";
-    voirReperes(); listePostes(); voirSondes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
+    voirReperes(); voirNoms(); listePostes(); voirSondes(); $("#map").classList.toggle("vue-loup", vueEau === "loup");
     voirHalos();
     if (usePechePro && !map.hasLayer(pechePro)) pechePro.addTo(map);
     if (!usePechePro && map.hasLayer(pechePro)) map.removeLayer(pechePro);
@@ -375,18 +383,40 @@
   $("#peche-proBtn").addEventListener("click", e => { usePechePro = !usePechePro; LS.set("cp_peche_pro", usePechePro); e.target.classList.toggle("on", usePechePro); setBaseLayer(); });
   $("#peche-proBtn").classList.toggle("on", usePechePro);
 
-  // Profondeur au toucher (service EMODnet ; peut être indisponible)
+  // Toucher la carte : fond, plan d'eau, distance du bord (31 déc. 2026, demande de Nico) et courant. Profondeur du large : service EMODnet, parfois indisponible.
+  let ligneBord = null; const sansTrait = () => { if (ligneBord) { map.removeLayer(ligneBord); ligneBord = null; } };
+  const metres = d => { const p = d < 100 ? 5 : 10; return d < 5 ? "moins de 5 m" : `≈ ${Math.round(d / p) * p} m`; };
+  function texteBord(b) {
+    if (!b || b.terre) return "";
+    const i = b.ilot && (!b.rive || b.ilot.d < b.rive.d) ? `${metres(b.ilot.d)} d'un brise-lames ou îlot isolé` : "", r = b.rive ? `${metres(b.rive.d)} du bord` : `à plus de ${(b.loin / 1000).toFixed(1).replace(".", ",")} km du bord`;
+    return `<br><b class="bord-txt">${i ? `${r}, ${i}` : r}</b>`;
+  }
+  // Une sonde ancienne à moins de 100 m du point touché, dans un chenal jamais mesuré depuis
+  function sondeProche(ll) { let m = null, d = 100; (window.SONDES || []).forEach(g => g.pts.forEach(([la, lo, z]) => { const e = ll.distanceTo([la, lo]); if (e < d) { d = e; m = { z, an: g.an, d: e }; } })); return m; }
+  const SANS_FOND = { "Étang du Ponant": "19 mesures en juin 2014 : 1,9 m en moyenne, 4 m au plus (Tour du Valat). Pas de carte des fonds dans l'appli." };
+  map.on("popupclose", sansTrait);
   map.on("click", async e => {
     if (dragging) return;
-    const { lat, lng } = e.latlng;
-    const m = enRelief() ? RELIEF.fond(lat, lng) : null, z = m && vueEau === "loup" ? zoneProche(e.latlng) : null;
-    if (m) { L.popup().setLatLng(e.latlng).setContent(`Fond ${m.plus ? "de plus de 12" : `≈ ${m.z.toFixed(1).replace(".", ",")}`} m<br><small>${m.source}</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}${courIci(e.latlng)}`).openOn(map); return; }
-    const pop = L.popup().setLatLng(e.latlng).setContent("Profondeur…").openOn(map);
+    const { lat, lng } = e.latlng, ll = e.latlng, m = enRelief() ? RELIEF.fond(lat, lng) : null, z = m && vueEau === "loup" ? zoneProche(ll) : null; sansTrait();
+    const pop = L.popup({ minWidth: 200 }).setLatLng(ll); let fond = m ? `Fond ${m.plus ? "de plus de 12" : `≈ ${m.z.toFixed(1).replace(".", ",")}`} m` : "Profondeur…", bord = '<br><b class="bord-txt">Distance du bord…</b>', bas = m ? `<br><small>${m.source}</small>${z ? `<br><small>${esc(z.nom)}. ${esc(etatZone(z).txt)}</small>` : ""}` : "";
+    const ecrire = () => pop.setContent(fond + bord + bas + courIci(ll)); ecrire(); pop.openOn(map);
+    const calcul = RELIEF.bord(lat, lng).catch(() => null), nom = RELIEF.eau(lat, lng).catch(() => null);
+    calcul.then(b => {
+      bord = b ? texteBord(b) : '<br><small>Distance du bord : pas de réseau</small>'; ecrire(); if (!map.hasLayer(pop)) return;
+      const p = b && [b.rive, b.ilot].filter(Boolean).sort((x, y) => x.d - y.d)[0]; if (p) ligneBord = L.layerGroup([L.polyline([ll, [p.lat, p.lon]], { color: "#10202c", weight: 6, opacity: 0.75, interactive: false }), L.polyline([ll, [p.lat, p.lon]], { color: "#fff", weight: 3, interactive: false, className: "trait-bord" }), L.circleMarker([p.lat, p.lon], { radius: 5, color: "#10202c", weight: 2, fillColor: "#fff", fillOpacity: 1, interactive: false })]).addTo(map);
+    });
+    if (m) return;
+    const q = await nom;
+    if (q) { // chenal, port, fleuve ou étang : la maille d'EMODnet (115 m) n'y veut rien dire
+      const s = sondeProche(ll); fond = `${q.nom ? `<b>${esc(q.nom)}</b><br>` : ""}Fond pas mesuré ici`;
+      bas = `<br><small>${s ? `Sonde ancienne à ${metres(s.d).replace("≈ ", "")} : ${s.z.toFixed(1).replace(".", ",")} m (${s.an}).` : esc(SANS_FOND[q.nom] || "Le laser du Shom n'a pas vu le fond.")} Contour : IGN.</small>`; ecrire(); return;
+    }
+    const b = await calcul; if (b && b.terre) { fond = "À terre"; bord = ""; bas = "<br><small>Terre, plage, quai ou digue lors du relevé.</small>"; ecrire(); return; }
     try {
       const { j } = await fetchT(`https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lng.toFixed(5)}%20${lat.toFixed(5)})`, DELAI.profondeur);
       const v = j.avg ?? j.depth ?? j.mean;
-      pop.setContent(v != null ? `Profondeur moyenne ≈ ${Math.abs(v).toFixed(1)} m<br><small>EMODnet, maille ~115 m</small>` : "Pas de donnée ici"); pop.setContent(pop.getContent() + courIci(e.latlng));
-    } catch (err) { pop.setContent("Profondeur indisponible (service EMODnet)" + courIci(e.latlng)); }
+      fond = v != null ? `Profondeur moyenne ≈ ${Math.abs(v).toFixed(1).replace(".", ",")} m` : "Pas de donnée ici"; bas = v != null ? "<br><small>EMODnet, maille ~115 m</small>" : ""; ecrire();
+    } catch (err) { fond = "Profondeur indisponible (service EMODnet)"; ecrire(); }
   });
 
   // Halos des postes (600 m) : retirés en vue « Relief » rapprochée, sinon ils teintent les couleurs de profondeur

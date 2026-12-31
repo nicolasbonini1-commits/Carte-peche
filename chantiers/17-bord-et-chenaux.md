@@ -1,0 +1,23 @@
+# Chantier 17 — Distance du bord au toucher, chenaux identifiés (31 déc. 2026)
+
+**État : essai v43 sur la branche `essai-bord-chenaux`, pas en ligne (accord de Nico à demander).** Demandes de Nico (31 déc., 17 h 05, 3 captures) : le fond du Ponant n'apparaît pas ; voir la distance du bord en touchant la carte ; certaines zones des chenaux ne sont pas identifiées.
+
+## Fait
+- **Distance du bord** (`RELIEF.bord`, js/relief.js) : dans toutes les vues, bulle « ≈ 85 m du bord » et trait blanc jusqu'au point du bord utilisé. Bord = premier point de terre, digue ou quai du laser du Shom (1,7 m par point) ; contour de l'IGN là où le laser n'a pas vu l'eau. Arrondi à 5 m (10 m au-delà de 100 m). Brise-lames isolé (moins de 2 ha, pas relié) donné à part. Au-delà de 1,2 km : « plus de 1,2 km ». Sur une plage, le bord a pu bouger depuis le relevé (2013 à 2015).
+- **Chenaux, ports, fleuves, étangs** : 45 plans d'eau nommés, contours IGN BD TOPO `surface_hydrographique` (Licence Ouverte 2.0, 2,5 m), `outils/fonds/eaux.py` → `fonds/e1/` (598 carreaux, 335 Ko) + `js/eaux.js`. Rayé = eau dont le fond n'est pas mesuré ; nom écrit dessus. Toucher : nom, « fond pas mesuré ici », sonde ancienne à moins de 100 m s'il y en a une.
+- EMODnet n'est plus demandé dans les chenaux et étangs (maille 115 m, sans valeur ici) ni à terre.
+- Note, classement, alertes, relevés (b1, b2, b3) : inchangés.
+
+## Contrôles
+- [M] 400 points au hasard autour des 29 postes : distance de l'appli = calcul à part (scipy), 0 désaccord. Les deux lisent les mêmes carreaux : cela contrôle le calcul, pas le trait de côte.
+- [M] 60 points dans l'étang du Ponant contre le contour exact de l'IGN : écart médian 0,2 m ; 2 points à 13 et 20 m, à cause d'un îlot, donné à part par l'appli.
+- Derrière la digue de l'Espiguette (capture 3 de Nico), la bande bleue du fond de carte est du sable : la photo aérienne IGN et le laser sont d'accord.
+
+## Étang du Ponant : toujours pas de relevé chiffré
+- Capitainerie : aucune réponse au 31 déc., 17 h 10.
+- Cherché le 31 déc. sans résultat : Ifremer RST.DOP/LER-LR/12-09 (7 stations, une à 5 m, sans position), Ifremer macrophytes 2021 (positions en image seulement), Tour du Valat 2014 (site muet).
+- Suite : Nico joint le PDF de l'étude 2017 (paysdelor.fr, p. 24-28) ; vérifier s'il contient une carte des fonds exploitable. Pas vérifié.
+
+## Limites connues
+- Sète : un môle peut être donné « isolé » à tort (contour IGN).
+- La bulle cache le trait quand le bord est au nord du point touché.

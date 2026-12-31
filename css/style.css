@@ -181,3 +181,7 @@ nav.bottom button.on { color: var(--text); font-weight: 700; }
 .dot.f-noir::after, .dot.f-rouge::after, .dot.f-orange::after { position: absolute; top: -7px; right: -8px; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #fff; font: 700 10px/15px system-ui, sans-serif; text-align: center; color: #fff; }
 .dot.f-noir span { background: #111 !important; color: #fff; border-color: #fff; } .dot.f-noir::after { content: "✕"; background: #111; }
 .dot.f-rouge::after { content: "–"; background: #c4161c; } .dot.f-orange::after { content: "≈"; background: #ffb347; color: #14161a; }
+/* Noms des chenaux, ports et étangs, et distance du bord (31 déc. 2026) */
+.nom-eau { width: 0 !important; height: 0 !important; }
+.nom-eau span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; font: italic 600 12px/1.2 system-ui, sans-serif; text-shadow: 0 0 3px #0b1c33, 0 0 3px #0b1c33, 0 0 2px #0b1c33; }
+.bord-txt { font-size: 14px; }
