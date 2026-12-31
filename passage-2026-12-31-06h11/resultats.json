@@ -1,0 +1,542 @@
+{
+ "genere": "2026-12-31T05:11:46.802Z",
+ "cas": [
+  {
+   "nom": "F5-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-main-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+  },
+  {
+   "nom": "F5-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": [
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—",
+      "11:74,12:73,13:73,1:70,16:69,6:67,9:67,2:66,7:66,8:66,5:65,21:64,15:57,22:52,14:50,3:46,4:46,10:32,26:—,23:—,24:—,25:—,27:—,17:—,20:63,28:61,18:60,19:60,29:—"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "C-fonds",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C1-toucher",
+   "controles": [
+    {
+     "nom": "milieu de l'étang de Thau",
+     "ok": true,
+     "detail": "Fond ≈ 6,8 m\nsondeur du Shom, 1981-1983, un point tous les 90 m, lissé entre eux, ± 30 cm à 1 m"
+    },
+    {
+     "nom": "devant le Grau, levé 2010",
+     "ok": true,
+     "detail": "Fond ≈ 9,6 m\nsondeur multifaisceau du Shom, 2010, calé sur le laser\nCourant ≈ 0,1 km/h vers le sud-est (Shom, 6 h)"
+    },
+    {
+     "nom": "devant le Grau, laser",
+     "ok": true,
+     "detail": "Fond ≈ 4,0 m\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nCourant ≈ 0,1 km/h vers le sud-est (Shom, 6 h)"
+    },
+    {
+     "nom": "Petit Travers, laser",
+     "ok": true,
+     "detail": "Fond ≈ 3,6 m\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nCourant ≈ 0,1 km/h vers l'est (Shom, 6 h)"
+    },
+    {
+     "nom": "Ponant, jetée côté passe : 2024",
+     "ok": true,
+     "detail": "Fond ≈ 1,4 m\nsondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)"
+    },
+    {
+     "nom": "Ponant, fosse du pont : 2024",
+     "ok": true,
+     "detail": "Fond ≈ 6,2 m\nsondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)"
+    },
+    {
+     "nom": "Ponant, milieu de la passe : laser",
+     "ok": true,
+     "detail": "Fond ≈ 0,8 m\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm"
+    }
+   ]
+  },
+  {
+   "nom": "C2-sondes",
+   "controles": [
+    {
+     "nom": "chenal du Grau : sondes visibles",
+     "ok": true,
+     "detail": 12
+    },
+    {
+     "nom": "toucher une sonde : date et source",
+     "ok": true,
+     "detail": "Devant le Grau-du-Roi : 3,8 m\nSonde de 1981-1983 (Shom), ± 30 cm à 1 m. Le fond a pu changer depuis."
+    },
+    {
+     "nom": "Petit Rhône : sondes visibles",
+     "ok": true,
+     "detail": 23
+    },
+    {
+     "nom": "de loin : pas de sondes",
+     "ok": true,
+     "detail": 0
+    },
+    {
+     "nom": "Zones loup : pas de sondes",
+     "ok": true,
+     "detail": 0
+    }
+   ]
+  },
+  {
+   "nom": "C3-liste",
+   "controles": [
+    {
+     "nom": "28 : relevé de 1981-1983",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "19 et 20 : étude à ouvrir",
+     "ok": true,
+     "detail": [
+      "19. Ponant B – pointe de la pinède (étude à ouvrir)",
+      "20. Ponant C – arrivée du Vidourle (étude à ouvrir)",
+      "23. Grau de Marseillan (Pisse-Saumes)",
+      "27. Embouchure de l'Orb – rive gauche (Orpellières)",
+      "28. Pointe Courte (canal de Sète, étang de Thau) (relevé de 1981-1983)",
+      "29. Embouchure du Grand Rhône – rive ouest (vidéo)"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "C4-fiches",
+   "controles": [
+    {
+     "nom": "fiche 1",
+     "ok": true,
+     "detail": [
+      "Du Tiki vers l'amont, le laser n'a pas vu le milieu du fleuv",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 2",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 3",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 4",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 5",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 6",
+     "ok": true,
+     "detail": [
+      "Le laser n'a pas vu le milieu du chenal. Seules mesures trou",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 7",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 8",
+     "ok": true,
+     "detail": [
+      "Passe des Abîmes : la vue Fonds montre le sondeur du 21 mars",
+      1
+     ]
+    },
+    {
+     "nom": "fiche 9",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 10",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 11",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 12",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 13",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 14",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 15",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 16",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 17",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 18",
+     "ok": true,
+     "detail": [
+      "Étang du Ponant : 2 à 3 m d'eau en moyenne, creusé en 1965-1",
+      2
+     ]
+    },
+    {
+     "nom": "fiche 19",
+     "ok": true,
+     "detail": [
+      "Étang du Ponant : 2 à 3 m d'eau en moyenne, creusé en 1965-1",
+      2
+     ]
+    },
+    {
+     "nom": "fiche 20",
+     "ok": true,
+     "detail": [
+      "Étang du Ponant : 2 à 3 m d'eau en moyenne, creusé en 1965-1",
+      2
+     ]
+    },
+    {
+     "nom": "fiche 21",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 22",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 23",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 24",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 25",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 26",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 27",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 28",
+     "ok": true,
+     "detail": [
+      "Étang de Thau : la vue Fonds montre le sondeur du Shom de 19",
+      0
+     ]
+    },
+    {
+     "nom": "fiche 29",
+     "ok": true,
+     "detail": [
+      "",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "C5-jour",
+   "controles": [
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C5-nuit",
+   "controles": [
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "C6-hors-reseau",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fonds de Thau gardés",
+     "ok": true,
+     "detail": [
+      4,
+      4
+     ]
+    },
+    {
+     "nom": "sondes gardées",
+     "ok": true,
+     "detail": 12
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ]
+  }
+ ],
+ "bilan": "68/68"
+}
