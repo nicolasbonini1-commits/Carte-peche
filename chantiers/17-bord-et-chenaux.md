@@ -16,7 +16,10 @@
 ## Étang du Ponant : toujours pas de relevé chiffré
 - Capitainerie : aucune réponse au 31 déc., 17 h 10.
 - Cherché le 31 déc. sans résultat : Ifremer RST.DOP/LER-LR/12-09 (7 stations, une à 5 m, sans position), Ifremer macrophytes 2021 (positions en image seulement), Tour du Valat 2014 (site muet).
-- Suite : Nico joint le PDF de l'étude 2017 (paysdelor.fr, p. 24-28) ; vérifier s'il contient une carte des fonds exploitable. Pas vérifié.
+- **Étude de 2017 : lien mort** (paysdelor.fr, « page introuvable », vu par Nico le 31 déc. à 18 h 15) ; bouton retiré de l'appli. L'outil de lecture en garde une copie du texte, sans les images : la section 3.5.1 (p. 24-28) contient bien les figures « Données bathymétriques de 2012 » et « MNT final ». Donc la carte existe.
+- Suite : la demander à l'EPTB Vidourle (maître d'ouvrage), de préférence le fichier du MNT.
+- Ne pas ouvrir arp34.com (Amis et Riverains du Ponant) : le 31 déc., la page des documents renvoie vers une adresse étrangère à l'association, site sans doute piraté.
+- web.archive.org : pas accessible à Claude.
 
 ## Limites connues
 - Sète : un môle peut être donné « isolé » à tort (contour IGN).
