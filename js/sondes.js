@@ -1,11 +1,11 @@
 // Fonds là où le laser n'a rien mesuré (30 déc. 2026, demande de Nico) : ce que disent les autres relevés publiés, avec leur date et leur source. À charger après fonds.js et zones.js.
 (function () {
-  const PONANT = "le laser n'a rien vu dans l'étang du Ponant ; une étude de 2017 est à ouvrir depuis la fiche", THAU = "étang de Thau : sondeur de 1981-1983, un point tous les 90 m environ, trop espacé pour un détail à portée de lancer";
+  const PONANT = "le laser n'a rien vu dans l'étang du Ponant, et la carte des fonds de l'étude de 2017 n'est plus en ligne", THAU = "étang de Thau : sondeur de 1981-1983, un point tous les 90 m environ, trop espacé pour un détail à portée de lancer";
   const remplacer = (i, sans, suffixe) => { [window.FONDS, window.ZONES].forEach(T => { if (T && T[i]) T[i].sans = sans; }); if (window.FONDS && window.FONDS[i]) window.FONDS[i].suffixe = suffixe; };
-  remplacer(19, PONANT, "étude à ouvrir"); remplacer(20, PONANT, "étude à ouvrir");
+  remplacer(19, PONANT, "pas de relevé"); remplacer(20, PONANT, "pas de relevé");
   // Poste 8 : le creux à viser du laser de 2015 (2,8 m contre la jetée, côté passe) n'a plus que 1,3 m d'eau au levé de mars 2024 → retiré.
   if (window.FONDS && window.FONDS[8]) delete window.FONDS[8].viser; remplacer(28, THAU, "relevé de 1981-1983");
-  const CARTES = [["Carte de la passe des Abîmes (mars 2024)", "https://www.portdelagrandemotte.fr/wp-content/uploads/2024/04/Bathymetrie-passe-des-abymes-1.pdf"], ["Étude de l'étang (2017, 318 pages)", "https://www.paysdelor.fr/wp-content/uploads/2019/07/7-PDG-PONANTWEB.pdf"]];
+  const CARTES = [["Carte de la passe des Abîmes (mars 2024)", "https://www.portdelagrandemotte.fr/wp-content/uploads/2024/04/Bathymetrie-passe-des-abymes-1.pdf"]]; // étude de 2017 (paysdelor.fr) : lien mort, vu par Nico le 31 déc. 2026 à 18 h 15, retiré;
   const etang = "Étang du Ponant : 2 à 3 m d'eau en moyenne, creusé en 1965-1966 jusqu'à 2 à 2,5 m sous le zéro. 19 stations mesurées en juin 2014 : 1,9 m en moyenne, 4 m au plus profond. Partie est très envasée : 1,5 m de vase en moyenne sur 30 ha. Du bord jusqu'à 1 m d'eau, pente douce sur sable vaseux ; au-delà, elle s'accentue et le fond devient de la vase [S : étude EPTB Vidourle 2017 ; Tour du Valat 2014 ; Ifremer 2009, à un gisement de palourdes].";
   window.FONDS_PLUS = {
     1: { txt: "Du Tiki vers l'amont, le laser n'a pas vu le milieu du fleuve. Seules mesures trouvées : 15 sondes de 1972-1974 (chiffres orange sur la vue Fonds), de 3 à 5 m d'eau au milieu du lit. Elles ont plus de 50 ans : le fond a bougé, prends-les comme un ordre de grandeur [M, ancien : Shom]." },
