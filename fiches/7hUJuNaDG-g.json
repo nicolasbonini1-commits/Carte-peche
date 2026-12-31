@@ -1,0 +1,186 @@
+{
+ "id": "7hUJuNaDG-g",
+ "genre": "réserve",
+ "chaine": "La_luna",
+ "titre": "BARLOUP.FR - Je pêche l'embouchure du Rhône en Camargue ... et ça finit mal !",
+ "publiee": "2025-07-21",
+ "duree_s": 975,
+ "lien": "https://www.youtube.com/watch?v=7hUJuNaDG-g",
+ "sites_description": [
+  "barloup.fr"
+ ],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 40531,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Barloup.fr",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "Embouchure du Rhône en Camargue",
+      "minute": "00:27",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "Ça souffle pas mal",
+      "minute": "00:29",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "Après-midi et début de soirée",
+      "minute": "00:23",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "mer",
+      "valeur": "Un bon petit coup de mer",
+      "minute": "06:54",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "02:58",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "Par jour de vent",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist High Weight",
+      "taille": "9,5 cm",
+      "poids": "17 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un poisson nageur de type High Weight pour faire face au vent.",
+      "pourquoi": "Le leurre se lance super loin et super bien malgré le vent.",
+      "citation": "vu que c'est le modèle High Weight eh ben il se lance super loin super bien",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:31",
+      "sujet": "animation",
+      "dans_quelles_conditions": "Pêche au leurre de surface",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Asturie",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "Blanc",
+      "animation": "Animation lente avec des temps de pause",
+      "profondeur": "surface",
+      "conseil": "Commencer l'animation gentiment sans aller trop vite et marquer des temps de pause.",
+      "pourquoi": "Le poisson vient souvent attaquer à la pause ou à la reprise de l'animation.",
+      "citation": "souvent ça vient taper soit à la pause soit à la reprise",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:39",
+      "quoi": "Prise d'un mulet",
+      "leurre": "Plume en teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:52",
+      "quoi": "Prise d'un petit loup",
+      "leurre": "Artist 95 High Weight",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du bar/loup depuis le bord à l'embouchure du Rhône en Camargue. Le pêcheur capture un mulet sur un teaser puis un petit loup au poisson nageur, avant de devoir terminer sa sortie aux urgences à cause d'un hameçon triple planté dans la main."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.2,
+   "jetons": 40451,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "pêcheur qui explique",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Barloup.fr, Tenryu, Jackson",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "embouchure du Rhône en Camargue",
+      "minute": "00:27",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "moment de la journée",
+      "valeur": "après-midi et début de soirée",
+      "minute": "00:24",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "vent",
+      "valeur": "ça souffle pas mal",
+      "minute": "00:29",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "03:00",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "par temps de vent",
+      "leurre_famille": "poisson nageur",
+      "leurre_modele": "Artist 95 Heavy Weight",
+      "taille": "9.5 cm",
+      "poids": "17 g",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser le modèle Heavy Weight",
+      "pourquoi": "Il se lance super loin et super bien malgré le vent",
+      "citation": "malgré le vent vu que c'est le modèle Heavy Weight et ben il se lance super loin",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "13:33",
+      "sujet": "animation",
+      "dans_quelles_conditions": "au leurre de surface",
+      "leurre_famille": "surface",
+      "leurre_modele": "Asturie 110",
+      "taille": "110",
+      "poids": "non dit",
+      "coloris": "blanc",
+      "animation": "gentiment, pas trop vite, avec des temps de pause",
+      "profondeur": "surface",
+      "conseil": "Faire des temps de pause pendant l'animation",
+      "pourquoi": "Le poisson vient souvent taper soit à la pause soit à la reprise",
+      "citation": "souvent ça vient taper soit à la pause soit à la reprise",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "05:39",
+      "quoi": "prise d'un mulet",
+      "leurre": "plume teaser",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "08:48",
+      "quoi": "prise d'un petit loup",
+      "leurre": "Jackson Artist 95 Heavy Weight",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au loup du bord en Camargue à l'embouchure du Rhône. Le pêcheur utilise un poisson nageur Jackson Artist précédé d'un teaser plume, avec lesquels il capture un mulet puis un petit loup. La sortie s'achève aux urgences suite à un hameçon triple accidentellement planté dans la main."
+   }
+  }
+ }
+}

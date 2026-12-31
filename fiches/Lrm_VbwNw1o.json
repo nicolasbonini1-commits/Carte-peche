@@ -1,0 +1,212 @@
+{
+ "id": "Lrm_VbwNw1o",
+ "genre": "réserve",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "NOUVEAU LEURRE, Pêche du loup en surface !",
+ "publiee": "2023-10-12",
+ "duree_s": 885,
+ "lien": "https://www.youtube.com/watch?v=Lrm_VbwNw1o",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 53084,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "lieu (commune ou secteur)",
+      "valeur": "canal",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:33",
+      "sujet": "animation",
+      "dans_quelles_conditions": "pêche au leurre de surface en canal",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "récupération linéaire ou petits coups de scion",
+      "profondeur": "surface",
+      "conseil": "Laisser le leurre travailler de manière fluide",
+      "pourquoi": "Le leurre possède une nage naturelle très attractive",
+      "citation": "Ca nage tout seul c'est un truc de malade",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:03",
+      "quoi": "attaque manquée de loup",
+      "leurre": "stickbait",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "minute": "02:48",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:54",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:15",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:10",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:20",
+      "quoi": "capture d'un loup (bar)",
+      "leurre": "stickbait",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup (bar) au leurre de surface depuis le bord d'un canal, marquée par de nombreuses attaques agressives et plusieurs captures enregistrées en vidéo."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 54568,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Mise en valeur des leurres Ghost Lure",
+    "conditions": [
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "canal avec enrochements, bordures de roseaux et piquets",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "couleur de l'eau",
+      "valeur": "teintée verdâtre",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "00:33",
+      "sujet": "animation",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Ghost Lure",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "Walking the dog",
+      "profondeur": "surface",
+      "conseil": "Le leurre s'anime très facilement de lui-même en walking the dog",
+      "pourquoi": "non dit",
+      "citation": "Ça nage tout seul, c'est un truc de malade.",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "01:03",
+      "quoi": "Attaque manquée de loup",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:48",
+      "quoi": "Capture d'un loup / bar",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:22",
+      "quoi": "Attaque manquée de loup",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:42",
+      "quoi": "Capture d'un loup / bar",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:08",
+      "quoi": "Suivi et touches manquées de petits loups",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "08:47",
+      "quoi": "Grosse attaque manquée",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "10:00",
+      "quoi": "Capture d'un loup / bar",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "11:05",
+      "quoi": "Attaque manquée",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:15",
+      "quoi": "Capture d'un loup / bar",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "14:27",
+      "quoi": "Touche manquée",
+      "leurre": "Ghost Lure stickbait",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup en canal du bord avec des stickbaits de la marque Ghost Lure. Par temps très ensoleillé et eaux calmes, le pêcheur enchaîne de nombreuses attaques en surface et réussit plusieurs captures."
+   }
+  }
+ }
+}

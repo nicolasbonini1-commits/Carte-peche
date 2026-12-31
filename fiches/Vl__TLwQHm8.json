@@ -1,0 +1,117 @@
+{
+ "id": "Vl__TLwQHm8",
+ "genre": "réserve",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "Gros loup au leurre de surface ",
+ "publiee": "2026-08-20",
+ "duree_s": 498,
+ "lien": "https://www.youtube.com/watch?v=Vl__TLwQHm8",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 31374,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie peu commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "écluse / pont",
+      "minute": "00:02",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "écluses ouvertes à l'ombre",
+      "minute": "00:39",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "03:34",
+      "quoi": "Loup (bar)",
+      "leurre": "Stickbait Ghost Lure",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:15",
+      "quoi": "Loup (bar) de 67 cm",
+      "leurre": "Stickbait Ghost Lure (Ziggy)",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Le pêcheur traque le loup au leurre de surface depuis le bord, à proximité d'une structure d'écluse, et capture deux magnifiques loups dont un spécimen de 67 cm."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 31093,
+   "r": {
+    "filme_depuis": "bord",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "type de poste",
+      "valeur": "écluses ouvertes et zones d'ombre sous un ouvrage",
+      "minute": "00:39",
+      "preuve": "dit à l'oral"
+     },
+     {
+      "champ": "ciel",
+      "valeur": "ensoleillé",
+      "minute": "00:12",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:37",
+      "sujet": "choix du leurre",
+      "dans_quelles_conditions": "en présence de chasses",
+      "leurre_famille": "stickbait",
+      "leurre_modele": "Zigg",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "non dit",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Pêcher avec le leurre de surface Zigg",
+      "pourquoi": "non dit",
+      "citation": "Leurre de surface, le Zigg",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "04:10",
+      "quoi": "Capture d'un loup (bar)",
+      "leurre": "Stickbait de surface",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "06:52",
+      "quoi": "Capture d'un grand loup (bar) de 67 cm",
+      "leurre": "Zigg",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche du loup au leurre de surface depuis le bord près d'un pont/écluse en Méditerranée, aboutissant à la capture de beaux spécimens dont un loup de 67 cm au Zigg."
+   }
+  }
+ }
+}

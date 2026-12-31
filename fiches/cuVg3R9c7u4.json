@@ -1,0 +1,159 @@
+{
+ "id": "cuVg3R9c7u4",
+ "genre": "réserve",
+ "chaine": "Ghost-Lure Méditerranée",
+ "titre": "loup au leurre de surface en méditerranée",
+ "publiee": "2023-08-30",
+ "duree_s": 760,
+ "lien": "https://www.youtube.com/watch?v=cuVg3R9c7u4",
+ "sites_description": [],
+ "passages": {
+  "A": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 46404,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "lever du soleil",
+      "minute": "00:05",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue rocheuse",
+      "minute": "02:30",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [],
+    "resultats": [
+     {
+      "minute": "00:42",
+      "quoi": "prise d'un petit loup (bar)",
+      "leurre": "stickbait / poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:05",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:12",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "poisson nageur bleu",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:32",
+      "quoi": "prise d'un loup (bar)",
+      "leurre": "poisson nageur bleu",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:25",
+      "quoi": "prise d'une dorade",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre en Méditerranée, d'abord en bateau aux premières lueurs du jour puis depuis une digue rocheuse au bord du littoral. Les pêcheurs enchaînent plusieurs prises de loups (bars) ainsi qu'une dorade au leurre synthétique."
+   }
+  },
+  "B": {
+   "modele": "gemini-3.6-flash",
+   "fps": 0.5,
+   "jetons": 46870,
+   "r": {
+    "filme_depuis": "mélange",
+    "mer": "Méditerranée (dit ou montré)",
+    "peche": "leurre",
+    "parole": "quelques commentaires",
+    "type_video": "sortie commentée",
+    "interet_commercial": "Ghost Lure",
+    "conditions": [
+     {
+      "champ": "moment de la journée",
+      "valeur": "fin de journée / coucher de soleil",
+      "minute": "00:05",
+      "preuve": "vu à l'image"
+     },
+     {
+      "champ": "type de poste",
+      "valeur": "digue rocheuse",
+      "minute": "02:30",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "conseils": [
+     {
+      "minute": "07:09",
+      "sujet": "coloris",
+      "dans_quelles_conditions": "non dit",
+      "leurre_famille": "non dit",
+      "leurre_modele": "non dit",
+      "taille": "non dit",
+      "poids": "non dit",
+      "coloris": "jaune fluo",
+      "animation": "non dit",
+      "profondeur": "non dit",
+      "conseil": "Utiliser un leurre de coloris jaune fluo",
+      "pourquoi": "non dit",
+      "citation": "Je vais en faire un jaune fluo, ça va être incroyable",
+      "preuve": "dit à l'oral"
+     }
+    ],
+    "resultats": [
+     {
+      "minute": "00:42",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "02:05",
+      "quoi": "Capture d'un loup",
+      "leurre": "poisson nageur",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "04:12",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "poisson nageur bleu",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "05:24",
+      "quoi": "Capture d'un petit loup",
+      "leurre": "poisson nageur bleu",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "09:30",
+      "quoi": "Capture d'un loup",
+      "leurre": "poisson nageur bleu",
+      "preuve": "vu à l'image"
+     },
+     {
+      "minute": "12:12",
+      "quoi": "Capture d'une dorade",
+      "leurre": "non dit",
+      "preuve": "vu à l'image"
+     }
+    ],
+    "bredouille": "non",
+    "resume": "Session de pêche au leurre en Méditerranée, débutée en bateau pneumatique en fin de journée puis poursuivie du bord sur une digue rocheuse. Plusieurs captures de loups ainsi qu'une dorade sont réalisées."
+   }
+  }
+ }
+}

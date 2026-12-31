@@ -1,0 +1,46 @@
+{
+ "le": "2026-12-31T09:18:42.171Z",
+ "analyses": [
+  {
+   "id": "cuVg3R9c7u4",
+   "passage": "A",
+   "jetons": 46404
+  },
+  {
+   "id": "cuVg3R9c7u4",
+   "passage": "B",
+   "jetons": 46870
+  },
+  {
+   "id": "Vl__TLwQHm8",
+   "passage": "A",
+   "jetons": 31374
+  },
+  {
+   "id": "Vl__TLwQHm8",
+   "passage": "B",
+   "jetons": 31093
+  },
+  {
+   "id": "7hUJuNaDG-g",
+   "passage": "A",
+   "jetons": 40531
+  },
+  {
+   "id": "7hUJuNaDG-g",
+   "passage": "B",
+   "jetons": 40451
+  },
+  {
+   "id": "Lrm_VbwNw1o",
+   "passage": "A",
+   "jetons": 53084
+  },
+  {
+   "id": "Lrm_VbwNw1o",
+   "passage": "B",
+   "jetons": 54568
+  }
+ ],
+ "erreurs": []
+}
