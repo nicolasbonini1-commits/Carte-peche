@@ -1,6 +1,6 @@
 # Chantier 17 — Distance du bord au toucher, chenaux identifiés (31 déc. 2026)
 
-**État : v43 EN LIGNE, accord de Nico le 31 déc. 2026 à 19 h 34 ; essai 84/84 (run 53007509477, `essais-bord-chenaux/passage-2026-12-31-18h22/`, lien mort de l'étude retiré ; avant : run 53000479342, 84/84 aussi), branche `essai-bord-chenaux`.** 1er passage 82/85 : le script lisait la bulle précédente pendant sa fermeture, et un point tombait à 22 m, limite de l'arrondi 20/25 m ; l'appli n'a pas changé entre les deux. Demandes de Nico (31 déc., 17 h 05, 3 captures) : le fond du Ponant n'apparaît pas ; voir la distance du bord en touchant la carte ; certaines zones des chenaux ne sont pas identifiées.
+**État : v43 EN LIGNE, accord de Nico le 31 déc. 2026 à 19 h 34 ; essai 84/84 (run 53007509477, `essais-bord-chenaux/passage-2026-12-31-18h22/`, lien mort de l'étude retiré ; avant : run 53000479342, 84/84 aussi), branche `essai-bord-chenaux` ; vue en ligne à 19 h 36, contrôle du vrai site 84/84 (run 53018062245, `passage-2026-12-31-19h35`).** 1er passage 82/85 : le script lisait la bulle précédente pendant sa fermeture, et un point tombait à 22 m, limite de l'arrondi 20/25 m ; l'appli n'a pas changé entre les deux. Demandes de Nico (31 déc., 17 h 05, 3 captures) : le fond du Ponant n'apparaît pas ; voir la distance du bord en touchant la carte ; certaines zones des chenaux ne sont pas identifiées.
 
 ## Fait
 - **Distance du bord** (`RELIEF.bord`, js/relief.js) : dans toutes les vues, bulle « ≈ 85 m du bord » et trait blanc jusqu'au point du bord utilisé. Bord = premier point de terre, digue ou quai du laser du Shom (1,7 m par point) ; contour de l'IGN là où le laser n'a pas vu l'eau. Arrondi à 5 m (10 m au-delà de 100 m). Brise-lames isolé (moins de 2 ha, pas relié) donné à part. Au-delà de 1,2 km : « plus de 1,2 km ». Sur une plage, le bord a pu bouger depuis le relevé (2013 à 2015).
@@ -25,3 +25,4 @@
 - Sète : un môle peut être donné « isolé » à tort (contour IGN).
 - La bulle cache le trait quand le bord est au nord du point touché.
 - Pas vu : l'A55 en vrai (fluidité des rayures).
+- Pour un nouvel essai : retirer `outils/essai_bord/EN_LIGNE` de la branche `essai-bord-chenaux`.
