@@ -42,7 +42,8 @@ jobs:
             [ -s /tmp/out/en_ligne.txt ] || { echo "pas encore publié"; exit 1; }; export BR=$U
           fi
           sleep 2; NODE_PATH=$PWD/node_modules node outils/essai_bord/essai.js
-      - run: git diff --quiet 953dd12 -- fonds/b1 fonds/b2 fonds/b3 js/model.js js/spots.js js/fonds.js js/zones.js notif && echo 'relevés, modèle, postes et alertes : aucun fichier changé' | tee /tmp/out/carreaux.txt
+      - run: |
+          git diff --quiet 953dd12 -- fonds/b1 fonds/b2 fonds/b3 js/model.js js/spots.js js/fonds.js js/zones.js notif && echo 'relevés, modèle, postes et alertes : aucun fichier changé' | tee /tmp/out/carreaux.txt
       - if: always()
         run: |
           cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
