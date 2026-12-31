@@ -1,6 +1,6 @@
 # Chantier 17 — Distance du bord au toucher, chenaux identifiés (31 déc. 2026)
 
-**État : essai v43 sur la branche `essai-bord-chenaux`, pas en ligne (accord de Nico à demander).** Demandes de Nico (31 déc., 17 h 05, 3 captures) : le fond du Ponant n'apparaît pas ; voir la distance du bord en touchant la carte ; certaines zones des chenaux ne sont pas identifiées.
+**État : essai v43 sur la branche `essai-bord-chenaux`, 84/84 (run 53000479342, `essais-bord-chenaux/passage-2026-12-31-17h34/`), pas en ligne : accord de Nico à demander.** 1er passage 82/85 : le script lisait la bulle précédente pendant sa fermeture, et un point tombait à 22 m, limite de l'arrondi 20/25 m ; l'appli n'a pas changé entre les deux. Demandes de Nico (31 déc., 17 h 05, 3 captures) : le fond du Ponant n'apparaît pas ; voir la distance du bord en touchant la carte ; certaines zones des chenaux ne sont pas identifiées.
 
 ## Fait
 - **Distance du bord** (`RELIEF.bord`, js/relief.js) : dans toutes les vues, bulle « ≈ 85 m du bord » et trait blanc jusqu'au point du bord utilisé. Bord = premier point de terre, digue ou quai du laser du Shom (1,7 m par point) ; contour de l'IGN là où le laser n'a pas vu l'eau. Arrondi à 5 m (10 m au-delà de 100 m). Brise-lames isolé (moins de 2 ha, pas relié) donné à part. Au-delà de 1,2 km : « plus de 1,2 km ». Sur une plage, le bord a pu bouger depuis le relevé (2013 à 2015).
@@ -21,3 +21,5 @@
 ## Limites connues
 - Sète : un môle peut être donné « isolé » à tort (contour IGN).
 - La bulle cache le trait quand le bord est au nord du point touché.
+- Pas vu : l'A55 en vrai (fluidité des rayures).
+- Pour la mise en ligne : fusionner sauf `.github/workflows/essai-bord-chenaux.yml` et `outils/essai_bord/`, puis REPRISE.md.
