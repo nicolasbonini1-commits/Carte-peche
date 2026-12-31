@@ -1,13 +1,13 @@
-# Essai « compléments de fonds » (30 déc. 2026). N'écrit que dans la branche essais-fonds-manquants (un dossier par passage).
-name: essai-fonds-manquants
+# Essai « compléments de fonds » (30 déc. 2026). N'écrit que dans la branche essais-ponant-2024 (un dossier par passage).
+name: essai-ponant-2024
 on:
   push:
-    branches: [essai-fonds-manquants]
-    paths: ["js/**", "css/**", "index.html", "sw.js", "fonds/**", "outils/essai_complements/**", ".github/workflows/essai-complements.yml"]
+    branches: [essai-ponant-2024]
+    paths: ["js/**", "css/**", "index.html", "sw.js", "fonds/**", "outils/essai_complements/**", ".github/workflows/essai-ponant-2024.yml"]
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: essai-fonds-manquants
+concurrency: essai-ponant-2024
 jobs:
   essai:
     if: github.ref_name != 'main'
@@ -46,7 +46,7 @@ jobs:
       - if: always()
         run: |
           cd /tmp; R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git clone -q --depth 1 -b essais-fonds-manquants "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-fonds-manquants && git remote add origin "$R"; fi
+          if git clone -q --depth 1 -b essais-ponant-2024 "$R" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-ponant-2024 && git remote add origin "$R"; fi
           mkdir -p "$P" && cp -r /tmp/out/* "$P"/
           git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
-          git add . && git commit -qm "essai compléments de fonds $P" && git push -q origin essais-fonds-manquants
+          git add . && git commit -qm "essai compléments de fonds $P" && git push -q origin essais-ponant-2024

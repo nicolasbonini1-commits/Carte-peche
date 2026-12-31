@@ -93,7 +93,7 @@
     }
   });
   let fondsRates = false; // un carreau n'est pas arrivé (réseau) : redemandé au retour du réseau ou au prochain déplacement
-  const reliefBande = new CarreauxFonds({ minZoom: 10, maxZoom: 19, updateWhenZooming: false, attribution: "Relief © Shom, Litto3D®", className: "relief-bande" }), GRILLES = {};
+  const reliefBande = new CarreauxFonds({ minZoom: 10, maxZoom: 19, updateWhenZooming: false, attribution: "Relief © Shom, Litto3D® ; passe du Ponant : port de La Grande Motte, CASAGEC", className: "relief-bande" }), GRILLES = {};
   const reessayerFonds = () => { if (fondsRates && navigator.onLine !== false) { fondsRates = false; if (map.hasLayer(reliefBande)) reliefBande.redraw(); } };
   window.addEventListener("online", reessayerFonds); map.on("moveend", reessayerFonds);
   function lireGrille(img) { const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, n, n).data, v = new Uint8Array(n * n); for (let k = 0; k < v.length; k++) v[k] = d[4 * k]; return { n, v }; }
@@ -170,6 +170,7 @@
     L.circle(f.pt, { radius: PORTEE, color: "#d3222a", weight: 2, dashArray: "6 5", fill: false, interactive: false, className: "portee" }).addTo(reliefReperes);
     if (z) { etoiles.push([z.lat, z.lon]); L.marker([z.lat, z.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: "viser-txt", html: `<b>★</b> ${z.z.toFixed(1).replace(".", ",")} m`, iconSize: [58, 20], iconAnchor: [10, 10] }), zIndexOffset: 2000 }).addTo(reliefReperes); }
   });
+  if (window.CONTOUR2024) L.polyline(window.CONTOUR2024, { color: "#fff", weight: 2, opacity: 0.9, dashArray: "4 5", interactive: false, className: "contour-2024" }).addTo(reliefReperes); // limite du levé 2024 de la passe du Ponant
   function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
   // Vue de la mer, un bouton pour chacune (demande de Nico, 30 déc. 2026) : « carte » (celle d'avant), « relief » (Fonds), « loup » (Zones loup).
   // Les profondeurs du large (EMODnet), avant une vue à part, sont une option de la carte. Anciens choix repris : cp_eau « simple » ou « prof », cp_bathy.

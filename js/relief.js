@@ -8,16 +8,17 @@
   Object.entries(window.BANDE || {}).forEach(([z, t]) => { const m = LISTE[z] = new Map(); t.split(" ").forEach(c => { const [x, ys] = c.split(":"); ys.split(",").forEach(y => m.set(`${x}_${y.slice(0, -1)}`, ANS[y.slice(-1)])); }); });
   // Carreaux complétés par d'autres relevés du Shom (js/bande2.js, dossier b2) : ils remplacent ceux de b1 ; l'origine de chaque point est dans leur couche verte
   const B2 = new Set(); Object.entries(window.BANDE2 || {}).forEach(([z, t]) => { const m = LISTE[z] || (LISTE[z] = new Map()); t.split(" ").forEach(c => { const [x, ys] = c.split(":"); ys.split(",").forEach(y => { const n = `${x}_${y.slice(0, -1)}`; m.set(n, ANS[y.slice(-1).toLowerCase()] || ""); B2.add(`${z}/${n}`); }); }); });
-  const SOURCES = { 4: "sondeur multifaisceau du Shom, 2010, calé sur le laser", 5: "sondeur du Shom, 1981-1983, un point tous les 90 m, lissé entre eux, ± 30 cm à 1 m" };
+  const B3 = new Set(); Object.entries(window.BANDE3 || {}).forEach(([z, t]) => t.split(" ").forEach(c => { const [x, ys] = c.split(":"); ys.split(",").forEach(y => B3.add(`${z}/${x}_${y.slice(0, -1)}`)); })); // passe du Ponant, mars 2024 (js/bande3.js) : le levé récent remplace le laser
+  const SOURCES = { 6: "sondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)", 4: "sondeur multifaisceau du Shom, 2010, calé sur le laser", 5: "sondeur du Shom, 1981-1983, un point tous les 90 m, lissé entre eux, ± 30 cm à 1 m" };
   // Carreau le plus fin qui couvre z/x/y : lui-même, sinon son parent (z16 près du bord seulement, z15 partout)
   function source(z, x, y) { for (let k = 0; k <= z - 10; k++) { const m = LISTE[z - k]; if (m && m.has(`${x >> k}_${y >> k}`)) return { z: z - k, x: x >> k, y: y >> k, k, vol: m.get(`${x >> k}_${y >> k}`) }; } return null; }
   function lire(s) {
     const cle = `${s.z}/${s.x}_${s.y}`; let p = MEM.get(cle); if (p) return p;
     p = new Promise((oui, non) => {
       const img = new Image();
-      img.onload = () => { const cv = document.createElement("canvas"); cv.width = cv.height = N; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, N, N).data, v = new Uint8Array(N * N); for (let i = 0; i < v.length; i++) v[i] = d[4 * i]; if (B2.has(cle)) { p.o = new Uint8Array(N * N); for (let i = 0; i < v.length; i++) p.o[i] = d[4 * i + 1]; } p.v = v; oui(v); };
+      img.onload = () => { const cv = document.createElement("canvas"); cv.width = cv.height = N; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, N, N).data, v = new Uint8Array(N * N); for (let i = 0; i < v.length; i++) v[i] = d[4 * i]; if (B2.has(cle) || B3.has(cle)) { p.o = new Uint8Array(N * N); for (let i = 0; i < v.length; i++) p.o[i] = d[4 * i + 1]; } p.v = v; oui(v); };
       img.onerror = () => { MEM.delete(cle); non(new Error("carreau absent")); };
-      img.src = `fonds/${B2.has(cle) ? "b2" : "b1"}/${cle}.webp`;
+      img.src = `fonds/${B3.has(cle) ? "b3" : B2.has(cle) ? "b2" : "b1"}/${cle}.webp`;
     });
     MEM.set(cle, p); if (MEM.size > 160) MEM.delete(MEM.keys().next().value); return p;
   }

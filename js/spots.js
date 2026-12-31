@@ -118,7 +118,7 @@ window.SPOTS = [
     zone: "C"
   },
   {
-    id: 8, name: "Passe du Ponant (grau des Abîmes)", commune: "La Grande-Motte", pos: "validé par Nico le 21 nov. 2026 (4 h) : bout de la jetée ouest du grau des Abîmes (OpenStreetMap + photo aérienne) ; profondeur EMODnet 3,1 m à 100 m",
+    id: 8, interdit: "pêche à la ligne interdite sur les deux jetées de la passe d'après le plan du port (vu en ligne, 2017) ; arrêté non trouvé, à confirmer à la capitainerie, 04 67 56 50 06", name: "Passe du Ponant (grau des Abîmes)", commune: "La Grande-Motte", pos: "validé par Nico le 21 nov. 2026 (4 h) : bout de la jetée ouest du grau des Abîmes (OpenStreetMap + photo aérienne) ; profondeur EMODnet 3,1 m à 100 m",
     // Ancien point (43,5565 / 4,1060) : dans la pinède du Boucanet, 525 m au NE, à 6 m au-dessus de la mer (EMODnet).
     // Source : OSM way 231620423 (groyne, 230 m) = épi est de 230 m construit en 1984 près de la passe des Abîmes (Bonnefille 1989,
     // La Houille Blanche) [S] ; l'étang du Ponant communique avec la mer par le grau des Abîmes (Ifremer 2009) [S].
@@ -129,7 +129,7 @@ window.SPOTS = [
       { name: "Rive est du grau (épi côté Boucanet)", lat: 43.55333, lon: 4.10137, src: "OSM way 66035894 [C]", note: "en face, ≈ 1,3 km à pied par le pont des Abîmes (à garder ou non : choix de Nico)" }
     ],
     structure: "Le Vidourle rejoint la mer en alimentant l'étang du Ponant ; l'étang communique avec la mer par le grau des Abîmes (Ifremer 2009) : sortie d'étang, courant. [S]",
-    attention: "Courant fort par crue. Rester sur les enrochements côté mer.",
+    attention: "Pêche à la ligne interdite sur les deux jetées de la passe, d'après le plan « Zones de pratiques sportives sur l'étang du Ponant » du port (en ligne chez Odyssea depuis 2017) [S] ; un forum de plaisanciers citait déjà un arrêté municipal en 2012 [V]. Arrêté et date non trouvés : à confirmer à la capitainerie de La Grande-Motte (04 67 56 50 06). Courant fort par crue.",
     zone: "C"
   },
   {
@@ -293,7 +293,7 @@ window.SPOTS = [
     structure: "Chenal du Ponant : seul passage entre l'étang et la mer (passe des Abîmes) [S] ; eau sombre, donc profonde, le long de cette rive et haut-fond de sable côté Grande-Motte sur la photo aérienne [C] ; courant étang ↔ mer [P].",
     attention: "Point à explorer : jamais pêché. Courant fort par crue du Vidourle. Base de voile en face (l'été).",
     acces: "Piste le long du chenal, depuis le pont des Abîmes (≈ 200 m) : même zone que le poste 8, à pied par le pont [C]. Parking public le plus proche à vérifier.",
-    reglement: "Étang en pêche maritime de loisir (fédération du Gard, déduit) ; aucune interdiction de pêche trouvée [S].",
+    reglement: "Étang en pêche maritime de loisir (fédération du Gard, déduit) ; de ce côté, le plan du port (2017) ne marque pas d'interdiction, mais il interdit la pêche sur la rive d'en face, au sud de la presqu'île et sur les deux jetées [S] ; à confirmer à la capitainerie (04 67 56 50 06).",
     zone: "C"
   },
   {
