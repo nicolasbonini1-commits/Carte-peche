@@ -34,6 +34,8 @@ function service(u) {
   const x = new URL(u), h = x.hostname, q = x.searchParams;
   if (h === "api.open-meteo.com") return (q.get("latitude") || "").split(",").length > 12 ? "vent_postes" : q.get("models") ? "meteo_modeles" : "meteo_defaut";
   if (h === "marine-api.open-meteo.com") return "mer";
+  if (h === "hubeau.eaufrance.fr" && q.get("code_entite") === "Y354000101") return "niveau_mer"; // Port-Camargue (v37)
+  if (h === "services.data.shom.fr" || h.endsWith("shom.fr")) return "shom"; // courant (v37)
   if (h === "hubeau.eaufrance.fr") { const k = Object.keys(RIV).find(k => RIV[k].station === q.get("code_entite")); return (x.pathname.includes("obs_elab") ? "habituel_" : "debit_") + k; }
   if (h === "router.project-osrm.org") return "routes";
   if (h === "raw.githubusercontent.com") return x.pathname.endsWith("/houle.json") ? "houle" : x.pathname.endsWith("/photos.json") ? "photos" : "photo_image";
@@ -65,7 +67,7 @@ class Reseau {
     if (this.libre.includes(s) || !this.attendues || !this.attendues[s]) return null;
     if (sansDate(u) !== sansDate(this.attendues[s].url)) return `${s} : adresse différente de celle enregistrée`;
     const d = new URL(u).searchParams.get("date_debut_obs");
-    if (d && this.horloge != null && Math.abs(Date.parse(d + "Z") - (this.horloge - 16 * 86400000)) > 120000) return `${s} : date de début ${d}, attendu 16 jours avant ${new Date(this.horloge).toISOString()}`;
+    if (d && s !== "niveau_mer" && this.horloge != null && Math.abs(Date.parse(d + "Z") - (this.horloge - 16 * 86400000)) > 120000) return `${s} : date de début ${d}, attendu 16 jours avant ${new Date(this.horloge).toISOString()}`;
     return null;
   }
   async brancher(ctx) {
@@ -75,6 +77,8 @@ class Reseau {
       const garde = this.toutCoupe ? null : fichierVu(this.rep, u); if (garde && (s === "google" || s === "tuile")) return fin(() => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: garde.type, body: fs.readFileSync(garde.f) }));
       if (s === "google") return fin(() => route.fulfill({ status: 200, contentType: "text/css", body: "" }));
       if (s === "unpkg") { if (this.toutCoupe) return fin(() => route.abort("internetdisconnected")); const f = npmLeaflet(u.split("/dist/")[1]); return fin(() => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: TYPES[path.extname(f)], body: fs.readFileSync(f) })); }
+      if (s === "shom") { const g = this.toutCoupe ? null : fichierVu(this.rep, u); return fin(() => g ? route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: g.type, body: fs.readFileSync(g.f) }) : route.abort("internetdisconnected")); }
+      if (s === "niveau_mer" && !fs.existsSync(path.join(this.rep, s + ".json"))) return fin(() => route.abort("internetdisconnected"));
       if (s === "tuile" || s === "photo_image" || s === "autre") return fin(() => this.toutCoupe ? route.abort("internetdisconnected") : route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "image/png", body: PNG }));
       const faux = this.controler(s, u);
       if (faux) { this.differentes.push(faux + " : " + u.slice(0, 200)); e.regle = "refusée"; return fin(() => route.fulfill({ status: 400, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: '{"error":true,"reason":"demande différente de celle enregistrée"}' })); }

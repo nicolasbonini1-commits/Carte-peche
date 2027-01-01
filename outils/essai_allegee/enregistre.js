@@ -19,6 +19,7 @@ const L = { meteo_modeles: U.forecastModels, meteo_defaut: U.forecast, mer: U.ma
   routes: `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration`,
   houle: "https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/donnees/houle.json",
   photos: "https://raw.githubusercontent.com/nicolasbonini1-commits/Carte-peche/photos/photos.json" };
+L.niveau_mer = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y354000101&grandeur_hydro=H&timestep=60&date_debut_obs=${new Date(D - 27 * 3600000).toISOString().slice(0, 19)}&size=100&fields=date_obs,resultat_obs`; // niveau de la mer à Port-Camargue
 for (const [k, r] of Object.entries(W.RIVERS)) {
   L[`debit_${k}`] = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${r.station}&grandeur_hydro=Q&timestep=60&date_debut_obs=${since}&size=500&fields=date_obs,resultat_obs`;
   L[`habituel_${k}`] = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=${r.station}&grandeur_hydro_elab=QmM&date_debut_obs_elab=1990-01-01&size=1000&fields=date_obs_elab,resultat_obs_elab`;
