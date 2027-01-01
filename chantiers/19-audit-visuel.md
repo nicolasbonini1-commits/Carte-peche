@@ -6,7 +6,7 @@
 
 **À demander à Nico après quelques sorties** : ce qui lui manque, ce qu'il ouvre à chaque fois, et rouvrir ou non la photo satellite d'office. Puis le faire essayer à une personne âgée.
 
-Le reste de cette fiche a été écrit dans la nuit, avant le choix, avec les trois modèles. Depuis : code de B et C retiré de l'appli, « Règles à lire dans la fiche » n'a plus l'air d'un bouton. Essai du modèle A seul, par-dessus la v44 : 217/217 et 10/10 sur les vraies données (`essais-style-a/passage-2027-01-01-09h02`), puis 211/211 sur le code final.
+Le reste de cette fiche a été écrit dans la nuit, avant le choix, avec les trois modèles. Depuis : code de B et C retiré de l'appli, « Règles à lire dans la fiche » n'a plus l'air d'un bouton. Essai du modèle A seul, par-dessus la v44 : 217/217 et 10/10 sur les vraies données (`essais-style-a/passage-2027-01-01-09h02`), puis 211/211 sur le code final. En ligne à 9 h 18, contrôle du vrai site 9/9 (`passage-2027-01-01-09h18`).
 
 But (Nico) : l'appli est trop chargée. Tout le monde, personne âgée comprise, doit pouvoir s'en servir facilement, sans perdre les informations qui y figurent.
 
