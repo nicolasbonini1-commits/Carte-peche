@@ -48,3 +48,14 @@ Décompte : 3 / 5 au premier tour strict, 4 / 5 après le passage refait, 3 / 5 
 - Résultats : branche `essais-technique`, `suivi.json` (état), `fiches/<id>.json` (passages A et B), `compteur.json`. Fin prévue le 30 déc. si Gemini répond.
 - Ensuite : trier, recouper (2 chaînes indépendantes + 1 source écrite relue), revérifier le guide, ranger dans Notion (page Pêche) une base de fiches et une synthèse d'une page par condition. Session 3 après accord de Nico.
 - 2 chaînes liées à la même marque ou au même magasin ne sont PAS indépendantes.
+
+### Session 2 terminée (1er janv. 2027, accord de Nico 11 h 13)
+- 45 vidéos traitées, essai compris : 40 gardées (16 chaînes), 5 écartées après le passage A. 31 sorties filmées du bord, 28 avec au moins un loup, 3 bredouilles ; 92 loups au minimum (plus petit nombre des deux passages, traîne en bateau exclue, 2 loups d'un tuto compris). Ces chiffres ne donnent aucune probabilité et n'entrent pas dans la note.
+- Rangé dans Notion (page Pêche) : base « Loup au leurre : fiches des vidéos », page « Loup au leurre : synthèse par condition » (7 pages), page de vérification du guide, encadré en haut du guide. Le tri du 30 déc. renvoie à la synthèse, qui fait foi.
+- **Recoupé** (2 chaînes dans les deux passages + 1 source écrite) : poisson nageur sur plage avec vagues ; bord d'abord ; souple lesté jusqu'au fond dans le courant ; coloris naturel et bas de ligne discret en eau claire ; ralentir en eau froide ; pauses et changements de rythme ; eau un peu teintée favorable ; surface dans très peu d'eau ; teaser sur proies minuscules.
+- **Pas recoupé** : « pas de surface par mer agitée » (contredit par e2zwitS39ks) ; couleur en eau sale ; surface en premier en eau claire ; durée de 15 à 30 min ; fond en premier en eau froide ; digue par vent marin (dangereux) ; nuit ; montage texan.
+- **Vu dans un seul passage, à ne pas coder** : lancer en amont de la veine (WsffPicPoTU), épis différents et couleur après la taille (nQsZs2Duv08), repasser sur une zone active (7QcD9Jp7y4s), « la surface nage mal dans les vagues » (Tk1NrUigIWQ).
+- **Guide** : postes 3, 5 et 8 du guide (6, 8 et 11 de l'appli) à ne pas suivre, pêche ou leurre interdits ou interdiction à confirmer ; scénario F à changer (poisson nageur d'abord) ; blanc ou chartreuse en eau teintée = [P]. 30 cm confirmé (Légifrance, version en vigueur au 30 nov. 2026).
+- Limites : images non revues ; plusieurs articles lus par extraits ; peche.com 41329, article d'Objectif Gard et sources de Palavas et du Prévost pas relus.
+- Tâche planifiée quotidienne supprimée le 1er janv. 2027. `technique.yml` reste, à lancer à la main seulement.
+- **Session 3, à décider par Nico** : coder dans l'appli, sur une branche d'essai, les changements tirés des vidéos. À revoir avant : le n° 2 du tri du 30 déc. (crue) contient « en amont de la veine », vu dans un seul passage.
