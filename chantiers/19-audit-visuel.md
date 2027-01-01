@@ -34,3 +34,152 @@ Défauts trouvés en relisant le code et les écrans :
 9. « Comment la note est calculée » est en retard : « environ 4 sorties » pour le carnet, alors que la règle en service est 5 sorties comptées (v23) ; trois fleuves cités, il y en a cinq ; « pluie des 7 derniers jours » alors que la couleur de l'eau en regarde 14. Signalé, le texte d'origine est gardé.
 10. Une durée en minutes (« 222 min ») et une heure comme « 08 h 00 » demandent un effort de lecture.
 11. Code sans effet : `const key` dans `isNightNow`.
+
+Ce que l'on ne peut pas dire : le premier écran de la v43 n'a pas beaucoup de mots (103). Le problème n'est pas là : ces 103 mots sont le formulaire et les alertes, pas la réponse.
+
+## Axes, classés par effet
+| | Axe | Constat mesuré | Proposition | Ce qu'on y perd |
+|---|---|---|---|---|
+| 1 | La réponse d'abord, et trois postes | le « Meilleur choix » commence à 1 020 px ; les 2 suivants n'ont ni heure ni bouton | top 3 en haut : note, route, heure, leurre, feu, bouton ; dire quand ils se valent ; interdits écartés et comptés | le formulaire et le détail des alertes demandent un toucher ou un glissement |
+| 2 | Le reste plié, rien de retiré | 1 262 mots et 8,4 écrans | liste derrière un bouton, infaisables et hors classement à part, volets à leur nom | on ne voit plus tout d'un coup d'œil en descendant |
+| 3 | Une fiche qui commence par l'essentiel | 1 015 mots, 3 610 px | réponse, sécurité et règles en haut ; 9 volets ou environ | la photo satellite n'est plus ouverte d'office (c'était un choix de Nico le 30 déc.) |
+| 4 | Écrire plus gros, toucher plus facilement | 70 % des mots sous 14 px ; 32 boutons sous 48 px | 16 px, 14 au minimum ; 48 px partout ; suit la police du téléphone | moins de texte par écran : tout ouvert, la page est plus longue que la v43 |
+| 5 | Des mots simples | codes et sigles jamais expliqués | « 1 h 42 », « 8 h », « à vérifier » ; codes dans un volet, expliqués dans Infos | les codes ne se voient plus au premier coup d'œil |
+| 6 | La couleur jamais seule, la nuit lisible | notes à 2,07:1 et 3,64:1 la nuit ; bande de 48 h sans chiffres | chiffre noir ou blanc selon le fond ; barres de hauteur différente avec les heures et le meilleur moment écrit | la bande n'est plus dans la liste, seulement dans la fiche |
+| 7 | Une carte qui montre la réponse | à l'ouverture, aucun des 3 postes proposés n'était sur la carte ; points de 18 px sans chiffre | carte cadrée sur les 3 postes, numérotés ; note écrite dans les autres de près ; profondeurs du large éteintes au départ | un toucher de plus pour les profondeurs du large |
+| 8 | Des gestes qui ne piègent pas | le bouton retour ne ferme pas la fiche ; « Corriger la position » laisse la carte hors de l'écran | retour ferme la fiche ; la carte vient à l'écran ; l'appli dit ce qu'elle a fait | rien de connu |
+
+## Règle sur les postes interdits (Nico, 1er janv., 1 h 28)
+Un poste interdit sort du top 3, de « Quand partir ? », de « Ma sortie » (courant) et de « Conditions ». Il reste dans la liste avec sa note, son rang et son feu. Le nombre d'écartés est écrit. Moins de 3 postes restants : l'appli en montre moins. Le classement, lui, ne change pas.
+En plus, « Quand partir ? » n'écoute plus un poste au noir : la v43 le laissait passer.
+
+## Les trois styles
+Même code, mêmes données, même calcul. Adresse : `?style=a`, `b` ou `c` (sans rien : a). `js/styles.js` ne contient que la mise en page de B et C ; `css/style_b.css` et `css/style_c.css` aussi. Une fois le choix fait, les deux autres se retirent sans toucher au reste.
+| Mesure (même sortie, le jour) | v43 | A Carte marine | B Pas à pas | C La carte d'abord |
+|---|---|---|---|---|
+| Hauteur de la page d'accueil | 7 647 px | 2 780 px | 1 306 px | 915 px, et un volet de 1 750 px à tirer |
+| Mots affichés sur la page | 1 262 | 318 | 120 | 287 |
+| Mots au premier écran | 103 | 112 | 91 | 111 |
+| Postes proposés entiers au premier écran | 0 | 1, et le 2e presque | 3 | 3 (le dernier au pixel près) |
+| Plus petit texte | 10,8 px | 14 px | 16,6 px | 14 px |
+| Où, à quelle heure, quel leurre, pour le 1er poste | 1 glissement | 0 toucher | 1 toucher | 0 toucher |
+| La même chose pour les 3 postes | 2 fiches à ouvrir, loin dans la page | 1 glissement | 3 fiches, 1 toucher chacune | 0 toucher |
+
+- **A** : la plus proche de l'appli actuelle. Tout est sur une page, le 3e poste demande un glissement.
+- **B** : la plus lisible, texte de 19 px, une question par écran pour régler la sortie. Le leurre n'est que sur la fiche, et changer de sortie prend 5 écrans.
+- **C** : les 3 postes et la carte ensemble. C'est la plus serrée : avec la police à 200 %, la carte disparaît presque derrière le volet, et 1 et 2 se touchent quand deux postes sont voisins.
+
+Écrans propres à chaque style : accueil, réglage de la sortie (B), carte (C). La liste, la fiche, le carnet et les infos sont ceux de la base commune ; B agrandit la fiche et la met en plein écran.
+Le skill frontend-design n'était pas disponible dans cette session.
+
+## Inventaire : où est passée chaque information
+Retrouvée dans les deux versions par `outils/essai_allegee/banc.js`. Touchers comptés depuis l'accueil, pour un poste du top 3 ou de la carte ; **un de plus pour un poste pris dans la liste**.
+
+| Bloc v43 | Information | Place dans la version allégée | Retrouvée | Touchers A / B / C |
+|---|---|---|---|---|
+| Formulaire | Jour, départ, espèce, temps total | « Ta sortie » en une ligne, « Changer » pour modifier | oui | 1 / 1 / 1 |
+| Formulaire | Je pars maintenant, Depuis Poulx, Depuis ma position | dans « Changer » | oui | 1 / 1 / 1 |
+| Je sais où je vais | Choix du poste et du jour, créneaux et leurres | volet « Je sais où je vais » | oui | 1 / 1 / 1 |
+| Alertes | Coup de mer, vent fort, pluie : texte complet | « Les 3 prochains jours », sans volet ; rappel court au-dessus du top 3 | oui | 0 / 1 / 0 |
+| Alertes | Prévision incertaine, vent qui forcit, créneau à viser | volet « À savoir aussi » | oui | 1 / 2 / 1 |
+| Alertes | Fleuves maintenant : débit, rapport au débit habituel | volet « Fleuves maintenant » | oui | 1 / 2 / 1 |
+| Alertes | Liens Vigicrues et Météo Languedoc | volet « Fleuves maintenant » | oui | 1 / 2 / 1 |
+| Meilleur choix | Nom du poste et note | top 3, 1re carte | oui | 0 / 0 / 0 |
+| Meilleur choix | Commune et temps de route | top 3, chaque carte | oui | 0 / 0 / 0 |
+| Meilleur choix | En pêche de … à … | fiche, ligne « Sur place » | oui | 1 / 1 / 1 |
+| Meilleur choix | Feux (travaux, crue, vent gênant) | étiquette dans le top 3, texte complet en haut de la fiche | oui | 1 / 1 / 1 |
+| Meilleur choix | Meilleure heure | top 3, chaque carte ; note de l'heure dans « Pourquoi cette note » | oui | 0 / 0 / 0 |
+| Meilleur choix | Note de la meilleure heure, sur 100 | fiche, volet « Pourquoi cette note » | oui | 2 / 2 / 2 |
+| Meilleur choix | Situation | fiche, volet « Pourquoi cette note » | oui | 2 / 2 / 2 |
+| Meilleur choix | Température ressentie | fiche, ligne « Sur place » | oui | 1 / 1 / 1 |
+| Meilleur choix | Leurre | top 3 en quelques mots ; texte entier dans la fiche, « Pourquoi cette note » | oui | 2 / 2 / 2 |
+| Meilleur choix | Les 2 suivants | top 3, cartes 2 et 3, avec heure, leurre et bouton | oui | 0 / 0 / 0 |
+| Meilleur choix | Maps et Waze | « Y aller » dans le top 3, Waze dans la fiche | oui | 0 / 1 / 0 |
+| Fiche | Waze | haut de la fiche | oui | 1 / 1 / 1 |
+| Quand partir ? | 4 départs classés : note, jour, heure, poste | le meilleur affiché, les autres dans « Autres départs » | oui | 0 / 1 / 0 |
+| Carte | Trois vues : Carte, Fonds, Zones loup | au-dessus de la carte, pareil | oui | 0 / 1 / 0 |
+| Carte | Satellite, courant, profondeurs, bateaux | volet « Satellite, courant, autres options » | oui | 1 / 1 / 1 |
+| Carte | Courant maintenant ou à la sortie, échelle, âge | même volet | oui | 1 / 1 / 1 |
+| Carte | D'où viennent ces flèches | même volet | oui | 2 / 2 / 2 |
+| Carte | Légende des couleurs de note | sous la carte ; et la note écrite dans chaque point, de près | oui | 0 / 1 / 0 |
+| Carte | Toucher la mer, toucher un point | sous la carte | oui | 0 / 1 / 0 |
+| Carte | Légende des bateaux de pêche | volet des options, quand le bouton est allumé | oui | 1 / 1 / 1 |
+| Carte, Zones loup | Couleurs, pleine ou rayée | sous la carte, pareil | oui | 0 / 1 / 0 |
+| Carte, Zones loup | Essai, pas une preuve | sous la carte, toujours visible | oui | 0 / 1 / 0 |
+| Carte, Zones loup | 1 chance sur 4, 1 sur 2, 3 sur 4 | volet « Comment lire les zones loup » | oui | 1 / 2 / 1 |
+| Carte, Zones loup | Ce que le calcul ignore | même volet | oui | 1 / 2 / 1 |
+| Carte, Fonds | Échelle des profondeurs, cercle et étoile | sous la carte, pareil | oui | 0 / 1 / 0 |
+| Carte, Fonds | Dates et précision des relevés | volet « Comment lire les fonds » | oui | 1 / 2 / 1 |
+| Classement | Tous les postes : note, commune, route, temps de pêche, meilleure heure | « Voir les autres postes », avec le rang en plus | oui | 1 / 1 / 1 |
+| Classement | Postes interdits, avec note et feu | « Voir les autres postes », pareil | oui | 1 / 1 / 1 |
+| Classement | Pas assez de temps sur place | groupe à part, même écran | oui | 1 / 1 / 1 |
+| Classement | Points à explorer, hors classement | groupe à part, même écran | oui | 1 / 1 / 1 |
+| Classement | Bande de 48 h de chaque poste | fiche, volet « Les 48 prochaines heures », avec les heures écrites | oui | 2 / 2 / 2 |
+| Conditions | Vent, houle, eau des 5 zones | volet « Conditions », une ligne de résumé toujours visible | oui | 1 / 1 / 1 |
+| Conditions | Soleil et lune | volet « Conditions » | oui | 1 / 1 / 1 |
+| Conditions | Houle mesurée par les bouées | volet « Conditions » | oui | 1 / 1 / 1 |
+| Conditions | Effet de la houle, poste par poste | volet « Conditions », puis son tableau | oui | 2 / 2 / 2 |
+| Conditions | Comment lire la note de houle, source Candhis | volet « Conditions » | oui | 1 / 1 / 1 |
+| Bas de page | Heure de la météo | bas de page, en clair | oui | 0 / 1 / 0 |
+| Bas de page | Modèles, débits reçus, source des routes | volet « Conditions », tout en bas | oui | 1 / 1 / 1 |
+| Fiche | Commune, route, type de poste | haut de la fiche | oui | 1 / 1 / 1 |
+| Fiche | Interdiction (feu rouge) | haut de la fiche, toujours visible | oui | 1 / 1 / 1 |
+| Fiche | Attention, règlement du port | « À savoir avant d'y aller », toujours visible | oui | 1 / 1 / 1 |
+| Fiche | Règles | « À savoir avant d'y aller », toujours visible | oui | 1 / 1 / 1 |
+| Fiche | Point à explorer, poste jamais pêché | une ligne en haut, texte entier dans « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Je suis sur place | bouton, pareil | oui | 1 / 1 / 1 |
+| Fiche | Pêchable ? | « À savoir avant d'y aller » | oui | 1 / 1 / 1 |
+| Fiche | Sens de chaque couleur d'eau | volet à son nom | oui | 2 / 2 / 2 |
+| Fiche | Photo satellite ou raison du manque, prochain passage | volet « Photos satellite » | oui | 2 / 2 / 2 |
+| Fiche | Panaches au large | volet « Panaches au large » | oui | 2 / 2 / 2 |
+| Fiche | Mer pour la pêche, sur 5 | volet « Mer et courant » | oui | 2 / 2 / 2 |
+| Fiche | Mer maintenant | volet « Mer et courant » | oui | 2 / 2 / 2 |
+| Fiche | Courant du fleuve ou en mer | volet « Mer et courant » | oui | 2 / 2 / 2 |
+| Fiche | Pourquoi cette note : chaque facteur | volet « Pourquoi cette note » | oui | 2 / 2 / 2 |
+| Fiche | Journée : 6 jours, créneaux, ordre des leurres, poids, coloris, animation | volet « Heures et leurres, jour par jour » | oui | 2 / 2 / 2 |
+| Fiche | Fonds à 10, 20, 30, 45, 60 m, creux à viser | volet « Fonds et zone loup » | oui | 2 / 2 / 2 |
+| Fiche | Zone loup : confiance, boutons | volet « Fonds et zone loup » | oui | 2 / 2 / 2 |
+| Fiche | Description du poste | volet « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Accès | volet « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Position et sa source | volet « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Points autour | volet « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Webcam | volet « Le poste » | oui | 2 / 2 / 2 |
+| Fiche | Codes de preuve dans les textes | volet « Le poste », « Détail avec les codes de preuve » | oui | 2 / 2 / 2 |
+| Fiche | Carnet, noter une sortie, corriger la position | bas de la fiche, pareil | oui | 1 / 1 / 1 |
+| Carnet | Poste, date, début, durée, espèce, prises, leurre, notes | formulaire, pareil | oui | 1 / 1 / 1 |
+| Carnet | Taille, touches, couleur de l'eau, filets, chalutiers | volet « Plus de détails (facultatif) » | oui | 2 / 2 / 2 |
+| Carnet | Relevés à envoyer, ce qui part sur GitHub | pareil | oui | 1 / 1 / 1 |
+| Carnet | Sauvegarde : copier, importer | pareil | oui | 1 / 1 / 1 |
+| Infos | Comment la note est calculée | volet à son nom | oui | 2 / 2 / 2 |
+| Infos | Pêchable et relevé, expliqués | volet à son nom | oui | 2 / 2 / 2 |
+| Infos | Limites | volet « Limites » | oui | 2 / 2 / 2 |
+| Infos | Réglementation et tailles minimales | volet « Limites » ; rappel toujours visible | oui | 2 / 2 / 2 |
+| Infos | Sources des données, avec liens | volet « Sources des données » | oui | 2 / 2 / 2 |
+| Infos | Versions | volet « Versions » | oui | 2 / 2 / 2 |
+
+En plus de ces lignes, chaque morceau de texte de la v43 (accueil, carnet, infos, 29 fiches sur 6 jours) a été cherché dans la version allégée : 120 ont été réécrits (heures et durées) ou déplacés vers la fiche, relus un par un ; aucun n'est perdu.
+
+Ajouté : le rang dans la liste, « se valent », le nombre d'interdits écartés, « Règles à lire » (le texte de la fiche parle d'une interdiction), le sens des codes et des sigles dans Infos.
+
+## Proposé, pas codé (à Nico de dire)
+- Retirer ou réécrire « Comment la note est calculée », en retard sur l'appli (défaut 9).
+- Retirer « Versions » (novembre 2026), que personne ne lit.
+- Rouvrir d'office la photo satellite dans la fiche, comme avant.
+- Regrouper les postes voisins sur la carte, vue de loin.
+
+## Conflits possibles avec les autres branches
+- `essai-zones-poste8` (v44, fiche 18) : essai de fusion fait à blanc, un seul conflit, le nom du cache dans `sw.js`. Ses 12 lignes de `js/app.js` passent sans conflit. Si elle est mise en ligne d'abord : refaire l'égalité avec elle, car `js/loup.js` et `js/zones.js` changent.
+- `essai-audit-suite` : non fusionnée. Elle touche les mêmes fonctions d'affichage : conflits certains. Repris d'elle : le banc rejoué et l'idée des ex aequo, en une ligne au lieu de cadres.
+
+## Limites
+- Chrome sans écran, sur un serveur. Ni l'A55, ni l'appli installée, ni TalkBack, ni le réglage « taille de police » d'Android : la police a été doublée dans la page.
+- Aucune personne âgée n'a essayé. Les mesures disent que c'est lisible, pas que c'est facile.
+- Une seule nuit de vraies données (1er janv. 2027), plus trois situations fabriquées : carnet rempli, grosse mer, crues.
+- Identique à la v43 ne veut pas dire juste : une erreur de calcul déjà en ligne reste là.
+- Le leurre du top 3 est la 1re étape de la suite de leurres de la fiche. Il peut différer de la ligne « Leurre : » de la v43, qui se contredisait en eau froide.
+- Ce jour-là, l'appli propose une jetée et des roches en 1 et 2 alors qu'un coup de mer est annoncé à l'est. Elle compte 0,7 m de houle au large à Agde. Ce n'est pas l'affichage qui décide : à regarder avant d'y aller.
+- Seul le style choisi sera fini et testé à fond.
+
+## Sources
+Lues le 1er janv. 2027, règle par règle dans `docs/charte-lisibilite.md` : [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [guide du W3C sur les troubles cognitifs](https://www.w3.org/TR/coga-usable/) et son [résumé](https://www.w3.org/TR/coga-usable/summary.html), [RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/), [notes du RGAA 5, en version bêta](https://rgaa5.accessibilite.numerique.gouv.fr/notes/), [Android : rendre une appli accessible](https://developer.android.com/guide/topics/ui/accessibility/apps), [Android : taille des boutons](https://support.google.com/accessibility/android/answer/7101858?hl=en).
+Lu en partie : pour les WCAG et le RGAA, l'outil a rendu un résumé des critères, pas le texte mot pour mot ; pour le guide du W3C, le résumé et les titres des motifs.
