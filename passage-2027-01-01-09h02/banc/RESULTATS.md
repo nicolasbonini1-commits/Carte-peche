@@ -1,0 +1,219 @@
+# 217/217
+
+- OK · égalité avec la v44 · js/model.js : fichier identique
+- OK · égalité avec la v44 · js/spots.js : fichier identique
+- OK · égalité avec la v44 · js/data.js : fichier identique
+- OK · égalité avec la v44 · js/loup.js : fichier identique
+- OK · égalité avec la v44 · js/zones.js : fichier identique
+- OK · égalité avec la v44 · notif/alertes.js : fichier identique
+- OK · égalité avec la v44 · notif/houle.js : fichier identique
+- OK · égalité avec la v44 · notif/releves.js : fichier identique
+- OK · égalité avec la v44 · js/app.js est bien différent (on ne compare pas la v44 à elle-même)
+- OK · égalité avec la v44 · réponses de 3 h 04, normale : 308 sorties, même ordre, mêmes rangs, notes, heures
+- OK · égalité avec la v44 · réponses de 3 h 04, normale : 29232 notes et leurs facteurs, 504 heures
+- OK · égalité avec la v44 · réponses de 3 h 04, normale : alertes identiques (4 au départ)
+- OK · égalité avec la v44 · réponses de 3 h 04, normale : 0 erreur JS, demandes inchangées
+- OK · égalité avec la v44 · réponses de 3 h 04, carnet rempli : 308 sorties, même ordre, mêmes rangs, notes, heures
+- OK · égalité avec la v44 · réponses de 3 h 04, carnet rempli : 29232 notes et leurs facteurs, 504 heures
+- OK · égalité avec la v44 · réponses de 3 h 04, carnet rempli : alertes identiques (4 au départ)
+- OK · égalité avec la v44 · réponses de 3 h 04, carnet rempli : 0 erreur JS, demandes inchangées
+- OK · égalité avec la v44 · réponses de 3 h 04, mer et vent forts : 308 sorties, même ordre, mêmes rangs, notes, heures
+- OK · égalité avec la v44 · réponses de 3 h 04, mer et vent forts : 29232 notes et leurs facteurs, 504 heures
+- OK · égalité avec la v44 · réponses de 3 h 04, mer et vent forts : alertes identiques (3 au départ)
+- OK · égalité avec la v44 · réponses de 3 h 04, mer et vent forts : 0 erreur JS, demandes inchangées
+- OK · égalité avec la v44 · réponses de 3 h 04, fleuves en crue : 308 sorties, même ordre, mêmes rangs, notes, heures
+- OK · égalité avec la v44 · réponses de 3 h 04, fleuves en crue : 29232 notes et leurs facteurs, 504 heures
+- OK · égalité avec la v44 · réponses de 3 h 04, fleuves en crue : alertes identiques (4 au départ)
+- OK · égalité avec la v44 · réponses de 3 h 04, fleuves en crue : 0 erreur JS, demandes inchangées
+- OK · égalité avec la v44 · réponses de ce passage, normale : 308 sorties, même ordre, mêmes rangs, notes, heures
+- OK · égalité avec la v44 · réponses de ce passage, normale : 29232 notes et leurs facteurs, 504 heures
+- OK · égalité avec la v44 · réponses de ce passage, normale : alertes identiques (3 au départ)
+- OK · égalité avec la v44 · réponses de ce passage, normale : 0 erreur JS, demandes inchangées
+- OK · règle des interdits · normale : 288 sorties, top conforme (recalculé à part depuis la v44) ; 72 ont moins de 3 postes
+- OK · règle des interdits · carnet rempli : 288 sorties, top conforme (recalculé à part depuis la v44) ; 72 ont moins de 3 postes
+- OK · règle des interdits · mer et vent forts : 288 sorties, top conforme (recalculé à part depuis la v44) ; 87 ont moins de 3 postes
+- OK · règle des interdits · fleuves en crue : 288 sorties, top conforme (recalculé à part depuis la v44) ; 72 ont moins de 3 postes
+- OK · règle des interdits · le top affiché ne contient aucun poste interdit, et il y en a dans la v44 (27 est 2e)
+- OK · règle des interdits · le nombre d'écartés est écrit
+- OK · règle des interdits · liste + top = tous les postes, dans l'ordre du classement
+- OK · règle des interdits · poste interdit dans la liste : note, rang, feu
+- OK · règle des interdits · « se valent » dit pour 72 et 70, pas pour 68
+- OK · règle des interdits · « Quand partir ? » : 4 départs, aucun poste interdit
+- OK · règle des interdits · il reste 2 postes autorisés : 2 cartes, pas 3
+- OK · règle des interdits · il reste 1 poste autorisé : 1 carte
+- OK · règle des interdits · aucun poste autorisé : aucun n'est proposé, et c'est dit
+- OK · règle des interdits · 0 erreur JS
+- OK · règle des interdits · tout au noir ou interdit : l'appli le dit, aucun poste proposé
+- OK · inventaire · Formulaire : Jour, départ, espèce, temps total
+- OK · inventaire · Formulaire : Je pars maintenant, Depuis Poulx, Depuis ma position
+- OK · inventaire · Je sais où je vais : Choix du poste et du jour, créneaux et leurres
+- OK · inventaire · Alertes : Coup de mer, vent fort, pluie : texte complet
+- OK · inventaire · Alertes : Prévision incertaine, vent qui forcit, créneau à viser
+- OK · inventaire · Alertes : Fleuves maintenant : débit, rapport au débit habituel
+- OK · inventaire · Alertes : Liens Vigicrues et Météo Languedoc
+- OK · inventaire · Meilleur choix : Nom du poste et note
+- OK · inventaire · Meilleur choix : Commune et temps de route
+- OK · inventaire · Meilleur choix : En pêche de … à …
+- OK · inventaire · Meilleur choix : Feux (travaux, crue, vent gênant)
+- OK · inventaire · Meilleur choix : Meilleure heure
+- OK · inventaire · Meilleur choix : Note de la meilleure heure, sur 100
+- OK · inventaire · Meilleur choix : Situation
+- OK · inventaire · Meilleur choix : Température ressentie
+- OK · inventaire · Meilleur choix : Leurre
+- OK · inventaire · Meilleur choix : Les 2 suivants
+- OK · inventaire · Meilleur choix : Maps et Waze
+- OK · inventaire · Fiche : Waze
+- OK · inventaire · Quand partir ? : 4 départs classés : note, jour, heure, poste
+- OK · inventaire · Carte : Trois vues : Carte, Fonds, Zones loup
+- OK · inventaire · Carte : Satellite, courant, profondeurs, bateaux
+- OK · inventaire · Carte : Courant maintenant ou à la sortie, échelle, âge
+- OK · inventaire · Carte : D'où viennent ces flèches
+- OK · inventaire · Carte : Légende des couleurs de note
+- OK · inventaire · Carte : Toucher la mer, toucher un point
+- OK · inventaire · Carte : Légende des bateaux de pêche
+- OK · inventaire · Carte, Zones loup : Couleurs, pleine ou rayée
+- OK · inventaire · Carte, Zones loup : Essai, pas une preuve
+- OK · inventaire · Carte, Zones loup : 1 chance sur 4, 1 sur 2, 3 sur 4
+- OK · inventaire · Carte, Zones loup : Ce que le calcul ignore
+- OK · inventaire · Carte, Fonds : Échelle des profondeurs, cercle et étoile
+- OK · inventaire · Carte, Fonds : Dates et précision des relevés
+- OK · inventaire · Classement : Tous les postes : note, commune, route, temps de pêche, meilleure heure
+- OK · inventaire · Classement : Postes interdits, avec note et feu
+- OK · inventaire · Classement : Pas assez de temps sur place
+- OK · inventaire · Classement : Points à explorer, hors classement
+- OK · inventaire · Classement : Bande de 48 h de chaque poste
+- OK · inventaire · Conditions : Vent, houle, eau des 5 zones
+- OK · inventaire · Conditions : Soleil et lune
+- OK · inventaire · Conditions : Houle mesurée par les bouées
+- OK · inventaire · Conditions : Effet de la houle, poste par poste
+- OK · inventaire · Conditions : Comment lire la note de houle, source Candhis
+- OK · inventaire · Bas de page : Heure de la météo
+- OK · inventaire · Bas de page : Modèles, débits reçus, source des routes
+- OK · inventaire · Fiche : Commune, route, type de poste
+- OK · inventaire · Fiche : Interdiction (feu rouge)
+- OK · inventaire · Fiche : Attention, règlement du port
+- OK · inventaire · Fiche : Règles
+- OK · inventaire · Fiche : Point à explorer, poste jamais pêché
+- OK · inventaire · Fiche : Je suis sur place
+- OK · inventaire · Fiche : Pêchable ?
+- OK · inventaire · Fiche : Sens de chaque couleur d'eau
+- OK · inventaire · Fiche : Photo satellite ou raison du manque, prochain passage
+- OK · inventaire · Fiche : Panaches au large
+- OK · inventaire · Fiche : Mer pour la pêche, sur 5
+- OK · inventaire · Fiche : Mer maintenant
+- OK · inventaire · Fiche : Courant du fleuve ou en mer
+- OK · inventaire · Fiche : Pourquoi cette note : chaque facteur
+- OK · inventaire · Fiche : Journée : 6 jours, créneaux, ordre des leurres, poids, coloris, animation
+- OK · inventaire · Fiche : Fonds à 10, 20, 30, 45, 60 m, creux à viser
+- OK · inventaire · Fiche : Zone loup : confiance, boutons
+- OK · inventaire · Fiche : Description du poste
+- OK · inventaire · Fiche : Accès
+- OK · inventaire · Fiche : Position et sa source
+- OK · inventaire · Fiche : Points autour
+- OK · inventaire · Fiche : Webcam
+- OK · inventaire · Fiche : Codes de preuve dans les textes
+- OK · inventaire · Fiche : Carnet, noter une sortie, corriger la position
+- OK · inventaire · Carnet : Poste, date, début, durée, espèce, prises, leurre, notes
+- OK · inventaire · Carnet : Taille, touches, couleur de l'eau, filets, chalutiers
+- OK · inventaire · Carnet : Relevés à envoyer, ce qui part sur GitHub
+- OK · inventaire · Carnet : Sauvegarde : copier, importer
+- OK · inventaire · Infos : Comment la note est calculée
+- OK · inventaire · Infos : Pêchable et relevé, expliqués
+- OK · inventaire · Infos : Limites
+- OK · inventaire · Infos : Réglementation et tailles minimales
+- OK · inventaire · Infos : Sources des données, avec liens
+- OK · inventaire · Infos : Versions
+- OK · inventaire · touchers depuis l'accueil (poste du top 3) : 2 au plus ; maximum 2
+- OK · inventaire · tous les textes de la v44 (4980 morceaux, 29 fiches sur 6 jours) sont encore là ; 120 réécrits ou déplacés, relus
+- OK · fonctions · formulaire : jour, heure, temps, espèce pris en compte et gardés
+- OK · fonctions · « Je pars maintenant » règle l'heure et le jour
+- OK · fonctions · « Voir où aller » referme le formulaire
+- OK · fonctions · 2 h : trop court, l'appli le dit
+- OK · fonctions · formulaire : 0 erreur JS
+- OK · fonctions · « Depuis ma position » : départ changé, bouton coché
+- OK · fonctions · « Depuis Poulx » : retour
+- OK · fonctions · toucher « Voir la fiche » ouvre la fiche du bon poste
+- OK · fonctions · bouton retour du téléphone : ferme la fiche, l'appli reste ouverte
+- OK · fonctions · fermer puis rouvrir aussitôt une autre fiche : elle reste ouverte
+- OK · fonctions · puis retour : fermée
+- OK · fonctions · « Je sais où je vais » : bon poste, bon jour, créneaux et leurres ouverts
+- OK · fonctions · changer de jour dans la fiche
+- OK · fonctions · « Voir les fonds sur la carte » : carte à l'écran, au bon endroit, vue Fonds
+- OK · fonctions · fiche : 0 erreur JS
+- OK · fonctions · « Je suis sur place » : relevé gardé avec les estimations
+- OK · fonctions · « Noter ma sortie ici » : carnet pré-rempli, volet ouvert sur la couleur de l'eau
+- OK · fonctions · sortie enregistrée avec relevé, touches, taille et conditions
+- OK · fonctions · « Envoyer mes relevés » : ticket prêt, sous la limite (rien n'est envoyé ici)
+- OK · fonctions · relevés marqués envoyés
+- OK · fonctions · import d'un carnet : ajouté sans rien effacer
+- OK · fonctions · suppression d'une sortie
+- OK · fonctions · thème Nuit, puis Auto
+- OK · fonctions · Auto à 3 h du matin : sombre
+- OK · fonctions · relevé et carnet : 0 erreur JS
+- OK · fonctions · à l'ouverture, la carte montre les 3 postes proposés
+- OK · fonctions · points 1, 2, 3 sur la carte
+- OK · fonctions · toucher un point ouvre sa fiche
+- OK · fonctions · vue relief
+- OK · fonctions · vue loup
+- OK · fonctions · vue carte
+- OK · fonctions · bouton #satBtn bascule
+- OK · fonctions · bouton #courBtn bascule
+- OK · fonctions · bouton #profBtn bascule
+- OK · fonctions · bouton #peche-proBtn bascule
+- OK · fonctions · « Corriger la position » : la carte est à l'écran, le point se déplace
+- OK · fonctions · carte : 0 erreur JS
+- OK · fonctions · « Choisir » règle la sortie et le dit
+- OK · fonctions · « Voir les autres postes » ouvre la liste
+- OK · fonctions · toucher un poste de la liste ouvre sa fiche
+- OK · fonctions · après « Mettre à jour », la liste reste ouverte
+- OK · fonctions · 0 erreur JS
+- OK · sans réseau · service worker installé, cache carte-peche-v45
+- OK · sans réseau · A sans réseau : même classement, top 3 affiché, carte là
+- OK · sans réseau · A sans réseau : l'appli le dit
+- OK · sans réseau · A sans réseau : la fiche s'ouvre
+- OK · sans réseau · A retour du réseau : bandeau parti seul, classement à jour
+- OK · sans réseau · A : 0 erreur JS
+- OK · sans réseau · v44 → v45 : nouveau cache, ancien effacé, carnet gardé
+- OK · sans réseau · v44 → v45 puis sans réseau : l'appli s'ouvre
+- OK · sans réseau · retour en arrière v45 → v44 : la v44 relit tout
+- OK · lisibilité · A jour, accueil : 328 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, tout ouvert : 1872 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, vue relief : 2054 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, vue loup : 2019 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, fiche 26 toute ouverte : 1403 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, fiche 6 toute ouverte : 1530 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, fiche 17 toute ouverte : 1574 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, fiche 18 toute ouverte : 1380 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, carnet : 138 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, infos : 914 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour : 0 erreur JS
+- OK · lisibilité · A jour, police 200 %, accueil : 328 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, tout ouvert : 1872 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, vue relief : 2054 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, vue loup : 2019 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, fiche 6 toute ouverte : 1530 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, carnet : 138 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 %, infos : 914 mots, texte de 28.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, police 200 % : 0 erreur JS
+- OK · lisibilité · A jour, écran de 320 px, accueil : 328 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, tout ouvert : 1872 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, vue relief : 2054 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, vue loup : 2019 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, fiche 6 toute ouverte : 1530 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, carnet : 138 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px, infos : 914 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A jour, écran de 320 px : 0 erreur JS
+- OK · lisibilité · A nuit, accueil : 328 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, tout ouvert : 1872 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, vue relief : 2054 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, vue loup : 2019 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, fiche 26 toute ouverte : 1403 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, fiche 6 toute ouverte : 1530 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, fiche 17 toute ouverte : 1574 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, fiche 18 toute ouverte : 1380 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, carnet : 138 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit, infos : 914 mots, texte de 14.0 px au moins, contrastes ≥ 4,5, boutons ≥ 48 px, rien de coupé
+- OK · lisibilité · A nuit : 0 erreur JS
+- OK · lisibilité · pastilles de note de 0 à 100 : chiffre lisible (≥ 4,5:1), jour et nuit
+- OK · captures · 12 captures, 0 erreur JS
+- OK · captures · 4 captures avec la police à 200 %
