@@ -192,6 +192,7 @@ Le banc voit-il les erreurs ? Trois glissées exprès : règle des interdits cou
 
 ## Limites
 - Chrome sans écran, sur un serveur. Ni l'A55, ni l'appli installée, ni TalkBack, ni le réglage « taille de police » d'Android : la police a été doublée dans la page.
+- Police à 200 % : rien n'est coupé, mais un jour d'alerte le rappel de danger prend presque tout l'écran et il faut glisser pour voir le 1er poste, dans les trois styles.
 - Aucune personne âgée n'a essayé. Les mesures disent que c'est lisible, pas que c'est facile.
 - Une seule nuit de vraies données (1er janv. 2027), plus trois situations fabriquées : carnet rempli, grosse mer, crues.
 - Identique à la v43 ne veut pas dire juste : une erreur de calcul déjà en ligne reste là.
