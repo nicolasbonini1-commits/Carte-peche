@@ -97,7 +97,7 @@
   const reliefBande = new CarreauxFonds({ minZoom: 10, maxZoom: 19, updateWhenZooming: false, attribution: "Relief © Shom, Litto3D® ; passe du Ponant : port de La Grande Motte, CASAGEC", className: "relief-bande" }), GRILLES = {};
   const reessayerFonds = () => { if (fondsRates && navigator.onLine !== false) { fondsRates = false; if (map.hasLayer(reliefBande)) reliefBande.redraw(); } };
   window.addEventListener("online", reessayerFonds); map.on("moveend", reessayerFonds);
-  function lireGrille(img) { const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, n, n).data, v = new Uint8Array(n * n); let src = null; for (let k = 0; k < v.length; k++) { v[k] = d[4 * k]; if (d[4 * k + 1] !== v[k]) (src = src || new Uint8Array(n * n))[k] = 1; } return { n, v, src }; } // src : points d'un 2e relevé (vert différent du rouge), passe du Ponant seulement
+  function lireGrille(img) { const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, n, n).data, v = new Uint8Array(n * n); const v15 = new Uint8Array(n * n), src = new Uint8Array(n * n); let deux = false; for (let k = 0; k < v.length; k++) { v[k] = d[4 * k]; v15[k] = d[4 * k + 2]; if (d[4 * k + 1] !== v[k]) { src[k] = 1; deux = true; } } return deux ? { n, v, src, v15 } : { n, v }; } // passe du Ponant seulement : vert différent du rouge = point de 2024 (src), bleu = fond de 2015 (v15)
   const enRelief = () => vueEau === "relief" || vueEau === "loup";
   function chargerRelief() {
     if (vueEau !== "loup" || map.getZoom() < 13) return;
@@ -135,7 +135,7 @@
   // Image d'une zone. Là où deux points se touchent, chaque endroit revient au point le plus proche : les couleurs ne se superposent pas.
   function imageLoup(k, z, g, lum, froid) {
     const pr = map.options.crs, a = pr.project(g.b.getNorthWest()), c = pr.project(g.b.getSouthEast()), pos = p => { const q = pr.project(L.latLng(p[0], p[1])); return [(q.x - a.x) / (c.x - a.x) * g.n, (q.y - a.y) / (c.y - a.y) * g.n]; };
-    const [rx, ry] = pos(z.pt), r = window.LOUP.zone({ v: g.v, N: g.n, pas: 1.5, rx, ry, lumiere: lum, froid, src: g.src }); if (!r) return null;
+    const [rx, ry] = pos(z.pt), r = window.LOUP.zone({ v: g.v, N: g.n, pas: 1.5, rx, ry, lumiere: lum, froid, src: g.src, v15: g.v15 }); if (!r) return null;
     const voisins = Object.entries(window.ZONES).filter(([i, y]) => i !== k && y.f).map(([, y]) => pos(y.pt)).filter(([x, y]) => Math.hypot(x - rx, y - ry) < 300);
     const raye = etatZone(z).e !== "stable", cv = document.createElement("canvas"); cv.width = cv.height = r.n; const cx = cv.getContext("2d"), o = cx.createImageData(r.n, r.n);
     r.cases.forEach(q => {

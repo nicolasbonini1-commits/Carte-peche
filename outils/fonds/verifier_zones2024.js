@@ -8,15 +8,16 @@ const sauf = (o, s) => { const q = { ...o }; delete q[s]; return q; };
 const commun = (a, b, S) => { let n = 0, c = 0; a.cases.forEach(k => { if (a.niveau[k] >= 2 && (!S || S[k])) { n++; if (b.niveau[k] >= 2) c++; } }); return n ? c / n : null; };
 for (const i of ["8", "8_1", "8_2", "18"]) {
   const m = JSON.parse(fs.readFileSync(`${G}${i}.json`)), N = m.N, n = N / 2, v15 = rd(`${i}_2015.bin`), v24 = rd(`${i}_2024.bin`), src = rd(`${i}_src.bin`), v11 = rd(`${i}_2011.bin`);
-  const go = (v, s, lumiere = "aube", froid = true) => L.zone({ v, N, pas: m.pas, rx: m.rx, ry: m.ry, lumiere, froid, src: s }), a15 = go(v15), a = go(v24, src), S = new Uint8Array(n * n);
+  const go = (v, s, lumiere = "aube", froid = true) => L.zone({ v, N, pas: m.pas, rx: m.rx, ry: m.ry, lumiere, froid, src: s, v15: s && v15 }), a15 = go(v15), a = go(v24, src), S = new Uint8Array(n * n);
   for (let k = 0; k < n * n; k++) { const y = 2 * (k / n | 0), x = 2 * (k % n); S[k] = src[y * N + x] + src[y * N + x + 1] + src[(y + 1) * N + x] + src[(y + 1) * N + x + 1] >= 2 ? 1 : 0; }
   const nb = a.cases.filter(k => S[k]).length, ecart = Math.max(...a.cases.map((k, q) => Math.abs(a.P[q] - a15.P[q]))) * a.cases.length;
   if (!nb && ecart < 1e-9) { console.log(`${i} : aucune case à portée de lancer mesurée en 2024 (${a.cases.length} cases de 9 m²) ; zone identique à celle de 2015, rien n'est changé.`); continue; }
   const lim = new Uint8Array(n * n), eau = new Set(a.cases); a.cases.forEach(k => { for (let j = -2; j <= 2; j++) for (let e = -2; e <= 2; e++) { const q = k + j * n + e; if (eau.has(q) && S[q] !== S[k]) lim[k] = 1; } });
   const compte = (r, M) => { let c = 0, t = 0; r.cases.forEach(k => { if (M[k]) { t++; if (r.niveau[k] >= 2) c++; } }); return `${c}/${t}`; };
+  const cote = new Uint8Array(n * n); a.cases.forEach(k => { if (lim[k] && !S[k]) cote[k] = 1; }); const rougeCote = r => r.cases.filter(k => cote[k] && r.niveau[k] === 3).length;
   const naif = go(v24), T = {}, vus = v => a.cases.filter(k => v[(k / n | 0) * 2 * N + (k % n) * 2] > 0).length / a.cases.length;
   for (const [an, v] of [["2015", v15], ["2011", v11]]) if (vus(v) >= 0.85) { const b = an === "2015" ? a15 : go(v); T[an] = +commun(a, b).toFixed(2); console.log(`${i} : retrouvé avec ${an} : ${pc(T[an])} ; dans la seule bande de 2024 : ${pc(commun(a, b, S))} (au hasard ${pc(b.cases.filter(k => S[k] && b.niveau[k] >= 2).length / nb)})`); }
-  console.log(`${i} : ${nb}/${a.cases.length} cases prises en 2024. Limite (6 m de part et d'autre), rouge + orange : 2015 ${compte(a15, lim)}, 2024 sans correction ${compte(naif, lim)}, 2024 corrigé ${compte(a, lim)}`);
+  console.log(`${i} : ${nb}/${a.cases.length} cases prises en 2024. Limite (6 m de part et d'autre), rouge + orange : 2015 ${compte(a15, lim)}, 2024 sans correction ${compte(naif, lim)}, 2024 corrigé ${compte(a, lim)} ; rouge côté 2015 de la limite : ${rougeCote(a15)}, ${rougeCote(naif)}, ${rougeCote(a)}`);
   for (const [l, fr] of [["jour", true], ["aube", true], ["nuit", true], ["jour", false], ["aube", false], ["nuit", false]]) {
     const x = go(v15, null, l, fr), y = go(v24, src, l, fr), nv = (r, q) => r.cases.filter(k => r.niveau[k] >= q).length, rouge = (p, q) => { const A = p.cases.filter(k => p.niveau[k] === 3); return pc(A.filter(k => q.niveau[k] === 3).length / A.length); };
     console.log(`    ${l.padEnd(4)} ${fr ? "froid" : "chaud"} : surface rouge ${nv(x, 3) * 9} → ${nv(y, 3) * 9} m², rouge + orange ${nv(x, 2) * 9} → ${nv(y, 2) * 9} m² ; rouge + orange de 2024 déjà en 2015 ${pc(commun(y, x))}, rouge ${rouge(y, x)} ; de 2015 encore en 2024 ${pc(commun(x, y))}, rouge ${rouge(x, y)}`);

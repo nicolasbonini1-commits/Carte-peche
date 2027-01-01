@@ -3,7 +3,7 @@
 #   À relancer après generer.py + verifier_zones.js, qui remettent les zones sur 2015.
 # Entrées : fonds/p<point>.png (2015, jamais modifiés : ils servent de comparaison), fonds/b3/16, relief de 2011 (/tmp/w/mnt).
 # Sortie : fonds/p<point>v2024.png SEULEMENT si le levé 2024 touche la zone à portée de lancer ; rouge = profondeur, même code que p*.png ;
-#   vert = bleu = rouge, sauf aux points de 2024 où vert = 0 : js/app.js en déduit l'origine de chaque point, et js/loup.js ne calcule pas de pente à cheval sur les deux relevés.
+#   vert = rouge, sauf aux points de 2024 où vert = 0 ; bleu = profondeur de 2015. js/loup.js s'en sert pour ne pas prendre la marche entre les deux relevés pour une cassure ou un creux.
 # Terre et ouvrages : ceux de 2015, inchangés. Suite automatique : verifier_zones2024.js (stabilité contre 2015 et 2011, ligne du point dans js/zones.js).
 import sys, os, json, math, subprocess, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grille import *
@@ -34,5 +34,5 @@ for c in POINTS:
     if (src & eau).any():
         d = (q - z15)[src & eau]; b = (q - z15)[src & eau & binary_dilation(eau & ~src)]; print(f" ; 2024 - 2015 : médiane {np.median(d):+.2f} m (quartiles {np.percentile(d, 25):+.2f} / {np.percentile(d, 75):+.2f})\n    le long de la limite, {len(b)} points : marche médiane {np.median(abs(b)):.2f} m, 90 % sous {np.percentile(abs(b), 90):.2f}, max {abs(b).max():.2f}, {100 * (abs(b) > .3).mean():.0f} % au-dessus de 0,30 m", end="")
     print()
-    vert = v.copy(); vert[src] = 0; Image.fromarray(np.dstack([v, vert, v])).save(f"{G}/{c}.png", optimize=True)
+    vert = v.copy(); vert[src] = 0; Image.fromarray(np.dstack([v, vert, v0])).save(f"{G}/{c}.png", optimize=True)
 subprocess.check_call(["node", f"{ICI}/verifier_zones2024.js"])

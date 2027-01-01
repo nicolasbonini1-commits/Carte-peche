@@ -16,9 +16,10 @@
   const lim = x => x < 0 ? 0 : x > 1 ? 1 : x;
   const alea = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   // v : octets de fonds/p<id>.png (N x N) ; pas : taille d'un point en m ; rx, ry : position du poste en points ; lumiere : jour | aube | nuit ; froid : eau < 14 °C
-  // src (facultatif, passe du Ponant) : 1 = point du levé de 2024, 0 = laser de 2015. La marche entre les deux relevés vient des 8 ans et demi, pas du fond :
-  //   aucune pente n'est calculée à cheval sur la limite (js/zones.js : rel ; outils/fonds/zones2024.py). Sans src, rien ne change.
-  L.zone = ({ v, N, pas, rx, ry, lumiere, froid, src }) => {
+  // src et v15 (facultatifs, passe du Ponant) : src = 1 pour un point du levé de 2024, 0 pour le laser de 2015 ; v15 = la même grille, toute en 2015.
+  //   La marche entre les deux relevés (0,5 m en médiane) vient des 8 ans et demi, pas du fond : aucune pente n'est calculée à cheval sur la limite, et le creux d'un
+  //   point de 2015 se mesure contre le fond moyen de 2015 (sinon il paraît creux à côté du sable de 2024). Fabriqué par outils/fonds/zones2024.py. Sans src, rien ne change.
+  L.zone = ({ v, N, pas, rx, ry, lumiere, froid, src, v15 }) => {
     const n = N >> 1, p = pas * 2, m = n * n, Z = new Float32Array(m), T = new Uint8Array(m), O = new Uint8Array(m), J = src ? new Uint8Array(m) : null; // J : 1 = eau de 2015, 2 = eau de 2024, 3 = les deux
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       let s = 0, c = 0, t = 0, o = 0;
@@ -39,16 +40,21 @@
     };
     const dR = dist(R, L.PORTEE), dO = dist(O, 20);
     // Moyenne du fond dans un carré de 60 m (eau seulement), par sommes cumulées
-    const A = new Float64Array((n + 1) * (n + 1)), C = new Float64Array((n + 1) * (n + 1));
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const z = Z[y * n + x], e = z >= 0 ? 1 : 0, q = (y + 1) * (n + 1) + x + 1; A[q] = (e ? z : 0) + A[q - 1] + A[q - n - 1] - A[q - n - 2]; C[q] = e + C[q - 1] + C[q - n - 1] - C[q - n - 2]; }
+    const sommes = Z => {
+      const A = new Float64Array((n + 1) * (n + 1)), C = new Float64Array((n + 1) * (n + 1));
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const z = Z[y * n + x], e = z >= 0 ? 1 : 0, q = (y + 1) * (n + 1) + x + 1; A[q] = (e ? z : 0) + A[q - 1] + A[q - n - 1] - A[q - n - 2]; C[q] = e + C[q - 1] + C[q - n - 1] - C[q - n - 2]; }
+      return [A, C];
+    };
+    const [A, C] = sommes(Z), [A15, C15] = J ? sommes(Z.map((z, k) => { const a = 2 * (k / n | 0) * N + 2 * (k % n); let s = 0, c = 0; for (const q of [a, a + 1, a + N, a + N + 1]) if (v15[q] > 0 && v15[q] < 254) { s += (v15[q] - 1) * 0.05; c++; } return z >= 0 && c ? s / c : NaN; })) : [];
     const w = Math.round(30 / p), cases = [], F = [];
     for (let k = 0; k < m; k++) {
       if (!(Z[k] >= 0.4) || dR[k] > L.PORTEE) continue;
       const x = k % n, y = k / n | 0, x0 = Math.max(0, x - w), x1 = Math.min(n, x + w + 1), y0 = Math.max(0, y - w), y1 = Math.min(n, y + w + 1), S = M => M[y1 * (n + 1) + x1] - M[y0 * (n + 1) + x1] - M[y1 * (n + 1) + x0] + M[y0 * (n + 1) + x0];
       const z = Z[k], g = d => { if (J && [k, k - 2 * d, k - d, k + d, k + 2 * d].some(q => J[q] === 3 || (J[q] && J[q] !== J[k]))) return 0; const a = Z[k - 2 * d], b = Z[k + 2 * d]; return a >= 0 && b >= 0 ? (b - a) / (4 * p) : 0; };
       const pente = x > 1 && x < n - 2 && y > 1 && y < n - 2 ? Math.hypot(g(1), g(n)) : 0, ouv = lim(1 - (dO[k] - 3) / 15);
+      const moy = J && J[k] === 1 ? S(A15) / S(C15) : S(A) / S(C);
       const jour = lim((z - 1) / 3), nuit = 1 - lim((z - 2) / 4);
-      cases.push(k); F.push([jour, nuit, lim((z - S(A) / S(C) - 0.15) / 0.6), lim((pente - 0.02) / 0.08) * (1 - ouv), ouv]); // pente au pied d'un ouvrage : déjà comptée dans « ouvrage »
+      cases.push(k); F.push([jour, nuit, lim((z - moy - 0.15) / 0.6), lim((pente - 0.02) / 0.08) * (1 - ouv), ouv]); // pente au pied d'un ouvrage : déjà comptée dans « ouvrage »
     }
     if (cases.length < 50) return null;
     const rnd = alea(20261230), P = new Float64Array(cases.length), partJour = lumiere === "jour" ? 1 : lumiere === "nuit" ? 0 : 0.5;
