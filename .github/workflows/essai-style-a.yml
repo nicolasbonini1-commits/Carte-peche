@@ -1,0 +1,74 @@
+# Style A de la version allégée, avant et après la mise en ligne (chantier 19) : voir chantiers/19-audit-visuel.md.
+# Lancée SEULEMENT quand outils/essai_allegee/LANCER change sur la branche essai-style-a. 1er mot de LANCER : « tout » (banc et vraies API) ou « enligne » (contrôle du vrai site, 2e mot = cache attendu).
+# N'écrit QUE dans la branche essais-style-a, un dossier par passage, jamais réécrite. Aucun secret.
+name: essai-style-a
+on:
+  push:
+    branches: [essai-style-a]
+    paths: ["outils/essai_allegee/LANCER"]
+permissions:
+  contents: write
+concurrency: essai-style-a
+jobs:
+  essai:
+    if: github.ref_name == 'essai-style-a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Dossier du passage et version en ligne à côté
+        run: |
+          echo "P=passage-$(date '+%Y-%m-%d-%Hh%M')" >> "$GITHUB_ENV"; mkdir -p /tmp/out
+          echo "MODE=$(cut -d' ' -f1 outils/essai_allegee/LANCER | head -1)" >> "$GITHUB_ENV"
+          git rev-parse HEAD > /tmp/out/commit.txt
+          git fetch -q --depth 1 origin main && git worktree add -q /tmp/main origin/main
+          grep -m1 'const CACHE' sw.js /tmp/main/sw.js | tee /tmp/out/versions.txt
+      - name: Enregistrer les vraies réponses
+        if: env.MODE == 'tout'
+        run: node outils/essai_allegee/enregistre.js /tmp/out/reponses 2>&1 | tee /tmp/out/enregistre.txt; exit ${PIPESTATUS[0]}
+      - name: Installer Chrome sans écran
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm i --silent playwright@1.63.0 leaflet@1.9.4 > /dev/null 2>&1
+          npx playwright install --with-deps chromium > /tmp/out/installation.txt 2>&1 || (tail -20 /tmp/out/installation.txt; exit 1)
+      - name: Cartes et polices affichées par la version en ligne
+        if: env.MODE == 'tout'
+        timeout-minutes: 10
+        run: NODE_PATH=/tmp/pw/node_modules SITE=/tmp/main OUT=/tmp/out node outils/essai_allegee/vues.js 2>&1 | tee /tmp/out/vues.txt; exit ${PIPESTATUS[0]}
+      - name: Banc
+        if: env.MODE == 'tout'
+        id: banc
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          git fetch -q --depth 1 origin essais-allegee && mkdir -p /tmp/rep1 && git archive FETCH_HEAD passage-2027-01-01-03h04/reponses | tar x -C /tmp/rep1 --strip-components=2
+          NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main REP=/tmp/rep1 REP2=/tmp/out/reponses OUT=/tmp/out/banc node outils/essai_allegee/banc.js 2>&1 | tee /tmp/out/banc.txt; exit ${PIPESTATUS[0]}
+      - name: Vraies API, version en ligne et version d'essai
+        if: env.MODE == 'tout'
+        id: vrai
+        timeout-minutes: 15
+        continue-on-error: true
+        run: NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main OUT=/tmp/out/vrai node outils/essai_allegee/vrai.js 2>&1 | tee /tmp/out/vrai.txt; exit ${PIPESTATUS[0]}
+      - name: Contrôle du vrai site
+        id: ligne
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          C=$(cut -d' ' -f2 outils/essai_allegee/LANCER | head -1)
+          NODE_PATH=/tmp/pw/node_modules EN_LIGNE=$C OUT=/tmp/out/enligne node outils/essai_allegee/vrai.js 2>&1 | tee /tmp/out/enligne.txt; exit ${PIPESTATUS[0]}
+      - name: Enregistrer dans la branche essais-style-a
+        if: always()
+        run: |
+          cd /tmp
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b essais-style-a "$URL" d; then cd d; else mkdir d && cd d && git init -q && git checkout -q -b essais-style-a && git remote add origin "$URL"; fi
+          mkdir -p "$P" && cp -r /tmp/out/* "$P"/
+          git config user.name "essai-bot"; git config user.email "essai@users.noreply.github.com"
+          git add . && git commit -qm "essai allegee $P" && git push -q origin essais-style-a
+      - name: Verdict
+        if: steps.ligne.outcome != 'success' || (env.MODE == 'tout' && (steps.banc.outcome != 'success' || steps.vrai.outcome != 'success'))
+        run: exit 1
