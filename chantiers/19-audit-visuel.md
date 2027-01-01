@@ -1,6 +1,6 @@
 # Chantier 19 — Audit visuel et version allégée (branche `essai-allegee`, 1er janv. 2027)
 
-**Statut : en cours.** Rien n'est sur `main`, rien n'est en service.
+**Statut : terminé** (audit, base commune et trois styles d'essai). Rien n'est sur `main`, rien n'est en service. Nico choisit un style et valide les axes ; ensuite seulement, ce style est fini et testé à fond.
 
 But (Nico) : l'appli est trop chargée. Tout le monde, personne âgée comprise, doit pouvoir s'en servir facilement, sans perdre les informations qui y figurent.
 
@@ -58,8 +58,8 @@ Même code, mêmes données, même calcul. Adresse : `?style=a`, `b` ou `c` (san
 | Mesure (même sortie, le jour) | v43 | A Carte marine | B Pas à pas | C La carte d'abord |
 |---|---|---|---|---|
 | Hauteur de la page d'accueil | 7 647 px | 2 780 px | 1 306 px | 915 px, et un volet de 1 750 px à tirer |
-| Mots affichés sur la page | 1 262 | 318 | 120 | 287 |
-| Mots au premier écran | 103 | 112 | 91 | 111 |
+| Mots affichés sur la page | 1 262 | 318 | 120 | 291 |
+| Mots au premier écran | 103 | 112 | 91 | 115 |
 | Postes proposés entiers au premier écran | 0 | 1, et le 2e presque | 3 | 3 (le dernier au pixel près) |
 | Plus petit texte | 10,8 px | 14 px | 16,6 px | 14 px |
 | Où, à quelle heure, quel leurre, pour le 1er poste | 1 glissement | 0 toucher | 1 toucher | 0 toucher |
@@ -170,6 +170,25 @@ Ajouté : le rang dans la liste, « se valent », le nombre d'interdits écarté
 ## Conflits possibles avec les autres branches
 - `essai-zones-poste8` (v44, fiche 18) : essai de fusion fait à blanc, un seul conflit, le nom du cache dans `sw.js`. Ses 12 lignes de `js/app.js` passent sans conflit. Si elle est mise en ligne d'abord : refaire l'égalité avec elle, car `js/loup.js` et `js/zones.js` changent.
 - `essai-audit-suite` : non fusionnée. Elle touche les mêmes fonctions d'affichage : conflits certains. Repris d'elle : le banc rejoué et l'idée des ex aequo, en une ligne au lieu de cadres.
+
+## Essais
+Tâche GitHub `essai-allegee` (seulement sur cette branche, 40 min au plus), résultats dans la branche `essais-allegee` : 3 passages, tous réussis.
+| Passage | Ce qui a été fait | Résultat |
+|---|---|---|
+| `passage-2027-01-01-03h04` | vraies réponses gardées, captures de la v43 | réussi |
+| `passage-2027-01-01-03h37` | banc complet | 352/352 |
+| `passage-2027-01-01-03h56` | banc complet sur le code final (10e6a6c) | **352/352** |
+
+Ce que le banc a prouvé, à réponses et horloge égales :
+- **Calcul** : 8 fichiers identiques octet pour octet (`model`, `spots`, `data`, `loup`, `zones`, `notif/`) ; 308 sorties et 29 232 notes avec leurs facteurs identiques à la v43, dans 4 situations, plus la météo du passage ; alertes identiques.
+- **Règle des interdits** : 288 sorties dans 4 situations, comparées à un calcul fait à part depuis la v43 ; cas à 2, 1 et 0 poste autorisé ; tempête.
+- **Inventaire** : chaque ligne du tableau retrouvée, 2 touchers au plus depuis l'accueil pour un poste du top 3.
+- **Fonctions** : formulaire, position, fiche, relevé, carnet, import, carte, retour du téléphone, parcours de B et de C.
+- **Sans réseau** : ouverture, retour du réseau, passage v43 → v45 et retour à la v43, sur les trois styles.
+- **Lisibilité** : chaque écran des trois styles, volets ouverts : contraste d'au moins 4,5:1, boutons de 48 px, texte de 14 px au moins, rien de coupé ; de jour et de nuit ; le jour aussi avec la police doublée et sur un écran de 320 px.
+- 0 erreur JavaScript.
+
+Le banc voit-il les erreurs ? Trois glissées exprès : règle des interdits coupée (vu, 7 contrôles), gris trop clair (vu, 90 contrôles), ligne « Accès » retirée (**pas vu** : le même texte reste dans « Détail avec les codes de preuve »).
 
 ## Limites
 - Chrome sans écran, sur un serveur. Ni l'A55, ni l'appli installée, ni TalkBack, ni le réglage « taille de police » d'Android : la police a été doublée dans la page.
