@@ -1,0 +1,120 @@
+1 (1) : saintes maries de la mer 85 min de route embouchure
+1,2,3,4,5,6… (29) : ta journée ici
+1,5,7,8,13,14… (14) : 1 8 h 10 h
+1 (1) : 2 15 h 16 h
+1,5,7,8,13,15… (11) : 1 17 h 19 h
+1 (1) : 2 11 h 14 h
+1 (1) : 3 8 h 10 h
+1,6,7,8,11,13… (12) : 2 8 h 10 h
+1,2,3,6,11,12… (10) : 2 4 h 10 h
+1,5,6,7,8,12… (21) : 2 17 h 19 h
+2 (1) : saintes maries de la mer 82 min de route digue en enrochements
+2,4,6,9,11,12… (18) : 1 4 h 10 h
+2,3,4,7 (4) : 1 8 h 23 h
+2,3,6,9,11,12… (12) : 1 17 h 23 h
+2,4,6,8,9,11… (20) : 2 17 h 23 h
+3 (1) : le grau du roi 86 min de route plage à barres
+3 (1) : 1 8 h 12 h
+3,4 (2) : 2 4 h 7 h
+3,4 (2) : 1 22 h 23 h
+3 (1) : 2 5 h 10 h
+4 (1) : le grau du roi 72 min de route plage à barres
+4 (1) : 1 11 h 13 h
+4 (1) : 2 15 h 19 h
+4,14 (2) : 3 4 h 7 h
+4 (1) : 2 17 h 22 h
+4,18 (2) : 1 5 h 10 h
+5 (1) : le grau du roi 72 min de route digue en enrochements
+5 (1) : 1 4 h 23 h
+5,17 (2) : 1 9 h 10 h
+5 (1) : 2 18 h 23 h
+5 (1) : 2 19 h 23 h
+6 (1) : le grau du roi 62 min de route grau sortie d étang
+6 (1) : 1 17 h 22 h
+7 (1) : le grau du roi 62 min de route digue en enrochements
+7 (1) : 1 4 h 14 h
+7 (1) : 2 15 h 18 h
+7 (1) : 3 21 h 23 h
+7 (1) : 1 20 h 23 h
+7,11,12,16,22 (5) : 3 17 h 19 h
+8 (1) : la grande motte 63 min de route grau sortie d étang
+8 (1) : 2 12 h 14 h
+9 (1) : la grande motte 62 min de route digue en enrochements
+9 (1) : 2 13 h 14 h
+10 (1) : la grande motte carnon 65 min de route plage à pente lisse
+10 (1) : 1 18 h 19 h
+11 (1) : mauguio carnon 65 min de route grau sortie d étang
+11,12,16,22,23 (5) : 2 22 h 23 h
+12,13 (2) : palavas les flots 70 min de route grau sortie d étang
+12,15,16,21,22,23… (9) : 3 20 h 23 h
+13,27 (2) : 3 4 h 5 h
+14 (1) : villeneuve lès maguelone 74 min de route plage à barres
+15 (1) : vic la gardiole frontignan 81 min de route fonds rocheux
+15 (1) : 1 7 h 10 h
+15,18 (2) : 3 22 h 23 h
+16 (1) : frontignan 83 min de route grau sortie d étang
+17 (1) : arles salin de giraud 222 min de route plage à barres
+17 (1) : 1 15 h 16 h
+17 (1) : 1 8 h 14 h
+17,21,26 (3) : 2 17 h 18 h
+18 (1) : le grau du roi 63 min de route grau sortie d étang
+19 (1) : le grau du roi 65 min de route grau sortie d étang
+19 (1) : 2 17 h 21 h
+20 (1) : le grau du roi 61 min de route embouchure
+21 (1) : sète 88 min de route digue en enrochements
+22 (1) : sète lido 95 min de route digue en enrochements
+22 (1) : 1 4 h 6 h
+23 (1) : marseillan plage 103 min de route grau sortie d étang
+23,24,26 (3) : 1 17 h 21 h
+23 (1) : 3 4 h 10 h
+24 (1) : agde 103 min de route digue en enrochements
+25 (1) : agde 102 min de route fonds rocheux
+26 (1) : agde 102 min de route embouchure
+27 (1) : valras plage 122 min de route embouchure
+28 (1) : sète 83 min de route grau sortie d étang
+29 (1) : arles salin de giraud 174 min de route embouchure
+sortie (1) : meilleur choix
+sortie (1) : agde 102 min de route en pêche de 8 h 12 à 9 h 48
+sortie (1) : dragage au pied du phare vu le 22 déc 2026 eau plus trouble que l estimation qui n en tient pas compte
+sortie (1) : 8 h 72 100 loup
+sortie (1) : calme aube ou crépuscule
+sortie (1) : ressenti 13 c
+sortie (1) : s1 patchinko ghost lançon mat white en zigzag avec pauses sinon m1 en coloris naturel linéaire lent
+sortie (1) : eau à 13 0 c
+sortie (1) : commence près du fond surface en court essai tout en plus lent
+sortie (1) : ensuite embouchure de l orb rive gauche orpellières 71 cap d agde roches de la grande conque 70
+sortie (1) : y aller maps
+sortie (1) : quand partir 5 h dispo
+sortie (1) : sam 2 janv soir départ 15 h 10
+sortie (1) : dim 3 janv aube départ 5 h 54
+sortie (1) : digues du port de carnon meilleure heure 8 h
+sortie (1) : sam 2 janv aube départ 5 h 54
+sortie (1) : ven 1 janv aube départ 5 h 54
+sortie (1) : touche la mer pour connaître la profondeur touche un point pour la fiche du poste
+sortie (1) : agde 102 min 1 6 h de pêche meilleure heure 8 h
+sortie (1) : valras plage 122 min 0 9 h de pêche meilleure heure 9 h
+sortie (1) : vic la gardiole frontignan 81 min 2 3 h de pêche meilleure heure 8 h
+sortie (1) : mauguio carnon 65 min 2 8 h de pêche meilleure heure 8 h
+sortie (1) : palavas les flots 70 min 2 7 h de pêche meilleure heure 8 h
+sortie (1) : frontignan 83 min 2 2 h de pêche meilleure heure 8 h
+sortie (1) : agde 103 min 1 6 h de pêche meilleure heure 8 h
+sortie (1) : sète lido 95 min 1 8 h de pêche meilleure heure 8 h
+sortie (1) : marseillan plage 103 min 1 6 h de pêche meilleure heure 8 h
+sortie (1) : saintes maries de la mer 85 min 2 2 h de pêche meilleure heure 9 h
+sortie (1) : le grau du roi 62 min 2 9 h de pêche meilleure heure 8 h
+sortie (1) : la grande motte 63 min 2 9 h de pêche meilleure heure 8 h
+sortie (1) : villeneuve lès maguelone 74 min 2 5 h de pêche meilleure heure 9 h
+sortie (1) : sète 88 min 2 1 h de pêche meilleure heure 8 h
+sortie (1) : le grau du roi 72 min 2 6 h de pêche meilleure heure 8 h
+sortie (1) : la grande motte 62 min 2 9 h de pêche meilleure heure 10 h
+sortie (1) : le grau du roi 86 min 2 1 h de pêche meilleure heure 8 h
+sortie (1) : le grau du roi 72 min 2 6 h de pêche meilleure heure 9 h
+sortie (1) : saintes maries de la mer 82 min 2 3 h de pêche meilleure heure 10 h
+sortie (1) : la grande motte carnon 65 min 2 8 h de pêche meilleure heure 8 h
+sortie (1) : arles salin de giraud 222 min pas assez de temps sur place
+sortie (1) : points à explorer hors classement note indicative
+sortie (1) : le grau du roi 61 min 3 h de pêche meilleure heure 8 h
+sortie (1) : le grau du roi 63 min 2 9 h de pêche meilleure heure 8 h
+sortie (1) : le grau du roi 65 min 2 8 h de pêche meilleure heure 8 h
+sortie (1) : sète 83 min 2 2 h de pêche meilleure heure 8 h
+sortie (1) : arles salin de giraud 174 min pas assez de temps sur place
