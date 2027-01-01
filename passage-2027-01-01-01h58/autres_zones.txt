@@ -1,0 +1,2 @@
+71 zones, 426 calculs ; zones différentes de la v43 : 8 ; lignes différentes dans zones.js : 8
+OK : seul le poste 8 change

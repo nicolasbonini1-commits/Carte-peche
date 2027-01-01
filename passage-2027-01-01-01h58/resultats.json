@@ -1,0 +1,691 @@
+{
+ "genere": "2027-01-01T00:59:30.234Z",
+ "cas": [
+  {
+   "nom": "N1-branche-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-v43-1",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-v43-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-branche-2",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-branche-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-v43-3",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": [],
+   "classement": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,25:—,17:—,20:60,18:56,28:54,19:53,29:—"
+  },
+  {
+   "nom": "N1-comparaison",
+   "controles": [
+    {
+     "nom": "paire 1 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,2"
+    },
+    {
+     "nom": "paire 2 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,2"
+    },
+    {
+     "nom": "paire 3 : mêmes notes, même ordre",
+     "ok": true,
+     "detail": "11:62,12:62,13:62,16:62,1:59,9:58,2:57,6:57,8:57,21:57,15:51,22:47,3:44,7:42,5:41,4:39,10:29,14:29,26:—,27:—,23:—,24:—,2"
+    }
+   ]
+  },
+  {
+   "nom": "page-branche",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "page-v43",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "version",
+   "controles": [
+    {
+     "nom": "cache v44 dans l'essai, v43 dans la référence",
+     "ok": true,
+     "detail": [
+      [
+       "carte-peche-v44",
+       "carte-peche-tuiles",
+       "carte-peche-photos"
+      ],
+      [
+       "carte-peche-v43",
+       "carte-peche-tuiles",
+       "carte-peche-photos"
+      ]
+     ]
+    },
+    {
+     "nom": "la zone 8 lit le fond de 2024 dans l'essai, 2015 dans la référence",
+     "ok": true,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "nom": "N2-poste-8",
+   "controles": [
+    {
+     "nom": "jour : zone pleine (stable), avec rouge, orange et jaune",
+     "ok": true,
+     "detail": {
+      "apres": {
+       "rouge": 367,
+       "orange": 556,
+       "jaune": 695
+      },
+      "avant": {
+       "rouge": 236,
+       "orange": 490,
+       "jaune": 778
+      }
+     }
+    },
+    {
+     "nom": "aube : zone pleine (stable), avec rouge, orange et jaune",
+     "ok": true,
+     "detail": {
+      "apres": {
+       "rouge": 360,
+       "orange": 557,
+       "jaune": 740
+      },
+      "avant": {
+       "rouge": 257,
+       "orange": 479,
+       "jaune": 819
+      }
+     }
+    },
+    {
+     "nom": "nuit : zone pleine (stable), avec rouge, orange et jaune",
+     "ok": true,
+     "detail": {
+      "apres": {
+       "rouge": 353,
+       "orange": 537,
+       "jaune": 593
+      },
+      "avant": {
+       "rouge": 280,
+       "orange": 446,
+       "jaune": 668
+      }
+     }
+    },
+    {
+     "nom": "jour, aube et nuit donnent trois zones différentes",
+     "ok": true,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "nom": "N3-autres-zones",
+   "controles": [
+    {
+     "nom": "jour : les 71 zones sont là des deux côtés",
+     "ok": true,
+     "detail": [
+      71,
+      71
+     ]
+    },
+    {
+     "nom": "jour : une seule grille différente, celle du poste 8",
+     "ok": true,
+     "detail": [
+      "43.549449,4.095305"
+     ]
+    },
+    {
+     "nom": "aube : les 71 zones sont là des deux côtés",
+     "ok": true,
+     "detail": [
+      71,
+      71
+     ]
+    },
+    {
+     "nom": "aube : une seule grille différente, celle du poste 8",
+     "ok": true,
+     "detail": [
+      "43.549449,4.095305"
+     ]
+    },
+    {
+     "nom": "nuit : les 71 zones sont là des deux côtés",
+     "ok": true,
+     "detail": [
+      71,
+      71
+     ]
+    },
+    {
+     "nom": "nuit : une seule grille différente, celle du poste 8",
+     "ok": true,
+     "detail": [
+      "43.549449,4.095305"
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "N4-toucher",
+   "controles": [
+    {
+     "nom": "passe, le long de la jetée (2024)",
+     "ok": true,
+     "detail": "Fond ≈ 1,4 m\n≈ 10 m du bord\nsondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)\nPasse du Ponant (grau des Abîmes). Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 41 % au hasard. Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011."
+    },
+    {
+     "nom": "passe, le long de la jetée (2024) : fond et distance du bord comme en v43",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "bout de la jetée (2024)",
+     "ok": true,
+     "detail": "Fond ≈ 2,4 m\n≈ 15 m du bord\nsondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)\nPasse du Ponant (grau des Abîmes). Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 41 % au hasard. Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011."
+    },
+    {
+     "nom": "bout de la jetée (2024) : fond et distance du bord comme en v43",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "large du bout (2015)",
+     "ok": true,
+     "detail": "Fond ≈ 2,7 m\n≈ 55 m du bord\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nPasse du Ponant (grau des Abîmes). Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 41 % au hasard. Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011."
+    },
+    {
+     "nom": "large du bout (2015) : fond et distance du bord comme en v43",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone 8_1 : même texte que la v43",
+     "ok": true,
+     "detail": "Fond ≈ 2,4 m\n≈ 25 m du bord\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nBrise-lames rattaché à la plage (Point Zéro). Zone stable : 67 % de la zone retrouvés avec les anciens relevés, contre 43 % au hasard."
+    },
+    {
+     "nom": "zone 8_2 : même texte que la v43",
+     "ok": true,
+     "detail": "Fond ≈ 1,7 m\n≈ 35 m du bord\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nRive est du grau (épi côté Boucanet). Zone peu fiable, le fond bouge : 46 % de la zone retrouvés avec les anciens relevés, contre 45 % au hasard."
+    },
+    {
+     "nom": "zone 18 : même texte que la v43",
+     "ok": true,
+     "detail": "Fond ≈ 2,7 m\n≈ 15 m du bord\nrelevé laser du Shom, sept. 2015, ± 30 à 50 cm\nPonant A – chenal, rive de la pinède. Zone pas vérifiée : aucun ancien relevé pour comparer."
+    }
+   ]
+  },
+  {
+   "nom": "N5-fiches",
+   "controles": [
+    {
+     "nom": "fiche 1 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 66 % de la zone retrouvés avec les anciens relevés, contre 37 % au"
+    },
+    {
+     "nom": "fiche 2 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 41 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 3 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 27 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 4 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 30 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 5 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 66 % de la zone retrouvés avec les anciens relevés, contre 37 % au"
+    },
+    {
+     "nom": "fiche 6 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 46 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 7 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 62 % de la zone retrouvés avec les anciens relevés, contre 44 % au"
+    },
+    {
+     "nom": "fiche 8 : texte de la zone juste",
+     "ok": true,
+     "detail": "Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 41 % au hasard. Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011. | Ce poste\nstable\nBrise-lames rattaché à la plage (Point Zéro)\nstable\nRive est du grau (épi côté Boucanet)\npeu fiable"
+    },
+    {
+     "nom": "fiche 8 : plus de phrase « calculées sur 2015 »",
+     "ok": true,
+     "detail": "long du pointillé vient des 8 ans et demi entre les deux relevés, ce n'est pas un tombant. La zone loup de ce poste suit le fond de 2024 là où il existe, sans compter cette marche."
+    },
+    {
+     "nom": "fiche 8 : interdiction toujours affichée, comme en v43",
+     "ok": true,
+     "detail": "⛔ Interdit :|Pêche à la ligne interdite sur les deux jetées de la passe, d'après le plan « Zones de pratiques sportives sur l'étang du Ponant » du port (en ligne chez Odyssea depuis 2017) [S] ; un forum de plaisanciers citait déjà un arrêté municipal en 2012 [V]. Arrêté et date non trouvés : à confirmer à la capitainerie de La Grande-Motte (04 67 56 50 06). Courant fort par crue."
+    },
+    {
+     "nom": "bouton de la fiche 8 : carte sur la zone",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "fiche 9 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 56 % de la zone retrouvés avec les anciens relevés, contre 41 % au"
+    },
+    {
+     "nom": "fiche 10 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone pas vérifiée : aucun ancien relevé pour comparer, et le sable bouge. Fond p"
+    },
+    {
+     "nom": "fiche 11 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 68 % de la zone retrouvés avec les anciens relevés, contre 36 % au"
+    },
+    {
+     "nom": "fiche 12 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 50 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 13 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 77 % de la zone retrouvés avec les anciens relevés, contre 34 % au"
+    },
+    {
+     "nom": "fiche 14 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 35 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 15 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 33 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 16 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 38 % au"
+    },
+    {
+     "nom": "fiche 17 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 18 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone pas vérifiée : aucun ancien relevé pour comparer. | Ce poste\npas vérifiée"
+    },
+    {
+     "nom": "fiche 19 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 20 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 21 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 75 % de la zone retrouvés avec les anciens relevés, contre 35 % au"
+    },
+    {
+     "nom": "fiche 22 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 47 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 23 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 40 % au"
+    },
+    {
+     "nom": "fiche 24 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 67 % de la zone retrouvés avec les anciens relevés, contre 38 % au"
+    },
+    {
+     "nom": "fiche 25 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 49 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 26 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone peu fiable, le fond bouge : 30 % de la zone retrouvés avec les anciens rele"
+    },
+    {
+     "nom": "fiche 27 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone stable : 60 % de la zone retrouvés avec les anciens relevés, contre 34 % au"
+    },
+    {
+     "nom": "fiche 28 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "nom": "fiche 29 : zones, fonds et interdictions comme en v43",
+     "ok": true,
+     "detail": "Zone pas vérifiée : aucun ancien relevé pour comparer. | Ce poste\npas vérifiée\nB"
+    }
+   ]
+  },
+  {
+   "nom": "capture-v43-jour",
+   "controles": [
+    {
+     "nom": "thème jour",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (jour)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (aube)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (nuit)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "capture-v44-jour",
+   "controles": [
+    {
+     "nom": "thème jour",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (jour)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (aube)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (nuit)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "capture-v43-nuit",
+   "controles": [
+    {
+     "nom": "thème nuit",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (nuit)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "capture-v44-nuit",
+   "controles": [
+    {
+     "nom": "thème nuit",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 à l'écran (nuit)",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "rien ne dépasse en largeur",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "0 erreur JS",
+     "ok": true,
+     "detail": []
+    }
+   ],
+   "erreurs": []
+  },
+  {
+   "nom": "N6-hors-reseau",
+   "controles": [
+    {
+     "nom": "liste affichée",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "zone du poste 8 gardée, même image",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "nom": "toucher sans réseau",
+     "ok": true,
+     "detail": "Fond ≈ 1,4 m\n≈ 10 m du bord\nsondeur multifaisceau du port de La Grande Motte (CASAGEC), 21 mars 2024, lu sur la carte publiée, ± 10 cm (plus dans les blocs)\nPasse du Ponant (grau des Abîmes). Zone stable : 64 % de la zone retrouvés avec les anciens relevés, contre 41 % au hasard. Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011."
+    }
+   ]
+  }
+ ],
+ "surfaces": {
+  "jour": {
+   "apres": {
+    "rouge": 367,
+    "orange": 556,
+    "jaune": 695
+   },
+   "avant": {
+    "rouge": 236,
+    "orange": 490,
+    "jaune": 778
+   }
+  },
+  "aube": {
+   "apres": {
+    "rouge": 360,
+    "orange": 557,
+    "jaune": 740
+   },
+   "avant": {
+    "rouge": 257,
+    "orange": 479,
+    "jaune": 819
+   }
+  },
+  "nuit": {
+   "apres": {
+    "rouge": 353,
+    "orange": 537,
+    "jaune": 593
+   },
+   "avant": {
+    "rouge": 280,
+    "orange": 446,
+    "jaune": 668
+   }
+  }
+ },
+ "bilan": "95/95"
+}
