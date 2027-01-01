@@ -97,7 +97,7 @@
   const reliefBande = new CarreauxFonds({ minZoom: 10, maxZoom: 19, updateWhenZooming: false, attribution: "Relief © Shom, Litto3D® ; passe du Ponant : port de La Grande Motte, CASAGEC", className: "relief-bande" }), GRILLES = {};
   const reessayerFonds = () => { if (fondsRates && navigator.onLine !== false) { fondsRates = false; if (map.hasLayer(reliefBande)) reliefBande.redraw(); } };
   window.addEventListener("online", reessayerFonds); map.on("moveend", reessayerFonds);
-  function lireGrille(img) { const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, n, n).data, v = new Uint8Array(n * n); for (let k = 0; k < v.length; k++) v[k] = d[4 * k]; return { n, v }; }
+  function lireGrille(img) { const n = img.naturalWidth, cv = document.createElement("canvas"); cv.width = cv.height = n; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0); const d = cx.getImageData(0, 0, n, n).data, v = new Uint8Array(n * n); const v15 = new Uint8Array(n * n), src = new Uint8Array(n * n); let deux = false; for (let k = 0; k < v.length; k++) { v[k] = d[4 * k]; v15[k] = d[4 * k + 2]; if (d[4 * k + 1] !== v[k]) { src[k] = 1; deux = true; } } return deux ? { n, v, src, v15 } : { n, v }; } // passe du Ponant seulement : vert différent du rouge = point de 2024 (src), bleu = fond de 2015 (v15)
   const enRelief = () => vueEau === "relief" || vueEau === "loup";
   function chargerRelief() {
     if (vueEau !== "loup" || map.getZoom() < 13) return;
@@ -112,16 +112,16 @@
     });
   }
   // Zones loup (30 déc. 2026) : js/loup.js, calculées dans le téléphone pour chaque point de js/zones.js (postes et points « autour »).
-  // Pleine = retrouvée avec les reliefs de 2009 et 2011 (t ≥ 0,55 et 10 points de mieux que le hasard [P], hors plage) ; rayée = tout le reste.
+  // Pleine = retrouvée avec les reliefs de 2009 et 2011 (poste 8 : 2015 et 2011) (t ≥ 0,55 et 10 points de mieux que le hasard [P], hors plage) ; rayée = tout le reste.
   const loupPostes = L.layerGroup(), loupPoints = L.layerGroup(), LOUPS = {}, loupVus = {}; let loupLum = null, loupTour = 0;
   const poste = id => window.SPOTS.find(x => x.id === +id), pc = v => Math.round(v * 100);
   function etatZone(z) {
     if (z.sans) return { e: "sans", court: "pas de zone", txt: `Pas de zone loup ici : ${z.sans}.` };
     const plage = poste(z.s).type.startsWith("plage") || /^Plage/.test(z.nom), plat = z.m < 1.5 ? ` Fond presque plat : les endroits se valent (le meilleur vaut ${z.m.toFixed(1).replace(".", ",")} fois la moyenne).` : "";
-    const cmp = z.t == null ? "" : `${pc(z.t)} % de la zone retrouvés avec les anciens relevés, contre ${pc(z.h)} % au hasard`;
+    const cmp = z.t == null ? "" : `${pc(z.t)} % de la zone retrouvés avec les anciens relevés, contre ${pc(z.h)} % au hasard`, rel = z.rel ? ` ${z.rel}` : "";
     if (z.t == null) return { e: "fragile", court: "pas vérifiée", txt: `Zone pas vérifiée : aucun ancien relevé pour comparer${plage ? ", et le sable bouge" : ""}.${plat}` };
-    if (!plage && z.t >= 0.55 && z.t - z.h >= 0.1) return { e: "stable", court: "stable", txt: `Zone stable : ${cmp}.${plat}` };
-    return { e: "fragile", court: "peu fiable", txt: `Zone peu fiable, le fond bouge : ${cmp}.${plat}` };
+    if (!plage && z.t >= 0.55 && z.t - z.h >= 0.1) return { e: "stable", court: "stable", txt: `Zone stable : ${cmp}.${rel}${plat}` };
+    return { e: "fragile", court: "peu fiable", txt: `Zone peu fiable, le fond bouge : ${cmp}.${rel}${plat}` };
   }
   const COUL_LOUP = [null, [255, 214, 64, 120], [255, 138, 30, 165], [222, 30, 38, 205]];
   function lumiereMaintenant() {
@@ -135,7 +135,7 @@
   // Image d'une zone. Là où deux points se touchent, chaque endroit revient au point le plus proche : les couleurs ne se superposent pas.
   function imageLoup(k, z, g, lum, froid) {
     const pr = map.options.crs, a = pr.project(g.b.getNorthWest()), c = pr.project(g.b.getSouthEast()), pos = p => { const q = pr.project(L.latLng(p[0], p[1])); return [(q.x - a.x) / (c.x - a.x) * g.n, (q.y - a.y) / (c.y - a.y) * g.n]; };
-    const [rx, ry] = pos(z.pt), r = window.LOUP.zone({ v: g.v, N: g.n, pas: 1.5, rx, ry, lumiere: lum, froid }); if (!r) return null;
+    const [rx, ry] = pos(z.pt), r = window.LOUP.zone({ v: g.v, N: g.n, pas: 1.5, rx, ry, lumiere: lum, froid, src: g.src, v15: g.v15 }); if (!r) return null;
     const voisins = Object.entries(window.ZONES).filter(([i, y]) => i !== k && y.f).map(([, y]) => pos(y.pt)).filter(([x, y]) => Math.hypot(x - rx, y - ry) < 300);
     const raye = etatZone(z).e !== "stable", cv = document.createElement("canvas"); cv.width = cv.height = r.n; const cx = cv.getContext("2d"), o = cx.createImageData(r.n, r.n);
     r.cases.forEach(q => {
