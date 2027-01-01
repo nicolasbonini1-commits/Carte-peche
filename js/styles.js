@@ -18,8 +18,8 @@
       if (SUITE.includes(n)) B.question(A, n);
       if (n === "carte") { A.map.invalidateSize({ animate: false }); A.cadrerSiBesoin(); } window.scrollTo(0, 0);
     },
-    aller(A, n) { if (document.body.dataset.ecran === n) return; B.prof++; history.pushState({ ecran: n, prof: B.prof }, ""); B.poser(A, n); q("header h1").focus({ preventScroll: true }); },
-    accueil(A) { if (B.prof) { history.go(-B.prof); B.prof = 0; } B.poser(A, "accueil"); },
+    aller(A, n) { if (document.body.dataset.ecran === n) return; const k = ++B.prof; A.quandPret(() => history.pushState({ ecran: n, prof: k }, "")); B.poser(A, n); q("header h1").focus({ preventScroll: true }); },
+    accueil(A) { const k = B.prof; B.prof = 0; if (k) A.quandPret(() => history.go(-k)); B.poser(A, "accueil"); },
     retour(A) { const e = history.state || {}; B.prof = e.prof || 0; if (document.body.dataset.vue !== "sortie") return; B.poser(A, e.ecran || "accueil"); },
     installer(A) {
       const s = q("#sortie"), marque = (sel, e) => { q(sel).dataset.e = e; };
@@ -30,7 +30,7 @@
       document.querySelectorAll("[data-va]").forEach(b => b.onclick = () => B.aller(A, b.dataset.va));
       s.append(el(`<div id="questionB" data-e="${SUITE.join(" ")}"></div>`));
       marque("#prudence", "accueil"); marque("#reco", "accueil"); marque("#autres", "liste"); marque("#when", "quand"); marque("#carteMer", "carte"); marque("#alerts", "meteo"); marque("#condBox", "meteo"); marque("#fresh", "meteo"); marque("#goBox", "ou");
-      q("#autres").hidden = false; q("#condBox").open = true; q("#goBox").open = true; document.body.dataset.ecran = "accueil";
+      q("#autres").hidden = false; q("#condBox").open = true; q("#goBox").open = true; q("#optCarte").open = true; document.body.dataset.ecran = "accueil";
     },
     rendre(A) {
       q("#planB b").textContent = q("#planTxt").textContent; q('[data-va="liste"]').textContent = `Tous les autres postes (${A.state.nAutres || 0})`;

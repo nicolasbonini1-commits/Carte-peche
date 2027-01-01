@@ -729,8 +729,8 @@
       const lo = Math.min(...list.map(x => Math.min(x.n.loup, x.n.dorade))), hi = Math.max(...list.map(x => Math.max(x.n.loup, x.n.dorade)));
       const src = list[0].n.src === "mesure" ? "mesurée" : list[0].n.src === "prévision corrigée" ? "prévue, corrigée par la bouée" : "prévue (pas de mesure récente)";
       return `<details class="houle-effet"><summary><b>Effet sur la pêche, postes de la bouée ${esc(b.nom)}</b> : de ${lo} à ${hi}/5 (houle ${src})</summary>
-        <table><thead><tr><th>Poste</th><th>Houle au poste</th><th>Loup</th><th>Dorade</th></tr></thead><tbody>${list.map(x =>
-          `<tr><td>${x.s.id}. ${esc(x.s.name)}</td><td>${f1(x.n.hs)} m${x.n.long ? " · houle longue" : ""}${x.n.falling ? " · retombe" : ""}</td><td><b>${x.n.loup}/5</b></td><td><b>${x.n.dorade}/5</b></td></tr>`).join("")}</tbody></table></details>`;
+        <div class="defile" data-defile tabindex="0" role="group" aria-label="Effet de la houle par poste"><table><thead><tr><th>Poste</th><th>Houle au poste</th><th>Loup</th><th>Dorade</th></tr></thead><tbody>${list.map(x =>
+          `<tr><td>${x.s.id}. ${esc(x.s.name)}</td><td>${f1(x.n.hs)} m${x.n.long ? " · houle longue" : ""}${x.n.falling ? " · retombe" : ""}</td><td><b>${x.n.loup}/5</b></td><td><b>${x.n.dorade}/5</b></td></tr>`).join("")}</tbody></table></div></details>`;
     }).join("");
     return `<h3>Houle mesurée maintenant</h3><ul class="rivers">${rows}</ul>${effet}
       <p class="sub">Note sur 5 = effet de la seule houle sur la pêche à ce poste (5 idéale, 3 moyenne, 1 très défavorable, 0 à éviter), selon le type de poste
@@ -1373,7 +1373,7 @@
     if (!h.length) return "";
     const J = {}; h.forEach(x => { const k = localKey(x.t); if (!J[k] || x.s > J[k].s) J[k] = x; });
     const cells = h.map(x => `<i style="background:${pal[M.classOf(x.s)]};height:${Math.max(8, x.s)}%" title="${dayName(x.t)} ${x.t.getHours()} h : ${x.s}"></i>`).join("");
-    const reperes = h.map((x, k) => x.t.getHours() % 12 === 0 && k < h.length - 3 ? `<span style="left:${(k / h.length * 100).toFixed(1)}%">${x.t.getHours() ? "midi" : "minuit"}</span>` : "").join("");
+    const reperes = h.map((x, k) => x.t.getHours() % 12 === 0 && k < h.length * 0.8 ? `<span style="left:${(k / h.length * 100).toFixed(1)}%">${x.t.getHours() ? "midi" : "minuit"}</span>` : "").join("");
     return `<div class="bande"><span class="strip" role="img" aria-label="Note heure par heure sur 48 h">${cells}</span><div class="reperes" aria-hidden="true">${reperes}</div></div>
       <p>Meilleur moment : ${Object.values(J).map(x => `<b>${x.t.toLocaleDateString("fr-FR", { weekday: "long" })} ${x.t.getHours()} h</b> (${x.s})`).join(", ")}.</p>`;
   }
@@ -1394,7 +1394,7 @@
     const zr = r ? zoneOf(r.spot) : "C", zF = D.F[zr], zS = D.S[zr]; // la zone du poste proposé, en une ligne
     $("#condTxt").textContent = `Vent ${Math.round(zF.wind[i])} km/h${zS.hs[i] != null ? `, houle ${zS.hs[i].toFixed(1).replace(".", ",")} m au large` : ""}${zS.sst[i] != null ? `, eau ${Math.round(zS.sst[i])} °C` : ""}`;
     $("#cond").innerHTML = `<p class="sub">Au moment conseillé : ${dayName(t)} ${t.getHours()} h · ${M.windName(D.F.C.dir[i])}</p>
-      <table><thead><tr><th>Zone</th><th>Vent</th><th>Houle (large)</th><th>Eau</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="defile" data-defile tabindex="0" role="group" aria-label="Conditions par zone"><table><thead><tr><th>Zone</th><th>Vent</th><th>Houle (large)</th><th>Eau</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="sub">Soleil ${sun ? `${pad(Math.floor(sun.rise / 60))} h ${pad(sun.rise % 60)} – ${pad(Math.floor(sun.set / 60))} h ${pad(sun.set % 60)}` : ""} · Lune : ${moon.name}, ${Math.round(moon.illum * 100)} % éclairée</p>` + renderHoule() + `<h3>Fraîcheur des données</h3><p class="sub" id="detailFrais"></p>`;
   }
 
@@ -1438,7 +1438,7 @@
       ${volet("v48", "Les 48 prochaines heures", strip(s))}
       ${b ? volet("vNote", "Pourquoi cette note", `<p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
         <p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${le} ${b.species}</p>
-        <table class="facts"><tbody>${facts}</tbody></table>
+        <div class="defile" data-defile tabindex="0" role="group" aria-label="Facteurs de la note"><table class="facts"><tbody>${facts}</tbody></table></div>
         <p class="sub">La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.</p>`) : ""}
       ${volet("vMer", "Mer et courant", `${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${le} ${b.species})</p>` : ""}
         ${now ? `<p>Mer maintenant : ${now.txt}</p>` : ""}<p id="courLigne"></p>`)}
@@ -1479,13 +1479,14 @@
   }
   // La feuille de la fiche : le bouton retour du téléphone la ferme au lieu de quitter l'appli (1er janv. 2027).
   // Fermée par un bouton : l'entrée ajoutée à l'historique est retirée (« sautes » compte les retours que l'appli a demandés elle-même).
-  let pousse = false, sautes = 0, avantFiche = null;
+  let pousse = false, sautes = 0, avantFiche = null; const attente = []; // attente : ce qui écrit dans l'historique attend la fin d'un retour en cours, sinon l'appli pourrait se fermer
+  const quandPret = f => sautes ? attente.push(f) : f();
   function ouvrirFeuille() {
     avantFiche = avantFiche || document.activeElement; $("#sheet").hidden = false; $(".sheet-inner").scrollTop = 0; document.body.classList.add("fiche-ouverte"); $(".sheet-inner").focus({ preventScroll: true });
     if (!pousse && !sautes) { history.pushState({ fiche: 1 }, ""); pousse = true; }
   }
   window.addEventListener("popstate", () => {
-    if (sautes) { sautes--; if (!$("#sheet").hidden && !pousse) { history.pushState({ fiche: 1 }, ""); pousse = true; } return; }
+    if (sautes) { sautes--; if (!$("#sheet").hidden && !pousse) { history.pushState({ fiche: 1 }, ""); pousse = true; } if (!sautes) attente.splice(0).forEach(f => f()); return; }
     if (pousse) { pousse = false; if (!$("#sheet").hidden) { closeSheet(); return; } }
     if (STYLE.retour) STYLE.retour(API);
   });
@@ -1755,7 +1756,7 @@
 
   // ---------- Démarrage ----------
   // Ce que js/styles.js a le droit d'utiliser (les styles B et C rangent l'écran autrement, sans toucher au calcul)
-  const API = { $, L, map, cadrerChoix, cadrerSiBesoin: () => { if (aCadrer) cadrerChoix(); }, garderVue: () => { aCadrer = false; }, goButtons, reglesALire, state, choixDe, leurreCourt, heure, duree, jourTxt, pill, encre, valent, esc, M, feuxCourts, openSpot, closeSheet, showView, versBloc, feuxDe };
+  const API = { quandPret, $, L, map, cadrerChoix, cadrerSiBesoin: () => { if (aCadrer) cadrerChoix(); }, garderVue: () => { aCadrer = false; }, goButtons, reglesALire, state, choixDe, leurreCourt, heure, duree, jourTxt, pill, encre, valent, esc, M, feuxCourts, openSpot, closeSheet, showView, versBloc, feuxDe };
   async function start() {
     if (STYLE.installer) STYLE.installer(API);
     applyTheme();

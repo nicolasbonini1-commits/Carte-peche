@@ -94,7 +94,7 @@ class Reseau {
 }
 
 // Accès aux fonctions internes d'app.js, ajouté juste avant start() dans les DEUX versions, au moment de l'essai seulement.
-const NOMS = ["markers", "state", "conditions", "planFor", "scoreAt", "SPOTS", "departDate", "computePlan", "render", "learnFor", "LS", "openSpot", "showView", "map", "feuxDe", "classe", "retenus", "M"];
+const NOMS = ["markers", "state", "conditions", "planFor", "scoreAt", "SPOTS", "departDate", "computePlan", "render", "learnFor", "LS", "openSpot", "showView", "map", "feuxDe", "classe", "retenus", "choixDe", "pill", "M"];
 const instrumenter = t => {
   const n = t.replace(/\n  start\(\);\n\}\)\(\);\s*$/, `\n  window.__T = {}; ${NOMS.map(x => `try { window.__T.${x} = ${x}; } catch (e) { }`).join(" ")}\n  start();\n})();\n`);
   if (n === t) throw new Error("fin d'app.js inattendue : instrumentation impossible");
