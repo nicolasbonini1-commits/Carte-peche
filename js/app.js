@@ -1272,9 +1272,10 @@
        <p class="sub"><a href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues</a> · <a href="https://www.meteolanguedoc.com/" target="_blank" rel="noopener">Météo Languedoc</a> (prévisionnistes, à lire en complément)</p></details>`;
     // Rappel court au-dessus de la réponse : quoi, quand, quel danger. Le texte complet est juste plus bas, sans volet.
     const court = { mer: "digues et roches exposées dangereuses", pluie: "crue possible" };
+    const ou = a => { const m = a.kind === "mer" && a.text.match(/jusqu'à ([\d,]+ m) \(([^)]+)\)/); return m ? ` (${m[1]}, ${m[2]})` : ""; }; // hauteur et zone : le danger n'est pas le même partout
     const PLAGE = /(du \S+ \d+ à .+? au \S+ \d+ à (?:\d+ h|midi|minuit)|\S+ \d+, de .+? à (?:\d+ h|midi|minuit))/; // du… au… : pris dans le texte de l'alerte
     const quand = a => { const pl = a.text.match(PLAGE); if (pl) return pl[1]; const t = state.data.times[a.i]; return `${localKey(t) === localKey(now) ? "aujourd'hui" : t.toLocaleDateString("fr-FR", { weekday: "long" })}${a.kind === "pluie" ? "" : ` dès ${heure(t)}`}`; };
-    $("#prudence").innerHTML = fort.length ? `<button type="button" class="prudence" id="prudBtn">${fort.map(a => `<span><b>⚠ ${esc(a.title)}</b>, ${quand(a)} : ${court[a.kind] || (/dangereuses/.test(a.text) ? "rafales dangereuses sur les digues" : "la mer monte, l'eau se charge")}.</span>`).join("")}</button>` : "";
+    $("#prudence").innerHTML = fort.length ? `<button type="button" class="prudence" id="prudBtn">${fort.map(a => `<span><b>⚠ ${esc(a.title)}</b>${ou(a)}, ${quand(a)}\u00a0: ${court[a.kind] || (/dangereuses/.test(a.text) ? "rafales dangereuses sur les digues" : "la mer monte, l'eau se charge")}.</span>`).join("")}</button>` : "";
     if (fort.length) $("#prudBtn").onclick = () => STYLE.alerte ? STYLE.alerte(API) : versBloc("#alerts");
   }
   // Amène un bloc juste sous le bandeau fixe
@@ -1330,7 +1331,7 @@
   }
   // À l'ouverture et quand la sortie change, la carte montre les postes proposés (avant : toujours la même vue, parfois sans aucun d'eux)
   let cadre = false, aCadrer = false; // aCadrer : la carte était cachée (style B), elle sera cadrée quand on l'ouvrira
-  function cadrerChoix() { const t = choixDe(state.results).top; if (!t.length || dragging || vueEau !== "carte") return; map.invalidateSize({ animate: false }); aCadrer = !map.getSize().y; if (aCadrer) return; map.fitBounds(L.latLngBounds(t.map(r => [r.spot.lat, r.spot.lon])).pad(0.12), { maxZoom: 12, animate: false, ...(STYLE.marge ? STYLE.marge(API) : { padding: [30, 30] }) }); }
+  function cadrerChoix() { const t = choixDe(state.results).top; if (!t.length || dragging || vueEau !== "carte") return; map.invalidateSize({ animate: false }); aCadrer = !map.getSize().y; if (aCadrer) return; map.fitBounds(L.latLngBounds(t.map(r => [r.spot.lat, r.spot.lon])).pad(0.02), { maxZoom: 12, animate: false, ...(STYLE.marge ? STYLE.marge(API) : { padding: [30, 30] }) }); }
   // La sortie en une ligne, au-dessus de tout
   function renderPlan() {
     const p = state.plan, d = departDate();

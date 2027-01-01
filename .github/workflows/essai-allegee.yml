@@ -42,7 +42,9 @@ jobs:
         id: banc
         timeout-minutes: 25
         continue-on-error: true
-        run: NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main REP=/tmp/out/reponses OUT=/tmp/out/banc node outils/essai_allegee/banc.js
+        run: |
+          git fetch -q --depth 1 origin essais-allegee && mkdir -p /tmp/rep1 && git archive FETCH_HEAD passage-2027-01-01-03h04/reponses | tar x -C /tmp/rep1 --strip-components=2
+          NODE_PATH=/tmp/pw/node_modules MAIN=/tmp/main REP=/tmp/rep1 REP2=/tmp/out/reponses OUT=/tmp/out/banc node outils/essai_allegee/banc.js 2>&1 | tee /tmp/out/banc.txt; exit ${PIPESTATUS[0]}
       - name: Enregistrer dans la branche essais-allegee
         if: always()
         run: |
