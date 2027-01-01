@@ -16,11 +16,13 @@
   const lim = x => x < 0 ? 0 : x > 1 ? 1 : x;
   const alea = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   // v : octets de fonds/p<id>.png (N x N) ; pas : taille d'un point en m ; rx, ry : position du poste en points ; lumiere : jour | aube | nuit ; froid : eau < 14 °C
-  L.zone = ({ v, N, pas, rx, ry, lumiere, froid }) => {
-    const n = N >> 1, p = pas * 2, m = n * n, Z = new Float32Array(m), T = new Uint8Array(m), O = new Uint8Array(m);
+  // src (facultatif, passe du Ponant) : 1 = point du levé de 2024, 0 = laser de 2015. La marche entre les deux relevés vient des 8 ans et demi, pas du fond :
+  //   aucune pente n'est calculée à cheval sur la limite (js/zones.js : rel ; outils/fonds/zones2024.py). Sans src, rien ne change.
+  L.zone = ({ v, N, pas, rx, ry, lumiere, froid, src }) => {
+    const n = N >> 1, p = pas * 2, m = n * n, Z = new Float32Array(m), T = new Uint8Array(m), O = new Uint8Array(m), J = src ? new Uint8Array(m) : null; // J : 1 = eau de 2015, 2 = eau de 2024, 3 = les deux
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       let s = 0, c = 0, t = 0, o = 0;
-      for (const k of [2 * y * N + 2 * x, 2 * y * N + 2 * x + 1, (2 * y + 1) * N + 2 * x, (2 * y + 1) * N + 2 * x + 1]) { const a = v[k]; if (a === 254) { o++; t++; } else if (a === 255) t++; else if (a > 0) { s += (a - 1) * 0.05; c++; } }
+      for (const k of [2 * y * N + 2 * x, 2 * y * N + 2 * x + 1, (2 * y + 1) * N + 2 * x, (2 * y + 1) * N + 2 * x + 1]) { const a = v[k]; if (a === 254) { o++; t++; } else if (a === 255) t++; else if (a > 0) { s += (a - 1) * 0.05; c++; if (J) J[y * n + x] |= src[k] ? 2 : 1; } }
       const k = y * n + x; T[k] = t >= 2 ? 1 : 0; O[k] = o >= 2 ? 1 : 0; Z[k] = t < 2 && c ? s / c : NaN;
     }
     // Rive joignable : terre d'un seul tenant depuis le poste (les brise-lames détachés sont écartés), à 150 m au plus
@@ -43,7 +45,7 @@
     for (let k = 0; k < m; k++) {
       if (!(Z[k] >= 0.4) || dR[k] > L.PORTEE) continue;
       const x = k % n, y = k / n | 0, x0 = Math.max(0, x - w), x1 = Math.min(n, x + w + 1), y0 = Math.max(0, y - w), y1 = Math.min(n, y + w + 1), S = M => M[y1 * (n + 1) + x1] - M[y0 * (n + 1) + x1] - M[y1 * (n + 1) + x0] + M[y0 * (n + 1) + x0];
-      const z = Z[k], g = d => { const a = Z[k - 2 * d], b = Z[k + 2 * d]; return a >= 0 && b >= 0 ? (b - a) / (4 * p) : 0; };
+      const z = Z[k], g = d => { if (J && [k, k - 2 * d, k - d, k + d, k + 2 * d].some(q => J[q] === 3 || (J[q] && J[q] !== J[k]))) return 0; const a = Z[k - 2 * d], b = Z[k + 2 * d]; return a >= 0 && b >= 0 ? (b - a) / (4 * p) : 0; };
       const pente = x > 1 && x < n - 2 && y > 1 && y < n - 2 ? Math.hypot(g(1), g(n)) : 0, ouv = lim(1 - (dO[k] - 3) / 15);
       const jour = lim((z - 1) / 3), nuit = 1 - lim((z - 2) / 4);
       cases.push(k); F.push([jour, nuit, lim((z - S(A) / S(C) - 0.15) / 0.6), lim((pente - 0.02) / 0.08) * (1 - ouv), ouv]); // pente au pied d'un ouvrage : déjà comptée dans « ouvrage »

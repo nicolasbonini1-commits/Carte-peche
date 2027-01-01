@@ -2,6 +2,7 @@
 // s = poste ; pt = point ; f = grille fonds/<f>.png, g = ses coins [S, O, N, E] ; sans = pourquoi il n'y a pas de zone ;
 // t = part de la moitié la plus probable retrouvée avec les reliefs de 2009 et 2011 (le plus mauvais des deux ; null = pas de comparaison) ;
 // h = ce qu'on retrouverait au hasard ; m = combien de fois le meilleur endroit dépasse la moyenne (proche de 1 = fond plat) ; bord = mètres avancés jusqu'à l'eau.
+// rel = date du fond et années comparées, quand elles diffèrent des autres points (outils/fonds/zones2024.py, à relancer en dernier).
 window.ZONES = {
   "1": {"s": 1, "nom": "Pointe de la digue rive gauche", "pt": [43.44645, 4.40178], "f": "p1", "g": [43.443047, 4.397896, 43.448437, 4.40532], "vol": "oct. 2014", "t": 0.66, "h": 0.37, "m": 3},
   "1_2": {"s": 1, "nom": "Épi du Clos du Rhône", "pt": [43.44736, 4.40128], "f": "p1_2", "g": [43.445162, 4.398453, 43.449204, 4.404021], "vol": "oct. 2014", "t": 0.65, "h": 0.38, "m": 3.2},
@@ -28,7 +29,7 @@ window.ZONES = {
   "7_1": {"s": 7, "nom": "Épi suivant (NO)", "pt": [43.54636, 4.11937], "f": "p7_1", "g": [43.544212, 4.116406, 43.548254, 4.121983], "vol": "sept. 2015", "t": 0.46, "h": 0.46, "m": 1.9},
   "7_2": {"s": 7, "nom": "2e épi (NO)", "pt": [43.54795, 4.11711], "f": "p7_2", "g": [43.545802, 4.114146, 43.549844, 4.119723], "vol": "sept. 2015", "t": 0.28, "h": 0.46, "m": 2.1},
   "7_3": {"s": 7, "nom": "3e épi (NO)", "pt": [43.54906, 4.11464], "f": "p7_3", "g": [43.546912, 4.111676, 43.550954, 4.117253], "vol": "sept. 2015", "t": 0.39, "h": 0.47, "m": 2},
-  "8": {"s": 8, "nom": "Passe du Ponant (grau des Abîmes)", "pt": [43.55286, 4.09911], "f": "p8", "g": [43.549449, 4.095305, 43.554839, 4.102742], "vol": "sept. 2015", "t": 0.78, "h": 0.34, "m": 3.2},
+  "8": {"s": 8, "nom": "Passe du Ponant (grau des Abîmes)", "pt": [43.55286, 4.09911], "f": "p8v2024", "g": [43.549449, 4.095305, 43.554839, 4.102742], "vol": "21 mars 2024 et sept. 2015", "rel": "Fond du 21 mars 2024 le long de la jetée ouest et autour de son bout, de sept. 2015 ailleurs ; comparé à sept. 2015 et à 2011.", "t": 0.66, "h": 0.4, "m": 2.6},
   "8_1": {"s": 8, "nom": "Brise-lames rattaché à la plage (Point Zéro)", "pt": [43.55364, 4.09503], "f": "p8_1", "g": [43.55144, 4.092219, 43.555482, 4.097797], "vol": "sept. 2015", "t": 0.67, "h": 0.43, "m": 3.6},
   "8_2": {"s": 8, "nom": "Rive est du grau (épi côté Boucanet)", "pt": [43.55333, 4.10137], "f": "p8_2", "g": [43.55113, 4.098559, 43.555172, 4.104137], "vol": "sept. 2015", "t": 0.46, "h": 0.45, "m": 3.7},
   "9": {"s": 9, "nom": "Brise-lames à l'est du port et « digue cassée »", "pt": [43.55528, 4.08816], "f": "p9", "g": [43.551866, 4.084441, 43.557256, 4.091879], "vol": "sept. 2015", "t": 0.56, "h": 0.41, "m": 3.7},
