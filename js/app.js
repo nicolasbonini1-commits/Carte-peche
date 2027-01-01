@@ -1305,7 +1305,7 @@
       <div class="choix-tete"><span class="num" aria-hidden="true">${k + 1}</span><h3>${esc(r.spot.name)}</h3><span class="note-bloc">${pill(r.score, true)}<small>sur 100</small></span></div>
       <p class="choix-ou">${esc(r.spot.commune)} · <b>${duree(r.drive)}</b> de route</p>
       <dl class="choix-dl"><div><dt>Meilleure heure</dt><dd><b>${heure(b.t)}</b></dd></div><div class="d-leurre"><dt>${b.species === "loup" ? "Leurre" : "Dorade"}</dt><dd><b>${esc(l.nom)}</b>, ${esc(l.ou)}</dd></div></dl>
-      ${feuxCourts(r) ? `<p class="feux">${feuxCourts(r)}</p>` : ""}${reglesALire(r.spot) ? `<p class="regle">Règles de pêche à lire dans la fiche.</p>` : ""}
+      ${feuxCourts(r) || reglesALire(r.spot) ? `<p class="feux">${feuxCourts(r)}${reglesALire(r.spot) ? `<span class="regle">Règles à lire dans la fiche</span>` : ""}</p>` : ""}
       ${b.safety ? `<p class="warn">⚠ Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}
       <div class="row choix-go">${goButtons(r.spot, true)}<button type="button" class="btn" data-open="${r.spot.id}" aria-label="Voir la fiche : ${esc(r.spot.name)}">Voir la fiche</button></div></article>`;
   }

@@ -93,7 +93,7 @@ summary::-webkit-details-marker { display: none; }
 .feu { font-size: .875rem; font-weight: 600; padding: 2px 9px; border-radius: 10px; color: #fff; border: 1px solid transparent; }
 .feu.noir, .feu-ligne.noir { background: #111; color: #fff; border: 1px solid #fff; }
 .feu.rouge, .feu-ligne.rouge { background: #b81218; color: #fff; } .feu.orange, .feu-ligne.orange { background: #ffb347; color: #14161a; }
-.regle { margin: 6px 0 0; }
+.regle { align-self: center; font-size: .9375rem; }
 .feu-ligne { padding: 9px 12px; border-radius: 8px; margin: 8px 0; }
 
 /* Liste */

@@ -1,6 +1,12 @@
 # Chantier 19 — Audit visuel et version allégée (branche `essai-allegee`, 1er janv. 2027)
 
-**Statut : terminé** (audit, base commune et trois styles d'essai). Rien n'est sur `main`, rien n'est en service. Nico choisit un style et valide les axes ; ensuite seulement, ce style est fini et testé à fond.
+**Statut : modèle A en ligne, à l'essai, cache v45 (choix de Nico, 1er janv. 2027, vers 9 h).** Par-dessus la v44. Les modèles B et C sont gardés en état de marche, avec les images de comparaison, dans la branche `essai-allegee` (`docs/modeles/LISEZMOI.md`) : ne pas la supprimer, ne plus la modifier.
+
+**Revenir en arrière** : remettre `css/style.css`, `index.html`, `js/app.js` et `sw.js` du commit 103058e (v44), avec un nom de cache neuf (v46). Le carnet et les relevés restent lisibles par la v44 (essayé).
+
+**À demander à Nico après quelques sorties** : ce qui lui manque, ce qu'il ouvre à chaque fois, et rouvrir ou non la photo satellite d'office. Puis le faire essayer à une personne âgée.
+
+Le reste de cette fiche a été écrit dans la nuit, avant le choix, avec les trois modèles. Depuis : code de B et C retiré de l'appli, « Règles à lire dans la fiche » n'a plus l'air d'un bouton. Essai du modèle A seul, par-dessus la v44 : 217/217 et 10/10 sur les vraies données (`essais-style-a/passage-2027-01-01-09h02`), puis 211/211 sur le code final.
 
 But (Nico) : l'appli est trop chargée. Tout le monde, personne âgée comprise, doit pouvoir s'en servir facilement, sans perdre les informations qui y figurent.
 
