@@ -12,51 +12,53 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style_b.css">
+<link rel="stylesheet" href="css/style_c.css">
 </head>
 <body>
 <header class="top">
   <h1>Où pêcher ?</h1>
-  <div class="row">
-    <button class="btn small" id="themeBtn" aria-label="Changer le thème jour ou nuit">Auto</button>
-    <button class="btn small" id="refreshBtn">Mettre à jour</button>
-  </div>
+  <button type="button" class="btn" id="refreshBtn">Mettre à jour</button>
 </header>
-<div id="banner" class="banner" hidden></div>
+<div id="banner" class="banner" role="status" hidden></div>
 
 <main>
   <section id="sortie" class="view">
-    <form class="card plan" onsubmit="return false">
-      <div class="grid">
-        <label>Jour
-          <select id="pDay"><option value="0">Aujourd'hui</option><option value="1">Demain</option><option value="2">Après-demain</option><option value="3">Dans 3 jours</option><option value="4">Dans 4 jours</option><option value="5">Dans 5 jours</option></select>
-        </label>
-        <label>Départ
-          <input type="time" id="pDepart" value="06:00">
-        </label>
-        <label>Espèce
-          <select id="pSpecies"><option value="loup">Loup (leurre)</option><option value="dorade">Dorade (calée)</option><option value="les deux">Les deux</option></select>
-        </label>
-        <label>Temps total (route comprise) <output id="pHoursOut">4 h</output>
-          <input type="range" id="pHours" min="2" max="10" step="0.5" value="4">
-        </label>
-      </div>
-      <div class="row">
-        <button type="button" class="btn small" id="nowBtn">Je pars maintenant</button>
-        <button type="button" class="btn small" id="homeBtn">Depuis Poulx</button>
-        <button type="button" class="btn small" id="gpsBtn">Depuis ma position</button>
-      </div>
-    </form>
+    <!-- Ta sortie : une ligne ; le formulaire s'ouvre au toucher -->
+    <details class="plan" id="planBox">
+      <summary><span class="plan-l"><small>Ta sortie</small><b id="planTxt"></b></span><span class="plan-c">Changer</span></summary>
+      <form class="card" onsubmit="return false">
+        <div class="grid">
+          <label>Jour
+            <select id="pDay"><option value="0">Aujourd'hui</option><option value="1">Demain</option><option value="2">Après-demain</option><option value="3">Dans 3 jours</option><option value="4">Dans 4 jours</option><option value="5">Dans 5 jours</option></select>
+          </label>
+          <label>Heure de départ
+            <input type="time" id="pDepart" value="06:00">
+          </label>
+          <label>Temps total (route comprise)
+            <select id="pHours"></select>
+          </label>
+          <label>Espèce
+            <select id="pSpecies"><option value="loup">Loup (leurre)</option><option value="dorade">Dorade (calée)</option><option value="les deux">Les deux</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="nowBtn">Je pars maintenant</button>
+          <button type="button" class="btn" id="homeBtn">Depuis Poulx</button>
+          <button type="button" class="btn" id="gpsBtn">Depuis ma position</button>
+        </div>
+        <button type="button" class="btn primary large" id="planOk">Voir où aller</button>
+      </form>
+    </details>
 
-    <form class="card" onsubmit="return false">
-      <h3 class="nomt">Je sais où je vais</h3>
-      <div class="grid">
-        <label>Poste <select id="goSpot"></select></label>
-        <label>Jour <select id="goDay"></select></label>
-      </div>
-      <div class="row"><button type="button" class="btn primary" id="goBtn">Voir mes créneaux et mes leurres</button></div>
-    </form>
-    <div id="alerts" class="card alerts"></div>
-    <article id="reco" class="card reco"></article>
+    <div id="prudence"></div>
+    <section id="reco" aria-live="polite"></section>
+    <button type="button" class="btn large" id="autresBtn" aria-expanded="false" aria-controls="autres" hidden></button>
+    <div id="autres" hidden>
+      <h2 class="h">Classement pour ta sortie</h2>
+      <div id="list" class="list"></div>
+    </div>
+
     <div id="when" class="card when"></div>
 
     <div class="card mapcard" id="carteMer">
@@ -65,52 +67,68 @@
         <button type="button" data-eau="relief">Fonds</button>
         <button type="button" data-eau="loup">Zones loup</button>
       </div>
-      <div class="row vue-poste" id="eauPosteBox" hidden><label class="sr" for="eauPoste">Poste à montrer</label><select id="eauPoste"></select></div>
-      <p class="sub eau-vide" id="eauVide" role="status" hidden></p>
+      <div class="vue-poste" id="eauPosteBox" hidden><label class="sr" for="eauPoste">Poste à montrer</label><select id="eauPoste"></select></div>
+      <p class="eau-vide" id="eauVide" role="status" hidden></p>
       <div id="map" role="application" aria-label="Carte des postes"></div>
-      <div class="row maptools">
-        <button class="btn small" id="satBtn">Satellite</button>
-        <button class="btn small" id="courBtn">Courant</button>
-        <button class="btn small" id="profBtn">Profondeurs du large</button>
-        <button class="btn small" id="peche-proBtn">Bateaux de pêche</button>
-        <span class="legend" id="legend"></span>
-      </div>
-      <div id="courNote" hidden>
-        <div class="row eau" role="group" aria-label="Heure du courant"><span>Courant</span>
-          <button type="button" class="btn small" data-cour="now">Maintenant</button><button type="button" class="btn small" data-cour="sortie" id="courSortie" hidden>Ma sortie</button></div>
-        <p class="sub cour-leg"><span><i class="regle" id="courRegle"></i>1 km/h : la longueur suit la vitesse</span><span><b class="c-mer">→</b>Mer</span><span><b class="c-fl">→</b>Fleuve ou chenal</span></p>
-        <p class="sub" id="courChenaux"></p>
-        <p class="sub" id="courAge"></p>
-        <details class="help"><summary>D'où viennent ces flèches ?</summary><ul>
+      <div class="sous-carte">
+        <p id="carteAide">Touche un point pour la fiche du poste. Touche la mer pour connaître la profondeur.</p>
+        <p class="legend" id="legend"></p>
+        <div id="loupNote" hidden>
+          <p class="sub" id="loupZoom"><b>Zoome, ou choisis un poste au-dessus de la carte, pour voir sa zone.</b></p>
+          <div class="row eau" role="group" aria-label="Moment de la journée"><span>Moment</span>
+            <button type="button" class="btn" data-lum="jour">Jour</button><button type="button" class="btn" data-lum="aube">Aube, soir</button><button type="button" class="btn" data-lum="nuit">Nuit</button></div>
+          <p class="sub loup-leg"><span><i style="background:#de1e26"></i>Le plus probable</span><span><i style="background:#ff8a1e"></i>Probable</span><span><i style="background:#ffd640"></i>Possible</span></p>
+          <p class="sub loup-leg"><span><i class="z-stable"></i>Couleur pleine : zone stable</span><span><i class="z-fragile"></i>Rayée : peu fiable</span></p>
+          <p><b>Essai, pas une preuve.</b></p>
+          <details class="volet"><summary>Comment lire les zones loup</summary>
+            <p>Stable : la zone se retrouve avec les relevés de 2009 ou 2011. Rayée : le fond bouge trop, ou pas d'ancien relevé pour comparer. Touche la zone ou un point gris pour savoir.</p>
+            <p>S'il y a un loup à portée de lancer : 1 chance sur 4 qu'il soit dans le rouge, 1 sur 2 dans le rouge ou l'orange, 3 sur 4 en ajoutant le jaune. Ce n'est pas la chance d'en prendre un.</p>
+            <p>Calculé d'après la profondeur, les creux, les cassures de pente et les enrochements. Aucune étude ne chiffre leur effet à cette échelle, et le courant n'est pas compté. Pas de zone aux étangs du Ponant et de Thau ni à Beauduc : aucun relevé utilisable.</p></details>
+        </div>
+        <div id="reliefNote" hidden>
+          <div class="echelle" aria-label="Échelle des profondeurs en mètres"><i></i><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 m et +</span></div></div>
+          <p class="sub fonds-leg"><span><i class="cercle"></i>60 m, portée de lancer</span><span><b class="etoile">★</b>Creux à viser</span></p>
+          <details class="volet"><summary>Comment lire les fonds</summary><p>Fonds mesurés au laser depuis un avion (Shom, oct. 2014 et sept. 2015 ; Grand Rhône : 2013), à 30-50 cm près. Traits fins : tous les mètres. Devant le Grau-du-Roi, un sondeur de 2010 bouche une partie des trous. Passe du Ponant : sondeur de mars 2024 dans le pointillé blanc. Étang de Thau : sondeur de 1981-1983, un point tous les 90 m, allure générale seulement. <b class="sonde-leg">4,9</b> Chiffre orange : sonde ancienne (1958 dans le chenal du Grau-du-Roi, 1981-1983 devant, 1972-1974 au Petit Rhône), touche-la pour sa date. Rayé : chenal, port, fleuve ou étang dont le fond n'a pas été mesuré (contour : IGN, BD TOPO). Mer d'un bleu uni, sans relief ni chiffre : pas mesurée. Touche la carte : fond et distance du bord ; le bord est celui du relevé, une plage a pu bouger depuis. Le sable a bougé depuis : sur les plages, ne t'y fie que pour l'allure générale. Étang du Ponant : cartes officielles à ouvrir depuis les fiches A, B et C.</p></details>
+        </div>
+        <details class="volet" id="optCarte"><summary>Satellite, courant, autres options</summary>
+          <div class="row maptools">
+            <button type="button" class="btn" id="satBtn">Satellite</button>
+            <button type="button" class="btn" id="courBtn">Courant</button>
+            <button type="button" class="btn" id="profBtn">Profondeurs du large</button>
+            <button type="button" class="btn" id="peche-proBtn">Bateaux de pêche</button>
+          </div>
+          <div id="courNote" hidden>
+            <div class="row eau" role="group" aria-label="Heure du courant"><span>Courant</span>
+              <button type="button" class="btn" data-cour="now">Maintenant</button><button type="button" class="btn" data-cour="sortie" id="courSortie" hidden>Ma sortie</button></div>
+            <p class="sub cour-leg"><span><i class="regle" id="courRegle"></i>1 km/h : la longueur suit la vitesse</span><span><b class="c-mer">→</b>Mer</span><span><b class="c-fl">→</b>Fleuve ou chenal</span></p>
+            <p class="sub" id="courChenaux"></p>
+            <p class="sub" id="courAge"></p>
+            <details class="volet"><summary>D'où viennent ces flèches ?</summary><ul>
           <li><b>Mer :</b> prévision du Shom, un point tous les 2 km environ, recalculée chaque jour. De près, les flèches sont lissées entre ces points : une tous les 200 m environ, toujours aux mêmes endroits. Si une flèche ne tient pas tout entière en mer, elle n'est pas dessinée : zoome pour la voir. Le courant collé à la digue ou à la plage n'y est pas.</li>
           <li><b>Fleuves</b> (Petit Rhône, Lez, Hérault, Orb) : débit mesuré, divisé par la largeur et la profondeur du chenal. C'est un ordre de grandeur. Au Petit Rhône et à l'Hérault, la profondeur n'est pas connue, d'où la fourchette.</li>
           <li><b>Graus d'étang</b> (Grau-du-Roi, Ponant, Prévost, Pisse-Saumes) : sens probable d'après le niveau de la mer mesuré à Port-Camargue. Flèche double : indécis. À vérifier sur place.</li>
           <li>Rien de tout cela ne compte dans la note.</li></ul></details>
+          </div>
+          <p class="sub" id="pecheProNote" hidden>« Bateaux de pêche » : où les navires de pêche passent du temps, en moyenne sur l'année (EMODnet, d'après l'AIS). Ne montre que les bateaux équipés de l'AIS, surtout les chalutiers de plus de 15 m : les petits bateaux à filets n'y sont presque jamais. Ce n'est pas la position du jour, et le trajet depuis le port compte aussi. Année 2024. Couleurs : heures passées par km² et par mois.<br><img src="https://ows.emodnet-humanactivities.eu/wms?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image/png&amp;layer=vesseldensity_01avg" alt="Légende EMODnet : de 0,5 à plus de 100 heures par km² et par mois" height="140" loading="lazy"></p>
+        </details>
       </div>
-      <div id="loupNote" hidden>
-        <p class="sub" id="loupZoom"><b>Zoome, ou choisis un poste au-dessus de la carte, pour voir sa zone.</b></p>
-        <div class="row eau" role="group" aria-label="Moment de la journée"><span>Moment</span>
-          <button type="button" class="btn small" data-lum="jour">Jour</button><button type="button" class="btn small" data-lum="aube">Aube, soir</button><button type="button" class="btn small" data-lum="nuit">Nuit</button></div>
-        <p class="sub loup-leg"><span><i style="background:#de1e26"></i>Le plus probable</span><span><i style="background:#ff8a1e"></i>Probable</span><span><i style="background:#ffd640"></i>Possible</span></p>
-        <p class="sub loup-leg"><span><i class="z-stable"></i>Couleur pleine : zone stable</span><span><i class="z-fragile"></i>Rayée : peu fiable</span></p>
-        <p class="sub">Stable : la zone se retrouve avec les relevés de 2009 ou 2011. Rayée : le fond bouge trop, ou pas d'ancien relevé pour comparer. Touche la zone ou un point gris pour savoir.</p>
-        <p class="sub"><b>Essai, pas une preuve.</b> S'il y a un loup à portée de lancer : 1 chance sur 4 qu'il soit dans le rouge, 1 sur 2 dans le rouge ou l'orange, 3 sur 4 en ajoutant le jaune. Ce n'est pas la chance d'en prendre un.</p>
-        <p class="sub">Calculé d'après la profondeur, les creux, les cassures de pente et les enrochements. Aucune étude ne chiffre leur effet à cette échelle, et le courant n'est pas compté. Pas de zone aux étangs du Ponant et de Thau ni à Beauduc : aucun relevé utilisable.</p>
-      </div>
-      <div id="reliefNote" hidden>
-        <div class="echelle" aria-label="Échelle des profondeurs en mètres"><i></i><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 m et +</span></div></div>
-        <p class="sub fonds-leg"><span><i class="cercle"></i>60 m, portée de lancer</span><span><b class="etoile">★</b>Creux à viser</span></p>
-        <p class="sub">Fonds mesurés au laser depuis un avion (Shom, oct. 2014 et sept. 2015 ; Grand Rhône : 2013), à 30-50 cm près. Traits fins : tous les mètres. Devant le Grau-du-Roi, un sondeur de 2010 bouche une partie des trous. Passe du Ponant : sondeur de mars 2024 dans le pointillé blanc. Étang de Thau : sondeur de 1981-1983, un point tous les 90 m, allure générale seulement. <b class="sonde-leg">4,9</b> Chiffre orange : sonde ancienne (1958 dans le chenal du Grau-du-Roi, 1981-1983 devant, 1972-1974 au Petit Rhône), touche-la pour sa date. Rayé : chenal, port, fleuve ou étang dont le fond n'a pas été mesuré (contour : IGN, BD TOPO). Mer d'un bleu uni, sans relief ni chiffre : pas mesurée. Touche la carte : fond et distance du bord ; le bord est celui du relevé, une plage a pu bouger depuis. Le sable a bougé depuis : sur les plages, ne t'y fie que pour l'allure générale. Étang du Ponant : cartes officielles à ouvrir depuis les fiches A, B et C.</p>
-      </div>
-      <p class="sub">Touche la mer pour connaître la profondeur. Touche un point pour la fiche du poste.</p>
-      <p class="sub" id="pecheProNote" hidden>« Bateaux de pêche » : où les navires de pêche passent du temps, en moyenne sur l'année (EMODnet, d'après l'AIS). Ne montre que les bateaux équipés de l'AIS, surtout les chalutiers de plus de 15 m : les petits bateaux à filets n'y sont presque jamais. Ce n'est pas la position du jour, et le trajet depuis le port compte aussi. Année 2024. Couleurs : heures passées par km² et par mois.<br><img src="https://ows.emodnet-humanactivities.eu/wms?service=WMS&amp;version=1.3.0&amp;request=GetLegendGraphic&amp;format=image/png&amp;layer=vesseldensity_01avg" alt="Légende EMODnet : de 0,5 à plus de 100 heures par km² et par mois" height="140" loading="lazy"></p>
     </div>
 
-    <h2 class="h">Classement pour ta sortie</h2>
-    <div id="list" class="list"></div>
+    <div id="alerts" class="card alerts"></div>
 
-    <h2 class="h">Conditions</h2>
-    <div id="cond" class="card"></div>
+    <details class="card volet-carte" id="goBox"><summary>Je sais où je vais</summary>
+      <form onsubmit="return false">
+        <div class="grid">
+          <label>Poste <select id="goSpot"></select></label>
+          <label>Jour <select id="goDay"></select></label>
+        </div>
+        <button type="button" class="btn primary large" id="goBtn">Voir mes créneaux et mes leurres</button>
+      </form>
+    </details>
+
+    <details class="card volet-carte" id="condBox"><summary><span>Conditions<small id="condTxt"></small></span></summary>
+      <div id="cond"></div>
+    </details>
     <p id="fresh" class="sub center"></p>
   </section>
 
@@ -126,21 +144,24 @@
         <label>Espèce visée <select id="fSpecies"><option value="loup">Loup</option><option value="dorade">Dorade</option><option value="les deux">Les deux</option></select></label>
         <label>Loups pris <input type="number" id="fLoup" min="0" value="0"></label>
         <label>Dorades prises <input type="number" id="fDorade" min="0" value="0"></label>
-        <label>Plus grand (cm) <input type="number" id="fSize" min="0"></label>
         <label>Leurre / appât <input type="text" id="fLure" placeholder="ex. Black Minnow Kaki"></label>
-        <label>Touches (même ratées) <input type="number" id="fBites" min="0" placeholder="non compté"></label>
-        <label>Couleur de l'eau <select id="fWater"><option value="">pas regardé</option><option value="claire">claire</option><option value="piquée">piquée (un peu trouble)</option><option value="teintée">teintée (nettement colorée)</option><option value="très chargée">marron (très chargée, boueuse)</option></select></label>
-        <label>Filets vus <select id="fNets"><option value="">pas regardé</option><option value="aucun">aucun</option><option value="loin">oui, au large</option><option value="pres">oui, près du bord (moins de 300 m)</option></select></label>
-        <label>Chalutiers vus <select id="fTrawl"><option value="">pas regardé</option><option value="0">aucun</option><option value="1">1</option><option value="2+">2 ou plus</option></select></label>
       </div>
       <label>Notes <textarea id="fNotes" rows="2" placeholder="couleur de l'eau, touches, chasses…"></textarea></label>
+      <details class="volet" id="fPlus"><summary>Plus de détails (facultatif)</summary>
+        <div class="grid">
+          <label>Plus grand (cm) <input type="number" id="fSize" min="0"></label>
+          <label>Touches (même ratées) <input type="number" id="fBites" min="0" placeholder="non compté"></label>
+          <label>Couleur de l'eau <select id="fWater"><option value="">pas regardé</option><option value="claire">claire</option><option value="piquée">piquée (un peu trouble)</option><option value="teintée">teintée (nettement colorée)</option><option value="très chargée">marron (très chargée, boueuse)</option></select></label>
+          <label>Filets vus <select id="fNets"><option value="">pas regardé</option><option value="aucun">aucun</option><option value="loin">oui, au large</option><option value="pres">oui, près du bord (moins de 300 m)</option></select></label>
+          <label>Chalutiers vus <select id="fTrawl"><option value="">pas regardé</option><option value="0">aucun</option><option value="1">1</option><option value="2+">2 ou plus</option></select></label>
+        </div></details>
       <button class="btn primary" type="submit">Enregistrer</button>
       <p class="sub">Vent, mer, lumière et lune du moment sont ajoutés automatiquement. Les bredouilles comptent aussi.</p>
     </form>
     <div id="relevesBox" class="card"></div>
     <div id="carnetList" class="list"></div>
     <div class="card">
-      <h3>Sauvegarde</h3>
+      <h3 class="nomt">Sauvegarde</h3>
       <p class="sub">Le carnet est gardé sur ce téléphone. Copie-le de temps en temps pour le sauvegarder ou me l'envoyer.</p>
       <div class="row"><button class="btn" id="exportBtn" type="button">Copier le carnet</button><button class="btn" id="importBtn" type="button">Importer</button></div>
       <label class="sr" for="importBox">Texte du carnet à importer</label>
@@ -149,8 +170,24 @@
   </section>
 
   <section id="infos" class="view" hidden>
+    <div class="card">
+      <h2>Affichage</h2>
+      <div class="choices c3" role="group" aria-label="Thème jour ou nuit" id="themeBox">
+        <button type="button" class="choice" data-theme-mode="auto">Auto</button><button type="button" class="choice" data-theme-mode="jour">Jour</button><button type="button" class="choice" data-theme-mode="nuit">Nuit</button></div>
+      <p class="sub" id="themeTxt"></p>
+    </div>
     <div class="card prose">
-      <h2>Comment la note est calculée</h2>
+      <h2>Comprendre l'appli</h2>
+      <p>La note va de 0 à 100 : plus elle est haute, plus le poste est favorable à cette heure. <b>Deux postes à 3 points d'écart ou moins se valent.</b></p>
+      <details class="volet"><summary>Les mots et les codes de l'appli</summary>
+        <ul>
+          <li><b>[M]</b> mesuré ; <b>[S]</b> étude ou source officielle ; <b>[T]</b> terrain ; <b>[N]</b> dit par Nico ; <b>[V]</b> vidéo, presse ou forum ; <b>[C]</b> lu sur une carte ou une photo ; <b>[G]</b> guide de Nico ; <b>[P]</b> réglage de départ, à vérifier avec le carnet.</li>
+          <li><b>S1, S2</b> leurres de surface ; <b>M1, M2, M3</b> poissons nageurs ; <b>L1, L2, L3</b> leurres souples (Black Minnow, trois poids de tête) ; <b>J1, J2</b> jigs métalliques.</li>
+          <li><b>FNU</b> : mesure du trouble de l'eau. Plus le chiffre est haut, plus l'eau est chargée.</li>
+          <li><b>ECMWF</b> : modèle météo européen. <b>EMODnet</b> : profondeurs et bateaux, service européen. <b>OSRM</b> : calcul des temps de route. <b>CANDHIS</b> : bouées qui mesurent la houle. <b>Shom</b> : service de la marine, cartes et courants.</li>
+          <li><b>Feux</b> : ✕ pas la peine d'y aller (mer ou vent) ; ⛔ interdit ; ≈ à savoir (fleuve en crue, vent gênant, travaux).</li>
+        </ul></details>
+      <details class="volet"><summary>Comment la note est calculée</summary>
       <p>Pour chaque poste et chaque heure, la note sur 100 est le produit de plusieurs facteurs (chacun entre 0 et 100 %) :</p>
       <ol>
         <li><b>Poste</b> : embouchures, graus, roches et digues d'abord ; plages ensuite.</li>
@@ -162,19 +199,19 @@
         <li><b>Eau</b> : température de surface.</li>
         <li><b>Carnet</b> : tes sorties corrigent la note du poste. Il faut environ 4 sorties pour que ton expérience pèse autant que le modèle.</li>
       </ol>
-      <h2>« Pêchable ? » et « Je suis sur place »</h2>
+      <p>La note de sortie combine 60 % de la meilleure heure de ta fenêtre de pêche et 40 % de la moyenne. La fenêtre = départ + route, jusqu'à l'heure où il faut repartir.</p></details>
+      <details class="volet"><summary>« Pêchable ? » et « Je suis sur place »</summary>
       <p><b>Pêchable ?</b> (chenal du Grau-du-Roi et passe du Ponant seulement) : <b>non</b> si le Vidourle a dépassé 5 fois son débit habituel du mois hier ou aujourd'hui (chenal marron probable) ; <b>douteux</b> entre 4 et 5 fois, ou dans les 2 jours qui suivent un jour à 4 fois ou plus ; <b>oui</b> sinon. Règle tirée de 804 images satellite sans nuages (2017-2026) et validée sur une planche d'images ; seuils à confirmer par tes relevés. Ailleurs (Palavas, Carnon, Frontignan, La Grande-Motte), les chenaux sont trop étroits pour le satellite : regarde la webcam.</p>
-      <p><b>Je suis sur place</b> (dans la fiche du poste) : 3 réponses (eau, mer, pêchable), gardées sur le téléphone même sans réseau, avec ce que l'appli estimait au même moment. « Envoyer mes relevés » (onglet Carnet) ouvre un ticket GitHub déjà rempli (avec touches et prises si la sortie est notée) : il suffit de toucher « Submit new issue ».</p>
-      <p>La note de sortie combine 60 % de la meilleure heure de ta fenêtre de pêche et 40 % de la moyenne. La fenêtre = départ + route, jusqu'à l'heure où il faut repartir.</p>
-      <h2>Limites</h2>
+      <p><b>Je suis sur place</b> (dans la fiche du poste) : 3 réponses (eau, mer, pêchable), gardées sur le téléphone même sans réseau, avec ce que l'appli estimait au même moment. « Envoyer mes relevés » (onglet Carnet) ouvre un ticket GitHub déjà rempli (avec touches et prises si la sortie est notée) : il suffit de toucher « Submit new issue ».</p></details>
+      <details class="volet"><summary>Limites</summary>
       <ul>
         <li>Les coefficients sont une traduction en chiffres de sources scientifiques et de pratiques de pêcheurs : ils ne sont pas encore calés sur des captures réelles. Ton carnet sert à ça.</li>
         <li>La houle est prévue au large ; près du bord elle est estimée.</li>
         <li>Les seuils de crue et d'alerte sont des estimations de départ : le carnet enregistre la pluie, le débit et le modèle météo de chaque sortie pour les caler.</li>
         <li>Les positions des postes sont approximatives : corrige-les avec le bouton de la fiche.</li>
         <li>Réglementation : vérifie toujours les arrêtés locaux et portuaires. Tailles minimales en Méditerranée : loup 30 cm, dorade 23 cm.</li>
-      </ul>
-      <h2>Sources des données</h2>
+      </ul></details>
+      <details class="volet"><summary>Sources des données</summary>
       <ul>
         <li>Vent, rafales, nuages, pluie : <a href="https://open-meteo.com/en/docs/meteofrance-api" target="_blank" rel="noopener">Open-Meteo</a>, modèles Météo-France AROME (2 premiers jours) puis ARPEGE (jusqu'à 4 jours), puis ECMWF (jours 5 à 7). Les deux modèles sont comparés pour signaler les prévisions incertaines.</li>
         <li>Débits des fleuves : <a href="https://hubeau.eaufrance.fr/page/api-hydrometrie" target="_blank" rel="noopener">Hub'Eau Hydrométrie</a> (données Vigicrues), mises à jour toutes les 5 à 60 min.</li>
@@ -186,16 +223,18 @@
         <li>Fonds de carte : OpenStreetMap France (le jour, et assombri la nuit), Esri (satellite).</li>
         <li>Biologie : Ifremer / MARBEC (projet CONNECT-MED, thèse A. Mignucci), Parc national des Calanques (migrations de la daurade, 2026), fiches espèces zones-humides.org, INPN (plateau rocheux de Palavas-Carnon).</li>
         <li>Matrice conditions → leurres : ton guide Notion « Loup au leurre du bord ».</li>
-      </ul>
+      </ul></details>
+      <p class="sub">Réglementation : vérifie toujours les arrêtés locaux et portuaires.</p>
+      <details class="volet"><summary>Versions</summary>
       <p class="sub">Essai du 20 novembre 2026 : « Pêchable ? », relevé « Je suis sur place », envoi des relevés.</p>
-      <p class="sub">Version 2 — 18 novembre 2026 : pluie sur 7 jours, débits des fleuves, modèles Météo-France, alertes à 3 jours.</p>
+      <p class="sub">Version 2 — 18 novembre 2026 : pluie sur 7 jours, débits des fleuves, modèles Météo-France, alertes à 3 jours.</p></details>
     </div>
   </section>
 </main>
 
 <div id="sheet" class="sheet" hidden>
-  <div class="sheet-inner card">
-    <button class="btn small close" id="sheetClose" aria-label="Fermer la fiche">Fermer</button>
+  <div class="sheet-inner card" role="dialog" aria-modal="true" aria-labelledby="ficheTitre" tabindex="-1">
+    <button type="button" class="btn close" id="sheetClose" aria-label="Fermer la fiche">✕ Fermer</button>
     <div id="sheetBody"></div>
   </div>
 </div>
@@ -222,6 +261,7 @@
 <script src="js/model.js"></script>
 <script src="js/data.js"></script>
 <script src="js/courant.js"></script>
+<script src="js/styles.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

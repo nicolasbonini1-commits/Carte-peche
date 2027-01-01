@@ -14,7 +14,7 @@ const MAX_PHOTOS = 120;
 const PHOTO_RE = /^\/nicolasbonini1-commits\/Carte-peche\/(essais-)?photos\/(p\d+_[\d-]+_\d{4}|large_[\d-]+_N2\d_[0-9a-f]{6})\.jpg$/;
 // Fonds marins (30 déc. 2026) : carreaux qui ne changent jamais (dossiers b1 et b2 ; b3 = passe du Ponant 2024 ; e1 = contours des chenaux et étangs ; un nouveau relevé irait dans b4), gardés dès qu'ils sont vus et resservis sans réseau.
 const FONDS = "carte-peche-fonds-b1";
-const SHELL = ["./", "index.html", "css/style.css", "js/spots.js", "js/fonds.js", "js/bande.js", "js/bande2.js", "js/bande3.js", "js/sondes_data.js", "js/sondes.js", "js/eaux.js", "js/relief.js", "js/zones.js", "js/loup.js", "js/model.js", "js/data.js", "js/courant.js", "js/app.js", "fonds/dist.png", "icon.svg", "manifest.webmanifest",
+const SHELL = ["./", "index.html", "css/style.css", "css/style_b.css", "css/style_c.css", "js/spots.js", "js/fonds.js", "js/bande.js", "js/bande2.js", "js/bande3.js", "js/sondes_data.js", "js/sondes.js", "js/eaux.js", "js/relief.js", "js/zones.js", "js/loup.js", "js/model.js", "js/data.js", "js/courant.js", "js/styles.js", "js/app.js", "fonds/dist.png", "icon.svg", "manifest.webmanifest",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 const TILE_HOSTS = ["tile.openstreetmap.fr", "server.arcgisonline.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

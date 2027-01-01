@@ -44,7 +44,7 @@ function service(u) {
   if (/tile\.openstreetmap|arcgisonline|emodnet/.test(h)) return "tuile";
   return "autre";
 }
-const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaGj4DwAEhAGAh0hu1gAAAABJRU5ErkJggg==", "base64");
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4XmNgYGBgAAAABQABGWkDzwAAAABJRU5ErkJggg==", "base64");
 const npmLeaflet = f => { for (const d of [process.env.LEAFLET, ...(process.env.NODE_PATH || "").split(":").map(p => p && path.join(p, "leaflet"))]) { if (d && fs.existsSync(path.join(d, "dist", f))) return path.join(d, "dist", f); } throw new Error("Leaflet npm introuvable (LEAFLET ou NODE_PATH)"); };
 
 // Fichier gardé pour une adresse vue au 1er passage (vues/index.json : { adresse sans sous-domaine : { f, type } })
@@ -104,3 +104,16 @@ const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const TEL = { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, locale: "fr-FR", timezoneId: "Europe/Paris" };
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 module.exports = { sansSous, sansDate, RACINE, serveur, Reseau, service, instrumenter, sha, TEL, chromium, dormir, fs, path };
+// Ouvre l'appli d'une copie avec les réponses enregistrées, à l'heure de l'enregistrement. o = { theme, style, plan, taille, police (200 = texte doublé), regles, ls, echelle }
+const PLAN = { day: 1, depart: "06:30", hours: 5, species: "loup", origin: "home" };
+module.exports.PLAN = PLAN;
+module.exports.ouvrir = async (nav, srv, REP, o = {}) => {
+  const H = o.horloge || Date.parse(JSON.parse(fs.readFileSync(path.join(REP, "index.json"))).fin) + 60000;
+  const ctx = await nav.newContext({ ...TEL, viewport: o.taille || TEL.viewport, deviceScaleFactor: o.echelle || 1, serviceWorkers: o.sw ? "allow" : "block" }), net = new Reseau(REP, o.regles || {}, { horloge: H, libre: o.libre || [] }); await net.brancher(ctx);
+  const page = await ctx.newPage(), err = []; page.on("pageerror", e => err.push(e.message)); await page.clock.setFixedTime(new Date(H));
+  await page.addInitScript(([t, p, ls]) => { if (sessionStorage.getItem("deja")) return; sessionStorage.setItem("deja", "1"); localStorage.setItem("cp_theme", JSON.stringify(t)); localStorage.setItem("cp_plan", JSON.stringify(p)); Object.entries(ls).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))); }, [o.theme || "jour", o.plan || PLAN, o.ls || {}]);
+  await page.goto(srv.url + (o.style ? "?style=" + o.style : ""));
+  await page.addStyleTag({ content: ".leaflet-tile{opacity:1!important}" + "" }); if (o.police) await page.evaluate(p => { const h = document.documentElement; h.style.setProperty("font-size", parseFloat(getComputedStyle(h).fontSize) * p / 100 + "px", "important"); }, o.police); // horloge fixe : le fondu des cartes ne finirait jamais
+  if (!o.libreAttente) { await page.waitForSelector("#list .spot", { timeout: 70000, state: "attached" }); await dormir(o.attente || 1800); }
+  return { ctx, net, page, err, H };
+};

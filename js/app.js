@@ -10,9 +10,17 @@
     jour: ["#d6e2ea", "#f3d27e", "#eea13f", "#d9602a", "#9c2a1c"],
     nuit: ["#3a4c66", "#1f7a8c", "#35b7a0", "#f2d24b", "#ff7b3a"]
   };
+  // ---------- Version allégée (chantier 19, 1er janv. 2027) : trois façons de ranger le même écran, à choisir par l'adresse (?style=a, b ou c) ----------
+  const NOM_STYLE = (new URLSearchParams(location.search).get("style") || "a").toLowerCase(), STYLE = (window.STYLES || {})[NOM_STYLE] || {};
+  document.documentElement.dataset.style = ["a", "b", "c"].includes(NOM_STYLE) ? NOM_STYLE : "a";
   const pad = n => String(n).padStart(2, "0");
   const hm = d => `${pad(d.getHours())} h ${pad(d.getMinutes())}`;
   const dayName = d => d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+  // Écriture simple : « 8 h », « 8 h 12 », « 1 h 42 »
+  const heure = d => `${d.getHours()}\u00a0h${d.getMinutes() ? "\u00a0" + pad(d.getMinutes()) : ""}`; // espace insécable : jamais « 8 » en fin de ligne et « h » dessous
+  const duree = m => { m = Math.round(m); return m < 60 ? `${m}\u00a0min` : `${Math.floor(m / 60)}\u00a0h${m % 60 ? "\u00a0" + pad(m % 60) : ""}`; };
+  // Codes de preuve retirés du premier plan. [P] devient « (à vérifier) » : le doute reste écrit. Le texte d'origine est dans le volet « détail ».
+  const propre = t => String(t ?? "").replace(/\s*\[P\](\s*à vérifier)?/g, " (à vérifier)").replace(/\s*\[[SCMNVTG]\](?=[\s.,;:)]|$)/g, "").replace(/\s*\[[SCMNVTG], ([^\]]+)\]/g, " ($1)");
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- État ----------
@@ -46,13 +54,13 @@
   function applyTheme() {
     const t = theme();
     document.documentElement.dataset.theme = t;
-    $("#themeBtn").textContent = state.themeMode === "auto" ? `Auto (${t})` : t === "jour" ? "Jour" : "Nuit";
+    document.querySelectorAll("[data-theme-mode]").forEach(b => { const on = b.dataset.themeMode === state.themeMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("#themeTxt").textContent = state.themeMode === "auto" ? `Auto : clair le jour, sombre la nuit. En ce moment : ${t}.` : `Toujours ${t === "jour" ? "clair" : "sombre"}.`;
     setBaseLayer();
   }
-  $("#themeBtn").addEventListener("click", () => {
-    state.themeMode = state.themeMode === "auto" ? "jour" : state.themeMode === "jour" ? "nuit" : "auto";
-    LS.set("cp_theme", state.themeMode); applyTheme(); render();
-  });
+  document.querySelectorAll("[data-theme-mode]").forEach(b => b.addEventListener("click", () => {
+    state.themeMode = b.dataset.themeMode; LS.set("cp_theme", state.themeMode); applyTheme(); render();
+  }));
 
   // ---------- Carte ----------
   const map = L.map("map", { zoomControl: true, attributionControl: true }).setView([43.50, 4.10], 10);
@@ -182,7 +190,7 @@
   function voirReperes() { const v = vueEau === "relief" && map.getZoom() >= 15; if (v !== map.hasLayer(reliefReperes)) v ? reliefReperes.addTo(map) : map.removeLayer(reliefReperes); }
   // Vue de la mer, un bouton pour chacune (demande de Nico, 30 déc. 2026) : « carte » (celle d'avant), « relief » (Fonds), « loup » (Zones loup).
   // Les profondeurs du large (EMODnet), avant une vue à part, sont une option de la carte. Anciens choix repris : cp_eau « simple » ou « prof », cp_bathy.
-  let vueEau = LS.get("cp_eau", "carte"), profLarge = LS.get("cp_prof", vueEau === "simple" ? false : vueEau === "prof" ? true : LS.get("cp_bathy", true));
+  let vueEau = LS.get("cp_eau", "carte"), profLarge = LS.get("cp_prof", vueEau === "simple" ? false : vueEau === "prof" ? true : LS.get("cp_bathy", false)); // version allégée : éteintes tant qu'on ne les demande pas (leurs rouges se confondent avec ceux des notes)
   if (!["carte", "relief", "loup"].includes(vueEau)) vueEau = "carte";
   const montrable = (id, v) => { const f = (window.FONDS || {})[id]; return !!(f && f.g && (v !== "loup" || window.ZONES[id].f)); };
   function choisirEau(v) {
@@ -269,7 +277,7 @@
     if (!usCour) return; fetchMer(force); const n = heureRonde(Date.now()), so = courSortie();
     for (const h of [...new Set([n, so && so > Date.now() - H1 ? heureRonde(so) : n, n + 3 * H1, n + 6 * H1, n + 9 * H1, n + 12 * H1])]) await chercherHeure(h, force);
   }
-  const courSortie = () => { const r = state.results.find(x => x.feasible && x.best); return r ? r.best.t : null; }; // meilleure heure du 1er poste du classement
+  const courSortie = () => { const r = premier(state.results); return r && r.best ? r.best.t : null; }; // meilleure heure du 1er poste proposé (ni interdit, ni au noir)
   const courHeure = () => courQuand === "sortie" && courSortie() || new Date();
   // Champ gardé le plus proche de l'heure voulue, à 90 min au plus
   function champ(t) { const h = Object.keys(COUR).map(Number).sort((x, y) => Math.abs(x - t) - Math.abs(y - t))[0]; return h && Math.abs(h - t) <= 1.5 * H1 ? { h, at: COUR[h].at, c: courLu[h] || (courLu[h] = CO.ouvrir(COUR[h].b)) } : null; }
@@ -421,15 +429,16 @@
 
   // Halos des postes (600 m) : retirés en vue « Relief » rapprochée, sinon ils teintent les couleurs de profondeur
   function voirHalos() { const pres = map.getZoom() >= 13, l = vueEau === "loup"; $("#loupZoom").hidden = pres; l && pres ? loupPoints.addTo(map) : loupPoints.remove(); const op = enRelief() ? 0 : 0.28; Object.values(markers).forEach(m => m.halo.setStyle({ fillOpacity: op }));
+    $("#map").classList.toggle("loin", map.getZoom() < 11); // vue large : les postes non proposés deviennent de petits points, les 3 choix restent lisibles
     $("#map").classList.toggle("de-pres", enRelief() && map.getZoom() >= 15); } // de près, pastilles réduites : elles cachaient le creux et le rouge
   map.on("zoomend", voirHalos);
 
   const markers = {};
   let dragging = false;
   function drawMarkers() {
-    const pal = PAL[theme()];
+    const pal = PAL[theme()], top = choixDe(state.results).top;
     state.results.forEach(r => {
-      const s = r.spot;
+      const s = r.spot, no = top.indexOf(r) + 1;
       const c = s.explore ? EXPLORE_COULEUR : r.feasible ? pal[M.classOf(r.score)] : "#8a8f96";
       if (!markers[s.id]) {
         const halo = L.circle([s.lat, s.lon], { radius: 600, stroke: false, fillOpacity: 0.28 }).addTo(map);
@@ -446,15 +455,15 @@
       }
       markers[s.id].halo.setStyle({ fillColor: c });
       const fx = feuxDe(r)[0], cls = fx ? ` f-${fx.feu}` : "";
-      markers[s.id].dot.setIcon(s.explore ? dotIcon(c, s.lettre || "?", "explore" + cls) : dotIcon(c, r.rank <= 3 && r.feasible ? r.rank : "", cls.trim()));
+      markers[s.id].dot.setIcon(no ? dotIcon(c === EXPLORE_COULEUR ? pal[M.classOf(r.score)] : c, no, "choisi" + cls) : s.explore ? dotIcon(c, s.lettre || "?", "explore" + cls) : dotIcon(c, r.feasible ? r.score : "–", ("simple" + cls).trim()));
+      markers[s.id].dot.setZIndexOffset(no ? 1000 - no : 0); const im = markers[s.id].dot.getElement(); if (im) im.setAttribute("aria-label", `${s.name}${no ? `, choix ${no}` : ""}, note ${r.feasible ? r.score : "non calculée"}`);
     });
   }
   function dotIcon(c, label, extra) {
-    const big = label !== "";
-    const sz = /^explore/.test(extra || "") ? 22 : big ? 28 : 18;
+    const sz = /^choisi/.test(extra || "") ? 36 : 26;
     return L.divIcon({
       className: extra ? `dot ${extra}` : "dot", iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
-      html: `<span style="background:${c};width:${sz}px;height:${sz}px">${label}</span>`
+      html: `<span style="background:${c};color:${encre(c)};width:${sz}px;height:${sz}px">${label}</span>`
     });
   }
 
@@ -643,14 +652,15 @@
   function renderPhotos(s) {
     const age = p => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(p.date).setHours(0, 0, 0, 0)) / 86400000); // jours du calendrier
     const l0 = state.photos && state.photos.postes ? state.photos.postes[String(s.id)] || [] : null;
-    if (l0 === null) return `<p class="sub">📷 Photos satellite : liste pas encore reçue.</p>`;
+    if (l0 === null) return `<details class="volet photos"><summary>📷 Photos satellite</summary><p class="sub">📷 Photos satellite : liste pas encore reçue.</p></details>`;
     const l = l0.filter(p => age(p) <= PHOTOS_JOURS);
     const suite = passagesPhotos(s, age);
-    if (!l.length) return suite.motif ? `<p class="sub">📷 Pas de photo satellite nette de ce poste ces ${PHOTOS_JOURS} derniers jours : ${suite.motif}.${suite.prochain}</p>`
-      : `<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.${suite.prochain}</p>`;
+    const sans = x => `<details class="volet photos nette"><summary>📷 Photos satellite (pas de photo nette)</summary>${x}</details>`;
+    if (!l.length) return suite.motif ? sans(`<p class="sub">📷 Pas de photo satellite nette de ce poste ces ${PHOTOS_JOURS} derniers jours : ${suite.motif}.${suite.prochain}</p>`)
+      : sans(`<p class="sub">📷 Pas de photo satellite sans nuage de ce poste ces ${PHOTOS_JOURS} derniers jours.${suite.prochain}</p>`);
     const quand = p => { const t = new Date(p.date), j = age(p);
       return `${dayName(t)} à ${hm(t)} · ${j <= 0 ? "aujourd'hui" : j === 1 ? "hier" : `il y a ${j} j`}`; };
-    return `<details class="photos nette" open><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
+    return `<details class="volet photos nette"><summary>📷 Photos satellite (${l.map(p => dayName(new Date(p.date))).join(", ")})</summary>
       ${l.map((p, k) => `<figure><a href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Photo satellite du poste" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.remove()"></a>
         <figcaption class="sub">${k ? "<b>Avant, pour comparer</b> · " : ""}${quand(p)} · nuages : ${p.nuages_poste} % au poste${p.nuages_photo != null ? `, ${p.nuages_photo} % sur la photo` : ""}${p.coupee ? ` · image coupée (${p.coupee} % manquent) : bord de la bande vue par le satellite` : ""}</figcaption></figure>`).join("")}
@@ -662,14 +672,14 @@
     const P = state.photos; if (!P || !P.large || !P.large_bornes) return "";
     const jourDe = p => new Date(p.date + "T12:00:00"), age = p => Math.round((new Date().setHours(0, 0, 0, 0) - jourDe(p).setHours(0, 0, 0, 0)) / 86400000);
     const l = P.large.filter(p => age(p) <= PHOTOS_JOURS).sort((a, b) => b.date.localeCompare(a.date));
-    if (!l.length) return `<p class="sub">🌍 Panaches au large : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`;
+    if (!l.length) return `<details class="volet photos"><summary>🌍 Panaches au large (pas d'image)</summary><p class="sub">🌍 Panaches au large : pas d'image assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p></details>`;
     const vu = p => p.visibles.includes(s.id), avant = l.slice(1).find(vu) || l[1];
     const [o, su, e, n] = P.large_bornes, x = (s.lon - o) / (e - o) * 100, y = (n - s.lat) / (n - su) * 100;
     const quand = p => `${dayName(jourDe(p))} (${age(p) <= 0 ? "aujourd'hui" : age(p) === 1 ? "hier" : `il y a ${age(p)} j`})`;
     const vue = (p, titre) => `<figure><a class="vue" href="${esc(PHOTOS_BASE + p.fichier)}" target="_blank" rel="noopener"><img src="${esc(PHOTOS_BASE + p.fichier)}" alt="Vue satellite large de la côte" loading="lazy"
         onerror="this.closest('figure').querySelector('figcaption').insertAdjacentHTML('beforeend',' · <b>image pas encore gardée sur ce téléphone</b>');this.parentNode.remove()"><i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"></i></a>
         <figcaption class="sub"><b>${titre}</b> · ${quand(p)} · ${vu(p) ? "côte visible à ce poste" : "nuages ou voile à ce poste"}</figcaption></figure>`;
-    return `<details class="photos"><summary>🌍 Panaches au large (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
+    return `<details class="volet photos"><summary>🌍 Panaches au large (${dayName(jourDe(l[0]))}${avant ? `, ${dayName(jourDe(avant))}` : ""})</summary>
       ${vue(l[0], "La plus récente")}${avant ? vue(avant, "Avant, pour comparer") : `<p class="sub">Pas d'image antérieure assez dégagée ces ${PHOTOS_JOURS} derniers jours.</p>`}
       <p class="sub">Rond rouge = le poste ; de Valras au Grand Rhône, 140 km. Pour voir les panaches et l'eau chargée au large : trop large (375 m par point) pour voir une digue ou un chenal. Prise en début d'après-midi. VIIRS, satellites NOAA-20 et 21, via NASA GIBS.</p></details>`;
   }
@@ -828,7 +838,7 @@
     return `<p class="pe-line"><b>Pêchable ?</b> ${tag} <small>(${esc(M.PECHABLE.spots[spot.id])}, ${when})</small></p>
       <p class="sub">${esc(p.why)}${p.partial && p.v ? " Débit de ce jour pas encore mesuré : à revérifier le jour même." : ""}${p.rain ? " Fortes pluies prévues sur le bassin : le Vidourle peut monter d'ici là." : ""}</p>`;
   }
-  const waterHelp = () => `<details class="help"><summary>Que veut dire chaque couleur d'eau ?</summary><ul>${M.WATER_TXT.map(([k, v]) => `<li><b>${k}</b> : ${v}</li>`).join("")}</ul></details>`;
+  const waterHelp = () => `<details class="volet"><summary>Que veut dire chaque couleur d'eau ?</summary><ul>${M.WATER_TXT.map(([k, v]) => `<li><b>${k}</b> : ${v}</li>`).join("")}</ul></details>`;
 
   // ---------- Relevé « Je suis sur place » (ajout du 20 nov. 2026) ----------
   // 3 réponses en gros boutons. Gardé sur le téléphone (marche sans réseau), avec les estimations de l'appli au même moment,
@@ -897,6 +907,7 @@
     showView("carnet");
     const t = new Date(rel.t);
     $("#fSpot").value = rel.poste; $("#fDate").value = localKey(t); $("#fStart").value = `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+    if (rel.vu.eau) $("#fPlus").open = true; // pour que la couleur de l'eau pré-remplie se voie
     if (rel.vu.eau) $("#fWater").value = WATER_CARNET[rel.vu.eau];
     const line = `Sur place à ${hm(t)} : ${[rel.vu.mer ? "mer " + rel.vu.mer : "", rel.vu.pechable ? "pêchable : " + rel.vu.pechable : ""].filter(Boolean).join(", ")}.`;
     if (!$("#fNotes").value.trim() && (rel.vu.mer || rel.vu.pechable)) $("#fNotes").value = line;
@@ -1134,9 +1145,20 @@
   const feuxHeures = (spot, idx) => M.feux(spot, idx.map(i => ({ ...conditions(spot, i), t: state.data.times[i] })), nomsFleuves);
   const feuxDe = r => r.feux || (r.feux = r.hours.length ? feuxHeures(r.spot, r.hours.map(h => h.i)) : []);
   const auNoir = r => feuxDe(r).some(f => f.feu === "noir");
+  // ---------- Ce qui est proposé (règle de Nico, 1er janv. 2027, 1 h 28) ----------
+  // Le classement ne change pas. Sont proposés : les postes faisables, classés, ni interdits (feu rouge, champ « interdit ») ni au noir.
+  // S'il en reste moins de 3, on en montre moins. Les écartés restent dans la liste avec leur note, leur rang et leur feu.
+  const estInterdit = r => !!r.spot.interdit;
+  const retenus = results => results.filter(r => r.feasible && classe(r.spot) && !estInterdit(r) && !auNoir(r));
+  const premier = results => results.find(r => r.feasible && classe(r.spot) && !estInterdit(r) && !auNoir(r));
+  function choixDe(results) {
+    const faisables = results.filter(r => r.feasible && classe(r.spot)), ok = retenus(results);
+    return { faisables, top: ok.slice(0, 3), reste: ok.slice(3), interdits: faisables.filter(estInterdit), noirs: faisables.filter(r => !estInterdit(r) && auNoir(r)) };
+  }
+  const EX_AEQUO = 3; // points : en dessous, l'écart ne départage pas deux postes (décision de Nico)
   const FEU_SIGNE = { noir: "✕", rouge: "⛔", orange: "≈" };
   const feuxCourts = r => feuxDe(r).map(f => `<span class="feu ${f.feu}">${FEU_SIGNE[f.feu]} ${f.titre}</span>`).join("");
-  const feuxLongs = L => L.map(f => `<p class="feu-ligne ${f.feu}"><b>${FEU_SIGNE[f.feu]} ${f.titre} :</b> ${esc(f.txt)}.</p>`).join("");
+  const feuxLongs = L => L.map(f => `<p class="feu-ligne ${f.feu}"><b>${FEU_SIGNE[f.feu]} ${f.titre}\u00a0:</b> ${esc(f.txt)}.</p>`).join("");
   function ressentiTxt(spot, i) {
     const c = conditions(spot, i), v = M.ressenti(c.temp, c.wind);
     return v == null ? "" : `ressenti ${Math.round(v)} °C`;
@@ -1185,24 +1207,29 @@
       cands.push(mk(sun.set - state.plan.hours * 60 + typical + 90, "soir"));
     }
     const rows = cands.filter(c => c.dep > now && c.dep < D.times[D.times.length - 1])
-      .map(c => ({ ...c, top: planFor(c.dep)[0] })).filter(c => c.top && c.top.feasible && classe(c.top.spot))
+      .map(c => ({ ...c, top: premier(planFor(c.dep)) })).filter(c => c.top)
       .sort((a, b) => b.top.score - a.top.score).slice(0, 4);
     if (!rows.length) { $("#when").innerHTML = ""; return; }
-    $("#when").innerHTML = `<h3>Quand partir ? (${state.plan.hours} h dispo)</h3>` + rows.map((c, k) => `
-      <div class="when-row">${pill(c.top.score, true)}<span class="spot-main"><b>${dayName(c.dep)} · ${c.label} · départ ${hm(c.dep)}</b>
-      <small>${esc(c.top.spot.name)} · meilleure heure ${hm(c.top.best.t)}</small></span>
-      <button class="btn small" data-when="${k}">Choisir</button></div>`).join("");
+    const long = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" }), moment = c => `${long(c.dep)}, ${c.label === "aube" ? "à l'aube" : "le soir"}`;
+    const ligne = (c, k) => `<div class="when-row">${pill(c.top.score, true)}<span class="spot-main"><b>${moment(c)}</b>
+      <span>Départ ${heure(c.dep)} · ${esc(c.top.spot.name)}, meilleure heure ${heure(c.top.best.t)}</span></span>
+      <button type="button" class="btn" data-when="${k}" aria-label="Choisir ${moment(c)}">Choisir</button></div>`;
+    const pareil = rows.length > 1 && rows[0].top.score - rows[1].top.score <= EX_AEQUO;
+    $("#when").innerHTML = `<h2>Quand partir ?</h2><p class="sub">Le meilleur départ des 3 prochains jours, avec ${duree(state.plan.hours * 60)} en tout.${pareil ? " D'autres se valent." : ""}</p>${ligne(rows[0], 0)}`
+      + (rows.length > 1 ? `<details class="volet" id="whenPlus"${ouvert("#whenPlus")}><summary>Autres départs (${rows.length - 1})</summary>${rows.slice(1).map((c, k) => ligne(c, k + 1)).join("")}</details>` : "");
     document.querySelectorAll("[data-when]").forEach(b => b.onclick = () => {
       const c = rows[+b.dataset.when];
       state.plan.day = String(c.d); state.plan.depart = `${pad(c.dep.getHours())}:${pad(c.dep.getMinutes())}`;
-      $("#pDay").value = state.plan.day; $("#pDepart").value = state.plan.depart; LS.set("cp_plan", state.plan); render();
-      window.scrollTo({ top: $("#reco").offsetTop - 70, behavior: "smooth" });
+      $("#pDay").value = state.plan.day; $("#pDepart").value = state.plan.depart; LS.set("cp_plan", state.plan); render(); cadrerChoix();
+      toast(`Sortie réglée : ${moment(c)}, départ ${heure(c.dep)}`);
+      STYLE.accueil ? STYLE.accueil(API) : window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+  const ouvert = sel => { const d = $(sel); return d && d.open ? " open" : ""; }; // un volet ouvert le reste quand l'écran se redessine
 
   // ---------- Rendu ----------
   function render() {
-    applyThemeOnly();
+    applyThemeOnly(); renderPlan();
     if (!state.data) return;
     computePlan();
     drawMarkers();
@@ -1212,10 +1239,13 @@
     renderList();
     renderConditions();
     dessinerCourant(); fetchCourant(false); // l'heure de la sortie a pu changer
-    $("#legend").innerHTML = PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<small class="sub">&nbsp;faible → forte</small>`;
+    $("#legend").innerHTML = `<span>Note : faible</span>` + PAL[theme()].map((c, k) => `<i style="background:${c}" title="${M.CLASS_LABELS[k]}"></i>`).join("") + `<span>forte</span>`;
     const D = state.data;
     const mfUntil = D.multi && D.mfEnd > 0 ? ` · Météo-France jusqu'au ${dayName(D.times[D.mfEnd])} ${D.times[D.mfEnd].getHours()} h, puis ECMWF` : D.multi ? "" : " · modèle par défaut d'Open-Meteo (Météo-France indisponible)";
-    $("#fresh").textContent = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${Object.keys(state.flows || {}).length}/${Object.keys(window.RIVERS).length} fleuves${refMissing().length ? ` (débit habituel manquant : ${refMissing().map(k => window.RIVERS[k].name.split(" ")[0]).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}`;
+    const fraicheur = `Météo du ${dayName(D.fetchedAt)} à ${hm(D.fetchedAt)}${mfUntil} · débits : ${Object.keys(state.flows || {}).length}/${Object.keys(window.RIVERS).length} fleuves${refMissing().length ? ` (débit habituel manquant : ${refMissing().map(k => window.RIVERS[k].name.split(" ")[0]).join(", ")})` : ""} · routes : ${state.drive ? state.drive.src : "—"} depuis ${esc(state.origin.name)}`;
+    $("#fresh").innerHTML = `Météo reçue ${localKey(D.fetchedAt) === localKey(new Date()) ? "aujourd'hui" : `le ${dayName(D.fetchedAt)}`} à ${heure(D.fetchedAt)}.`; $("#detailFrais").textContent = fraicheur;
+    if (STYLE.rendre) STYLE.rendre(API);
+    if (!cadre) { cadre = true; cadrerChoix(); }
   }
 
   // ---------- Alertes des 3 prochains jours ----------
@@ -1232,81 +1262,124 @@
     }).join("");
     const icon = { mer: "🌊", chance: "🎣", vent: "💨", pluie: "🌧️", fiabilite: "❔" };
     const cls = ["a-ok", "a-info", "a-warn", "a-danger"];
-    $("#alerts").innerHTML = `<h3 class="nomt">Les 3 prochains jours</h3>` +
-      (list.length ? list.map(a => `<div class="alert ${cls[a.level]}"><b>${icon[a.kind] || ""} ${esc(a.title)}</b><br><small>${esc(a.text)}</small></div>`).join("")
-        : `<p class="sub">Rien de marquant : ni coup de mer, ni vent fort, ni fortes pluies prévus.</p>`) +
-      `<details><summary>Fleuves maintenant</summary><ul class="rivers">${rivers}</ul>
+    const une = a => `<div class="alert ${cls[a.level]}"><b>${icon[a.kind] || ""} ${esc(a.title)}</b><br><span>${esc(a.text)}</span></div>`;
+    // Danger (niveaux 2 et 3) : toujours affiché en entier. Le reste (prévision incertaine, vent qui forcit, créneau à viser) : dans un volet.
+    const fort = list.filter(a => a.level >= 2), doux = list.filter(a => a.level < 2);
+    $("#alerts").innerHTML = `<h2>Les 3 prochains jours</h2>` +
+      (fort.length ? fort.map(une).join("") : `<p class="sub">${list.length ? "Pas de danger annoncé : ni coup de mer, ni vent fort, ni fortes pluies." : "Rien de marquant : ni coup de mer, ni vent fort, ni fortes pluies prévus."}</p>`) +
+      (doux.length ? `<details class="volet" id="alPlus"${ouvert("#alPlus")}><summary>À savoir aussi (${doux.length})</summary>${doux.map(une).join("")}</details>` : "") +
+      `<details class="volet" id="alFleuves"${ouvert("#alFleuves")}><summary>Fleuves maintenant</summary><ul class="rivers">${rivers}</ul>
        <p class="sub"><a href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues</a> · <a href="https://www.meteolanguedoc.com/" target="_blank" rel="noopener">Météo Languedoc</a> (prévisionnistes, à lire en complément)</p></details>`;
+    // Rappel court au-dessus de la réponse : quoi, quand, quel danger. Le texte complet est juste plus bas, sans volet.
+    const court = { mer: "digues et roches exposées dangereuses", pluie: "crue possible" };
+    const PLAGE = /(du \S+ \d+ à .+? au \S+ \d+ à (?:\d+ h|midi|minuit)|\S+ \d+, de .+? à (?:\d+ h|midi|minuit))/; // du… au… : pris dans le texte de l'alerte
+    const quand = a => { const pl = a.text.match(PLAGE); if (pl) return pl[1]; const t = state.data.times[a.i]; return `${localKey(t) === localKey(now) ? "aujourd'hui" : t.toLocaleDateString("fr-FR", { weekday: "long" })}${a.kind === "pluie" ? "" : ` dès ${heure(t)}`}`; };
+    $("#prudence").innerHTML = fort.length ? `<button type="button" class="prudence" id="prudBtn">${fort.map(a => `<span><b>⚠ ${esc(a.title)}</b>, ${quand(a)} : ${court[a.kind] || (/dangereuses/.test(a.text) ? "rafales dangereuses sur les digues" : "la mer monte, l'eau se charge")}.</span>`).join("")}</button>` : "";
+    if (fort.length) $("#prudBtn").onclick = () => STYLE.alerte ? STYLE.alerte(API) : versBloc("#alerts");
   }
+  // Amène un bloc juste sous le bandeau fixe
+  function versBloc(sel) { const b = $("#banner"), h = $(".top").offsetHeight + (b.hidden ? 0 : b.offsetHeight); window.scrollTo(0, window.scrollY + $(sel).getBoundingClientRect().top - h - 8); }
   function applyThemeOnly() { document.documentElement.dataset.theme = theme(); }
 
+  const lumi = h => { const v = [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255).map(x => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const encre = h => (1.05 / (lumi(h) + 0.05) > (lumi(h) + 0.05) / (lumi("#14161a") + 0.05) ? "#ffffff" : "#14161a"); // noir ou blanc : le plus lisible des deux
   function pill(score, feasible) {
     const pal = PAL[theme()];
     const c = feasible ? pal[M.classOf(score)] : "#8a8f96";
-    return `<span class="pill" style="background:${c}">${feasible ? score : "—"}</span>`;
+    return `<span class="pill" style="background:${c};color:${encre(c)}">${feasible ? score : "—"}</span>`;
   }
 
+  // Le premier leurre à essayer, en quelques mots : 1re étape de la suite de leurres de la fiche (M.lureSequence), sans les codes
+  function leurreCourt(spot, b) {
+    if (b.species !== "loup") return { nom: "calée 40-60 g : crabe, couteau ou moule", ou: "près des enrochements" };
+    const e = M.lureSequence(conditions(spot, b.i)).steps[0];
+    return { nom: e.lure.split(" ou ")[0].replace(/^[A-Z]\d(\/[A-Z]\d)? /, "").replace(/ \([^)]*\)/g, "").replace(/, tête \S+ (\d+ g)/, " ($1)"), ou: e.zone.startsWith("Près du fond") ? "près du fond" : e.zone.split(/ \(| : |:/)[0].replace(/^./, x => x.toLowerCase()) };
+  }
+  const reglesALire = s => !s.interdit && /interdi/i.test(`${s.attention || ""} ${s.reglement || ""}`);
+  function valent(top, reste) { // dit quand les postes se valent, sans faire croire à un vrai écart
+    if (top.length < 2) return "";
+    const k = top.filter(r => top[0].score - r.score <= EX_AEQUO).length, n = k === top.length ? reste.filter(r => top[0].score - r.score <= EX_AEQUO).length : 0;
+    return k === 1 ? "" : `${k === top.length ? `Ces ${k} postes se valent` : `Les ${k} premiers se valent`}${n ? ` (et ${n} autre${n > 1 ? "s" : ""} dans la liste)` : ""} : choisis le plus pratique.`;
+  }
+  const jourTxt = d => ["aujourd'hui", "demain", "après-demain"][d] || (() => { const x = new Date(); x.setDate(x.getDate() + +d); return x.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" }); })();
+  function carteChoix(r, k) {
+    if (STYLE.carte) return STYLE.carte(API, r, k);
+    const b = r.best, l = leurreCourt(r.spot, b);
+    return `<article class="choix" data-poste="${r.spot.id}">
+      <div class="choix-tete"><span class="num" aria-hidden="true">${k + 1}</span><h3>${esc(r.spot.name)}</h3><span class="note-bloc">${pill(r.score, true)}<small>sur 100</small></span></div>
+      <p class="choix-ou">${esc(r.spot.commune)} · <b>${duree(r.drive)}</b> de route</p>
+      <dl class="choix-dl"><div><dt>Meilleure heure</dt><dd><b>${heure(b.t)}</b></dd></div><div class="d-leurre"><dt>${b.species === "loup" ? "Leurre" : "Dorade"}</dt><dd><b>${esc(l.nom)}</b>, ${esc(l.ou)}</dd></div></dl>
+      ${feuxCourts(r) || reglesALire(r.spot) ? `<p class="feux">${feuxCourts(r)}${reglesALire(r.spot) ? `<span class="feu regle">Règles à lire</span>` : ""}</p>` : ""}
+      ${b.safety ? `<p class="warn">⚠ Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}
+      <div class="row choix-go">${goButtons(r.spot, true)}<button type="button" class="btn" data-open="${r.spot.id}" aria-label="Voir la fiche : ${esc(r.spot.name)}">Voir la fiche</button></div></article>`;
+  }
   function renderReco() {
-    // Meilleur choix : le premier du classement qui n'est pas au noir. Le classement lui-même ne change pas.
-    const faisables = state.results.filter(x => x.feasible && classe(x.spot)), ecartes = [];
-    let r = state.results[0];
-    if (faisables.length) { r = faisables.find(x => !auNoir(x)); for (const x of faisables) { if (x === r) break; ecartes.push(x); } }
-    if (faisables.length && !r) { $("#reco").innerHTML = `<div class="reco-top"><span class="tag">Meilleur choix</span></div><h2>Reste à la maison</h2><p>Tous les postes sont au noir pour cette sortie.</p>${feuxLongs(feuxDe(faisables[0]).filter(f => f.feu === "noir"))}`; return; }
-    if (!r || !r.feasible || !classe(r.spot)) { $("#reco").innerHTML = `<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>`; return; }
-    const b = r.best, sc = M.SCENARIOS[b.scenario];
-    const past = departDate() < Date.now() - 30 * 60000;
-    const second = faisables.filter(x => x !== r && !auNoir(x)).slice(0, 2).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ");
-    $("#reco").innerHTML = `
-      ${past ? `<p class="warn-soft">Ton heure de départ (${state.plan.depart}) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.</p>` : ""}
-      <div class="reco-top"><span class="tag">Meilleur choix</span>${pill(r.score, true)}</div>
-      <h2>${esc(r.spot.name)}</h2>
-      <p class="sub">${esc(r.spot.commune)} · ${r.drive} min de route · en pêche de ${hm(r.start)} à ${hm(r.end)}</p>
-      ${feuxLongs(feuxDe(r))}
-      ${ecartes.length ? `<p class="sub">Écarté${ecartes.length > 1 ? "s" : ""}, au noir : ${ecartes.slice(0, 4).map(x => `${esc(x.spot.name)} (${x.score})`).join(" · ")}${ecartes.length > 4 ? ` et ${ecartes.length - 4} autres` : ""}</p>` : ""}
-      <p><b>Meilleure heure :</b> ${hm(b.t)} (${b.score}/100, ${b.species}) · <b>${sc.name}</b>${ressentiTxt(r.spot, b.i) ? ` · ${ressentiTxt(r.spot, b.i)}` : ""}</p>
-      ${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(r.spot, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
-      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements à ce moment.</p>` : ""}
-      <p class="sub">Ensuite : ${second || "—"}</p>
-      <div class="row">${goButtons(r.spot)}<button class="btn" data-open="${r.spot.id}">Détails</button></div>`;
-    $("#reco").querySelector("[data-open]").onclick = () => openSpot(r.spot.id);
+    // Le top 3 : voir choixDe. Le classement lui-même ne change pas.
+    const { faisables, top, reste, interdits, noirs } = choixDe(state.results), el = $("#reco");
+    const past = departDate() < Date.now() - 30 * 60000, s = n => n > 1 ? "s" : "";
+    const ecartes = [interdits.length ? `${interdits.length} poste${s(interdits.length)} interdit${s(interdits.length)} écarté${s(interdits.length)}` : "", noirs.length ? `${noirs.length} écarté${s(noirs.length)}, mer ou vent trop fort${s(noirs.length)}` : ""].filter(Boolean).join(" ; ");
+    const passe = past ? `<p class="warn-soft">Ton heure de départ (${state.plan.depart}) est déjà passée aujourd'hui : touche « Je pars maintenant » ou choisis un autre jour.</p>` : "";
+    const vide = (t, x) => `<div class="card vide"><h2>${t}</h2>${x}</div>`;
+    if (!faisables.length) el.innerHTML = passe + vide("Trop loin pour ce temps", "<p>Aucun poste faisable avec ce temps disponible : la route prend trop de temps. Allonge la durée.</p>");
+    else if (!top.length && !interdits.length) el.innerHTML = passe + vide("Reste à la maison", `<p>Tous les postes sont au noir pour cette sortie.</p>${feuxLongs(feuxDe(faisables[0]).filter(f => f.feu === "noir"))}`);
+    else if (!top.length) el.innerHTML = passe + vide("Aucun poste à proposer", `<p>Les postes faisables sont interdits${noirs.length ? " ou au noir" : ""} : ${ecartes}. Change le jour ou la durée, ou regarde la liste.</p>`);
+    else el.innerHTML = `${passe}<div class="reco-tete"><h2>Où aller ${jourTxt(state.plan.day)} ?</h2>${valent(top, reste) ? `<p class="valent">${valent(top, reste)}</p>` : ""}</div>
+      <div class="choix-liste">${top.map(carteChoix).join("")}</div>
+      ${ecartes ? `<p class="ecartes">${ecartes.replace(/^./, x => x.toUpperCase())}. Ils restent dans la liste.</p>` : ""}`;
+    el.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSpot(+b.dataset.open));
+  }
+  // À l'ouverture et quand la sortie change, la carte montre les postes proposés (avant : toujours la même vue, parfois sans aucun d'eux)
+  let cadre = false, aCadrer = false; // aCadrer : la carte était cachée (style B), elle sera cadrée quand on l'ouvrira
+  function cadrerChoix() { const t = choixDe(state.results).top; if (!t.length || dragging || vueEau !== "carte") return; map.invalidateSize({ animate: false }); aCadrer = !map.getSize().y; if (aCadrer) return; map.fitBounds(L.latLngBounds(t.map(r => [r.spot.lat, r.spot.lon])).pad(0.12), { maxZoom: 12, animate: false, ...(STYLE.marge ? STYLE.marge(API) : { padding: [30, 30] }) }); }
+  // La sortie en une ligne, au-dessus de tout
+  function renderPlan() {
+    const p = state.plan, d = departDate();
+    $("#planTxt").textContent = `${jourTxt(p.day).replace(/^./, x => x.toUpperCase())}, départ ${heure(d)} · ${duree(p.hours * 60)} · ${p.species === "les deux" ? "loup et dorade" : p.species}`;
+    const gps = state.origin.name !== window.HOME.name;
+    [["#homeBtn", !gps], ["#gpsBtn", gps]].forEach(([q, on]) => { $(q).classList.toggle("on", on); $(q).setAttribute("aria-pressed", on); });
   }
 
-  function goButtons(s) {
+  function goButtons(s, court) {
     // Poste loin de la route (champ parking de js/spots.js) : le GPS mène au parking, pas au poste.
     const g = s.parking || s;
-    return `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}&travelmode=driving" target="_blank" rel="noopener">Y aller (Maps)${s.parking ? " · parking" : ""}</a>
-      <a class="btn" href="https://waze.com/ul?ll=${g.lat},${g.lon}&navigate=yes" target="_blank" rel="noopener">Waze</a>`;
+    return `<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}&travelmode=driving" target="_blank" rel="noopener" aria-label="Y aller avec Maps : ${esc(s.name)}">${court ? "Y aller" : "Y aller (Maps)"}${s.parking ? " · parking" : ""}</a>${court ? "" : `
+      <a class="btn" href="https://waze.com/ul?ll=${g.lat},${g.lon}&navigate=yes" target="_blank" rel="noopener">Waze</a>`}`;
   }
 
   function renderList() {
     const item = r => `
-      <button class="spot" data-id="${r.spot.id}">
+      <button type="button" class="spot" data-id="${r.spot.id}">
         ${pill(r.score, r.feasible)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <small>${esc(r.spot.commune)} · ${r.drive} min · ${r.feasible ? `${Math.round(r.fishMin / 60 * 10) / 10} h de pêche · meilleure heure ${hm(r.best.t)}` : "pas assez de temps sur place"}</small>
-        ${feuxCourts(r) ? `<span class="feux">${feuxCourts(r)}</span>` : ""}
-        ${strip(r.spot)}</span>
+        <span class="spot-l">${r.rank && r.feasible ? `${r.rank}${r.rank === 1 ? "er" : "e"} · ` : ""}${esc(r.spot.commune)} · ${duree(r.drive)} de route</span>
+        <span class="spot-l">${r.feasible ? `${duree(r.fishMin)} de pêche · meilleure heure ${heure(r.best.t)}` : "pas assez de temps sur place"}</span>
+        ${feuxCourts(r) ? `<span class="feux">${feuxCourts(r)}</span>` : ""}</span>
       </button>`;
-    const hors = state.results.filter(r => !classe(r.spot));
-    $("#list").innerHTML = state.results.filter(r => classe(r.spot)).map(item).join("") + (hors.length ? `
-      <h3 class="explore-titre">${hors.length > 1 ? "Points à explorer" : "Point à explorer"} (hors classement, note indicative)</h3>` + hors.map(item).join("") : "");
+    const top = choixDe(state.results).top, tous = state.results.filter(r => classe(r.spot)), hors = state.results.filter(r => !classe(r.spot));
+    const suite = tous.filter(r => r.feasible && !top.includes(r)), loin = tous.filter(r => !r.feasible), n = suite.length + loin.length + hors.length;
+    const groupe = (t, x, L) => L.length ? `<h3 class="groupe">${t} (${L.length})</h3>${x ? `<p class="sub">${x}</p>` : ""}` + L.map(item).join("") : "";
+    $("#list").innerHTML = groupe("Autres postes possibles", "Le rang compte tous les postes, même interdits.", suite) + groupe("Trop loin pour cette durée", "", loin)
+      + groupe(hors.length > 1 ? "Points à explorer" : "Point à explorer", "Hors classement, note indicative.", hors);
+    state.nAutres = n; boutonAutres();
     document.querySelectorAll("#list .spot").forEach(b => b.onclick = () => openSpot(+b.dataset.id));
   }
+  function boutonAutres() { const b = $("#autresBtn"), on = !$("#autres").hidden; b.hidden = !state.nAutres; b.setAttribute("aria-expanded", on); b.textContent = on ? "Cacher les autres postes" : `Voir les autres postes (${state.nAutres})`; }
+  $("#autresBtn").onclick = () => { $("#autres").hidden = !$("#autres").hidden; boutonAutres(); };
 
-  // Bandeau des 48 prochaines heures pour un poste
+  // Les 48 prochaines heures pour un poste : la hauteur ET la couleur disent la note ; les heures sont écrites, les meilleurs moments aussi
   function strip(spot) {
-    const D = state.data, now = Date.now(), pal = PAL[theme()];
-    let cells = "";
-    D.times.forEach((t, i) => {
-      if (t.getTime() < now - 3600000 || t.getTime() > now + 48 * 3600000) return;
-      const s = bestSpecies(spot, i).score;
-      cells += `<i style="background:${pal[M.classOf(s)]}" title="${dayName(t)} ${t.getHours()} h : ${s}"></i>`;
-    });
-    return `<span class="strip" aria-label="Note heure par heure sur 48 h">${cells}</span>`;
+    const D = state.data, now = Date.now(), pal = PAL[theme()], h = [];
+    D.times.forEach((t, i) => { if (t.getTime() >= now - 3600000 && t.getTime() <= now + 48 * 3600000) h.push({ t, s: bestSpecies(spot, i).score }); });
+    if (!h.length) return "";
+    const J = {}; h.forEach(x => { const k = localKey(x.t); if (!J[k] || x.s > J[k].s) J[k] = x; });
+    const cells = h.map(x => `<i style="background:${pal[M.classOf(x.s)]};height:${Math.max(8, x.s)}%" title="${dayName(x.t)} ${x.t.getHours()} h : ${x.s}"></i>`).join("");
+    const reperes = h.map((x, k) => x.t.getHours() % 12 === 0 && k < h.length - 3 ? `<span style="left:${(k / h.length * 100).toFixed(1)}%">${x.t.getHours() ? "midi" : "minuit"}</span>` : "").join("");
+    return `<div class="bande"><span class="strip" role="img" aria-label="Note heure par heure sur 48 h">${cells}</span><div class="reperes" aria-hidden="true">${reperes}</div></div>
+      <p>Meilleur moment : ${Object.values(J).map(x => `<b>${x.t.toLocaleDateString("fr-FR", { weekday: "long" })} ${x.t.getHours()} h</b> (${x.s})`).join(", ")}.</p>`;
   }
 
   function renderConditions() {
-    const D = state.data, r = state.results[0];
+    const D = state.data, r = premier(state.results) || state.results[0]; // le 1er poste proposé, plus un poste interdit
     const i = r && r.best ? r.best.i : D.times.findIndex(t => t >= new Date());
     const t = D.times[i];
     const rows = ["W", "C", "E", "S", "A"].filter(z => D.F[z] && D.S[z]).map(z => {
@@ -1318,13 +1391,18 @@
     }).join("");
     const moon = M.moon(t);
     const sun = D.sun[localKey(t)];
+    const zr = r ? zoneOf(r.spot) : "C", zF = D.F[zr], zS = D.S[zr]; // la zone du poste proposé, en une ligne
+    $("#condTxt").textContent = `Vent ${Math.round(zF.wind[i])} km/h${zS.hs[i] != null ? `, houle ${zS.hs[i].toFixed(1).replace(".", ",")} m au large` : ""}${zS.sst[i] != null ? `, eau ${Math.round(zS.sst[i])} °C` : ""}`;
     $("#cond").innerHTML = `<p class="sub">Au moment conseillé : ${dayName(t)} ${t.getHours()} h · ${M.windName(D.F.C.dir[i])}</p>
       <table><thead><tr><th>Zone</th><th>Vent</th><th>Houle (large)</th><th>Eau</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="sub">Soleil ${sun ? `${pad(Math.floor(sun.rise / 60))} h ${pad(sun.rise % 60)} – ${pad(Math.floor(sun.set / 60))} h ${pad(sun.set % 60)}` : ""} · Lune : ${moon.name}, ${Math.round(moon.illum * 100)} % éclairée</p>` + renderHoule();
+      <p class="sub">Soleil ${sun ? `${pad(Math.floor(sun.rise / 60))} h ${pad(sun.rise % 60)} – ${pad(Math.floor(sun.set / 60))} h ${pad(sun.set % 60)}` : ""} · Lune : ${moon.name}, ${Math.round(moon.illum * 100)} % éclairée</p>` + renderHoule() + `<h3>Fraîcheur des données</h3><p class="sub" id="detailFrais"></p>`;
   }
 
   // ---------- Fiche poste ----------
-  function openSpot(id) {
+  // D'abord la réponse (heure, leurre, route) et ce qui touche à la sécurité ; tout le reste dans des volets, un seul toucher chacun.
+  // opts.jours : la fiche s'ouvre sur « jour par jour » (« Je sais où je vais »).
+  const volet = (id, titre, html) => `<details class="volet" id="${id}"><summary>${titre}</summary><div class="volet-in">${html}</div></details>`;
+  function openSpot(id, opts = {}) {
     const r = state.results.find(x => x.spot.id === id); if (!r) return;
     const s = r.spot, b = r.best;
     state.selected = id; posteVise = id;
@@ -1334,42 +1412,53 @@
     // Note houle de maintenant (mesurée à la bouée), en plus de celle de la meilleure heure
     const iNow = state.data.times.findIndex(t => t.getTime() > Date.now() - 1800000);
     const now = iNow >= 0 ? seaNow(s, iNow) : null;
-    const mine = state.carnet.filter(e => e.spotId === id);
+    const mine = state.carnet.filter(e => e.spotId === id), jourVu = opts.jours ? state.dayView ?? 0 : (state.dayView = +state.plan.day); // le jour de ta sortie, sauf « Je sais où je vais »
+    const le = b && b.species === "dorade" ? "la" : "le", l = b ? leurreCourt(s, b) : null, brut = [s.structure, s.attention, s.acces, s.reglement].filter(Boolean).join(" ");
     $("#sheetBody").innerHTML = `
-      <h2>${esc(s.name)} ${pill(r.score, r.feasible)}</h2>
-      <p class="sub">${esc(s.commune)} · ${r.drive} min de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
+      <h2 id="ficheTitre">${esc(s.name)}</h2>
+      <p class="sub">${esc(s.commune)} · ${duree(r.drive)} de route · ${M.HABITAT[s.type].label}${s.moved ? " · position corrigée" : ""}</p>
       ${feuxLongs(feuxDe(r))}
-      ${s.explore ? exploreBanner(s) : ""}
+      ${b && b.safety ? `<p class="warn">⚠ Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}
+      ${s.explore ? `<p class="explore-banner">${exploreCourt(s)}</p>` : ""}
+      ${b ? `<dl class="reponse">
+        <div><dt>Note</dt><dd>${pill(r.score, r.feasible)} ${r.feasible ? `sur 100 : <b>${M.CLASS_LABELS[M.classOf(r.score)].toLowerCase()}</b>${r.rank ? `, ${r.rank}${r.rank === 1 ? "er" : "e"} du classement` : ""}` : "pas assez de temps sur place avec cette durée"}</dd></div>
+        <div><dt>Meilleure heure</dt><dd><b>${heure(b.t)}</b>${b.t.toDateString() === new Date().toDateString() ? "" : `, ${b.t.toLocaleDateString("fr-FR", { weekday: "long" })}`}</dd></div>
+        ${r.feasible ? `<div><dt>Sur place</dt><dd>de ${heure(r.start)} à ${heure(r.end)}${ressentiTxt(s, b.i) ? `, ${ressentiTxt(s, b.i)}` : ""}</dd></div>` : ""}
+        <div><dt>${b.species === "loup" ? "Leurre" : "Dorade"}</dt><dd><b>${esc(l.nom)}</b>, ${esc(l.ou)}</dd></div></dl>` : ""}
+      <div class="row">${goButtons(s)}</div>
       <button type="button" class="btn here" id="hereBtn">📍 Je suis sur place</button>
       <div id="releveBox" class="releve" hidden></div>
-      ${pechableHtml(s, b ? b.t : new Date())}${waterHelp()}
+      <div class="a-savoir"><h3>À savoir avant d'y aller</h3>
+        <p>${esc(propre(s.attention))}</p>
+        ${s.reglement ? `<p><b>Règles :</b> ${esc(propre(s.reglement))}</p>` : ""}
+        ${pechableHtml(s, b ? b.t : new Date())}</div>
+      <div class="volets">
+      ${volet("vJours", "Heures et leurres, jour par jour", `<div class="row daypick">${[0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<button type="button" class="btn${d === jourVu ? " on" : ""}" data-day="${d}">${d === 0 ? "Auj." : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })}</button>`; }).join("")}</div>
+        <div id="dayBox"></div>`)}
+      ${volet("v48", "Les 48 prochaines heures", strip(s))}
+      ${b ? volet("vNote", "Pourquoi cette note", `<p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : `<p><b>Dorade :</b> calée 40-60 g près des enrochements ou en sortie de grau ; appâts durs (crabe, couteau, moule) [P].</p>`}
+        <p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${le} ${b.species}</p>
+        <table class="facts"><tbody>${facts}</tbody></table>
+        <p class="sub">La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.</p>`) : ""}
+      ${volet("vMer", "Mer et courant", `${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${le} ${b.species})</p>` : ""}
+        ${now ? `<p>Mer maintenant : ${now.txt}</p>` : ""}<p id="courLigne"></p>`)}
+      ${volet("vFonds", "Fonds et zone loup", fondsHtml(s))}
       <div id="photoBox"></div>
-      ${b ? `<p><b>Meilleure heure de ta fenêtre :</b> ${hm(b.t)} · ${b.score}/100 pour ${b.species === "dorade" ? "la" : "le"} ${b.species}</p>
-      <p><b>Situation :</b> ${sc.name}.</p>${b.species === "loup" ? `<p><b>Leurre :</b> ${sc.lure}${M.coldNote(conditions(s, b.i))}</p>` : ""}
-      ${seaF && seaF.note != null ? `<p><b>Mer pour la pêche à ${hm(b.t)} :</b> ${seaF.note}/5 (${M.SEA_NOTE_TXT[seaF.note]} pour ${b.species === "dorade" ? "la" : "le"} ${b.species})</p>` : ""}
-      ${now ? `<p class="sub">Mer maintenant : ${now.txt}</p>` : ""}
-      <p class="sub" id="courLigne"></p>
-      ${b.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}
-      <h3>Pourquoi cette note</h3>
-      <table class="facts"><tbody>${facts}</tbody></table>
-      <p class="sub">La note est le produit de ces facteurs. 100 % = idéal, 50 % = divise la note par deux.</p>` : ""}
-      <h3>Ta journée ici</h3>
-      <div class="row daypick">${[0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<button class="btn small${d === (state.dayView ?? 0) ? " on" : ""}" data-day="${d}">${d === 0 ? "Auj." : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })}</button>`; }).join("")}</div>
-      <div id="dayBox"></div>
-      <h3>48 prochaines heures</h3>${strip(s)}
-      ${fondsHtml(s)}
-      <h3>Le poste</h3><p>${esc(s.structure)}</p><p class="warn-soft">${esc(s.attention)}</p>
-      ${s.acces ? `<p><b>Accès :</b> ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p><b>Règles :</b> ${esc(s.reglement)}</p>` : ""}
-      <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
-      ${s.autour && s.autour.length ? `<p><b>Autour (pêche de zone, points gris) :</b> ${s.autour.map(a => `${esc(a.name)} <span class="sub">(${esc(a.note)})</span>`).join(" · ")}</p>` : ""}
-      <p class="sub">${s.webcams && s.webcams.length ? `Webcam (de jour, vue à vérifier) : ${s.webcams.map(w => `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(" · ")}` : "Pas de webcam trouvée près de ce poste."}</p>
-      <p class="sub">Ton carnet ici : ${mine.length} sortie(s).</p>
-      <div class="row">${goButtons(s)}</div>
-      <div class="row"><button class="btn" id="logHere">Noter une sortie ici</button><button class="btn" id="moveBtn">Corriger la position</button></div>`;
-    $("#sheet").hidden = false;
+      ${waterHelp()}
+      ${volet("vPoste", "Le poste : accès, webcam, sources", `${s.explore ? exploreBanner(s) : ""}<p>${esc(propre(s.structure))}</p>
+        ${s.acces ? `<p><b>Accès :</b> ${esc(propre(s.acces))}</p>` : ""}
+        ${s.autour && s.autour.length ? `<p><b>Autour (pêche de zone, points gris) :</b> ${s.autour.map(a => `${esc(a.name)} <span class="sub">(${esc(a.note)})</span>`).join(" · ")}</p>` : ""}
+        <p>${s.webcams && s.webcams.length ? `Webcam (de jour, vue à vérifier) : ${s.webcams.map(w => `<a class="lien" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(" · ")}` : "Pas de webcam trouvée près de ce poste."}</p>
+        <p class="sub">Position : ${s.moved ? "corrigée par toi sur ce téléphone" : esc(s.pos || "")}</p>
+        ${/\[[A-Z]/.test(brut) ? `<div class="brut"><h3>Détail avec les codes de preuve</h3><p>${esc(s.structure)}</p><p>${esc(s.attention)}</p>${s.acces ? `<p>Accès : ${esc(s.acces)}</p>` : ""}${s.reglement ? `<p>Règles : ${esc(s.reglement)}</p>` : ""}<p>Le sens des codes est dans l'onglet Infos.</p></div>` : ""}`)}
+      </div>
+      <p>Ton carnet ici : ${mine.length} sortie(s).</p>
+      <div class="row"><button type="button" class="btn" id="logHere">Noter une sortie ici</button><button type="button" class="btn" id="moveBtn">Corriger la position</button></div>`;
+    ouvrirFeuille();
     remplirPhotos(); remplirCourant();
     showAutour(s);
-    renderDay(s, state.dayView ?? 0);
+    renderDay(s, jourVu);
+    if (opts.jours) { $("#vJours").open = true; $(".sheet-inner").scrollTop = $("#vJours").offsetTop - 70; }
     document.querySelectorAll("[data-day]").forEach(btn => btn.onclick = () => {
       state.dayView = +btn.dataset.day;
       document.querySelectorAll("[data-day]").forEach(x => x.classList.toggle("on", x === btn));
@@ -1383,11 +1472,25 @@
     $("#moveBtn").onclick = () => {
       closeSheet(); showView("sortie");
       const m = markers[id].dot; m.dragging.enable(); dragging = true;
-      map.setView([s.lat, s.lon], 15);
+      map.setView([s.lat, s.lon], 15); montrerCarte(); // avant : la carte restait plus bas, hors de l'écran
       toast("Fais glisser le point à sa vraie place");
     };
     map.panTo([s.lat, s.lon]);
   }
+  // La feuille de la fiche : le bouton retour du téléphone la ferme au lieu de quitter l'appli (1er janv. 2027).
+  // Fermée par un bouton : l'entrée ajoutée à l'historique est retirée (« sautes » compte les retours que l'appli a demandés elle-même).
+  let pousse = false, sautes = 0, avantFiche = null;
+  function ouvrirFeuille() {
+    avantFiche = avantFiche || document.activeElement; $("#sheet").hidden = false; $(".sheet-inner").scrollTop = 0; document.body.classList.add("fiche-ouverte"); $(".sheet-inner").focus({ preventScroll: true });
+    if (!pousse && !sautes) { history.pushState({ fiche: 1 }, ""); pousse = true; }
+  }
+  window.addEventListener("popstate", () => {
+    if (sautes) { sautes--; if (!$("#sheet").hidden && !pousse) { history.pushState({ fiche: 1 }, ""); pousse = true; } return; }
+    if (pousse) { pousse = false; if (!$("#sheet").hidden) { closeSheet(); return; } }
+    if (STYLE.retour) STYLE.retour(API);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+  const exploreCourt = s => s.horsClassement ? "<b>Point à explorer :</b> la note n'a pas de sens ici (dans l'étang ou pas encore calée). Hors classement." : s.origine === "publie" ? "<b>Poste connu, pas encore pêché par Nico\u00a0:</b> position à confirmer sur place." : "<b>Point à explorer :</b> jamais pêché par Nico, note indicative.";
   // Bandeau des points à explorer (23 nov. 2026)
   function exploreBanner(s) {
     const turb = M.TURB.base[s.id] == null;
@@ -1431,13 +1534,13 @@
       if (p.species === "loup") {
         const seq = M.lureSequence(c);
         body = `<p class="sub">Eau ${seq.water} · coloris ${seq.color.fam} (${seq.color.why})</p><ol class="seq">` +
-          seq.steps.map(st => `<li><b>${st.zone} :</b> ${st.lure}${st.why ? `<br><small>Poids : ${st.why} [P]</small>` : ""}<br><small>Coloris : ${st.color} · ${st.anim}</small></li>`).join("") +
+          seq.steps.map(st => `<li><b>${propre(st.zone)} :</b> ${st.lure}${st.why ? `<br><small>Poids : ${st.why} (à vérifier)</small>` : ""}<br><small>Coloris : ${st.color} · ${propre(st.anim)}</small></li>`).join("") +
           `</ol><p class="sub">Environ 15-20 min par leurre. Commence par les premiers mètres devant toi, puis lance plus loin.</p>`;
       } else {
-        body = `<p class="sub">Dorade : calée 40-60 g, près des enrochements ou dans la veine de courant du grau ; appâts durs (crabe, couteau, moule) [P].</p>`;
+        body = `<p class="sub">Dorade : calée 40-60 g, près des enrochements ou dans la veine de courant du grau ; appâts durs (crabe, couteau, moule) (à vérifier).</p>`;
       }
-      return `<div class="win"><div class="win-top">${pill(p.score, true)}<b>${k + 1}. ${hm(a)} – ${hm(b)}</b></div>
-        <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} ${ressentiTxt(spot, p.i) ? ` · ${ressentiTxt(spot, p.i)}` : ""} · départ de ${esc(state.origin.name)} vers ${hm(dep)}</p>
+      return `<div class="win"><div class="win-top">${pill(p.score, true)}<b>${k + 1}. De ${heure(a)} à ${heure(b)}</b></div>
+        <p class="sub">${c.light} · ${sc.name} · ${M.windName(c.windDir)} ${Math.round(c.wind)} km/h · mer ${M.seaState(c.hsLocal)}${c.falling ? " qui retombe" : ""} ${ressentiTxt(spot, p.i) ? ` · ${ressentiTxt(spot, p.i)}` : ""} · départ de ${esc(state.origin.name)} vers ${heure(dep)}</p>
         ${feuxLongs(feuxHeures(spot, w.hours.map(h => h.i)).filter(f => f.feu === "noir"))}
         ${p.safety ? `<p class="warn">Prudence : mer ou rafales dangereuses sur les enrochements.</p>` : ""}${body}</div>`;
     }).join("");
@@ -1446,7 +1549,7 @@
   const vir = (v, n = 1) => v.toFixed(n).replace(".", ",");
   function fondsHtml(s) {
     const f = (window.FONDS || {})[s.id]; if (!f) return "";
-    const pl = (window.FONDS_PLUS || {})[s.id], plus = pl ? `<p class="sub fonds-plus">${esc(pl.txt)}</p>${pl.liens ? `<div class="row fonds-liens">${pl.liens.map(([t, u]) => `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}` : "";
+    const pl = (window.FONDS_PLUS || {})[s.id], plus = pl ? `<p class="sub fonds-plus">${esc(pl.txt)}</p>${pl.liens ? `<div class="row fonds-liens">${pl.liens.map(([t, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}` : "";
     if (f.sans) return `<h3>Fonds à portée de lancer</h3><p class="sub">Pas de détail à portée de lancer : ${esc(f.sans)}. Pas de zone loup non plus.</p>${plus}`;
     const plage = s.type.startsWith("plage"), D = [10, 20, 30, 45, 60];
     const ans = f.ans && f.ans.length === 2 ? "les relevés de 2009, 2011 et celui-ci" : f.ans ? `le relevé de ${f.ans[0]} et celui-ci` : "";
@@ -1463,17 +1566,17 @@
       ${f.autour ? `<p class="sub">Autour, à 30 m du bord : ${f.autour.map(([n, z]) => `${esc(n)} ${z == null ? "?" : vir(z) + " m"}`).join(" · ")}</p>` : ""}
       ${plus}
       <p class="sub">Relevé laser du Shom, ${f.vol}, ± 30 à 50 cm [M]. Un creux n'est pas une preuve de loup.</p>
-      <div class="row"><button type="button" class="btn small" id="reliefBtn">Voir les fonds sur la carte</button></div>
+      <div class="row"><button type="button" class="btn" id="reliefBtn">Voir les fonds sur la carte</button></div>
       ${zonesHtml(s)}`;
   }
   function zonesHtml(s) {
     const zs = Object.entries(window.ZONES || {}).filter(([, z]) => z.s === s.id), z = window.ZONES[s.id];
     return `<h3>Zone loup : où lancer d'abord <small>(essai)</small></h3><p class="sub">${esc(etatZone(z).txt)}</p>
-      <div class="zones">${zs.map(([k, y]) => y.sans ? `<span class="sub">${esc(y.nom)} : pas de zone, ${esc(y.sans)}.</span>` : `<button type="button" class="btn small" data-zone="${k}"${k === String(s.id) ? ' id="loupBtn"' : ""}><i class="z-${etatZone(y).e}"></i>${k === String(s.id) ? "Ce poste" : esc(y.nom)} <small>${etatZone(y).court}</small></button>`).join("")}</div>`;
+      <div class="zones">${zs.map(([k, y]) => y.sans ? `<span class="sub">${esc(y.nom)} : pas de zone, ${esc(y.sans)}.</span>` : `<button type="button" class="btn" data-zone="${k}"${k === String(s.id) ? ' id="loupBtn"' : ""}><i class="z-${etatZone(y).e}"></i>${k === String(s.id) ? "Ce poste" : esc(y.nom)} <small>${etatZone(y).court}</small></button>`).join("")}</div>`;
   }
   function voirZone(k) { closeSheet(); map.closePopup(); posteVu = window.ZONES[k].s; map.setView(window.ZONES[k].pt, 17, { animate: false }); choisirEau("loup"); montrerCarte(); }
   // Haut de la carte juste sous le bandeau fixe : calculé, car la marge CSS (scroll-margin) n'est pas suivie par tous les Chrome (essai du 30 déc.)
-  function montrerCarte() { const b = $("#banner"), h = $(".top").offsetHeight + (b.hidden ? 0 : b.offsetHeight); window.scrollTo(0, window.scrollY + $("#carteMer").getBoundingClientRect().top - h - 6); }
+  function montrerCarte() { if (STYLE.montrerCarte) return STYLE.montrerCarte(API); const b = $("#banner"), h = $(".top").offsetHeight + (b.hidden ? 0 : b.offsetHeight); window.scrollTo(0, window.scrollY + $("#carteMer").getBoundingClientRect().top - h - 6); }
   function voirRelief(s, vue = "relief", defiler = true) {
     closeSheet(); map.closePopup(); posteVise = null; posteVu = s.id;
     map.setView(placeFonds(s), vue === "loup" && montrable(s.id, vue) ? 17 : 16, { animate: false }); choisirEau(vue);
@@ -1487,18 +1590,21 @@
     autourLayer = L.layerGroup(s.autour.map(a => L.circleMarker([a.lat, a.lon], { radius: 6, color: "#555", weight: 1, fillColor: "#9aa0a6", fillOpacity: 0.9 })
       .bindTooltip(`${esc(a.name)}<br><small>${esc(a.note)}</small>`))).addTo(map);
   }
-  function closeSheet() { $("#sheet").hidden = true; if (autourLayer) { autourLayer.remove(); autourLayer = null; } }
+  function closeSheet() {
+    $("#sheet").hidden = true; document.body.classList.remove("fiche-ouverte"); if (avantFiche && avantFiche.isConnected) avantFiche.focus({ preventScroll: true }); avantFiche = null;
+    if (pousse) { pousse = false; sautes++; history.back(); }
+    if (autourLayer) { autourLayer.remove(); autourLayer = null; } }
   $("#sheetClose").onclick = closeSheet;
+  $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
 
   // ---------- Formulaire « Ma sortie » ----------
   function bindPlan() {
     const p = state.plan;
+    $("#pHours").innerHTML = Array.from({ length: 17 }, (_, k) => 2 + k / 2).map(h => `<option value="${h}">${duree(h * 60)}</option>`).join("");
     $("#pDay").value = p.day; $("#pDepart").value = p.depart; $("#pHours").value = p.hours; $("#pSpecies").value = p.species;
-    $("#pHoursOut").textContent = `${p.hours} h`;
     ["#pDay", "#pDepart", "#pHours", "#pSpecies"].forEach(sel => $(sel).addEventListener("input", () => {
       p.day = $("#pDay").value; p.depart = $("#pDepart").value; p.hours = +$("#pHours").value; p.species = $("#pSpecies").value;
-      $("#pHoursOut").textContent = `${p.hours} h`;
-      LS.set("cp_plan", p); render();
+        LS.set("cp_plan", p); render(); cadrerChoix();
     }));
     $("#nowBtn").onclick = () => { const d = new Date(); $("#pDay").value = 0; $("#pDepart").value = `${pad(d.getHours())}:${pad(d.getMinutes())}`; $("#pDepart").dispatchEvent(new Event("input")); };
     $("#gpsBtn").onclick = () => {
@@ -1511,7 +1617,8 @@
     $("#homeBtn").onclick = () => { state.origin = window.HOME; LS.set("cp_origin", state.origin); state.drive = null; computeDrive().then(render); };
     $("#goSpot").innerHTML = SPOTS.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
     $("#goDay").innerHTML = [0,1,2,3,4,5].map(d => { const x = new Date(); x.setDate(x.getDate() + d); return `<option value="${d}">${d === 0 ? "Aujourd'hui" : d === 1 ? "Demain" : x.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" })}</option>`; }).join("");
-    $("#goBtn").onclick = () => { state.dayView = +$("#goDay").value; openSpot(+$("#goSpot").value); };
+    $("#goBtn").onclick = () => { state.dayView = +$("#goDay").value; openSpot(+$("#goSpot").value, { jours: true }); };
+    $("#planOk").onclick = () => { $("#planBox").open = false; window.scrollTo({ top: 0, behavior: "smooth" }); };
     $("#refreshBtn").onclick = () => refresh(true);
   }
 
@@ -1598,8 +1705,9 @@
 
   // ---------- Navigation, messages ----------
   function showView(v) {
-    document.querySelectorAll(".view").forEach(el => el.hidden = el.id !== v);
-    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+    document.querySelectorAll(".view").forEach(el => el.hidden = el.id !== v); document.body.dataset.vue = v;
+    document.querySelectorAll("nav button").forEach(b => { const on = b.dataset.view === v; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
+    if (STYLE.vue) STYLE.vue(API, v);
     if (v === "sortie") setTimeout(() => map.invalidateSize(), 50);
     window.scrollTo(0, 0);
   }
@@ -1646,10 +1754,13 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { retryNow(); fetchCourant(false); dessinerCourant(); } });
 
   // ---------- Démarrage ----------
+  // Ce que js/styles.js a le droit d'utiliser (les styles B et C rangent l'écran autrement, sans toucher au calcul)
+  const API = { $, L, map, cadrerChoix, cadrerSiBesoin: () => { if (aCadrer) cadrerChoix(); }, garderVue: () => { aCadrer = false; }, goButtons, reglesALire, state, choixDe, leurreCourt, heure, duree, jourTxt, pill, encre, valent, esc, M, feuxCourts, openSpot, closeSheet, showView, versBloc, feuxDe };
   async function start() {
+    if (STYLE.installer) STYLE.installer(API);
     applyTheme();
-    bindPlan(); bindCarnet();
-    $("#reco").innerHTML = "<p>Chargement de la météo et de la mer…</p>";
+    bindPlan(); bindCarnet(); renderPlan(); document.body.dataset.vue = "sortie";
+    $("#reco").innerHTML = "<p class='card'>Chargement de la météo et de la mer…</p>";
     // Dernières prévisions gardées (plus de 45 min, moins de 4 jours) : affichées tout de suite, puis remplacées par les nouvelles
     // (22 nov. 2026 : sur la digue avec un réseau faible, l'appli restait sur « Chargement… » jusqu'à la réponse ou au délai).
     const garde = LS.get("cp_data2", null);
@@ -1679,7 +1790,7 @@
     }
     setInterval(() => { applyTheme(); fetchCourant(false); dessinerCourant(); }, 5 * 60 * 1000); // la flèche suit l'heure
     if (!lastOk) retryT = setTimeout(() => refresh(false), RETRY_S[retryN++] * 1000);
-    if (!data2) { $("#reco").innerHTML = "<p>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>"; return; }
+    if (!data2) { $("#reco").innerHTML = "<p class='card'>Pas de données météo. L'appli réessaie seule quand le réseau revient (ou touche « Mettre à jour »).</p>"; return; }
     applyTheme(); render();
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
