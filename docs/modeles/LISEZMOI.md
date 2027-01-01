@@ -1,6 +1,6 @@
 # Les trois modèles d'écran (1er janv. 2027)
 
-Cette branche, `essai-allegee`, garde les trois modèles en état de marche, et l'étiquette `modeles-a-b-c` pointe dessus. **Ne pas la supprimer, ne plus la modifier** : pour repartir d'un modèle, en tirer une nouvelle branche.
+Cette branche, `essai-allegee`, garde les trois modèles en état de marche. **Ne pas la supprimer, ne plus la modifier** : pour repartir d'un modèle, en tirer une nouvelle branche.
 
 | Modèle | Adresse | Fichiers propres | Image |
 |---|---|---|---|
