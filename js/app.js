@@ -1352,8 +1352,8 @@
       <button type="button" class="spot" data-id="${r.spot.id}">
         ${pill(r.score, r.feasible)}
         <span class="spot-main"><b>${esc(r.spot.name)}</b>
-        <span class="spot-l">${r.rank && r.feasible ? `${r.rank}${r.rank === 1 ? "er" : "e"} · ` : ""}${esc(r.spot.commune)} · ${duree(r.drive)} de route</span>
-        <span class="spot-l">${r.feasible ? `${duree(r.fishMin)} de pêche · meilleure heure ${heure(r.best.t)}` : "pas assez de temps sur place"}</span>
+        <span class="spot-l">${r.rank && r.feasible ? `${r.rank}${r.rank === 1 ? "er" : "e"} · ` : ""}${esc(r.spot.commune)} · ${duree(r.drive)} de\u00a0route</span>
+        <span class="spot-l">${r.feasible ? `${duree(r.fishMin)} de pêche · meilleure heure\u00a0${heure(r.best.t)}` : "pas assez de temps sur place"}</span>
         ${feuxCourts(r) ? `<span class="feux">${feuxCourts(r)}</span>` : ""}</span>
       </button>`;
     const top = choixDe(state.results).top, tous = state.results.filter(r => classe(r.spot)), hors = state.results.filter(r => !classe(r.spot));

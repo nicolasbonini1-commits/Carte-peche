@@ -70,7 +70,7 @@
     hauteur(e) { // hauteur du volet pour chaque position
       const libre = innerHeight - q("header").offsetHeight - q("nav.bottom").offsetHeight, t = q("#poignee").offsetHeight;
       if (e === "bas") return t; if (e === "haut") return libre - 6;
-      const f = q("#voletIn .choix-liste") || q("#voletIn #reco"); return Math.min(libre * 0.7, t + (f ? f.getBoundingClientRect().bottom - q("#voletIn").getBoundingClientRect().top + q("#voletIn").scrollTop + 12 : 200));
+      const f = q("#voletIn .choix-liste") || q("#voletIn #reco"); return Math.min(libre * 0.7, libre - q("#carteMer .vues").offsetHeight - 30, t + (f ? f.getBoundingClientRect().bottom - q("#voletIn").getBoundingClientRect().top + q("#voletIn").scrollTop + 12 : 200));
     },
     poser(e, doux = true) {
       const v = q("#voletC"); v.dataset.pos = e; v.style.transition = doux ? "" : "none"; v.style.height = C.hauteur(e) + "px"; if (e !== "haut") q("#voletIn").scrollTop = 0;
@@ -92,14 +92,14 @@
         const n = ["bas", "milieu", "haut"], i = n.indexOf(v.dataset.pos); C.poser(Math.abs(d) < 60 ? v.dataset.pos : n.sort((a, b) => Math.abs(C.hauteur(a) - h) - Math.abs(C.hauteur(b) - h))[0] || n[i]); };
       P.addEventListener("pointerup", fin); P.addEventListener("pointercancel", fin);
       addEventListener("resize", () => { C.haut(); C.poser(v.dataset.pos, false); }); q("#planOk").addEventListener("click", () => C.poser("milieu"));
-      new ResizeObserver(() => C.haut()).observe(q("header")); C.A = A;
+      new ResizeObserver(() => { C.haut(); if (v.dataset.pos) C.poser(v.dataset.pos, false); }).observe(q("header")); // police agrandie : tout se recale C.A = A;
     },
     haut() { document.documentElement.style.setProperty("--hautC", q("header").offsetHeight + "px"); document.documentElement.style.setProperty("--basC", q("nav.bottom").offsetHeight + "px"); if (C.A) C.A.map.invalidateSize({ animate: false }); },
     rendre(A) { const t = q("#reco h2"); q("#vcTitre").textContent = t ? t.textContent : "Où pêcher ?"; C.haut(); C.poser(q("#voletC").dataset.pos || "milieu", false); },
     marge() { return { paddingTopLeft: [26, q("#carteMer .vues").offsetHeight + 24], paddingBottomRight: [72, q("#voletC").offsetHeight + 24] }; },
     carte(A, r, k) {
       const b = r.best, l = A.leurreCourt(r.spot, b), g = r.spot.parking || r.spot;
-      return `<article class="choix choixC" data-poste="${r.spot.id}"><button type="button" class="cc-main" data-open="${r.spot.id}"><span class="num" aria-hidden="true">${k + 1}</span><span class="cb-t"><b>${A.esc(r.spot.name)}</b><span><b>${A.heure(b.t)}</b> · ${A.duree(r.drive)} de route</span><span>${A.esc(l.nom.replace(/ \(\d+ g\)/, ""))}, ${A.esc(l.ou)}</span>${b.safety || A.feuxCourts(r) ? `<span class="feux">${b.safety ? `<span class="feu orange">⚠ Enrochements dangereux</span>` : ""}${A.feuxCourts(r)}</span>` : ""}</span></button>
+      return `<article class="choix choixC" data-poste="${r.spot.id}"><button type="button" class="cc-main" data-open="${r.spot.id}"><span class="num" aria-hidden="true">${k + 1}</span><span class="cb-t"><b>${A.esc(r.spot.name)}</b><span><b>${A.heure(b.t)}</b> · ${A.duree(r.drive)} de route</span><span>${A.esc(l.nom.replace(/ \(\d+ g\)/, ""))}, ${A.esc(l.ou)}</span>${b.safety || A.feuxCourts(r) || A.reglesALire(r.spot) ? `<span class="feux">${b.safety ? `<span class="feu orange">⚠ Enrochements dangereux</span>` : ""}${A.feuxCourts(r)}${A.reglesALire(r.spot) ? `<span class="feu regle">Règles à lire</span>` : ""}</span>` : ""}</span></button>
         <span class="cc-d">${A.pill(r.score, true)}<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}&travelmode=driving" target="_blank" rel="noopener" aria-label="Y aller avec Maps : ${A.esc(r.spot.name)}">Y aller</a></span></article>`;
     },
     accueil() { C.poser("milieu"); }, montrerCarte() { C.poser("bas"); },
