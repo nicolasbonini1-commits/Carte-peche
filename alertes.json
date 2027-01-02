@@ -1,0 +1,17 @@
+{
+ "genere": "2027-01-02T11:05:12.601Z",
+ "modele": "Météo-France puis ECMWF",
+ "nouvelles": 0,
+ "message": "",
+ "alertes": [
+  {
+   "level": 1,
+   "kind": "vent",
+   "title": "Vent qui forcit",
+   "text": "mistral (N) : de 11 à 34 km/h, lundi 4, de 9 h à 15 h.",
+   "debut": "2027-01-04T09:00",
+   "notifier": false,
+   "nouvelle": false
+  }
+ ]
+}
